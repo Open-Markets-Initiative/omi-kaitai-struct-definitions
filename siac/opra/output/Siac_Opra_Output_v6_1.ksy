@@ -123,30 +123,41 @@ types:
         doc: 'Equity And Index Last Sale message type'
       - id: equity_and_index_last_sale_message_payload
         type:
-          switch-on: equity_and_index_last_sale_message_type.to_i.as<s4>
+          switch-on: equity_and_index_last_sale_message_type
           cases:
-            32: equity_and_index_last_sale_message
-            65: equity_and_index_last_sale_message
-            66: equity_and_index_last_sale_message
-            67: equity_and_index_last_sale_message
-            68: equity_and_index_last_sale_message
-            69: equity_and_index_last_sale_message
-            70: equity_and_index_last_sale_message
-            71: equity_and_index_last_sale_message
-            72: equity_and_index_last_sale_message
-            73: equity_and_index_last_sale_message
-            74: equity_and_index_last_sale_message
-            75: equity_and_index_last_sale_message
-            76: equity_and_index_last_sale_message
-            77: equity_and_index_last_sale_message
-            78: equity_and_index_last_sale_message
-            79: equity_and_index_last_sale_message
-            80: equity_and_index_last_sale_message
-            81: equity_and_index_last_sale_message
-            82: equity_and_index_last_sale_message
-            83: equity_and_index_last_sale_message
-            84: equity_and_index_last_sale_message
-            88: equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::canc': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::oseq': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::cncl': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::late': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::cnco': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::open': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::cnol': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::opnl': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::auto_field': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::reop': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::isoi': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::slan': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::slai': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::slcn': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::scli': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::slft': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::mlet': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::mlat': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::mlct': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::mlft': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::mesl': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::tlat': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::masl': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::mfsl': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::tlet': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::tlct': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::tlft': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::tesl': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::tasl': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::tfsl': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::cbmo': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::mctp': equity_and_index_last_sale_message
+            'equity_and_index_last_sale_message_type::exht': equity_and_index_last_sale_message
   equity_and_index_last_sale_message:
     seq:
       - id: message_indicator
@@ -545,6 +556,10 @@ types:
         type: best_offer_appendage
         if: bbo_indicator == bbo_indicator::no_best_bid_change_best_offer_appendage or bbo_indicator == bbo_indicator::quote_contains_best_bid_best_offer_appendage or bbo_indicator == bbo_indicator::no_best_bid_best_offer_appendage
         doc: 'Best Offer Appendage'
+      - id: best_bid_and_offer_appendage
+        type: best_bid_and_offer_appendage
+        if: bbo_indicator == bbo_indicator::best_bid_appendage_best_offer_appendage
+        doc: 'Best Bid and Offer Appendage'
   administrative_category:
     seq:
       - id: administrative_message_type
@@ -617,16 +632,6 @@ types:
       - id: participant_reference_number
         type: u4
         doc: 'The PRN is for optional use by the Participant'
-      - id: len_message_data
-        type: u2
-        doc: 'Represents the length of the Message Data field'
-      - id: message_data
-        type: str
-        size: len_message_data
-        encoding: ASCII
-        pad-right: 0x20
-        if: len_message_data > 0
-        doc: 'Represents the Message Data field'
   underlying_value_category:
     seq:
       - id: underlying_value_message_type
@@ -960,10 +965,10 @@ enums:
       doc: 'Multi Leg Floor Trade of Proprietary Products'
     0x75:
       id: 'mctp'
-      doc: 'Multilateral Compression Trade of Proprietary Products'
+      doc: 'Multilateral Compression Trade of Proprietary Products: Transaction represents an execution in a proprietary product done as part of a multilateral compression.'
     0x76:
       id: 'exht'
-      doc: 'Extended Hours Trade'
+      doc: 'Extended Hours Trade: Transaction represents a trade that was executed outside of regular market hours.'
   expiration_month:
     0x41:
       id: 'january_call'

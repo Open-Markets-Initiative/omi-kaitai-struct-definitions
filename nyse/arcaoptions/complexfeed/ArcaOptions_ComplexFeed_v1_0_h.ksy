@@ -189,15 +189,20 @@ types:
         type: u1
         enum: round_lot
         doc: 'Round Lots Accepted'
-      - id: reserved_2
-        size: 2
-        doc: 'Reserved for future use'
-      - id: second_reserved_2
-        size: 2
-        doc: 'Reserved for future use'
-      - id: third_reserved_2
-        size: 2
-        doc: 'Reserved for future use'
+      - id: mpv
+        type: u2
+        doc: 'The minimum trade price increment for this security on the Pillar equity markets, in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed'
+      - id: unit_of_trade
+        type: u2
+        doc: 'The Unit of Trade in shares for this security on the Pillar equity markets. Valid values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex feed'
+      - id: late_close_eligible
+        type: u1
+        enum: late_close_eligible
+        doc: 'The Outright series for the underlying symbol is eligible for a later Core session close. 0 - Not eligible, 1 - Eligible'
+      - id: eth_eligible
+        type: u1
+        enum: eth_eligible
+        doc: 'The Outright series for the underlying symbol is eligible for Extended Trading Sessions. 0 - Not eligible, 1 - Eligible'
   symbol_clear_message:
     seq:
       - id: source_time
@@ -339,9 +344,9 @@ types:
         type: u1
         enum: series_status
         doc: 'The new status that this series is transitioning to'
-      - id: market_state
+      - id: options_status_market_state
         type: u1
-        enum: market_state
+        enum: options_status_market_state
         doc: 'The current Market State'
       - id: options_status_halt_condition
         type: u1
@@ -803,6 +808,9 @@ enums:
     0x41:
       id: 'nyse_american'
       doc: 'Nyse American'
+    0x46:
+      id: 'txse'
+      doc: 'Txse'
     0x4c:
       id: 'ltse'
       doc: 'Ltse'
@@ -903,6 +911,20 @@ enums:
     0x4e:
       id: 'no_field'
       doc: 'No'
+  late_close_eligible:
+    0:
+      id: 'not_eligible'
+      doc: 'Not Eligible'
+    1:
+      id: 'eligible'
+      doc: 'Eligible'
+  eth_eligible:
+    0:
+      id: 'not_eligible'
+      doc: 'Not Eligible'
+    1:
+      id: 'eligible'
+      doc: 'Eligible'
   security_status:
     0x34:
       id: 'trading_halt'
@@ -911,8 +933,11 @@ enums:
       id: 'resume'
       doc: 'Resume'
     0x36:
-      id: 'suspend'
-      doc: 'Suspend'
+      id: 'suspend_operational_halt'
+      doc: 'Suspend Operational Halt'
+    0x37:
+      id: 'core_pre_opening_eth_eligible_only'
+      doc: 'Core Pre Opening Eth Eligible Only'
     0x41:
       id: 'short_sale_restriction_activated_day_1'
       doc: 'Short Sale Restriction Activated Day 1'
@@ -966,8 +991,8 @@ enums:
       id: 'equipment_changeover'
       doc: 'Equipment Changeover'
     0x41:
-      id: 'additional_information_requested'
-      doc: 'Additional Information Requested'
+      id: 'sip_outage_material_sip_latency_or_extraordinary_market_activity'
+      doc: 'Sip Outage Material Sip Latency Or Extraordinary Market Activity'
     0x43:
       id: 'regulatory_concern'
       doc: 'Regulatory Concern'
@@ -975,8 +1000,8 @@ enums:
       id: 'merger_effective'
       doc: 'Merger Effective'
     0x46:
-      id: 'etf_component_prices_not_available'
-      doc: 'Etf Component Prices Not Available'
+      id: 'etf_iiv_etf_components_prices_not_available'
+      doc: 'ETF IIV / ETF Components Prices Not Available'
     0x4e:
       id: 'corporate_action'
       doc: 'Corporate Action'
@@ -984,11 +1009,11 @@ enums:
       id: 'new_security_offering'
       doc: 'New Security Offering'
     0x56:
-      id: 'intraday_indicative_value_not_available'
-      doc: 'Intraday Indicative Value Not Available'
+      id: 'primary_listing_exchange_discretionary_halt'
+      doc: 'Primary Listing Exchange Discretionary Halt'
     0x36:
-      id: 'suspend'
-      doc: 'Suspend'
+      id: 'suspend_operational_halt'
+      doc: 'Suspend Operational Halt'
     0x31:
       id: 'market_wide_circuit_breaker_halt_level_1'
       doc: 'Market Wide Circuit Breaker Halt Level 1'
@@ -1003,20 +1028,26 @@ enums:
       id: 'nyse_american'
       doc: 'Nyse American'
     0x42:
-      id: 'nasdaq_omx_bx'
-      doc: 'Nasdaq Omx Bx'
+      id: 'nasdaq_omx_tx'
+      doc: 'Nasdaq Omx Tx'
     0x43:
       id: 'nyse_national'
       doc: 'Nyse National'
     0x44:
       id: 'finra'
       doc: 'Finra'
+    0x46:
+      id: 'txse'
+      doc: 'Txse'
     0x47:
       id: 'n24x'
       doc: '24 X'
+    0x48:
+      id: 'miax_pearl'
+      doc: 'Miax Pearl'
     0x49:
-      id: 'ise'
-      doc: 'Ise'
+      id: 'nasdaq_ise'
+      doc: 'Nasdaq Ise'
     0x4a:
       id: 'cboe_edga'
       doc: 'Cboe Edga'
@@ -1044,6 +1075,9 @@ enums:
     0x54:
       id: 'nasdaq_omx'
       doc: 'Nasdaq Omx'
+    0x55:
+      id: 'memx'
+      doc: 'Memx'
     0x56:
       id: 'iex'
       doc: 'Iex'
@@ -1059,12 +1093,6 @@ enums:
     0x5a:
       id: 'cboe_bzx'
       doc: 'Cboe Bzx'
-    0x48:
-      id: 'miax'
-      doc: 'Miax'
-    0x55:
-      id: 'memx'
-      doc: 'Memx'
     0x20:
       id: 'no_value'
       doc: 'Default (0x20) when the field is not populated'
@@ -1086,8 +1114,8 @@ enums:
       id: 'core_session'
       doc: 'Core Session'
     0x4c:
-      id: 'late_session_non_nyse_only'
-      doc: 'Late Session Non Nyse Only'
+      id: 'late_session'
+      doc: 'Late Session'
     0x58:
       id: 'closed'
       doc: 'Closed'
@@ -1101,6 +1129,9 @@ enums:
     2:
       id: 'flex_percentage'
       doc: 'Flex Percentage'
+    4:
+      id: 'binary'
+      doc: 'Binary'
   put_or_call:
     0:
       id: 'put'
@@ -1110,8 +1141,8 @@ enums:
       doc: 'Call'
   closing_only_indicator:
     0x30:
-      id: 'standard_series'
-      doc: 'Standard Series'
+      id: 'normal_series'
+      doc: 'Normal Series'
     0x31:
       id: 'closing_only_series'
       doc: 'Closing Only Series'
@@ -1125,18 +1156,43 @@ enums:
     0x36:
       id: 'suspend'
       doc: 'Suspend'
+    0x37:
+      id: 'core_pre_opening_eth_eligible_only'
+      doc: 'Core Pre Opening Eth Eligible Only'
     0x50:
       id: 'pre_opening'
       doc: 'Pre Opening'
     0x42:
       id: 'begin_accepting_orders'
       doc: 'Begin Accepting Orders'
+    0x45:
+      id: 'early_session_eth_eligible_only'
+      doc: 'Early Session Eth Eligible Only'
+    0x4f:
+      id: 'core_session'
+      doc: 'Core Session'
+    0x4c:
+      id: 'late_session_eth_eligible_only'
+      doc: 'Late Session Eth Eligible Only'
+    0x58:
+      id: 'closed'
+      doc: 'Closed'
+  options_status_market_state:
+    0x50:
+      id: 'pre_opening'
+      doc: 'Pre Opening'
     0x4f:
       id: 'core_session'
       doc: 'Core Session'
     0x58:
       id: 'closed'
       doc: 'Closed'
+    0x45:
+      id: 'early_session_eth_eligible_only'
+      doc: 'Early Session Eth Eligible Only'
+    0x4c:
+      id: 'late_session_eth_eligible_only'
+      doc: 'Late Session Eth Eligible Only'
   options_status_halt_condition:
     0x7e:
       id: 'series_not_delayedhalted'

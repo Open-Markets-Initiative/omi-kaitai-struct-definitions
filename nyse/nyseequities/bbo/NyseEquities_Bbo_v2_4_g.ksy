@@ -37,7 +37,7 @@ meta:
   endian: le
 
 doc: 'New York Stock Exchange New York Stock Exchange Equities Best Bid And Offer Xdp v2.4.g'
-doc-ref: https://www.nyse.com/publicdocs/nyse/data/XDP_BBO_Client_Specification_V2.4c.pdf
+doc-ref: https://www.nyse.com/publicdocs/nyse/data/XDP_BBO_Client_Specification_v2.4g.pdf
 
 seq:
   - id: packet_header

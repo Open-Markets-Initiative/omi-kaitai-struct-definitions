@@ -219,7 +219,7 @@ types:
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
       - id: maturity_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: strike_price
         type: decimal_s8_8_nullable
@@ -228,10 +228,10 @@ types:
         type: u4_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: contract_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: security_reference_data_supplement
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: pad4
         size: 4
@@ -1052,6 +1052,24 @@ types:
     instances:
       is_null:
         value: value.mantissa == -9223372036854775808
+  yyyymmdd_date:
+    seq:
+      - id: packed
+        type: s4
+    instances:
+      year:
+        value: packed / 10000
+      month:
+        value: packed / 100 % 100
+      day:
+        value: packed % 100
+  yyyymmdd_date_nullable:
+    seq:
+      - id: value
+        type: yyyymmdd_date
+    instances:
+      is_null:
+        value: value.packed == -1
   decimal_s8_4:
     seq:
       - id: mantissa

@@ -208,17 +208,7 @@ types:
             'equity_and_index_last_sale_message_type::opnl': equity_and_index_last_sale_message
             'equity_and_index_last_sale_message_type::auto_field': equity_and_index_last_sale_message
             'equity_and_index_last_sale_message_type::reop': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::ajst': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::sprd': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::stdl': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::stpd': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::cstp': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::bwrt': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::cmbo': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::spim': equity_and_index_last_sale_message
             'equity_and_index_last_sale_message_type::isoi': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::bnmt': equity_and_index_last_sale_message
-            'equity_and_index_last_sale_message_type::xmpt': equity_and_index_last_sale_message
             'equity_and_index_last_sale_message_type::slan': equity_and_index_last_sale_message
             'equity_and_index_last_sale_message_type::slai': equity_and_index_last_sale_message
             'equity_and_index_last_sale_message_type::slcn': equity_and_index_last_sale_message
@@ -1001,105 +991,75 @@ enums:
     0x4a:
       id: 'reop'
       doc: 'Transaction is a reopening of an option contract in which trading has been previously halted. Prefix appears solely for information; process as a regular transaction.'
-    0x4b:
-      id: 'ajst'
-      doc: 'Transaction is an option contract for which the terms have been adjusted to reflect a stock dividend, stock split, or similar event. Prefix appears solely for information; process as a regular transaction.'
-    0x4c:
-      id: 'sprd'
-      doc: 'Transaction represents a trade in two options in the same class (a buy and a sell in the same class). Prefix appears solely for information; process as a regular transaction.'
-    0x4d:
-      id: 'stdl'
-      doc: 'Transaction represents a trade in two options in the same class (a buy and a sell in a put and a call). Prefix appears solely for information; process as a regular transaction.'
-    0x4e:
-      id: 'stpd'
-      doc: 'Transaction is the execution of a sale at a price agreed upon by the floor personnel involved, where a condition of the trade is that it reported following a non-stopped trade of the same series at the same price.'
-    0x4f:
-      id: 'cstp'
-      doc: 'Cancel stopped transaction.'
-    0x50:
-      id: 'bwrt'
-      doc: 'Transaction represents the option portion of an order involving a single option leg (buy or sell of a call or put) and stock. Prefix appears solely for information: process as a regular transaction.'
-    0x51:
-      id: 'cmbo'
-      doc: 'Transaction represents the buying of a call and the selling of a put for the same underlying stock or index. Prefix appears solely for information; process as a regular transaction.'
-    0x52:
-      id: 'spim'
-      doc: 'Transaction was the execution of an order which was "stopped" at a price that did not constitute a Trade-Through on another market at the time of the stop. Process like a normal transaction.'
     0x53:
       id: 'isoi'
       doc: 'Transaction was the execution of an order identified as an Intermarket Sweep Order. Process like normal transaction.'
-    0x54:
-      id: 'bnmt'
-      doc: 'Transaction reflects the execution of a "benchmark trade". A "Benchmark Trade" is a trade resulting from the matching of "Benchmark Orders". A "Benchmark Order" is an order for which the price is not based, directly or indirectly, on the quote price of the option at the time of the order''s execution and for which the material terms were not reasonably determinable at the time a commitment to trade the order was made. Process like a normal transaction except don''t update "last".'
-    0x58:
-      id: 'xmpt'
-      doc: 'Transaction is Trade Through Exempt. The transaction should be treated like a regular sale.'
     0x61:
       id: 'slan'
-      doc: 'SLAN'
+      doc: 'Single Leg Auction Non ISO: Transaction was the execution of an electronic order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period.'
     0x62:
       id: 'slai'
-      doc: 'SLAI'
+      doc: 'Single Leg Auction ISO: Transaction was the execution of an Intermarket Sweep electronic order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period.'
     0x63:
       id: 'slcn'
-      doc: 'SLCN'
+      doc: 'Single Leg Cross Non ISO: Transaction was the execution of an electronic order which was "stopped" at a price and traded in a two sided crossing mechanism that does not go through an exposure period.'
     0x64:
       id: 'scli'
-      doc: 'SCLI'
+      doc: 'Single Leg Cross ISO: Transaction was the execution of an Intermarket Sweep electronic order which was "stopped" at a price and traded in a two sided crossing mechanism that does not go through an exposure period.'
     0x65:
       id: 'slft'
-      doc: 'SLFT'
+      doc: 'Single Leg Floor Trade: Transaction represents a non-electronic trade executed on a trading floor.'
     0x66:
       id: 'mlet'
-      doc: 'MLET'
+      doc: 'Multi Leg auto-electronic trade: Transaction represents an electronic execution of a multi leg order traded in a complex order book.'
     0x67:
       id: 'mlat'
-      doc: 'MLAT'
+      doc: 'Multi Leg Auction: Transaction was the execution of an electronic multi leg order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period in a complex order book.'
     0x68:
       id: 'mlct'
-      doc: 'MLCT'
+      doc: 'Multi Leg Cross: Transaction was the execution of an electronic multi leg order which was "stopped" at a price and traded in a two sided crossing mechanism that does not go through an exposure period.'
     0x69:
       id: 'mlft'
-      doc: 'MLFT'
+      doc: 'Multi Leg floor trade: Transaction represents a non-electronic multi leg order trade executed against other multi-leg order(s) on a trading floor.'
     0x6a:
       id: 'mesl'
-      doc: 'MESL'
+      doc: 'Multi Leg auto-electronic trade against single leg(s): Transaction represents an electronic execution of a multi Leg order traded against single leg orders/ quotes.'
     0x6b:
       id: 'tlat'
-      doc: 'TLAT'
+      doc: 'Stock Options Auction: Transaction was the execution of an electronic multi leg stock/options order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period in a complex order book.'
     0x6c:
       id: 'masl'
-      doc: 'MASL'
+      doc: 'Multi Leg Auction against single leg(s): Transaction was the execution of an electronic multi leg order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period and trades against single leg orders/ quotes.'
     0x6d:
       id: 'mfsl'
-      doc: 'MFSL'
+      doc: 'Multi Leg floor trade against single leg(s): Transaction represents a non-electronic multi leg order trade executed on a trading floor against single leg orders/ quotes.'
     0x6e:
       id: 'tlet'
-      doc: 'TLET'
+      doc: 'Stock Options auto-electronic trade: Transaction represents an electronic execution of a multi leg stock/options order traded in a complex order book.'
     0x6f:
       id: 'tlct'
-      doc: 'TLCT'
+      doc: 'Stock Options Cross: Transaction was the execution of an electronic multi leg stock/options order which was "stopped" at a price and traded in a two sided crossing mechanism that does not go through an exposure period.'
     0x70:
       id: 'tlft'
-      doc: 'TLFT'
+      doc: 'Stock Options floor trade: Transaction represents a non-electronic multi leg order stock/options trade executed on a trading floor in a Complex order book.'
     0x71:
       id: 'tesl'
-      doc: 'TESL'
+      doc: 'Stock Options auto-electronic trade against single leg(s): Transaction represents an electronic execution of a multi Leg stock/options order traded against single leg orders/ quotes.'
     0x72:
       id: 'tasl'
-      doc: 'TASL'
+      doc: 'Stock Options Auction against single leg(s): Transaction was the execution of an electronic multi leg stock/options order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period and trades against single leg orders/ quotes.'
     0x73:
       id: 'tfsl'
-      doc: 'TFSL'
+      doc: 'Stock Options floor trade against single leg(s): Transaction represents a non-electronic multi leg stock/options order trade executed on a trading floor against single leg orders/ quotes.'
     0x74:
       id: 'cbmo'
-      doc: 'CBMO'
+      doc: 'Multi Leg Floor Trade of Proprietary Products: Transaction represents execution of a proprietary product non-electronic multi leg order with at least 3 legs.'
     0x75:
       id: 'mctp'
-      doc: 'MCTP'
+      doc: 'Multilateral Compression Trade of Proprietary Products: Transaction represents an execution in a proprietary product done as part of a multilateral compression.'
     0x76:
       id: 'exht'
-      doc: 'EXHT'
+      doc: 'Extended Hours Trade: Transaction represents a trade that was executed outside of regular market hours.'
   expiration_month:
     0x41:
       id: 'call_options_january'
@@ -1382,9 +1342,15 @@ enums:
     0x51:
       id: 'nasdaq_options_market'
       doc: 'NASDAQ Options Market'
+    0x53:
+      id: 'sphr'
+      doc: 'MIAX Sapphire'
     0x54:
       id: 'nasdaq_bx_options'
       doc: 'NASDAQ BX Options'
+    0x55:
+      id: 'memx'
+      doc: 'Members Options Exchange'
     0x56:
       id: 'iex_options_llc'
       doc: 'IEX Options LLC'
@@ -1468,9 +1434,15 @@ enums:
     0x51:
       id: 'nasdaq_options_market'
       doc: 'NASDAQ Options Market'
+    0x53:
+      id: 'sphr'
+      doc: 'MIAX Sapphire'
     0x54:
       id: 'nasdaq_bx_options'
       doc: 'NASDAQ BX Options'
+    0x55:
+      id: 'memx'
+      doc: 'Members Options Exchange'
     0x56:
       id: 'iex_options_llc'
       doc: 'IEX Options LLC'

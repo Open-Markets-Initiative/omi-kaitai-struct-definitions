@@ -967,37 +967,76 @@ types:
         type: u1
         enum: instrument_type
         doc: 'Identifies the instrument type relevant to the trade'
-      - id: sale_condition_4
-        type: sale_condition_4
-        doc: 'Sale Condition 4'
-      - id: trade_price
+      - id: corrected_sale_condition
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Corrected sale condition associated with a trade'
+      - id: corrected_trade_price
         type: decimal_u8_6
-        doc: 'Represents the monetary value of an individual share of security at the time of the trade. Has implied 6 decimal places. Implied decimal with scale 1e-6'
-      - id: fractional_trade_volume
+        doc: 'Corrected monetary value of an individual share of security. Has implied 6 decimal places. Implied decimal with scale 1e-6'
+      - id: corrected_fractional_trade_volume
         type: decimal_u8_6
-        doc: 'Contains the total number of shares which traded in a single transaction for an individual security. Has implied 6 decimal places. Implied decimal with scale 1e-6'
-      - id: sellers_sale_days
+        doc: 'Corrected total number of shares which traded in a single transaction. Has implied 6 decimal places. Implied decimal with scale 1e-6'
+      - id: corrected_sellers_sale_days
         type: u1
-        doc: 'Specifies the number of days that may elapse before delivery of the security. Allowed values 2 through 60 days'
-      - id: stop_stock_indicator
-        type: u1
-        enum: stop_stock_indicator
-        doc: 'Identifies whether the transaction constituted a stopped order'
-      - id: trade_through_exempt_indicator
-        type: u1
-        enum: trade_through_exempt_indicator
-        doc: 'Denotes whether or not a trade is exempt (Rule 611)'
-      - id: short_sale_restriction_indicator
-        type: u1
-        enum: short_sale_restriction_indicator
-        doc: 'Identifies whether or not a Short Sale Restriction is in effect for a security'
+        doc: 'Corrected number of days that may elapse before delivery of the security'
+      - id: corrected_stop_stock_indicator
+        type: str
+        size: 1
+        encoding: ASCII
+        doc: 'Corrected stop stock indicator'
+      - id: corrected_trade_through_exempt_indicator
+        type: str
+        size: 1
+        encoding: ASCII
+        doc: 'Corrected trade through exempt indicator'
+      - id: corrected_short_sale_restriction_indicator
+        type: str
+        size: 1
+        encoding: ASCII
+        doc: 'Corrected short sale restriction indicator'
+      - id: corrected_prior_day_trade_date_and_time
+        type: corrected_prior_day_trade_date_and_time
+        doc: 'The corrected prior day trade date and time. Nanoseconds since Unix epoch'
       - id: trade_reporting_facility_id
         type: u1
         enum: trade_reporting_facility_id
         doc: 'Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled'
-      - id: prior_day_trade_date_and_time
-        type: prior_day_trade_date_and_time
-        doc: 'The date and time the prior day trade was executed. Nanoseconds since Unix epoch'
+      - id: original_sale_condition
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Original sale condition associated with a trade'
+      - id: original_trade_price
+        type: decimal_u8_6
+        doc: 'Original monetary value of an individual share of security. Has implied 6 decimal places. Implied decimal with scale 1e-6'
+      - id: original_fractional_trade_volume
+        type: decimal_u8_6
+        doc: 'Original total number of shares which traded in a single transaction. Has implied 6 decimal places. Implied decimal with scale 1e-6'
+      - id: original_sellers_sale_days
+        type: u1
+        doc: 'Original number of days that may elapse before delivery of the security'
+      - id: original_stop_stock_indicator
+        type: str
+        size: 1
+        encoding: ASCII
+        doc: 'Original stop stock indicator'
+      - id: original_trade_through_exempt_indicator
+        type: str
+        size: 1
+        encoding: ASCII
+        doc: 'Original trade through exempt indicator'
+      - id: original_short_sale_restriction_indicator
+        type: str
+        size: 1
+        encoding: ASCII
+        doc: 'Original short sale restriction indicator'
+      - id: original_prior_day_trade_date_and_time
+        type: original_prior_day_trade_date_and_time
+        doc: 'The original prior day trade date and time. Nanoseconds since Unix epoch'
   fractional_prior_day_trade_message:
     seq:
       - id: participant_id
@@ -1170,8 +1209,8 @@ types:
         encoding: ASCII
         doc: 'Identifies the Participant whose summary information is provided'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: previous_close_price
         type: decimal_u8_6
         doc: 'Represents the last qualifying price paid for a security during the trading day. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -1224,8 +1263,8 @@ types:
         encoding: ASCII
         doc: 'Identifies the Participant whose summary information is provided'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: previous_close_price
         type: decimal_u8_6
         doc: 'Represents the last qualifying price paid for a security during the trading day. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -1263,8 +1302,8 @@ types:
         encoding: ASCII
         doc: 'Refer to Participant ID field description for Participant codes. Space-filled'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'Represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -1326,8 +1365,8 @@ types:
         encoding: ASCII
         doc: 'Refer to Participant ID field description for Participant codes. Space-filled'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'Represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -1389,8 +1428,8 @@ types:
         encoding: ASCII
         doc: 'Identifies the Participant whose summary information is provided'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'Represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -1444,8 +1483,8 @@ types:
         encoding: ASCII
         doc: 'Identifies the Participant whose summary information is provided'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'Represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -1647,8 +1686,8 @@ types:
         enum: financial_status_indicator
         doc: 'Identifies the financial status of the security'
       - id: consolidated_previous_close_price_date
-        type: u4
-        doc: 'Consolidated date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Consolidated date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: consolidated_last_participant_id
         type: str
         size: 1
@@ -1672,8 +1711,8 @@ types:
         encoding: ASCII
         doc: 'Consolidated tick direction'
       - id: participant_previous_close_price_date
-        type: u4
-        doc: 'Participant date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Participant date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: participant_last_price
         type: decimal_u8_6
         doc: 'Participant last price. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -1906,8 +1945,8 @@ types:
         enum: financial_status_indicator
         doc: 'Identifies the financial status of the security'
       - id: consolidated_previous_close_price_date
-        type: u4
-        doc: 'Consolidated date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Consolidated date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: consolidated_last_participant_id
         type: str
         size: 1
@@ -1931,8 +1970,8 @@ types:
         encoding: ASCII
         doc: 'Consolidated tick direction'
       - id: participant_previous_close_price_date
-        type: u4
-        doc: 'Participant date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Participant date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: participant_last_price
         type: decimal_u8_6
         doc: 'Participant last price. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -2060,8 +2099,8 @@ types:
         enum: financial_status_indicator
         doc: 'Identifies the financial status of the security'
       - id: consolidated_previous_close_price_date
-        type: u4
-        doc: 'Consolidated date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Consolidated date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: consolidated_last_participant_id
         type: str
         size: 1
@@ -2085,8 +2124,8 @@ types:
         encoding: ASCII
         doc: 'Consolidated tick direction'
       - id: participant_previous_close_price_date
-        type: u4
-        doc: 'Participant date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Participant date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: participant_last_price
         type: decimal_u8_6
         doc: 'Participant last price. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -2378,8 +2417,8 @@ types:
         enum: financial_status_indicator
         doc: 'Identifies the financial status of the security'
       - id: consolidated_previous_close_price_date
-        type: u4
-        doc: 'Consolidated date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Consolidated date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: consolidated_last_participant_id
         type: str
         size: 1
@@ -2403,8 +2442,8 @@ types:
         encoding: ASCII
         doc: 'Consolidated tick direction'
       - id: participant_previous_close_price_date
-        type: u4
-        doc: 'Participant date the security last traded. Represented in seconds since Epoch'
+        type: second_timestamp_nullable
+        doc: 'Participant date the security last traded. Represented in seconds since Epoch. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: participant_last_price
         type: decimal_u8_6
         doc: 'Participant last price. Has implied 6 decimal places. Implied decimal with scale 1e-6'
@@ -2481,6 +2520,13 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  second_timestamp_nullable:
+    seq:
+      - id: value
+        type: second_timestamp
+    instances:
+      is_null:
+        value: value.time == 0
   nanosecond_timestamp_nullable:
     seq:
       - id: value

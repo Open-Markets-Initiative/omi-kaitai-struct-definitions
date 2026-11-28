@@ -790,9 +790,9 @@ types:
       - id: participant_reference_number
         type: s8
         doc: 'Participant Reference Number is a pass-thru of the inbound Participant Reference number assigned to a transaction'
-      - id: security_symbol
+      - id: security_symbol_5
         type: str
-        size: 11
+        size: 5
         encoding: ASCII
         pad-right: 0x20
         doc: 'Contains the security symbol. Left justified, space-filled'

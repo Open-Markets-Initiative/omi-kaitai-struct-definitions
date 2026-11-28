@@ -391,8 +391,8 @@ enums:
       id: 'arca'
       doc: 'Arca'
     0x5a:
-      id: 'bats'
-      doc: 'Bats'
+      id: 'bats_z'
+      doc: 'Bats Z'
     0x41:
       id: 'amex'
       doc: 'Amex'
@@ -401,11 +401,11 @@ enums:
       doc: 'Iex'
   state:
     0x49:
-      id: 'inactive'
-      doc: 'Inactive'
+      id: 'matching_inactive'
+      doc: 'Matching Inactive'
     0x41:
-      id: 'active'
-      doc: 'Active'
+      id: 'matching_active'
+      doc: 'Matching Active'
     0x44:
       id: 'disabled'
       doc: 'Disabled'
@@ -419,7 +419,4 @@ enums:
     0x53:
       id: 'sell'
       doc: 'Sell'
-    0x43:
-      id: 'end_of_session'
-      doc: 'End Of Session'
 

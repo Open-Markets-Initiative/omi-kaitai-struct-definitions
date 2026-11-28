@@ -402,17 +402,17 @@ types:
         type: expiration_block
         doc: 'Expiration Block'
       - id: strike_price_short
-        type: u2
-        doc: 'The Strike Price of the option series with implied Denominator Code A. Short quote variant'
+        type: decimal_u2_1
+        doc: 'The Strike Price of the option series with implied Denominator Code A. Short quote variant. Implied decimal with scale 1e-1'
       - id: bid_price_short
-        type: u2
-        doc: 'Bid Price with implied Premium Denominator Code B. Short quote variant'
+        type: decimal_u2_2
+        doc: 'Bid Price with implied Premium Denominator Code B. Short quote variant. Implied decimal with scale 1e-2'
       - id: bid_size_short
         type: u2
         doc: 'Number of contracts at the Bid Price. Short quote variant'
       - id: offer_price_short
-        type: u2
-        doc: 'Offer Price with implied Premium Denominator Code B. Short quote variant'
+        type: decimal_u2_2
+        doc: 'Offer Price with implied Premium Denominator Code B. Short quote variant. Implied decimal with scale 1e-2'
       - id: offer_size_short
         type: u2
         doc: 'Number of contracts at the Offer Price. Short quote variant'
@@ -643,6 +643,20 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  decimal_u2_1:
+    seq:
+      - id: mantissa
+        type: u2
+    instances:
+      real:
+        value: mantissa / 10.0
+  decimal_u2_2:
+    seq:
+      - id: mantissa
+        type: u2
+    instances:
+      real:
+        value: mantissa / 100.0
 
 enums:
   participant_id:

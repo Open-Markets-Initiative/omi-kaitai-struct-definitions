@@ -3569,7 +3569,7 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Key for encrypting and decrypting every message with the allocated gateway server'
-      - id: cryptographic_iv_initialization_vector
+      - id: cryptographic_iv
         type: str
         size: 16
         encoding: ASCII
