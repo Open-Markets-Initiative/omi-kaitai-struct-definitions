@@ -153,11 +153,11 @@ types:
         type: s8
         doc: 'Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix'
       - id: time_stamp_1
-        type: str_8_nullable
-        doc: 'Current time in jiffies from the host, 65536 jiffies to the second. Nullable, No Value = 00000000'
+        type: u8_nullable
+        doc: 'Current time in jiffies from the host, 65536 jiffies to the second. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: time_stamp_2
-        type: str_8_nullable
-        doc: 'Number of the machine the packet came from. Nullable, No Value = 00000000'
+        type: u8_nullable
+        doc: 'Number of the machine the packet came from. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: message_length
         type: s2
         doc: 'Length of the record including this header'
@@ -430,14 +430,13 @@ types:
       - id: modified_cancelled_by
         type: u1
         enum: modified_cancelled_by
-        doc: 'Who modified or cancelled the order'
+        doc: 'Who modified or cancelled the order. Nullable, No Value ='
       - id: second_reserved_1
         size: 1
         doc: 'Reserved'
       - id: reason_code
-        type: s2
-        enum: reason_code
-        doc: 'Reason the give up was rejected'
+        type: s2_nullable
+        doc: 'Reason the give up was rejected. Nullable, No Value = 0'
       - id: reserved_4
         size: 4
         doc: 'Reserved'
@@ -624,7 +623,7 @@ types:
         size: 2
         encoding: ASCII
         pad-right: 0x20
-        doc: 'Whether the option is a call or a put'
+        doc: 'Whether the option is a call or a put. Nullable, No Value ='
       - id: ca_level
         type: s2
         doc: 'Corporate action level'
@@ -1389,9 +1388,8 @@ types:
         type: s4
         doc: 'Id of the user signing on'
       - id: reason_code
-        type: s2
-        enum: reason_code
-        doc: 'Reason the give up was rejected'
+        type: s2_nullable
+        doc: 'Reason the give up was rejected. Nullable, No Value = 0'
       - id: token_no
         type: s4
         doc: 'Token number of the contract the order was placed for'
@@ -1506,7 +1504,7 @@ types:
         size: 2
         encoding: ASCII
         pad-right: 0x20
-        doc: 'Whether the option is a call or a put'
+        doc: 'Whether the option is a call or a put. Nullable, No Value ='
   order_modify_cancel_trimmed_message:
     seq:
       - id: user_id
@@ -1515,7 +1513,7 @@ types:
       - id: modified_cancelled_by
         type: u1
         enum: modified_cancelled_by
-        doc: 'Who modified or cancelled the order'
+        doc: 'Who modified or cancelled the order. Nullable, No Value ='
       - id: reserved_1
         size: 1
         doc: 'Reserved'
@@ -1652,11 +1650,10 @@ types:
       - id: modified_cancelled_by
         type: u1
         enum: modified_cancelled_by
-        doc: 'Who modified or cancelled the order'
+        doc: 'Who modified or cancelled the order. Nullable, No Value ='
       - id: reason_code
-        type: s2
-        enum: reason_code
-        doc: 'Reason the give up was rejected'
+        type: s2_nullable
+        doc: 'Reason the give up was rejected. Nullable, No Value = 0'
       - id: token_no
         type: s4
         doc: 'Token number of the contract the order was placed for'
@@ -1961,15 +1958,13 @@ types:
     instances:
       is_null:
         value: value == 0
-  str_8_nullable:
+  u8_nullable:
     seq:
       - id: value
-        size: 8
+        type: u8
     instances:
-      text:
-        value: value.to_s("ASCII")
       is_null:
-        value: text == "00000000"
+        value: value == 0 or value == 3472328296227680304
   floating_point_integer:
     seq:
       - id: value
@@ -2047,6 +2042,75 @@ enums:
     20417:
       id: 'quick_acknowledgement_message_20417'
       doc: 'Immediate acknowledgement that an order related request reached the exchange'
+    6501:
+      id: 'broadcast_journal_vct_message'
+      doc: 'Carries a general message broadcast to the trading terminals'
+    6013:
+      id: 'security_open_price_message'
+      doc: 'Carries the open price of a security once it opens'
+    7305:
+      id: 'security_master_change_message'
+      doc: 'Broadcasts a change to the security master'
+    7324:
+      id: 'instrument_master_change_message'
+      doc: 'Broadcasts a change to the instrument master'
+    7306:
+      id: 'participant_master_change_message'
+      doc: 'Broadcasts a change to the participant master'
+    7320:
+      id: 'security_status_change_message'
+      doc: 'Broadcasts the status of securities across markets'
+    7200:
+      id: 'market_by_order_and_market_by_price_message'
+      doc: 'Broadcasts the order book of a contract, order by order and aggregated by price'
+    7208:
+      id: 'only_market_by_price_message'
+      doc: 'Broadcasts the price aggregated order book for two contracts'
+    17208:
+      id: 'enhanced_only_market_by_price_message'
+      doc: 'Broadcasts the price aggregated order book for two contracts with wider quantity fields'
+    7202:
+      id: 'ticker_and_market_index_message'
+      doc: 'Broadcasts the last trade of each contract as a ticker'
+    17202:
+      id: 'enhanced_ticker_and_market_index_message'
+      doc: 'Broadcasts the ticker with wider open interest fields'
+    7201:
+      id: 'market_watch_round_robin_message'
+      doc: 'Broadcasts the market watch for four contracts in rotation'
+    17201:
+      id: 'enhanced_market_watch_round_robin_message'
+      doc: 'Broadcasts the market watch for five contracts in rotation'
+    7207:
+      id: 'indices_message'
+      doc: 'Broadcasts the value of each market index'
+    7203:
+      id: 'industry_index_update_message'
+      doc: 'Broadcasts the value of each industry index'
+    7211:
+      id: 'spread_market_by_price_delta_message'
+      doc: 'Broadcasts the price aggregated book of a spread combination'
+    17211:
+      id: 'enhanced_spread_market_by_price_delta_message'
+      doc: 'Broadcasts the spread book with wider volume fields'
+    7130:
+      id: 'asset_open_interest_message'
+      doc: 'Broadcasts the open interest of each asset'
+    17130:
+      id: 'enhanced_asset_open_interest_message'
+      doc: 'Broadcasts the open interest of each asset with a wider field'
+    7220:
+      id: 'limit_price_protection_range_message'
+      doc: 'Broadcasts the execution price bands for a set of contracts'
+    7338:
+      id: 'cas_reference_price_message'
+      doc: 'Broadcasts the call auction reference price for a set of contracts'
+    9010:
+      id: 'turnover_exceeded_message'
+      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated. Message Length selects the layout'
+    9011:
+      id: 'turnover_exceeded_message_9011'
+      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated. Message Length selects the layout'
     2300:
       id: 'sign_on_request_in_message'
       doc: 'Logs a trader on to the trading system'
@@ -3352,8 +3416,8 @@ enums:
       id: 'special_terms_order'
       doc: 'Special Terms Order'
     3:
-      id: 'stop_loss_or_mit_order'
-      doc: 'Stop Loss Or Mit Order'
+      id: 'stop_loss_mit_order'
+      doc: 'Normal Market'
     4:
       id: 'negotiated_order'
       doc: 'Negotiated Order'
@@ -3421,11 +3485,39 @@ enums:
     2:
       id: 'special_terms_order'
       doc: 'Special Terms Order'
+  market_type:
+    1:
+      id: 'normal_market'
+      doc: 'Normal Market'
+    2:
+      id: 'odd_lot_market'
+      doc: 'Not used'
+    3:
+      id: 'spot_market'
+      doc: 'Not used'
+    4:
+      id: 'auction_market'
+      doc: 'Not used'
   status:
+    1:
+      id: 'pre_open'
+      doc: 'Only for Normal market'
+    2:
+      id: 'open'
+      doc: 'Open'
+    3:
+      id: 'suspended'
+      doc: 'Suspended'
+    4:
+      id: 'pre_open_extended'
+      doc: 'Pre Open Extended'
+    5:
+      id: 'stock_open_with_market'
+      doc: 'Stock Open With Market'
+    6:
+      id: 'price_discovery'
+      doc: 'Price Discovery'
     0:
       id: 'end_of_outage'
       doc: 'End Of Outage'
-    1:
-      id: 'start_of_outage'
-      doc: 'Start Of Outage'
 

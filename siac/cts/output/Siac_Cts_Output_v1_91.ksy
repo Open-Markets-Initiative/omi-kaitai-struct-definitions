@@ -678,7 +678,7 @@ types:
         doc: 'Identifies whether or not a Short Sale Restriction is in effect for a security'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   sale_conditions:
     seq:
       - id: category_1
@@ -734,7 +734,7 @@ types:
         doc: 'Identifies whether or not a Short Sale Restriction is in effect for a security'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   prior_day_trade_message:
     seq:
       - id: participant_id
@@ -793,7 +793,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility has been formed'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   prior_day_trade_cancel_error_message:
     seq:
       - id: participant_id
@@ -852,7 +852,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility has been formed'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
       - id: cancel_error_action
         type: u1
         enum: cancel_error_action

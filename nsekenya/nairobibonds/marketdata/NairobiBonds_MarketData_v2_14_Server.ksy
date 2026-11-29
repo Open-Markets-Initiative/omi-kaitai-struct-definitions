@@ -268,7 +268,12 @@ types:
       - id: records
         type: records
         size-eos: true
+        if: not (uncompressed_length > 0)
         doc: 'Decompressed records, a multiple of the size of the Data Type''s structure'
+      - id: records_gzip
+        size-eos: true
+        if: uncompressed_length > 0
+        doc: 'Records, Gzip converted when uncompressed_length > 0: the kaitai runtime cannot undo Gzip, so these are its bytes as sent'
   records:
     seq:
       - id: record
@@ -2020,7 +2025,12 @@ types:
       - id: daily_trend_data
         type: daily_trend_data
         size-eos: true
+        if: not (uncompressed_length > 0)
         doc: 'The decompressed layout of 8.6'
+      - id: daily_trend_data_gzip
+        size-eos: true
+        if: uncompressed_length > 0
+        doc: 'Daily Trend Data, Gzip converted when uncompressed_length > 0: the kaitai runtime cannot undo Gzip, so these are its bytes as sent'
   daily_trend_data:
     seq:
       - id: contract
@@ -2057,7 +2067,12 @@ types:
       - id: display_records
         type: display_records
         size-eos: true
+        if: not (uncompressed_length > 0)
         doc: 'Decompressed Display entries'
+      - id: display_records_gzip
+        size-eos: true
+        if: uncompressed_length > 0
+        doc: 'Display Records, Gzip converted when uncompressed_length > 0: the kaitai runtime cannot undo Gzip, so these are its bytes as sent'
   display_records:
     seq:
       - id: display_record

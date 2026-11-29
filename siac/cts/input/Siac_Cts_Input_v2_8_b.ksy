@@ -279,7 +279,7 @@ types:
         doc: 'Corrected Short Sale Restriction Indicator'
       - id: corrected_prior_day_trade_date_and_time
         type: corrected_prior_day_trade_date_and_time
-        doc: 'Corrected Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Corrected Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
       - id: trade_reporting_facility_id
         type: u1
         enum: trade_reporting_facility_id
@@ -316,7 +316,7 @@ types:
         doc: 'Original Short Sale Restriction Indicator'
       - id: original_prior_day_trade_date_and_time
         type: original_prior_day_trade_date_and_time
-        doc: 'Original Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Original Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   corrected_prior_day_trade_date_and_time:
     seq:
       - id: seconds
@@ -377,7 +377,7 @@ types:
         doc: 'Corrected Short Sale Restriction Indicator'
       - id: corrected_prior_day_trade_date_and_time
         type: corrected_prior_day_trade_date_and_time
-        doc: 'Corrected Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Corrected Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
       - id: trade_reporting_facility_id
         type: u1
         enum: trade_reporting_facility_id
@@ -414,7 +414,7 @@ types:
         doc: 'Original Short Sale Restriction Indicator'
       - id: original_prior_day_trade_date_and_time
         type: original_prior_day_trade_date_and_time
-        doc: 'Original Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Original Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   prior_day_trade_message:
     seq:
       - id: security_symbol
@@ -460,7 +460,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled when TRF Not Applicable'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   prior_day_trade_date_and_time:
     seq:
       - id: seconds
@@ -514,7 +514,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled when TRF Not Applicable'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   prior_day_trade_cancel_error_message:
     seq:
       - id: security_symbol
@@ -560,7 +560,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled when TRF Not Applicable'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
       - id: cancel_error_action
         type: u1
         enum: cancel_error_action
@@ -610,7 +610,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled when TRF Not Applicable'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch'
+        doc: 'Prior Day Trade Date and Time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
       - id: cancel_error_action
         type: u1
         enum: cancel_error_action

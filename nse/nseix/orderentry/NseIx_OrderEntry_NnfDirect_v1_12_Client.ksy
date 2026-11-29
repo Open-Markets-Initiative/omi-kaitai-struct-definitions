@@ -145,11 +145,11 @@ types:
         pad-right: 0x20
         doc: 'Used at the host end; zero when sent to the host'
       - id: time_stamp_1
-        type: str_8_nullable
-        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 00000000'
+        type: u8_nullable
+        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: time_stamp_2
-        type: str_8_nullable
-        doc: 'Set by the host: the number of the machine the packet comes from on an order entry connection, the stream number on a drop copy one; zero when sent to the host. Nullable, No Value = 00000000'
+        type: u8_nullable
+        doc: 'Set by the host: the number of the machine the packet comes from on an order entry connection, the stream number on a drop copy one; zero when sent to the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: message_length
         type: s2
         doc: 'Length of the message including the message header, twenty two less than Packet Length'
@@ -398,14 +398,13 @@ types:
       - id: modified_cancelled_by
         type: u1
         enum: modified_cancelled_by
-        doc: 'Who modified or cancelled the order'
+        doc: 'Who modified or cancelled the order. Nullable, No Value ='
       - id: second_reserved_1
         size: 1
         doc: 'Reserved'
       - id: reason_code
-        type: s2
-        enum: reason_code
-        doc: 'Reason the give up was rejected'
+        type: s2_nullable
+        doc: 'Reason the give up was rejected. Nullable, No Value = 0'
       - id: reserved_4
         size: 4
         doc: 'Reserved'
@@ -1303,9 +1302,9 @@ types:
       - id: checksum
         size: 16
         doc: 'Md5 digest of the plain message data, or the Gcm authentication tag under the new encryption'
-      - id: client_message_data
-        type: client_message_data
-        doc: 'The message data the firm sends, a Message Header first, as every interactive message has; on an encrypting connection, what is encrypted'
+      - id: client_message_data_aes256gcmstream
+        size-eos: true
+        doc: 'Client Message Data, Aes256GcmStream converted always: the kaitai runtime cannot undo Aes256GcmStream, so these are its bytes as sent'
   client_message_data:
     seq:
       - id: message_header
@@ -1388,15 +1387,13 @@ types:
     instances:
       is_null:
         value: value == 0
-  str_8_nullable:
+  u8_nullable:
     seq:
       - id: value
-        size: 8
+        type: u8
     instances:
-      text:
-        value: value.to_s("ASCII")
       is_null:
-        value: text == "00000000"
+        value: value == 0 or value == 3472328296227680304
   floating_point_integer:
     seq:
       - id: value

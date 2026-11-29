@@ -737,7 +737,7 @@ types:
         doc: 'Corrected short sale restriction indicator'
       - id: corrected_prior_day_trade_date_and_time
         type: corrected_prior_day_trade_date_and_time
-        doc: 'The corrected prior day trade date and time. Nanoseconds since Unix epoch'
+        doc: 'The corrected prior day trade date and time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
       - id: trade_reporting_facility_id
         type: u1
         enum: trade_reporting_facility_id
@@ -774,7 +774,7 @@ types:
         doc: 'Original short sale restriction indicator'
       - id: original_prior_day_trade_date_and_time
         type: original_prior_day_trade_date_and_time
-        doc: 'The original prior day trade date and time. Nanoseconds since Unix epoch'
+        doc: 'The original prior day trade date and time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   corrected_prior_day_trade_date_and_time:
     seq:
       - id: seconds
@@ -849,7 +849,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'The date and time the prior day trade was executed. Nanoseconds since Unix epoch'
+        doc: 'The date and time the prior day trade was executed. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   sale_condition_4:
     seq:
       - id: category_1
@@ -934,7 +934,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'The date and time the prior day trade was executed. Nanoseconds since Unix epoch'
+        doc: 'The date and time the prior day trade was executed. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
       - id: cancel_error_action
         type: u1
         enum: cancel_error_action
@@ -999,7 +999,7 @@ types:
         doc: 'Corrected short sale restriction indicator'
       - id: corrected_prior_day_trade_date_and_time
         type: corrected_prior_day_trade_date_and_time
-        doc: 'The corrected prior day trade date and time. Nanoseconds since Unix epoch'
+        doc: 'The corrected prior day trade date and time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
       - id: trade_reporting_facility_id
         type: u1
         enum: trade_reporting_facility_id
@@ -1036,7 +1036,7 @@ types:
         doc: 'Original short sale restriction indicator'
       - id: original_prior_day_trade_date_and_time
         type: original_prior_day_trade_date_and_time
-        doc: 'The original prior day trade date and time. Nanoseconds since Unix epoch'
+        doc: 'The original prior day trade date and time. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   fractional_prior_day_trade_message:
     seq:
       - id: participant_id
@@ -1095,7 +1095,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'The date and time the prior day trade was executed. Nanoseconds since Unix epoch'
+        doc: 'The date and time the prior day trade was executed. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
   fractional_prior_day_trade_cancel_error_message:
     seq:
       - id: participant_id
@@ -1154,7 +1154,7 @@ types:
         doc: 'Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled'
       - id: prior_day_trade_date_and_time
         type: prior_day_trade_date_and_time
-        doc: 'The date and time the prior day trade was executed. Nanoseconds since Unix epoch'
+        doc: 'The date and time the prior day trade was executed. Nanoseconds since Unix epoch. Nullable, Not Applicable = 0'
       - id: cancel_error_action
         type: u1
         enum: cancel_error_action
@@ -2520,17 +2520,17 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
-  second_timestamp_nullable:
-    seq:
-      - id: value
-        type: second_timestamp
-    instances:
-      is_null:
-        value: value.time == 0
   nanosecond_timestamp_nullable:
     seq:
       - id: value
         type: nanosecond_timestamp
+    instances:
+      is_null:
+        value: value.time == 0
+  second_timestamp_nullable:
+    seq:
+      - id: value
+        type: second_timestamp
     instances:
       is_null:
         value: value.time == 0

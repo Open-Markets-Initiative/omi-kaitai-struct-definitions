@@ -46,7 +46,12 @@ seq:
   - id: optiq_message
     type: optiq_message_struct
     repeat: eos
+    if: not (market_data_packet_header.packet_flags.compression)
     doc: 'Optiq Udp Message'
+  - id: optiq_message_lz4
+    size-eos: true
+    if: market_data_packet_header.packet_flags.compression
+    doc: 'Optiq Message, LZ4 converted when market_data_packet_header.packet_flags.compression: the kaitai runtime cannot undo LZ4, so these are its bytes as sent'
 
 types:
   market_data_packet_header_struct:

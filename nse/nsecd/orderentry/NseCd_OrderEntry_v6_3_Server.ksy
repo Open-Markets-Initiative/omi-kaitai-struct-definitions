@@ -142,11 +142,11 @@ types:
         type: s8
         doc: 'Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix'
       - id: time_stamp_1
-        type: str_8_nullable
-        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 00000000'
+        type: u8_nullable
+        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: time_stamp_2
-        type: str_8_nullable
-        doc: 'Number of the machine the packet comes from; zero when sent to the host. Nullable, No Value = 00000000'
+        type: u8_nullable
+        doc: 'Number of the machine the packet comes from; zero when sent to the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: message_length
         type: s2
         doc: 'Length of the entire message including the message header'
@@ -8171,15 +8171,13 @@ types:
     instances:
       is_null:
         value: value == 0
-  str_8_nullable:
+  u8_nullable:
     seq:
       - id: value
-        size: 8
+        type: u8
     instances:
-      text:
-        value: value.to_s("ASCII")
       is_null:
-        value: text == "00000000"
+        value: value == 0 or value == 3472328296227680304
   decimal_s4_7:
     seq:
       - id: mantissa

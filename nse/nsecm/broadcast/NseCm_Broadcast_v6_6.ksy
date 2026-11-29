@@ -68,7 +68,12 @@ types:
         doc: 'Length after compression, zero when the data is uncompressed'
       - id: broadcast_data
         type: broadcast_data
+        if: not (compression_length > 0)
         doc: 'Broadcast data, inflated first when it arrives compressed'
+      - id: broadcast_data_lzo1z
+        size-eos: true
+        if: compression_length > 0
+        doc: 'Broadcast Data, Lzo1z converted when compression_length > 0: the kaitai runtime cannot undo Lzo1z, so these are its bytes as sent'
   broadcast_data:
     seq:
       - id: bcast_market_type

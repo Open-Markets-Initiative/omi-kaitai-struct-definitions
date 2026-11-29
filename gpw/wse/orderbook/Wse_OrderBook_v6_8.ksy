@@ -46,7 +46,14 @@ seq:
   - id: message_buffer
     type: message_buffer_struct
     size-eos: true
+    if: not (packet_header.delivery_flag.to_i > 15)
     doc: 'The packet''s message area: the messages it counts, or one ZliB block holding them'
+  - id: message_buffer_zlib
+    size-eos: true
+    process: zlib
+    type: message_buffer_struct
+    if: packet_header.delivery_flag.to_i > 15
+    doc: 'Message Buffer, Zlib compressed when packet_header.delivery_flag.to_i > 15: inflated and read as Message Buffer'
 
 types:
   packet_header_struct:

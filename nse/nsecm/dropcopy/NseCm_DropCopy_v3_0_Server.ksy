@@ -57,7 +57,12 @@ types:
       - id: message_buffer
         type: message_buffer
         size: packet_header.packet_length - 24
+        if: not (response_message_header.compression_indicator == compression_indicator::data_is_compressed)
         doc: 'Messages packed in Fifo order, inflated first when Compression Indicator says they arrive compressed'
+      - id: message_buffer_lz4
+        size: packet_header.packet_length - 24
+        if: response_message_header.compression_indicator == compression_indicator::data_is_compressed
+        doc: 'Message Buffer, LZ4 converted when response_message_header.compression_indicator == compression_indicator::data_is_compressed: the kaitai runtime cannot undo LZ4, so these are its bytes as sent'
   packet_header:
     seq:
       - id: packet_length

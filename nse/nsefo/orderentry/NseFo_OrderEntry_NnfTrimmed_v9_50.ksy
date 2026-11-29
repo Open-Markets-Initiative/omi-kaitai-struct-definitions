@@ -82,8 +82,8 @@ types:
         type: s4
         doc: 'Id of the user entering the order'
       - id: reason_code
-        type: s2
-        doc: 'Reason the request was rejected'
+        type: s2_nullable
+        doc: 'Reason the request was rejected. Nullable, No Value = 0'
       - id: token_no
         type: s4
         doc: 'Token number of the contract'
@@ -269,11 +269,8 @@ types:
         type: s4
         doc: 'Id of the user entering the order'
       - id: modified_cancelled_by
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Who modified or cancelled the order'
+        type: str_1_nullable
+        doc: 'Who modified or cancelled the order. Nullable, No Value ='
       - id: reserved_1
         size: 1
         doc: 'Padding to the two byte alignment of the next field'
@@ -406,14 +403,11 @@ types:
         pad-right: 0x20
         doc: 'Time the message reached the gateway'
       - id: modified_cancelled_by
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Who modified or cancelled the order'
+        type: str_1_nullable
+        doc: 'Who modified or cancelled the order. Nullable, No Value ='
       - id: reason_code
-        type: s2
-        doc: 'Reason the request was rejected'
+        type: s2_nullable
+        doc: 'Reason the request was rejected. Nullable, No Value = 0'
       - id: token_no
         type: s4
         doc: 'Token number of the contract'
@@ -679,6 +673,13 @@ types:
       - id: message_length
         type: s2
         doc: 'Length of this message'
+  s2_nullable:
+    seq:
+      - id: value
+        type: s2
+    instances:
+      is_null:
+        value: value == 0
   dos_second_timestamp:
     seq:
       - id: time
@@ -706,6 +707,15 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: text == " "
 
 enums:
   transaction_code:

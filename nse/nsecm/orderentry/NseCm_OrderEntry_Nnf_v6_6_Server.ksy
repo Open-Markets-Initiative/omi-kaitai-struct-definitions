@@ -121,11 +121,11 @@ types:
         type: s8
         doc: 'Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix'
       - id: time_stamp_1
-        type: str_8_nullable
-        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 00000000'
+        type: u8_nullable
+        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: time_stamp_2
-        type: str_8_nullable
-        doc: 'Number of the machine the packet comes from; zero when sent to the host. Nullable, No Value = 00000000'
+        type: u8_nullable
+        doc: 'Number of the machine the packet comes from; zero when sent to the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: message_length
         type: s2
         doc: 'Length of the entire message including the message header'
@@ -1537,11 +1537,8 @@ types:
         type: dos_second_timestamp
         doc: 'Time the message was logged. Seconds since Dos epoch'
       - id: inner_alpha_char
-        type: str
-        size: 2
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'First two characters of Symbol when the record carries one'
+        type: str_2_nullable
+        doc: 'First two characters of Symbol when the record carries one. Nullable, No Value ='
       - id: inner_transaction_code
         type: s2
         doc: 'Transaction code naming the record carried'
@@ -1552,17 +1549,11 @@ types:
         type: dos_nanosecond_timestamp
         doc: 'Time stamped at the trading system. Nanoseconds since Dos epoch'
       - id: inner_time_stamp_1
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Time the message arrives at the trading system host'
+        type: u8_nullable
+        doc: 'Time the message arrives at the trading system host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: inner_time_stamp_2
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Reserved for the host'
+        type: u8_nullable
+        doc: 'Reserved for the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
       - id: inner_message_length
         type: s2
         doc: 'Length of the record including this header'
@@ -1607,15 +1598,13 @@ types:
     instances:
       is_null:
         value: value == 0
-  str_8_nullable:
+  u8_nullable:
     seq:
       - id: value
-        size: 8
+        type: u8
     instances:
-      text:
-        value: value.to_s("ASCII")
       is_null:
-        value: text == "00000000"
+        value: value == 0 or value == 3472328296227680304
   decimal_s4_2:
     seq:
       - id: mantissa
