@@ -194,10 +194,10 @@ types:
         doc: 'Used at the host end; zero when sent to the host'
       - id: time_stamp_1
         type: u8_nullable
-        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: time_stamp_2
         type: u8_nullable
-        doc: 'Set by the host: the number of the machine the packet comes from on an order entry connection, the stream number on a drop copy one; zero when sent to the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Set by the host: the number of the machine the packet comes from on an order entry connection, the stream number on a drop copy one; zero when sent to the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: message_length
         type: s2
         doc: 'Length of the message including the message header, twenty two less than Packet Length'
@@ -536,10 +536,10 @@ types:
         doc: 'Used at the host end'
       - id: inner_time_stamp_1
         type: u8_nullable
-        doc: 'Time the record arrived at the trading system host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Time the record arrived at the trading system host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: inner_time_stamp_2
         type: u8_nullable
-        doc: 'Number of the machine the record came from. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Number of the machine the record came from. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: inner_message_length
         type: s2
         doc: 'Length of the record including the inner header'

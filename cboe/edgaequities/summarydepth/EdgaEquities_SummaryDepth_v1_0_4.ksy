@@ -175,10 +175,8 @@ types:
   short_update_adap_block:
     seq:
       - id: side
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: side
         doc: 'Side'
       - id: price_short
         type: decimal_u4_4
@@ -189,10 +187,8 @@ types:
   long_update_adap_block:
     seq:
       - id: side
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: side
         doc: 'Side'
       - id: price_long
         type: decimal_u8_4
@@ -304,10 +300,8 @@ types:
         size: 1
         doc: 'Reserved'
       - id: halt_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: halt_status
         doc: 'Halt Status'
       - id: reg_sho_action
         type: u1
@@ -381,6 +375,13 @@ enums:
     0x50:
       id: 'pre_or_post_market_session'
       doc: 'Pre Or Post Market Session'
+  side:
+    0x42:
+      id: 'buy_order'
+      doc: 'Buy Order'
+    0x53:
+      id: 'sell_order'
+      doc: 'Sell Order'
   retail_price_improvement:
     0x42:
       id: 'buy_side_rpi'
@@ -394,6 +395,22 @@ enums:
     0x4e:
       id: 'no_rpi'
       doc: 'No Rpi'
+  halt_status:
+    0x41:
+      id: 'accepting_orders_for_queuing'
+      doc: 'Accepting Orders For Queuing'
+    0x48:
+      id: 'halted'
+      doc: 'Halted'
+    0x51:
+      id: 'quote_only'
+      doc: 'Quote Only'
+    0x53:
+      id: 'exchange_specific_suspension'
+      doc: 'Exchange Specific Suspension'
+    0x54:
+      id: 'trading'
+      doc: 'Trading'
   reg_sho_action:
     0x30:
       id: 'no_price_test_in_effect'

@@ -123,10 +123,10 @@ types:
         doc: 'Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix'
       - id: time_stamp_1
         type: u8_nullable
-        doc: 'Current time in jiffies from the host, 65536 jiffies to the second. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Current time in jiffies from the host, 65536 jiffies to the second. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: time_stamp_2
         type: u8_nullable
-        doc: 'Number of the machine the packet came from. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Number of the machine the packet came from. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: message_length
         type: s2
         doc: 'Length of the record including this header'
@@ -516,10 +516,10 @@ types:
         doc: 'Time the record was generated'
       - id: inner_time_stamp_1
         type: u8_nullable
-        doc: 'Reserved for the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Reserved for the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: inner_time_stamp_2
         type: u8_nullable
-        doc: 'Time the record reached the gateway. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Time the record reached the gateway. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: inner_message_length
         type: s2
         doc: 'Length of the record including the inner header'
@@ -559,10 +559,10 @@ types:
         doc: 'Time the record was generated'
       - id: inner_time_stamp_1
         type: u8_nullable
-        doc: 'Reserved for the host. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Reserved for the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: inner_time_stamp_2
         type: u8_nullable
-        doc: 'Time the record reached the gateway. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Time the record reached the gateway. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: inner_message_length
         type: s2
         doc: 'Length of the record including the inner header'
@@ -579,6 +579,8 @@ types:
             6531: turnover_vct_messages_body
             6571: turnover_vct_messages_body
             7338: download_reference_price
+            2301: download_logon_record
+            2321: download_logon_record
             _: download_record_bytes
   broadcast_journal_vct_message:
     seq:
@@ -744,6 +746,14 @@ types:
       - id: reference_price_ca_level
         type: s2le
         doc: 'Corporate action level of the contract'
+  download_logon_record:
+    seq:
+      - id: download_user_id
+        type: s4le
+        doc: 'Id of the user signed on or off, little endian as the host keeps it'
+      - id: download_logon_payload
+        size-eos: true
+        doc: 'The rest of the host''s sign on or sign off record, in a layout no structure states'
   download_record_bytes:
     seq:
       - id: download_payload
@@ -1907,9 +1917,9 @@ types:
       - id: stream_number
         type: s2
         doc: 'Impacted stream number, or zero when all streams are impacted'
-      - id: status
+      - id: outage_status
         type: s2
-        enum: status
+        enum: outage_status
         doc: 'Whether the outage is starting or ending'
       - id: reserved_200
         size: 200
@@ -3775,7 +3785,7 @@ enums:
       doc: 'Special Terms Order'
     3:
       id: 'stop_loss_mit_order'
-      doc: 'Normal Market'
+      doc: 'Stop Loss Mit Order'
     4:
       id: 'negotiated_order'
       doc: 'Negotiated Order'
@@ -3856,26 +3866,11 @@ enums:
     4:
       id: 'auction_market'
       doc: 'Not used'
-  status:
-    1:
-      id: 'pre_open'
-      doc: 'Only for Normal market'
-    2:
-      id: 'open'
-      doc: 'Open'
-    3:
-      id: 'suspended'
-      doc: 'Suspended'
-    4:
-      id: 'pre_open_extended'
-      doc: 'Pre Open Extended'
-    5:
-      id: 'stock_open_with_market'
-      doc: 'Stock Open With Market'
-    6:
-      id: 'price_discovery'
-      doc: 'Price Discovery'
+  outage_status:
     0:
       id: 'end_of_outage'
       doc: 'End Of Outage'
+    1:
+      id: 'start_of_outage'
+      doc: 'Start Of Outage'
 

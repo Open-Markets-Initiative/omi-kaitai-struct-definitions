@@ -154,10 +154,10 @@ types:
         doc: 'Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix'
       - id: time_stamp_1
         type: u8_nullable
-        doc: 'Current time in jiffies from the host, 65536 jiffies to the second. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Current time in jiffies from the host, 65536 jiffies to the second. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: time_stamp_2
         type: u8_nullable
-        doc: 'Number of the machine the packet came from. Nullable, No Value = 0. Nullable, No Value = 3472328296227680304'
+        doc: 'Number of the machine the packet came from. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: message_length
         type: s2
         doc: 'Length of the record including this header'
@@ -3417,7 +3417,7 @@ enums:
       doc: 'Special Terms Order'
     3:
       id: 'stop_loss_mit_order'
-      doc: 'Normal Market'
+      doc: 'Stop Loss Mit Order'
     4:
       id: 'negotiated_order'
       doc: 'Negotiated Order'
@@ -3498,26 +3498,11 @@ enums:
     4:
       id: 'auction_market'
       doc: 'Not used'
-  status:
-    1:
-      id: 'pre_open'
-      doc: 'Only for Normal market'
-    2:
-      id: 'open'
-      doc: 'Open'
-    3:
-      id: 'suspended'
-      doc: 'Suspended'
-    4:
-      id: 'pre_open_extended'
-      doc: 'Pre Open Extended'
-    5:
-      id: 'stock_open_with_market'
-      doc: 'Stock Open With Market'
-    6:
-      id: 'price_discovery'
-      doc: 'Price Discovery'
+  outage_status:
     0:
       id: 'end_of_outage'
       doc: 'End Of Outage'
+    1:
+      id: 'start_of_outage'
+      doc: 'Start Of Outage'
 

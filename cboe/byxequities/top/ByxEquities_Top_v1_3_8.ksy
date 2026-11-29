@@ -170,10 +170,8 @@ types:
         encoding: ASCII
         doc: 'Cumulative volume executed today; 0 if no trades'
       - id: halt_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: halt_status
         doc: 'Halt Status'
       - id: reg_sho_action
         type: u1
@@ -241,10 +239,8 @@ types:
         encoding: ASCII
         doc: 'Cumulative volume executed today; 0 if no trades'
       - id: halt_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: halt_status
         doc: 'Halt Status'
       - id: reg_sho_action
         type: u1
@@ -619,10 +615,8 @@ types:
         pad-right: 0x20
         doc: 'Symbol'
       - id: halt_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: halt_status
         doc: 'Halt Status'
       - id: reg_sho_action
         type: u1
@@ -752,6 +746,22 @@ enums:
     0x74:
       id: 'trading_status_message'
       doc: 'The Trading Status Message is used to indicate the current trading status of a security.'
+  halt_status:
+    0x41:
+      id: 'accepting_orders_for_queuing'
+      doc: 'Accepting Orders For Queuing'
+    0x48:
+      id: 'halted'
+      doc: 'Halted'
+    0x51:
+      id: 'quote_only_cboe_listings'
+      doc: 'Quote Only Cboe Listings'
+    0x53:
+      id: 'exchange_specific_suspension'
+      doc: 'Exchange Specific Suspension'
+    0x54:
+      id: 'trading'
+      doc: 'Trading'
   reg_sho_action:
     0x30:
       id: 'no_price_test_in_effect'
