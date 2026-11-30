@@ -478,8 +478,8 @@ types:
         pad-right: 0x20
         doc: 'FINRA Market Participant identifier'
       - id: bbo_bid
-        type: u8
-        doc: 'Best Bid Price'
+        type: decimal_u8_6
+        doc: 'Best Bid Price. Implied decimal with scale 1e-6'
       - id: bbo_bid_size
         type: u4
         doc: 'Best Bid Size'
@@ -490,8 +490,8 @@ types:
         pad-right: 0x20
         doc: 'Best Bid Market Participant'
       - id: bbo_ask
-        type: u8
-        doc: 'Best Ask Price'
+        type: decimal_u8_6
+        doc: 'Best Ask Price. Implied decimal with scale 1e-6'
       - id: bbo_ask_size
         type: u4
         doc: 'Best Ask Size'
@@ -1755,13 +1755,72 @@ types:
         pad-right: 0x20
         doc: 'Security Identifier (long form)'
       - id: ol_attachmen_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: ol_attachmen_type
         doc: 'Odd Lot Attachment Type (2=Short form, 3=Long form, 5=ADF MPID form)'
       - id: ol_attachment_count
         type: u2
         doc: 'Number of Odd Lot Price Level Attachments that follow'
+      - id: short_form_return_price_level_attachment
+        type: short_form_return_price_level_attachment
+        repeat: expr
+        repeat-expr: ol_attachment_count
+        if: ol_attachmen_type == ol_attachmen_type::short_form_odd_lot_price_levels_attached
+        doc: 'Short-form return price level attachment of the Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form'
+      - id: long_form_return_price_level_attachment
+        type: long_form_return_price_level_attachment
+        repeat: expr
+        repeat-expr: ol_attachment_count
+        if: ol_attachmen_type == ol_attachmen_type::long_form_odd_lot_price_levels_attached
+        doc: 'Long-form return price level attachment of the Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form'
+      - id: adf_mpid_return_price_level_attachment
+        type: adf_mpid_return_price_level_attachment
+        repeat: expr
+        repeat-expr: ol_attachment_count
+        if: ol_attachmen_type == ol_attachmen_type::adf_mpid_odd_lot_price_levels_attached
+        doc: 'ADF MPID return price level attachment of the Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form'
+  short_form_return_price_level_attachment:
+    seq:
+      - id: ol_side
+        type: u1
+        enum: ol_side
+        doc: 'olSide'
+      - id: ol_price_short
+        type: decimal_u2_2
+        doc: 'olPrice. Implied decimal with scale 1e-2'
+      - id: ol_size
+        type: u2
+        doc: 'olSize'
+  long_form_return_price_level_attachment:
+    seq:
+      - id: ol_side
+        type: u1
+        enum: ol_side
+        doc: 'olSide'
+      - id: ol_price_long
+        type: decimal_u8_6
+        doc: 'olPrice. Implied decimal with scale 1e-6'
+      - id: ol_size
+        type: u2
+        doc: 'olSize'
+  adf_mpid_return_price_level_attachment:
+    seq:
+      - id: ol_side
+        type: u1
+        enum: ol_side
+        doc: 'olSide'
+      - id: ol_price_long
+        type: decimal_u8_6
+        doc: 'olPrice. Implied decimal with scale 1e-6'
+      - id: ol_size
+        type: u2
+        doc: 'olSize'
+      - id: mpid
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'FINRA Market Participant identifier'
   return_control_messages_message:
     seq:
       - id: return_control_messages_message_type
@@ -2191,6 +2250,23 @@ enums:
     0x4e:
       id: 'no_syntax_violation'
       doc: 'No Syntax Violation'
+  ol_attachmen_type:
+    0x32:
+      id: 'short_form_odd_lot_price_levels_attached'
+      doc: 'Short Form Odd Lot Price Levels Attached'
+    0x33:
+      id: 'long_form_odd_lot_price_levels_attached'
+      doc: 'Long Form Odd Lot Price Levels Attached'
+    0x35:
+      id: 'adf_mpid_odd_lot_price_levels_attached'
+      doc: 'Adf Mpid Odd Lot Price Levels Attached'
+  ol_side:
+    0x42:
+      id: 'represents_an_update_for_the_bid_side'
+      doc: 'Represents An Update For The Bid Side'
+    0x41:
+      id: 'represents_an_update_for_the_ask_side'
+      doc: 'Represents An Update For The Ask Side'
   sip_state:
     0x4e:
       id: 'before_start_of_day_sod'

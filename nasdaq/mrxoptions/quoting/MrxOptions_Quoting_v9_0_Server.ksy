@@ -876,10 +876,10 @@ types:
         type: u1
         enum: block_status_code
         doc: 'See Status Code Appendix'
-      - id: quote_count
+      - id: num_quote_responses
         type: u2
         doc: 'Number of quotes in the message (1 to 200)'
-      - id: num_quote_responses
+      - id: valid_quote_count
         type: u2
         doc: 'The number of valid quotes in the submitted quote block. A valid quote is a quote or purge (0 x 0 quote) that has a Quote Status Code of space'
       - id: quote_responses
@@ -914,10 +914,10 @@ types:
         type: u1
         enum: block_status_code
         doc: 'See Status Code Appendix'
-      - id: quote_count
+      - id: num_detailed_quote_responses
         type: u2
         doc: 'Number of quotes in the message (1 to 200)'
-      - id: num_detailed_quote_responses
+      - id: valid_quote_count
         type: u2
         doc: 'The number of valid quotes in the submitted quote block. A valid quote is a quote or purge (0 x 0 quote) that has a Quote Status Code of space'
       - id: detailed_quote_responses

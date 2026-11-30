@@ -122,7 +122,7 @@ types:
         doc: 'Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix'
       - id: time_stamp_1
         type: u8_nullable
-        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
+        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Jiffies since Dos epoch. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: time_stamp_2
         type: u8_nullable
         doc: 'Number of the machine the packet comes from; zero when sent to the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
@@ -1550,7 +1550,7 @@ types:
         doc: 'Time stamped at the trading system. Nanoseconds since Dos epoch'
       - id: inner_time_stamp_1
         type: u8_nullable
-        doc: 'Time the message arrives at the trading system host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
+        doc: 'Time the message arrives at the trading system host. Jiffies since Dos epoch. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: inner_time_stamp_2
         type: u8_nullable
         doc: 'Reserved for the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'

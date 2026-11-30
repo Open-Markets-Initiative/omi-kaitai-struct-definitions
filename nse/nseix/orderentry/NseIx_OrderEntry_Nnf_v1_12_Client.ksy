@@ -119,7 +119,7 @@ types:
         doc: 'Used at the host end; zero when sent to the host'
       - id: time_stamp_1
         type: u8_nullable
-        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
+        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Jiffies since Dos epoch. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: time_stamp_2
         type: u8_nullable
         doc: 'Number of the machine the packet comes from; zero when sent to the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'

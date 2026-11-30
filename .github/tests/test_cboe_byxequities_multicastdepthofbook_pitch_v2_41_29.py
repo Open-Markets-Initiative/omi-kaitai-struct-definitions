@@ -67,6 +67,11 @@ class CboeByxequitiesMulticastdepthofbookPitchV24129Tests(unittest.TestCase):
             parsed = CboeByxequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
             self.assertTrue(parsed._io.is_eof())
 
+    def test_timemessage(self):
+        for payload in payloads.of("omi-data-packets/Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/TimeMessage.pcap"):
+            parsed = CboeByxequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
+            self.assertTrue(parsed._io.is_eof())
+
     def test_tradelongmessage(self):
         for payload in payloads.of("omi-data-packets/Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradeLongMessage.pcap"):
             parsed = CboeByxequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)

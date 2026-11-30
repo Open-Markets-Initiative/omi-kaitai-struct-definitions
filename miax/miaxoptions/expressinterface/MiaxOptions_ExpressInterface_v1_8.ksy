@@ -645,10 +645,10 @@ types:
         type: u1
         enum: bulk_quote_status
         doc: 'Bulk Quote Status'
-      - id: quote_count
+      - id: num_single_side_quote_response
         type: u1
         doc: 'Number of quotes in this bulk quote message'
-      - id: num_single_side_quote_response
+      - id: invalid_quote_count
         type: u1
         doc: 'Number of quotes that were rejected (quotes with status other than “ “)'
       - id: quote_ack_time

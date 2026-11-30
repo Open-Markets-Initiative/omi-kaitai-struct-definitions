@@ -781,10 +781,10 @@ types:
         type: u1
         enum: bulk_order_status
         doc: 'Bulk order status'
-      - id: order_count
+      - id: num_order_response
         type: u1
         doc: 'Number of orders that were submitted in the Bulk liquidity block'
-      - id: num_order_response
+      - id: invalid_order_count
         type: u1
         doc: 'Number of orders that were rejected (orders with status other than space)'
       - id: order_ack_time

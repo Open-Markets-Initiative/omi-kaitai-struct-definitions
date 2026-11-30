@@ -156,21 +156,21 @@ types:
       - id: reserved_3
         size: 3
         doc: 'Reserved'
-      - id: leg_count
+      - id: num_complex_leg
         type: u1
         doc: 'The number of legs in the complex instrument. The maximum number of legs is 16'
-      - id: futures_price_leg_count
+      - id: num_futures_price_leg
         type: u1
         doc: 'The number of futures leg prices. This must match the number of futures legs'
       - id: complex_leg
         type: complex_leg
         repeat: expr
-        repeat-expr: futures_price_leg_count
+        repeat-expr: num_complex_leg
         doc: 'The following fields repeat Leg Count times for multi-leg strategies. Leg Index is zero-based'
       - id: futures_price_leg
         type: futures_price_leg
         repeat: expr
-        repeat-expr: futures_price_leg_count
+        repeat-expr: num_futures_price_leg
         doc: 'The following fields repeat Futures Leg Price Count times. Futures Price Leg Index is zero-based'
   complex_leg:
     seq:

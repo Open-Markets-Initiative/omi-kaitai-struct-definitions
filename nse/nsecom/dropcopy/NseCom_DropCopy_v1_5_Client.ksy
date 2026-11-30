@@ -108,7 +108,7 @@ types:
         doc: 'Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix'
       - id: time_stamp_1
         type: u8_nullable
-        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
+        doc: 'Time the message arrived at the trading system host, in jiffies; zero when sent to the host. Jiffies since Dos epoch. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
       - id: time_stamp_2
         type: u8_nullable
         doc: 'Set by the host: the number of the machine the packet comes from on an order entry connection, the stream number on a drop copy one; zero when sent to the host. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'

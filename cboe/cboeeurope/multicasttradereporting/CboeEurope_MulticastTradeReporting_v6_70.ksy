@@ -188,16 +188,16 @@ types:
       - id: price_long
         type: decimal_u8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
-      - id: add_order_flags
-        type: add_order_flags
-        doc: 'Add Order Flags'
+      - id: add_flags
+        type: add_flags
+        doc: 'Add Flags'
       - id: participant_id
         type: str
         size: 4
         encoding: ASCII
         pad-right: 0x20
         doc: 'Attributes this quote to a particular participant'
-  add_order_flags:
+  add_flags:
     meta:
       bit-endian: le
     seq:
@@ -276,9 +276,9 @@ types:
       - id: order_id
         type: u8
         doc: 'Day-specific identifier assigned to this order'
-      - id: canceled_shares_long
+      - id: cancelled_shares_long
         type: u4
-        doc: 'Number of shares canceled'
+        doc: 'Number of shares cancelled'
   reduce_size_short_message:
     seq:
       - id: time_offset
@@ -287,9 +287,9 @@ types:
       - id: order_id
         type: u8
         doc: 'Day-specific identifier assigned to this order'
-      - id: canceled_shares_short
+      - id: cancelled_shares_short
         type: u2
-        doc: 'Number of shares canceled'
+        doc: 'Number of shares cancelled'
   modify_order_long_message:
     seq:
       - id: time_offset
@@ -751,7 +751,7 @@ enums:
       doc: 'The Modify Order message is sent whenever an open order is visibly modified. The Order Id refers to the Order Id of the original Add Order message.'
     0x29:
       id: 'delete_order_message'
-      doc: 'The Delete Order message is sent whenever an open order is completely canceled. The Order Id refers to the Order Id of the original Add Order message.'
+      doc: 'The Delete Order message is sent whenever an open order is completely cancelled. The Order Id refers to the Order Id of the original Add Order message.'
     0x41:
       id: 'trade_long_message'
       doc: 'The Trade message provides information about executions of complex order auctions on the Cboe complex book.'
