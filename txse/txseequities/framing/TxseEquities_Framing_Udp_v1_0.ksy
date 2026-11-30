@@ -53,28 +53,28 @@ types:
   udp_header_struct:
     seq:
       - id: session
-        type: u8
+        type: s8
         doc: 'The currently active trading session. Changes daily and matches the trading session fields on other protocols'
       - id: sequence
-        type: u8
+        type: s8
         doc: 'The message sequence number of the first message in the payload. Members should increment their message sequence based on the number of messages in the payload'
       - id: message_count
-        type: u2
+        type: s2
         doc: 'The number of messages in the payload'
       - id: packet_type
-        type: u1
+        type: s1
         enum: packet_type
         doc: 'Enum RakeUdpPacketType. Identifies the Rake Udp packet variant. Informational only'
   udp_sequenced_message_struct:
     seq:
       - id: message_length
-        type: u2
+        type: s2
         doc: 'Length of the message, exclusive of the length field itself. Note: inclusive of the streamId byte'
       - id: stream_id
-        type: u1
+        type: s1
         doc: 'The internal Exchange StreamID that created this message'
       - id: message_type
-        type: u1
+        type: s1
         doc: 'Higher-level protocol message type code identifying the payload that follows. Interpretation is protocol-specific'
       - id: payload
         size: message_length - 2

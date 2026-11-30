@@ -130,10 +130,10 @@ types:
         size: 8
         doc: 'Reserved for future use'
       - id: dynamic_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Dynamic Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: static_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Static Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: segment
         type: str_6_nullable
@@ -156,7 +156,7 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: average_daily_turnover_adt
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-4'
       - id: second_reserved_8
         size: 8
@@ -217,16 +217,16 @@ types:
         type: str_2_nullable
         doc: 'The tick structure applicable for the instrument'
       - id: previous_days_closing_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Primary market''s closing price reported for the previous trading day. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use'
       - id: dynamic_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Dynamic Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: static_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Static Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: first_reserved_1
         size: 1
@@ -247,7 +247,7 @@ types:
         type: decimal_u8_8
         doc: 'Indicates the minimum quantity or nominal value tradable on the market for a security. Implied decimal with scale 1e-8'
       - id: last_price_in_preceding_session
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Last execution price in a session prior to the current trading day. Implied decimal with scale 1e-8'
       - id: last_price_in_preceding_session_date
         type: yyyymmdd_ascii_date
@@ -277,14 +277,14 @@ types:
         type: decimal_u8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: security_maximum_spread
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: clearing_type
         type: u1
         enum: clearing_type
         doc: 'Indicates the settlement mode of the security'
       - id: strike_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: security_exchange
         type: str_11_nullable
@@ -483,11 +483,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_8:
+  decimal_sm8_8:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
   str_6_nullable:
@@ -508,11 +514,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_4:
+  decimal_sm8_4:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 10000.0
   str_8_nullable:

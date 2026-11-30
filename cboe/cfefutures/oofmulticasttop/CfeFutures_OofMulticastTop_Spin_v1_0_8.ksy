@@ -151,7 +151,7 @@ types:
         pad-right: 0x20
         doc: 'Underlying Cboe-formatted futures contract symbol. Six character, base 62'
       - id: strike_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Option contract strike price. Implied decimal with scale 1e-4'
       - id: call_put_indicator
         type: u1
@@ -253,7 +253,7 @@ types:
         enum: side
         doc: 'B = Bid side S = Ask side'
       - id: price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'Price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-2'
       - id: quantity_short
         type: u2
@@ -274,7 +274,7 @@ types:
         enum: side
         doc: 'B = Bid side S = Ask side'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-4'
       - id: quantity_long
         type: u4
@@ -291,13 +291,13 @@ types:
         pad-right: 0x20
         doc: 'Six character, base 62'
       - id: bid_price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'Bid price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-2'
       - id: bid_quantity_short
         type: u2
         doc: 'Number of contracts on the bid side of the inside book (a zero value denotes the Bid Price is invalid)'
       - id: ask_price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'Ask price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-2'
       - id: ask_quantity_short
         type: u2
@@ -314,13 +314,13 @@ types:
         pad-right: 0x20
         doc: 'Six character, base 62'
       - id: bid_price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Bid price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-4'
       - id: bid_quantity_long
         type: u4
         doc: 'Number of contracts on the bid side of the inside book (a zero value denotes the Bid Price is invalid)'
       - id: ask_price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Ask price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-4'
       - id: ask_quantity_long
         type: u4
@@ -340,7 +340,7 @@ types:
         type: yyyymmdd_date
         doc: 'Current Trade Date'
       - id: settlement_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Settlement Price. Implied decimal with scale 1e-4'
       - id: issue
         type: u1
@@ -364,16 +364,16 @@ types:
         type: u4
         doc: 'Prior Trade Date Open Interest for this symbol'
       - id: high_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The higher of highest bid price and highest trade price for the day. Block trades (Trade Condition = B or E) do not update High Price. Implied decimal with scale 1e-4'
       - id: low_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The lower of lowest offer price and lowest trade price for the day. Block trades (Trade Condition = B or E) do not update Low Price. Implied decimal with scale 1e-4'
       - id: open_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The first trade on the day (in any session) will set the Open Price for the day (valid only if Total Volume > 0). Block trades (Trade Condition = B or E) do not update Open Price. Implied decimal with scale 1e-4'
       - id: close_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The last trade on the day (in any session) will set the Close Price for the day (valid only if Total Volume > 0). Block trades (Trade Condition = B or E) do not update Close Price. Implied decimal with scale 1e-4'
       - id: total_volume
         type: u4
@@ -518,17 +518,17 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
-  decimal_u8_4:
+  decimal_s8_4:
     seq:
       - id: mantissa
-        type: u8
+        type: s8
     instances:
       real:
         value: mantissa / 10000.0
-  decimal_u2_2:
+  decimal_s2_2:
     seq:
       - id: mantissa
-        type: u2
+        type: s2
     instances:
       real:
         value: mantissa / 100.0

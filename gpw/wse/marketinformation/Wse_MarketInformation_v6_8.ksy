@@ -1120,7 +1120,7 @@ types:
         type: u4
         doc: 'Indicative Matching Price: Price at which transaction on a security would occur if Opening occurred at this moment (To be calculated with the PriceScaleCode)'
       - id: variation
-        type: u4
+        type: s4
         doc: 'Percentage variation of the last IMP against the previous day''s reference price for the stock concerned, ie the last known (signed) price can be the last adjusted closing price or the last price indication (valuation trade).(To be calculated with the VariationScaleCode)'
       - id: system_id
         type: u4

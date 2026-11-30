@@ -517,7 +517,7 @@ types:
       - id: order_reference_number
         type: u8
         doc: 'The unique reference number assigned to the new order at the time of receipt'
-      - id: canceled_shares
+      - id: cancelled_shares
         type: u4
         doc: 'The number of shares being removed from the display size of the order as the result of a cancellation'
   order_delete_message:

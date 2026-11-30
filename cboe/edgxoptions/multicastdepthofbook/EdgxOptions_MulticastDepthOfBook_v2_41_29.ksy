@@ -156,10 +156,10 @@ types:
       - id: price
         type: decimal_u8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
-      - id: add_order_flags
-        type: add_order_flags
-        doc: 'Add Order Flags'
-  add_order_flags:
+      - id: add_flags
+        type: add_flags
+        doc: 'Add Flags'
+  add_flags:
     meta:
       bit-endian: le
     seq:
@@ -202,9 +202,9 @@ types:
       - id: price_short
         type: decimal_u2_2
         doc: 'The limit order price. Implied decimal with scale 1e-2'
-      - id: add_order_flags
-        type: add_order_flags
-        doc: 'Add Order Flags'
+      - id: add_flags
+        type: add_flags
+        doc: 'Add Flags'
   add_order_expanded_message:
     seq:
       - id: time_offset
@@ -229,9 +229,9 @@ types:
       - id: price
         type: decimal_u8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
-      - id: add_order_flags
-        type: add_order_flags
-        doc: 'Add Order Flags'
+      - id: add_flags
+        type: add_flags
+        doc: 'Add Flags'
       - id: participant_id
         type: str
         size: 4
@@ -326,10 +326,10 @@ types:
       - id: price
         type: decimal_u8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
-      - id: modify_order_flags
-        type: modify_order_flags
-        doc: 'Modify Order Flags'
-  modify_order_flags:
+      - id: modify_flags
+        type: modify_flags
+        doc: 'Modify Flags'
+  modify_flags:
     meta:
       bit-endian: le
     seq:
@@ -356,9 +356,9 @@ types:
       - id: price_short
         type: decimal_u2_2
         doc: 'The limit order price. Implied decimal with scale 1e-2'
-      - id: modify_order_flags
-        type: modify_order_flags
-        doc: 'Modify Order Flags'
+      - id: modify_flags
+        type: modify_flags
+        doc: 'Modify Flags'
   delete_order_message:
     seq:
       - id: time_offset

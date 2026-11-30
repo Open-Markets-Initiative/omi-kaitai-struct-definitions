@@ -244,10 +244,10 @@ types:
         type: u4
         doc: 'The number of shares paired off at the Indicative Match Price'
       - id: total_imbalance_qty
-        type: u4
+        type: s4
         doc: 'The total imbalance quantity at the Indicative Match Price. If the value is negative, the imbalance is on the Sell side, otherwise, the Buy side'
       - id: market_imbalance_qty
-        type: u4
+        type: s4
         doc: 'The total market order imbalance at the Indicative Match Price. If the value is negative, the imbalance is on the Sell side, otherwise, the Buy side'
       - id: auction_time
         type: u2

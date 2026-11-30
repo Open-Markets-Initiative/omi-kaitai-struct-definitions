@@ -220,16 +220,16 @@ types:
         type: str_2_nullable
         doc: 'The tick structure applicable for the instrument'
       - id: previous_days_closing_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Primary market''s closing price reported for the previous trading day. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use. Any value in this field should be ignored'
       - id: dynamic_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: static_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: first_reserved_1
         size: 1
@@ -250,7 +250,7 @@ types:
         type: decimal_u8_8
         doc: 'Indicates the minimum quantity or nominal value tradable on the market for a security. Implied decimal with scale 1e-8'
       - id: last_price_in_preceding_session
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Last execution price in a session prior to the current trading day. Implied decimal with scale 1e-8'
       - id: last_price_in_preceding_session_date
         type: yyyymmdd_ascii_date
@@ -280,14 +280,14 @@ types:
         type: decimal_u8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: security_maximum_spread
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: clearing_type
         type: u1
         enum: clearing_type
         doc: 'Indicates the settlement mode of the security'
       - id: strike_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: security_exchange
         type: str_11_nullable
@@ -387,7 +387,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: price_price_8
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied decimal with scale 1e-8'
       - id: transaction_time
         type: nanosecond_timestamp
@@ -425,7 +425,7 @@ types:
         type: decimal_u8_8
         doc: 'Aggregated size of all bid market orders. Value will be 0 if there are no market orders. Implied decimal with scale 1e-8'
       - id: bid_limit_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Price of the best buy limit order. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -437,7 +437,7 @@ types:
         type: decimal_u8_8
         doc: 'Aggregated size of all offer market orders. Value will be 0 if there are no market orders. Implied decimal with scale 1e-8'
       - id: offer_limit_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Price of the best sell limit order. Implied decimal with scale 1e-8'
       - id: second_reserved_8
         size: 8
@@ -503,7 +503,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: price_price_8
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied decimal with scale 1e-8'
       - id: venue_of_execution_u_int_81
         type: u1
@@ -568,7 +568,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: price_price_8
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -605,10 +605,10 @@ types:
         type: decimal_u8_4
         doc: 'Cumulative volume for the trading day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: vwap
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Volume weighted average price for the day for all trades. Implied decimal with scale 1e-4'
       - id: vwap_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Volume weighted average price for the day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: number_of_trades
         type: u4
@@ -617,34 +617,34 @@ types:
         type: u4
         doc: 'Count of trades for the day excluding off-book trades'
       - id: turnover
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Turnover of all trades for the day. Implied decimal with scale 1e-4'
       - id: turnover_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Turnover for the day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: official_opening_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: official_closing_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: trade_high_on_book_only
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Current trading day high price excluding off-book trades. Implied decimal with scale 1e-8'
       - id: trade_low_on_book_only
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Current trading day low price excluding off-book trades. Implied decimal with scale 1e-8'
       - id: trade_high
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Current trading day high price of all trades. Implied decimal with scale 1e-8'
       - id: trade_low
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Current trading day low price of all trades. Implied decimal with scale 1e-8'
       - id: fifty_two_week_trade_high
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: '52-week high price of all trades. Implied decimal with scale 1e-8'
       - id: fifty_two_week_trade_low
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: '52-week low price of all trades. Implied decimal with scale 1e-8'
       - id: opening_price_indicator
         type: str
@@ -657,7 +657,7 @@ types:
         encoding: ASCII
         doc: 'Not Applicable to Turquoise'
       - id: iau_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Contains the last reported Indicative Auction Crossing Price. Implied decimal with scale 1e-8'
       - id: iau_paired_size
         type: decimal_u8_8
@@ -671,10 +671,10 @@ types:
         encoding: ASCII
         doc: 'Not Applicable to Turquoise'
       - id: best_closing_bid_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: best_closing_ask_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: best_closing_bid_size
         type: decimal_u8_8
@@ -699,7 +699,7 @@ types:
         enum: auction_type
         doc: 'Not Applicable to Turquoise'
       - id: last_trade_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Executed price at which the instrument was last traded. If no relevant trades have taken place the value ''0'' will be populated. Implied decimal with scale 1e-8'
       - id: last_trade_quantity
         type: decimal_u8_8
@@ -708,10 +708,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction time of the trade which set the Last Trade Price. If no relevant trades have taken place the value ''0'' will be populated. Nanoseconds since Unix epoch'
       - id: static_reference_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: dynamic_reference_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
   mifid_ii_trade_message:
     seq:
@@ -1155,11 +1155,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_8:
+  decimal_sm8_8:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
   yyyymmdd_ascii_date:
@@ -1229,11 +1235,17 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
-  decimal_s8_4:
+  decimal_sm8_4:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 10000.0
   str_52_nullable:

@@ -196,13 +196,13 @@ types:
         type: str_2_nullable
         doc: 'The tick structure applicable for the instrument'
       - id: price_band_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Price Band Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: dynamic_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Dynamic Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: static_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Static Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: segment
         type: str_6_nullable
@@ -223,7 +223,7 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: average_daily_turnover_adt
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-4'
       - id: reserved_8
         size: 8
@@ -297,7 +297,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied decimal with scale 1e-8'
       - id: transaction_time
         type: nanosecond_timestamp
@@ -346,7 +346,7 @@ types:
         type: decimal_u8_8
         doc: 'New displayed quantity of the order. Implied decimal with scale 1e-8'
       - id: new_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'New price of the order. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -356,7 +356,7 @@ types:
         enum: source_venue
         doc: 'Venue from which market data is received for the instrument'
       - id: previous_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Previous price of the order. Implied decimal with scale 1e-8'
       - id: previous_quantity
         type: decimal_u8_8
@@ -399,7 +399,7 @@ types:
         enum: source_venue
         doc: 'Venue from which market data is received for the instrument'
       - id: previous_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Previous price of the order. Implied decimal with scale 1e-8'
       - id: previous_quantity
         type: decimal_u8_8
@@ -423,7 +423,7 @@ types:
         type: decimal_u8_8
         doc: 'Aggregated size of all bid market orders. Value will be 0 if there are no market orders. Implied decimal with scale 1e-8'
       - id: bid_limit_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Price of the best buy limit order. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -435,7 +435,7 @@ types:
         type: decimal_u8_8
         doc: 'Aggregated size of all offer market orders. Value will be 0 if there are no market orders. Implied decimal with scale 1e-8'
       - id: offer_limit_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Price of the best sell limit order. Implied decimal with scale 1e-8'
       - id: second_reserved_8
         size: 8
@@ -501,7 +501,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -557,7 +557,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -594,10 +594,10 @@ types:
         type: decimal_u8_4
         doc: 'Cumulative volume for the trading day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: vwap
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Volume weighted average price for the day for all trades. Implied decimal with scale 1e-4'
       - id: vwap_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Volume weighted average price for the day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: number_of_trades
         type: u4
@@ -606,10 +606,10 @@ types:
         type: u4
         doc: 'Count of trades for the day excluding off-book trades'
       - id: turnover
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Turnover of all trades for the day. Implied decimal with scale 1e-4'
       - id: turnover_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Turnover for the day excluding off-book trades. Implied decimal with scale 1e-4'
   statistics_update_message:
     seq:
@@ -628,7 +628,7 @@ types:
         enum: statistic_type
         doc: 'The statistic that is disseminated with this message instance:'
       - id: statistic_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'The value of price type statistics. Implied decimal with scale 1e-8'
       - id: statistic_size
         type: decimal_u8_8
@@ -954,7 +954,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction execution timestamp as reported by the upstream system. Nanoseconds since Unix epoch'
       - id: far_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Far price is the highest price at which volume is depleted as part of the Matching Engine event in case of an aggressing buy order, or the lowest price at which volume is depleted in case of an aggressing sell order. Implied decimal with scale 1e-8'
       - id: total_executed_quantity
         type: decimal_u8_8
@@ -971,16 +971,16 @@ types:
         encoding: ASCII
         doc: 'Side'
       - id: best_bid_size
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Aggregated size of all orders at the best buy price available on the book at execution completion. Implied decimal with scale 1e-8'
       - id: best_bid_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Price of best visible bid available on the book at execution completion. Implied decimal with scale 1e-8'
       - id: best_offer_size
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Aggregated size of all orders at the best sell price available on the book at execution completion. Implied decimal with scale 1e-8'
       - id: best_offer_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Price of best visible bid available on the book at execution completion. Implied decimal with scale 1e-8'
   analytics_message:
     seq:
@@ -1031,13 +1031,13 @@ types:
         type: u4
         doc: 'Number of sell market orders cancelled by clients within the calculation window'
       - id: bid_ask_spread
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Most Recent Bid/Ask spread at the time of publication of the message. Implied decimal with scale 1e-8'
       - id: vwap_buy
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Volume Weighted Average Price for trades triggered by an aggressing buy order. Calculated within the calculation window for trades executed in continuous trading. Implied decimal with scale 1e-8'
       - id: vwap_sell
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Volume Weighted Average Price for trades triggered by an aggressing sell order. Calculated within the calculation window for trades executed in continuous trading. Implied decimal with scale 1e-8'
   str_8_nullable:
     seq:
@@ -1088,11 +1088,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_8:
+  decimal_sm8_8:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
   str_6_nullable:
@@ -1113,11 +1119,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_4:
+  decimal_sm8_4:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 10000.0
   hhmmss_ascii_time:

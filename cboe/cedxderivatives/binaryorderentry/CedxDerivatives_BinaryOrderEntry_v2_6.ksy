@@ -1742,7 +1742,7 @@ types:
         type: u4
         doc: 'Corresponds to LastShares (32) in Cboe FIX. Executed share quantity. If the LargeSize op- tional field is specified, that value holds pre- cedance over this field'
       - id: trade_capture_last_px
-        type: decimal_u8_7
+        type: decimal_s8_7
         doc: 'Corresponds to LastPx (31) in Cboe FIX. Price of this fill. Note the use of Binary Price to represent positive and negative prices, which can occur with complex/spread instruments. Implied decimal with scale 1e-7'
       - id: number_of_trade_capture_report_v_2_bitfields
         type: u1
@@ -11566,7 +11566,7 @@ types:
         type: u4
         doc: 'Corresponds to LastShares (32) in Cboe FIX. Executed share quantity. If the LargeSize op- tional field is specified, that value holds pre- cedance over this field'
       - id: trade_capture_last_px
-        type: decimal_u8_7
+        type: decimal_s8_7
         doc: 'Corresponds to LastPx (31) in Cboe FIX. Price of this fill. Note the use of Binary Price to represent positive and negative prices, which can occur with complex/spread instruments. Implied decimal with scale 1e-7'
       - id: contra_broker
         type: str
@@ -12161,7 +12161,7 @@ types:
         type: u4
         doc: 'Corresponds to LastShares (32) in Cboe FIX. Executed share quantity. If the LargeSize op- tional field is specified, that value holds pre- cedance over this field'
       - id: trade_capture_last_px
-        type: decimal_u8_7
+        type: decimal_s8_7
         doc: 'Corresponds to LastPx (31) in Cboe FIX. Price of this fill. Note the use of Binary Price to represent positive and negative prices, which can occur with complex/spread instruments. Implied decimal with scale 1e-7'
       - id: contra_broker
         type: str
@@ -12728,10 +12728,10 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  decimal_u8_7:
+  decimal_s8_7:
     seq:
       - id: mantissa
-        type: u8
+        type: s8
     instances:
       real:
         value: mantissa / 10000000.0

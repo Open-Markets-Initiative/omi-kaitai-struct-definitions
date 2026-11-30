@@ -397,7 +397,7 @@ enums:
     0x43:
       id: 'canceled_message'
       doc: 'A Canceled Message informs you that an order has been reduced or canceled. This could be acknowledging a Cancel Order Message, or it could be the result of the order timing out or being canceled automatically.'
-    0x44: 'aiq_canceled_message'
+    0x44: 'aiq_cancelled_message'
     0x45:
       id: 'executed_message'
       doc: 'An Executed Order Message informs you that all or part of an order has been executed'

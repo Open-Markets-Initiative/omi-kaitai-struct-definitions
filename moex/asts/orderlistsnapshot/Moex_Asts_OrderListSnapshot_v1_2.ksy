@@ -117,10 +117,10 @@ types:
         doc: 'RptSeq'
       - id: board
         type: str_4_nullable
-        doc: 'Board. Nullable, No Value ='
+        doc: 'Board'
       - id: symbol
         type: str_12_nullable
-        doc: 'Symbol. Nullable, No Value ='
+        doc: 'Symbol'
       - id: block_extension
         size: _parent.sbe_header.block_length - 24
         doc: 'Bytes the stated block holds beyond the 24 this version reads'
@@ -228,7 +228,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] ==  
+        value: value[0] == 32
   str_12_nullable:
     seq:
       - id: value
@@ -237,7 +237,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] ==  
+        value: value[0] == 32
   s8_nullable:
     seq:
       - id: value

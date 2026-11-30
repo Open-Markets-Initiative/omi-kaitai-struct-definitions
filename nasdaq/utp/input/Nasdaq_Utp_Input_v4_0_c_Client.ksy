@@ -87,8 +87,10 @@ types:
   message_header:
     seq:
       - id: version
-        type: u1
-        doc: 'UTP Participant Input protocol version'
+        type: str
+        size: 1
+        encoding: ASCII
+        doc: 'UTP Participant Input protocol version, a one-byte alpha field ("1")'
       - id: message_category
         type: str
         size: 1

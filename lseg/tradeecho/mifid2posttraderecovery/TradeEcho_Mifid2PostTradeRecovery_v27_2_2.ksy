@@ -204,13 +204,13 @@ types:
         type: str_2_nullable
         doc: 'Not Applicable to TRADEcho'
       - id: price_band_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: dynamic_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: static_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: segment
         type: str_6_nullable
@@ -231,7 +231,7 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: average_daily_turnover_adt
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Average Daily Turnover as reported by the Source Venue. Implied decimal with scale 1e-4'
       - id: reserved_8
         size: 8
@@ -304,10 +304,10 @@ types:
         type: decimal_u8_4
         doc: 'Cumulative volume for the trading day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: vwap
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-4'
       - id: vwap_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-4'
       - id: number_of_trades
         type: u4
@@ -316,34 +316,34 @@ types:
         type: u4
         doc: 'Count of trades for the day excluding off-book trades'
       - id: turnover
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-4'
       - id: turnover_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-4'
       - id: official_opening_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: official_closing_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: trade_high_on_book_only
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: trade_low_on_book_only
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: trade_high
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: trade_low
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: fifty_two_week_trade_high
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: fifty_two_week_trade_low
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: opening_price_indicator
         type: str
@@ -356,7 +356,7 @@ types:
         encoding: ASCII
         doc: 'Not Applicable to TRADEcho'
       - id: iau_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: iau_paired_size
         type: decimal_u8_8
@@ -370,10 +370,10 @@ types:
         encoding: ASCII
         doc: 'Not Applicable to TRADEcho'
       - id: best_closing_bid_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: best_closing_ask_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: best_closing_bid_size
         type: decimal_u8_8
@@ -382,10 +382,10 @@ types:
         type: decimal_u8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: trade_high_off_book
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: trade_low_off_book
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -399,7 +399,7 @@ types:
         encoding: ASCII
         doc: 'Not Applicable to TRADEcho'
       - id: last_trade_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: last_trade_quantity
         type: decimal_u8_8
@@ -408,10 +408,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Not Applicable to TRADEcho. Nanoseconds since Unix epoch'
       - id: static_reference_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: dynamic_reference_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
   mifid_ii_trade_report_message:
     seq:
@@ -770,11 +770,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_8:
+  decimal_sm8_8:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
   str_3_nullable:
@@ -786,11 +792,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_4:
+  decimal_sm8_4:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 10000.0
   hhmmss_ascii_time:

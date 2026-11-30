@@ -76,10 +76,10 @@ types:
         type: u2
         doc: 'Number of messages in the payload'
       - id: stream_offset
-        type: u8
+        type: s8
         doc: 'Byte offset of the data stream'
       - id: first_message_sequence_number
-        type: u8
+        type: s8
         doc: 'Sequence of the first message in the segment'
       - id: send_time
         type: nanosecond_timestamp
@@ -267,7 +267,7 @@ types:
         pad-right: 0x20
         doc: 'Security identifier'
       - id: order_id
-        type: u8
+        type: s8
         doc: 'Order ID of new order'
       - id: size
         type: u4
@@ -290,7 +290,7 @@ types:
         pad-right: 0x20
         doc: 'Security identifier'
       - id: order_id_reference
-        type: u8
+        type: s8
         doc: 'Order ID of the referenced order'
       - id: size
         type: u4
@@ -323,7 +323,7 @@ types:
         pad-right: 0x20
         doc: 'Security identifier'
       - id: order_id_reference
-        type: u8
+        type: s8
         doc: 'Order ID of the referenced order'
   order_executed_message:
     seq:
@@ -340,7 +340,7 @@ types:
         pad-right: 0x20
         doc: 'Security identifier'
       - id: order_id_reference
-        type: u8
+        type: s8
         doc: 'Order ID of the referenced order'
       - id: size
         type: u4
@@ -349,7 +349,7 @@ types:
         type: decimal_s8_4
         doc: 'Booking price on the IEX Order Book. Implied decimal with scale 1e-4'
       - id: trade_id
-        type: u8
+        type: s8
         doc: 'IEX Generated Identifier'
   sale_condition_flags:
     meta:
@@ -394,7 +394,7 @@ types:
         type: decimal_s8_4
         doc: 'Booking price on the IEX Order Book. Implied decimal with scale 1e-4'
       - id: trade_id
-        type: u8
+        type: s8
         doc: 'IEX Generated Identifier'
   trade_break_message:
     seq:
@@ -417,7 +417,7 @@ types:
         type: decimal_s8_4
         doc: 'Booking price on the IEX Order Book. Implied decimal with scale 1e-4'
       - id: trade_id
-        type: u8
+        type: s8
         doc: 'IEX Generated Identifier'
   clear_book_message:
     seq:

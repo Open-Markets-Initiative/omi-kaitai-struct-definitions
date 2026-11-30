@@ -134,10 +134,10 @@ types:
         size: 8
         doc: 'Reserved for future use'
       - id: dynamic_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Dynamic Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: static_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Static Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: segment
         type: str_6_nullable
@@ -160,7 +160,7 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: average_daily_turnover_adt
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Not Applicable to LSE. Implied decimal with scale 1e-4'
       - id: second_reserved_8
         size: 8
@@ -239,7 +239,7 @@ types:
         type: decimal_u8_8
         doc: 'Aggregated size of all bid market orders. Value will be 0 if there are no market orders. Implied decimal with scale 1e-8'
       - id: bid_limit_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Price of the best buy limit order. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -251,7 +251,7 @@ types:
         type: decimal_u8_8
         doc: 'Aggregated size of all offer market orders. Value will be 0 if there are no market orders. Implied decimal with scale 1e-8'
       - id: offer_limit_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Price of the best sell limit order. Implied decimal with scale 1e-8'
       - id: second_reserved_8
         size: 8
@@ -314,7 +314,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Executed price. Implied decimal with scale 1e-8'
       - id: venue_of_execution
         type: u1
@@ -377,10 +377,10 @@ types:
         type: decimal_u8_4
         doc: 'Cumulative volume for the trading day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: vwap
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Volume weighted average price for the day for all trades. Implied decimal with scale 1e-4'
       - id: vwap_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Volume weighted average price for the day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: number_of_trades
         type: u4
@@ -389,10 +389,10 @@ types:
         type: u4
         doc: 'Count of trades for the day excluding off-book trades'
       - id: turnover
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Turnover of all trades for the day. Implied decimal with scale 1e-4'
       - id: turnover_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Turnover for the day excluding off-book trades. Implied decimal with scale 1e-4'
   statistics_update_message:
     seq:
@@ -411,7 +411,7 @@ types:
         enum: statistic_type
         doc: 'The statistic that is disseminated with this message instance'
       - id: statistic_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'The value of price type statistics. If the Opening or Closing Price is cleared manually by the venue, ''-1'' will be stamped. Implied decimal with scale 1e-8'
       - id: statistic_size
         type: decimal_u8_8
@@ -471,11 +471,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_8:
+  decimal_sm8_8:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
   str_6_nullable:
@@ -496,11 +502,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_4:
+  decimal_sm8_4:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 10000.0
   hhmmss_ascii_time:

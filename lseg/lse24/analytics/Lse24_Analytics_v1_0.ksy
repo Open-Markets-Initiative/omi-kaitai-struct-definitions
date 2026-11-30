@@ -130,10 +130,10 @@ types:
         size: 8
         doc: 'Reserved for future use'
       - id: dynamic_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Dynamic Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: static_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Static Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: segment
         type: str_6_nullable
@@ -156,7 +156,7 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: average_daily_turnover_adt
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Not Applicable to LSE. Implied decimal with scale 1e-4'
       - id: second_reserved_8
         size: 8
@@ -268,13 +268,13 @@ types:
         type: u4
         doc: 'Number of sell market orders cancelled by clients within the calculation window'
       - id: bid_ask_spread
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Most Recent Bid/Ask spread at the time of publication of the message. If the value is set to zero, this means, either: 1) No sell/buy liquidity 2) Order book is locked or crossed 3) No orders on order book. Implied decimal with scale 1e-8'
       - id: vwap_buy
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Volume Weighted Average Price for trades triggered by an aggressing buy order. Calculated within the calculation window for trades executed in continuous trading. Implied decimal with scale 1e-8'
       - id: vwap_sell
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Volume Weighted Average Price for trades triggered by an aggressing sell order. Calculated within the calculation window for trades executed in continuous trading. Implied decimal with scale 1e-8'
   nanosecond_timestamp:
     seq:
@@ -316,11 +316,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_8:
+  decimal_sm8_8:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
   str_6_nullable:
@@ -341,11 +347,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_4:
+  decimal_sm8_4:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 10000.0
   hhmmss_ascii_time:

@@ -269,7 +269,7 @@ types:
         type: bit_fields
         doc: 'Reserved bit field used in Single Side Update and Two Side Update messages. All 8 bits are reserved for Complex Multicast TOP'
       - id: price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'Price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-2'
       - id: quantity_short
         type: u2
@@ -303,7 +303,7 @@ types:
         type: bit_fields
         doc: 'Reserved bit field used in Single Side Update and Two Side Update messages. All 8 bits are reserved for Complex Multicast TOP'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-4'
       - id: quantity_long
         type: u4
@@ -326,7 +326,7 @@ types:
         type: bit_fields
         doc: 'Reserved bit field used in Single Side Update and Two Side Update messages. All 8 bits are reserved for Complex Multicast TOP'
       - id: bid_price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'Bid Price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-2'
       - id: bid_quantity_short
         type: u2
@@ -335,7 +335,7 @@ types:
         type: u2
         doc: 'Number of customer contracts on the inside bid. A zero value denotes that there are no customer contracts at the inside price'
       - id: ask_price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'Ask Price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-2'
       - id: ask_quantity_short
         type: u2
@@ -358,7 +358,7 @@ types:
         type: bit_fields
         doc: 'Reserved bit field used in Single Side Update and Two Side Update messages. All 8 bits are reserved for Complex Multicast TOP'
       - id: bid_price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Bid Price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-4'
       - id: bid_quantity_long
         type: u4
@@ -367,7 +367,7 @@ types:
         type: u4
         doc: 'Number of customer contracts on the inside bid. A zero value denotes that there are no customer contracts at the inside price'
       - id: ask_price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Ask Price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-4'
       - id: ask_quantity_long
         type: u4
@@ -390,7 +390,7 @@ types:
         type: u4
         doc: 'Total number of contracts on the inside book (customer and non-customer). A zero value denotes there is no Bid/Ask'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-4'
       - id: execution_id
         type: u8
@@ -451,17 +451,17 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
-  decimal_u2_2:
+  decimal_s2_2:
     seq:
       - id: mantissa
-        type: u2
+        type: s2
     instances:
       real:
         value: mantissa / 100.0
-  decimal_u8_4:
+  decimal_s8_4:
     seq:
       - id: mantissa
-        type: u8
+        type: s8
     instances:
       real:
         value: mantissa / 10000.0

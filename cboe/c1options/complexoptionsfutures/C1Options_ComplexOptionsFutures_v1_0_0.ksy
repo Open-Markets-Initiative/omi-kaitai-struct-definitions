@@ -7,7 +7,7 @@
 #   Encoding: Pitch
 #   Version: 1.0.0
 #   Date: 09/16/2026
-#   Specification: technical-specifications-cboe-titanium-us-options-complex-multicast-futures-options-order-type-pitch-specification.pdf
+#   Specification: technical-specifications-cboe-titanium-u-s-options-complex-multicast-futures-options-order-type-pitch-specification.pdf
 #
 # Script:
 #   Generator: 1.0.0.0

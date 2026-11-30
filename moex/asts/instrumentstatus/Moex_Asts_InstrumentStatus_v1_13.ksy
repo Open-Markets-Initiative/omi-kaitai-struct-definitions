@@ -120,10 +120,10 @@ types:
         doc: 'TradingSessionSubID'
       - id: board
         type: str_4_nullable
-        doc: 'Board. Nullable, No Value ='
+        doc: 'Board'
       - id: symbol
         type: str_12_nullable
-        doc: 'Symbol. Nullable, No Value ='
+        doc: 'Symbol'
       - id: low_limit_px
         type: decimal_s8_9_nullable
         doc: 'LowLimitPx. Implied decimal with scale 1e-9. Nullable, No Value = 9223372036854775807'
@@ -180,7 +180,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] ==  
+        value: value[0] == 32
   str_12_nullable:
     seq:
       - id: value
@@ -189,7 +189,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] ==  
+        value: value[0] == 32
   decimal_s8_9:
     seq:
       - id: mantissa

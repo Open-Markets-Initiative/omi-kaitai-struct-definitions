@@ -230,7 +230,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -258,7 +258,7 @@ types:
         type: decimal_u8_8
         doc: 'Displayed size of the order. Implied decimal with scale 1e-8'
       - id: price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
@@ -301,7 +301,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied decimal with scale 1e-8'
       - id: venue_of_execution
         type: u1
@@ -379,16 +379,16 @@ types:
         type: str_2_nullable
         doc: 'The tick structure applicable for the instrument'
       - id: previous_days_closing_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Closing price reported for the previous trading day. Implied decimal with scale 1e-8'
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use'
       - id: dynamic_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Dynamic Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: static_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Static Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: first_reserved_1
         size: 1
@@ -409,7 +409,7 @@ types:
         type: decimal_u8_8
         doc: 'Indicates the minimum quantity/nominal value tradable on the market for a security. Implied decimal with scale 1e-8'
       - id: last_price_in_preceding_session
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Last execution price in a session prior to the current trading day. Implied decimal with scale 1e-8'
       - id: last_price_in_preceding_session_date
         type: yyyymmdd_ascii_date
@@ -440,14 +440,14 @@ types:
         type: decimal_u8_8
         doc: 'Used to specify the minimum size of an iceberg peak for an instrument in conjunction with EMS. Implied decimal with scale 1e-8'
       - id: security_maximum_spread
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'This field informs Participants of the maximum spread allowable for an instrument when submitting quote messages, calculated as a percentage of mid-price. Implied decimal with scale 1e-8'
       - id: clearing_type
         type: u1
         enum: clearing_type
         doc: 'Indicates the settlement mode of the security'
       - id: strike_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Strike Price (exercise price for warrants). Implied decimal with scale 1e-8'
       - id: security_exchange
         type: str_11_nullable
@@ -528,10 +528,10 @@ types:
         type: decimal_u8_4
         doc: 'Cumulative volume for the trading day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: vwap
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Volume weighted average price for the day for all trades. Implied decimal with scale 1e-4'
       - id: vwap_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Volume weighted average price for the day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: number_of_trades
         type: u4
@@ -540,34 +540,34 @@ types:
         type: u4
         doc: 'Count of trades for the day excluding off-book trades'
       - id: turnover
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Turnover of all trades for the day. Implied decimal with scale 1e-4'
       - id: turnover_on_book_only
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Turnover for the day excluding off-book trades. Implied decimal with scale 1e-4'
       - id: official_opening_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Official Opening Price for the instrument. If the Opening Price is cleared manually by the venue ''-1'' will be stamped. Implied decimal with scale 1e-8'
       - id: official_closing_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Official Closing Price for the instrument. If the Closing Price is cleared manually by the venue ''-1'' will be stamped. Implied decimal with scale 1e-8'
       - id: trade_high_on_book_only
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Current trading day high price excluding off-book trades. Implied decimal with scale 1e-8'
       - id: trade_low_on_book_only
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Current trading day low price excluding off-book trades. Implied decimal with scale 1e-8'
       - id: trade_high
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Current trading day high price of all trades. Implied decimal with scale 1e-8'
       - id: trade_low
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Current trading day low price of all trades. Implied decimal with scale 1e-8'
       - id: fifty_two_week_trade_high
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: '52-week high price of all trades. Implied decimal with scale 1e-8'
       - id: fifty_two_week_trade_low
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: '52-week low price of all trades. Implied decimal with scale 1e-8'
       - id: opening_price_indicator
         type: u1
@@ -578,7 +578,7 @@ types:
         enum: closing_price_indicator
         doc: 'Please refer to Description in Statistics Update message for valid values. This will be blank if no Closing Price is contained within the snapshot'
       - id: iau_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Contains the last reported Indicative Auction Crossing Price. Implied decimal with scale 1e-8'
       - id: iau_paired_size
         type: decimal_u8_8
@@ -591,10 +591,10 @@ types:
         enum: imbalance_direction
         doc: 'Direction of the imbalance'
       - id: best_closing_bid_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'The best bid price at the time the instrument moves into closing auction session. Implied decimal with scale 1e-8'
       - id: best_closing_ask_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'The best offer price at the time the instrument moves into closing auction session. Implied decimal with scale 1e-8'
       - id: best_closing_bid_size
         type: decimal_u8_8
@@ -619,7 +619,7 @@ types:
         enum: auction_type
         doc: 'The value in this field is only relevant when Trade Type is 1'
       - id: last_trade_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Executed price at which the instrument was last traded. If no relevant trades have taken place the value ''0'' will be populated. Implied decimal with scale 1e-8'
       - id: last_trade_quantity
         type: decimal_u8_8
@@ -628,10 +628,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction time of the trade which set the ''Last Trade Price''. If no relevant trades have taken place the value ''0'' will be populated. Nanoseconds since Unix epoch'
       - id: static_reference_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Reference Price as reported by the source venue. Implied decimal with scale 1e-8'
       - id: dynamic_reference_price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Reference Price as reported by the source venue. Implied decimal with scale 1e-8'
   str_8_nullable:
     seq:
@@ -684,11 +684,17 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
-  decimal_s8_8:
+  decimal_sm8_8:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
   str_11_nullable:
@@ -756,11 +762,17 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
-  decimal_s8_4:
+  decimal_sm8_4:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 10000.0
 

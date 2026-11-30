@@ -160,10 +160,10 @@ types:
         doc: 'Total qty in best offer. Nullable, No Value = 9223372036854775807'
       - id: board
         type: str_4_nullable
-        doc: 'Board. Nullable, No Value ='
+        doc: 'Board'
       - id: symbol
         type: str_12_nullable
-        doc: 'Symbol. Nullable, No Value ='
+        doc: 'Symbol'
       - id: block_extension
         size: _parent.group_size.block_length - 48
         doc: 'Bytes the stated block holds beyond the 48 this version reads'
@@ -194,10 +194,10 @@ types:
         doc: 'MDEntryType'
       - id: board
         type: str_4_nullable
-        doc: 'Board. Nullable, No Value ='
+        doc: 'Board'
       - id: symbol
         type: str_12_nullable
-        doc: 'Symbol. Nullable, No Value ='
+        doc: 'Symbol'
       - id: block_extension
         size: _parent.sbe_header.block_length - 50
         doc: 'Bytes the stated block holds beyond the 50 this version reads'
@@ -268,10 +268,10 @@ types:
         doc: 'MDEntryType'
       - id: board
         type: str_4_nullable
-        doc: 'Board. Nullable, No Value ='
+        doc: 'Board'
       - id: symbol
         type: str_12_nullable
-        doc: 'Symbol. Nullable, No Value ='
+        doc: 'Symbol'
       - id: block_extension
         size: _parent.sbe_header.block_length - 74
         doc: 'Bytes the stated block holds beyond the 74 this version reads'
@@ -298,10 +298,10 @@ types:
         doc: 'MDUpdateAction'
       - id: board
         type: str_4_nullable
-        doc: 'Board. Nullable, No Value ='
+        doc: 'Board'
       - id: symbol
         type: str_12_nullable
-        doc: 'Symbol. Nullable, No Value ='
+        doc: 'Symbol'
       - id: block_extension
         size: _parent.sbe_header.block_length - 49
         doc: 'Bytes the stated block holds beyond the 49 this version reads'
@@ -361,7 +361,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] ==  
+        value: value[0] == 32
   str_12_nullable:
     seq:
       - id: value
@@ -370,7 +370,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] ==  
+        value: value[0] == 32
   u8_nullable:
     seq:
       - id: value

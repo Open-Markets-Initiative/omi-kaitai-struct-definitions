@@ -74,9 +74,8 @@ types:
         type: s4
         doc: 'Id of the user entering the order'
       - id: reason_code
-        type: s2
-        enum: reason_code
-        doc: 'Reason the request was rejected or the order frozen, zero on entry'
+        type: s2_nullable
+        doc: 'Reason the request was rejected or the order frozen, zero on entry. Nullable, No Value = 0'
       - id: token_no
         type: s4
         doc: 'Token number of the contract, or minus one to validate on the contract descriptor alone'
@@ -401,9 +400,8 @@ types:
         enum: modified_cancelled_by
         doc: 'Who modified or cancelled the order'
       - id: reason_code
-        type: s2
-        enum: reason_code
-        doc: 'Reason the request was rejected or the order frozen, zero on entry'
+        type: s2_nullable
+        doc: 'Reason the request was rejected or the order frozen, zero on entry. Nullable, No Value = 0'
       - id: token_no
         type: s4
         doc: 'Token number of the contract, or minus one to validate on the contract descriptor alone'
@@ -640,6 +638,13 @@ types:
       - id: reserved_52
         size: 52
         doc: 'Reserved'
+  s2_nullable:
+    seq:
+      - id: value
+        type: s2
+    instances:
+      is_null:
+        value: value == 0
   dos_second_timestamp:
     seq:
       - id: time

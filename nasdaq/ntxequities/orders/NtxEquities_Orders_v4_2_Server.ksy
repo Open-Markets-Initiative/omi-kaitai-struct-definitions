@@ -111,7 +111,7 @@ types:
             'sequenced_message_type::accepted_message': accepted_message
             'sequenced_message_type::replaced_message': replaced_message
             'sequenced_message_type::canceled_message': canceled_message
-            'sequenced_message_type::aiq_canceled_message': aiq_canceled_message
+            'sequenced_message_type::aiq_cancelled_message': aiq_cancelled_message
             'sequenced_message_type::executed_message': executed_message
             'sequenced_message_type::broken_trade_message': broken_trade_message
             'sequenced_message_type::rejected_message': rejected_message
@@ -284,7 +284,7 @@ types:
         type: u1
         enum: canceled_reason
         doc: 'Reason the order was reduced or canceled. See currently supported Cancel Order Reasons below. Clients should anticipate additions to this list and thus support all capital letters of the English alphabet'
-  aiq_canceled_message:
+  aiq_cancelled_message:
     seq:
       - id: timestamp
         type: u8
@@ -314,6 +314,12 @@ types:
         type: u1
         enum: liquidity_flag
         doc: 'Liquidity flag the order would have received'
+      - id: aiq_strategy
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'AIQ strategy used on the cancelled order'
   executed_message:
     seq:
       - id: timestamp
@@ -592,7 +598,7 @@ enums:
     0x43:
       id: 'canceled_message'
       doc: 'A Canceled Message informs you that an order has been reduced or canceled. This could be acknowledging a Cancel Order Message, or it could be the result of the order timing out or being canceled automatically.'
-    0x44: 'aiq_canceled_message'
+    0x44: 'aiq_cancelled_message'
     0x45:
       id: 'executed_message'
       doc: 'An Executed Order Message informs you that all or part of an order has been executed'

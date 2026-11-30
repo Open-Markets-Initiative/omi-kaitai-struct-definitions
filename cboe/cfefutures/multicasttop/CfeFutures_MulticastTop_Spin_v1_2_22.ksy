@@ -215,7 +215,7 @@ types:
         pad-right: 0x20
         doc: 'Listing State Values'
       - id: price_increment
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Minimum Price Increment. Implied decimal with scale 1e-4'
       - id: num_future_leg
         type: u1
@@ -296,10 +296,10 @@ types:
         pad-right: 0x20
         doc: 'Six character, base 62 symbol'
       - id: upper_price_limit
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Upper price limit. Implied decimal with scale 1e-4'
       - id: lower_price_limit
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Lower price limit. Implied decimal with scale 1e-4'
   market_snapshot_short_message:
     seq:
@@ -316,19 +316,19 @@ types:
         type: second_timestamp
         doc: 'Unit timestamp expressed as number of whole seconds since the Epoch (Midnight, January 1, 1970 UTC). Seconds since Unix epoch'
       - id: bid_price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'Bid price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-2'
       - id: bid_quantity_short
         type: u2
         doc: 'Number of contracts on the bid side of the inside book (a zero value denotes the Bid Price is invalid)'
       - id: ask_price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'Ask price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-2'
       - id: ask_quantity_short
         type: u2
         doc: 'Number of contracts on the ask side of the inside book (a zero value denotes the Ask Price is invalid)'
       - id: last_trade_price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'Price of last execution (this can be zero or negative for some instruments). Implied decimal with scale 1e-2'
       - id: last_trade_size_short
         type: u2
@@ -365,19 +365,19 @@ types:
         type: second_timestamp
         doc: 'Unit timestamp expressed as number of whole seconds since the Epoch (Midnight, January 1, 1970 UTC). Seconds since Unix epoch'
       - id: bid_price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Bid price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-4'
       - id: bid_quantity_long
         type: u4
         doc: 'Number of contracts on the bid side of the inside book (a zero value denotes the Bid Price is invalid)'
       - id: ask_price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Ask price (may be a zero or negative price for some instruments). Implied decimal with scale 1e-4'
       - id: ask_quantity_long
         type: u4
         doc: 'Number of contracts on the ask side of the inside book (a zero value denotes the Ask Price is invalid)'
       - id: last_trade_price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Price of last execution (this can be zero or negative for some instruments). Implied decimal with scale 1e-4'
       - id: last_trade_size_long
         type: u4
@@ -414,7 +414,7 @@ types:
         type: yyyymmdd_date
         doc: 'Current Trade Date'
       - id: settlement_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Settlement Price. Implied decimal with scale 1e-4'
       - id: issue
         type: str
@@ -440,16 +440,16 @@ types:
         type: u4
         doc: 'Prior Trade Date Open Interest for this symbol'
       - id: high_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The higher of highest bid price and highest trade price for the day. Block and ECRP trades (Trade Condition = B or E) do not update High Price. Implied decimal with scale 1e-4'
       - id: low_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The lower of lowest offer price and lowest trade price for the day. Block and ECRP trades (Trade Condition = B or E) do not update Low Price. Implied decimal with scale 1e-4'
       - id: open_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The first trade on the day (in any session) will set the Open Price for the day (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update Open Price. Implied decimal with scale 1e-4'
       - id: close_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The last trade on the day (in any session) will set the Close Price for the day (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update Close Price. Implied decimal with scale 1e-4'
       - id: total_volume
         type: u4
@@ -518,10 +518,10 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
-  decimal_u8_4:
+  decimal_s8_4:
     seq:
       - id: mantissa
-        type: u8
+        type: s8
     instances:
       real:
         value: mantissa / 10000.0
@@ -532,10 +532,10 @@ types:
     instances:
       real:
         value: mantissa / 1000000000000.0
-  decimal_u2_2:
+  decimal_s2_2:
     seq:
       - id: mantissa
-        type: u2
+        type: s2
     instances:
       real:
         value: mantissa / 100.0

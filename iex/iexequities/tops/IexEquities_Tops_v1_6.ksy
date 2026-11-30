@@ -85,7 +85,7 @@ types:
         type: u4
         doc: 'Session identifier from the Tops feed IexTp header'
       - id: minimum_sequence_number
-        type: u8
+        type: s8
         doc: 'Minimum sequence number useable by the client, zero returns the latest snapshot available'
   error_response_message:
     seq:
@@ -96,7 +96,7 @@ types:
   snapshot_start_message:
     seq:
       - id: snapshot_length
-        type: u8
+        type: s8
         doc: 'Length in bytes of the complete Snapshot Response including the Snapshot Start message, all Snapshot Data messages, and the Snapshot End message'
   snapshot_data_message:
     seq:
@@ -153,10 +153,10 @@ types:
         type: u2
         doc: 'Number of messages in the payload'
       - id: stream_offset
-        type: u8
+        type: s8
         doc: 'Byte offset of the data stream'
       - id: first_message_sequence_number
-        type: u8
+        type: s8
         doc: 'Sequence of the first message in the segment'
       - id: send_time
         type: nanosecond_timestamp
@@ -340,7 +340,7 @@ types:
         type: decimal_s8_4
         doc: 'Trade price. Implied decimal with scale 1e-4'
       - id: trade_id
-        type: u8
+        type: s8
         doc: 'IEX Generated Identifier'
   sale_condition_flags:
     meta:
@@ -403,7 +403,7 @@ types:
         type: decimal_s8_4
         doc: 'Trade price. Implied decimal with scale 1e-4'
       - id: trade_id
-        type: u8
+        type: s8
         doc: 'IEX Generated Identifier'
   auction_information_message:
     seq:
@@ -459,7 +459,7 @@ types:
   snapshot_end_message:
     seq:
       - id: snapshot_sequence_number
-        type: u8
+        type: s8
         doc: 'Sequence at which the snapshot was created'
   nanosecond_timestamp:
     seq:

@@ -114,10 +114,10 @@ types:
         doc: 'TotNumReports'
       - id: board
         type: str_4_nullable
-        doc: 'Board. Nullable, No Value ='
+        doc: 'Board'
       - id: symbol
         type: str_12_nullable
-        doc: 'Symbol. Nullable, No Value ='
+        doc: 'Symbol'
       - id: trading_session_id
         type: u1
         enum: trading_session_id
@@ -128,7 +128,7 @@ types:
         doc: 'TradingSessionSubID'
       - id: security_type
         type: str_6_nullable
-        doc: 'SecurityType. Nullable, No Value ='
+        doc: 'SecurityType'
       - id: round_lot
         type: u4
         doc: 'RoundLot'
@@ -143,13 +143,13 @@ types:
         doc: 'MinPriceIncrement. Implied decimal with scale 1e-9. Nullable, No Value = 9223372036854775807'
       - id: currency
         type: str_4_nullable
-        doc: 'Currency. Nullable, No Value ='
+        doc: 'Currency'
       - id: face_value
         type: decimal_s8_9_nullable
         doc: 'FaceValue. Implied decimal with scale 1e-9. Nullable, No Value = 9223372036854775807'
       - id: settl_currency
         type: str_4_nullable
-        doc: 'SettlCurrency. Nullable, No Value ='
+        doc: 'SettlCurrency'
       - id: settl_date_1
         type: settl_date_1
         doc: 'SecurityDefinitionMessage'
@@ -158,7 +158,7 @@ types:
         doc: 'SecurityDefinitionMessage'
       - id: settl_type
         type: str_12_nullable
-        doc: 'SettlType. Nullable, No Value ='
+        doc: 'SettlType'
       - id: base_swap_px
         type: decimal_s8_9_nullable
         doc: 'BaseSwapPx. Implied decimal with scale 1e-9. Nullable, No Value = 9223372036854775807'
@@ -267,7 +267,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] ==  
+        value: value[0] == 32
   str_12_nullable:
     seq:
       - id: value
@@ -276,7 +276,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] ==  
+        value: value[0] == 32
   str_6_nullable:
     seq:
       - id: value
@@ -285,7 +285,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] ==  
+        value: value[0] == 32
   decimal_s8_9:
     seq:
       - id: mantissa

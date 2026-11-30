@@ -76,10 +76,10 @@ types:
         type: u2
         doc: 'Number of messages in the payload'
       - id: stream_offset
-        type: u8
+        type: s8
         doc: 'Byte offset of the data stream'
       - id: first_message_sequence_number
-        type: u8
+        type: s8
         doc: 'Sequence of the first message in the segment'
       - id: send_time
         type: nanosecond_timestamp
@@ -293,7 +293,7 @@ types:
         type: decimal_s8_4
         doc: 'Trade price. Implied decimal with scale 1e-4'
       - id: trade_id
-        type: u8
+        type: s8
         doc: 'IEX Generated Identifier. Trade ID is also'
   sale_condition_flags:
     meta:
@@ -356,7 +356,7 @@ types:
         type: decimal_s8_4
         doc: 'Trade price. Implied decimal with scale 1e-4'
       - id: trade_id
-        type: u8
+        type: s8
         doc: 'IEX Generated Identifier. Trade ID is also'
   auction_information_message:
     seq:

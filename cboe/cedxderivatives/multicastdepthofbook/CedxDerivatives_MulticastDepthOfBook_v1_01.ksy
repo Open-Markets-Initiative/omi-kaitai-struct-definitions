@@ -146,7 +146,7 @@ types:
         pad-right: 0x20
         doc: 'Symbol right padded with spaces'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
   add_order_short_message:
     seq:
@@ -170,7 +170,7 @@ types:
         pad-right: 0x20
         doc: 'Symbol right padded with spaces'
       - id: price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'The limit order price. Implied decimal with scale 1e-2'
   order_executed_message:
     seq:
@@ -225,7 +225,7 @@ types:
         type: u8
         doc: 'Cboe generated day-unique execution identifier of this execution. Execution Id is also referenced in the Trade Break Message'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
       - id: execution_flags
         type: execution_flags
@@ -264,7 +264,7 @@ types:
         type: u4
         doc: 'Number of contracts associated with this order after this modify (may be less than the number of contracts entered)'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
   modify_order_short_message:
     seq:
@@ -278,7 +278,7 @@ types:
         type: u2
         doc: 'Number of contracts associated with this order after this modify (may be less than the number of contracts entered)'
       - id: price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'The limit order price. Implied decimal with scale 1e-2'
   delete_order_message:
     seq:
@@ -310,7 +310,7 @@ types:
         pad-right: 0x20
         doc: 'Symbol right padded with spaces'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
       - id: execution_id
         type: u8
@@ -362,7 +362,7 @@ types:
         pad-right: 0x20
         doc: 'Symbol right padded with spaces'
       - id: price_short
-        type: decimal_u2_2
+        type: decimal_s2_2
         doc: 'The limit order price. Implied decimal with scale 1e-2'
       - id: execution_id
         type: u8
@@ -385,7 +385,7 @@ types:
         pad-right: 0x20
         doc: 'Symbol right padded with spaces'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
       - id: trade_id
         type: u8
@@ -523,7 +523,7 @@ types:
         enum: auction_type
         doc: 'O = Opening Auction'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
       - id: contracts_long
         type: u4
@@ -544,7 +544,7 @@ types:
         enum: auction_type
         doc: 'O = Opening Auction'
       - id: reference_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Collared VMIM price. Implied decimal with scale 1e-4'
       - id: buy_contracts
         type: u4
@@ -553,20 +553,20 @@ types:
         type: u4
         doc: 'Cumulative sell contracts at the Reference Price and below'
       - id: indicative_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Equal to Reference Price. Implied decimal with scale 1e-4'
       - id: auction_only_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Uncollared VMIM price. Implied decimal with scale 1e-4'
       - id: opening_condition
         type: u1
         enum: opening_condition
         doc: 'O = Would open Q = Need quote to open B = Need more buyers S = Need more sellers C = Crossed Composite Market'
       - id: composite_market_bid_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Bid Price of the prevailing Composite Market. Implied decimal with scale 1e-4'
       - id: composite_market_offer_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Offer Price of the prevailing Composite Market. Implied decimal with scale 1e-4'
   auction_notification_message:
     seq:
@@ -593,7 +593,7 @@ types:
         pad-right: 0x20
         doc: '”B” or ”S”'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
       - id: contracts_long
         type: u4
@@ -631,7 +631,7 @@ types:
         type: u8
         doc: 'Cboe generated day-unique execution identifier of this execution. Execution Id is also referenced in the Trade Break Message'
       - id: price_long
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
       - id: contracts_long
         type: u4
@@ -658,7 +658,7 @@ types:
   price_level_group:
     seq:
       - id: price_level
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Price Level. Implied decimal with scale 1e-4'
       - id: volume
         type: u4
@@ -709,7 +709,7 @@ types:
         enum: listing_state
         doc: 'A = Active I = Inactive T = Test'
       - id: price_increment
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Minimum Price Increment. Implied decimal with scale 1e-4'
   options_instrument_definition_message:
     seq:
@@ -736,7 +736,7 @@ types:
         type: yyyymmdd_date
         doc: 'Expiration Date of Instrument'
       - id: strike_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Strike Price of Instrument. Implied decimal with scale 1e-4'
       - id: contract_size
         type: u2
@@ -746,7 +746,7 @@ types:
         enum: listing_state
         doc: 'A = Active I = Inactive T = Test'
       - id: price_increment
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Minimum Price Increment. Implied decimal with scale 1e-4'
   complex_instrument_definition_message:
     seq:
@@ -760,7 +760,7 @@ types:
         pad-right: 0x20
         doc: 'Complex Instrument Id right padded with spaces'
       - id: reference_price
-        type: decimal_u8_4
+        type: decimal_s8_4
         doc: 'Collared VMIM price. Implied decimal with scale 1e-4'
       - id: num_leg_group
         type: u1
@@ -895,17 +895,17 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
-  decimal_u8_4:
+  decimal_s8_4:
     seq:
       - id: mantissa
-        type: u8
+        type: s8
     instances:
       real:
         value: mantissa / 10000.0
-  decimal_u2_2:
+  decimal_s2_2:
     seq:
       - id: mantissa
-        type: u2
+        type: s2
     instances:
       real:
         value: mantissa / 100.0
@@ -940,6 +940,13 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  decimal_u8_4:
+    seq:
+      - id: mantissa
+        type: u8
+    instances:
+      real:
+        value: mantissa / 10000.0
 
 enums:
   message_type:

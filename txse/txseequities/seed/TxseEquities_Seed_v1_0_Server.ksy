@@ -62,10 +62,10 @@ types:
   rake_message_header:
     seq:
       - id: message_length
-        type: u2
+        type: s2
         doc: 'Length of rake message not including this field'
       - id: packet_type
-        type: u1
+        type: s1
         enum: packet_type
         doc: 'Code identifying this packet type'
   debug_message:
@@ -78,31 +78,31 @@ types:
   logon_response_message:
     seq:
       - id: session
-        type: u8
+        type: s8
         doc: 'The currently active trading session'
       - id: next_sequence_number
-        type: u8
+        type: s8
         doc: '1-based numbering. Use 0 to skip currently stored messages; use 1 to replay all messages; otherwise send the next sequence number expected to receive from the Exchange to recover from a disconnection'
       - id: highest_known_sequence_number
-        type: u8
+        type: s8
         doc: 'The highest sequence number the server knows at the time of logon'
       - id: logon_response_code
-        type: u1
+        type: s1
         enum: logon_response_code
         doc: 'Success or failure code from a Logon Request'
       - id: number_stream_ids
-        type: u1
+        type: s1
         doc: 'The total number of stream ids that will be used in this trading session'
       - id: instance
-        type: u4
+        type: s4
         doc: 'Informational only. A unique ID for this RAKE server instance. Differs between primary and backup; a change on successive intra-day connections indicates the server has been restarted'
   tcp_sequenced_message:
     seq:
       - id: stream_id
-        type: u1
+        type: s1
         doc: 'The internal exchange stream id that created this message'
       - id: message_type
-        type: u1
+        type: s1
         enum: message_type
         doc: 'Higher-level protocol message type code identifying the payload that follows. Interpretation is protocol-specific'
       - id: sequenced_message

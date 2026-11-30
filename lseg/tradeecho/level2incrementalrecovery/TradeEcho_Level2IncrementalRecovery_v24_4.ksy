@@ -204,13 +204,13 @@ types:
         type: str_2_nullable
         doc: 'Not Applicable to TRADEcho'
       - id: price_band_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: dynamic_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: static_circuit_breaker_tolerances
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: segment
         type: str_6_nullable
@@ -231,7 +231,7 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: average_daily_turnover
-        type: decimal_s8_4
+        type: decimal_sm8_4
         doc: 'Average Daily Turnover as reported by the Source Venue. Implied decimal with scale 1e-4'
       - id: reserved_8
         size: 8
@@ -323,10 +323,10 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: price
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Limit price of the order. Implied price if instrument trades in yield. Implied decimal with scale 1e-8'
       - id: yield_field
-        type: decimal_s8_8
+        type: decimal_sm8_8
         doc: 'Yield, if the instrument trades in yield. Implied decimal with scale 1e-8'
       - id: source_venue
         type: u2
@@ -413,11 +413,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_8:
+  decimal_sm8_8:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
   str_3_nullable:
@@ -429,11 +435,17 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  decimal_s8_4:
+  decimal_sm8_4:
+    meta:
+      bit-endian: le
     seq:
-      - id: mantissa
-        type: s8
+      - id: magnitude
+        type: b63
+      - id: negative
+        type: b1
     instances:
+      mantissa:
+        value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 10000.0
   hhmmss_ascii_time:
