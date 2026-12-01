@@ -233,20 +233,20 @@ types:
         enum: security_status
         doc: 'Current security status'
       - id: par_value
-        type: decimal_u8_6
-        doc: 'Par value with 6 decimal places assumed. Zero indicates not available. Implied decimal with scale 1e-6'
+        type: decimal_u8_6_nullable
+        doc: 'Par value with 6 decimal places assumed. Zero indicates not available. Implied decimal with scale 1e-6. Nullable, No Value = 0'
       - id: coupon
-        type: decimal_u8_6
-        doc: 'Coupon rate with 6 decimal places assumed. Fixed income only. Implied decimal with scale 1e-6'
+        type: decimal_u8_6_nullable
+        doc: 'Coupon rate with 6 decimal places assumed. Fixed income only. Implied decimal with scale 1e-6. Nullable, No Value = 0'
       - id: maturity_date_milli
-        type: millisecond_timestamp
-        doc: 'Maturity date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch'
+        type: millisecond_timestamp_nullable
+        doc: 'Maturity date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: callable_date_milli
-        type: millisecond_timestamp
-        doc: 'Callable date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch'
+        type: millisecond_timestamp_nullable
+        doc: 'Callable date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: adr_ratio
-        type: decimal_u8_6
-        doc: 'ADR ratio with 6 decimal places assumed. Equity ADR/GDR only. Implied decimal with scale 1e-6'
+        type: decimal_u8_6_nullable
+        doc: 'ADR ratio with 6 decimal places assumed. Equity ADR/GDR only. Implied decimal with scale 1e-6. Nullable, No Value = 0'
       - id: adr_level
         type: str
         size: 15
@@ -347,6 +347,20 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  decimal_u8_6_nullable:
+    seq:
+      - id: value
+        type: decimal_u8_6
+    instances:
+      is_null:
+        value: value.mantissa == 0
+  millisecond_timestamp_nullable:
+    seq:
+      - id: value
+        type: millisecond_timestamp
+    instances:
+      is_null:
+        value: value.time == 0
 
 enums:
   message_type:

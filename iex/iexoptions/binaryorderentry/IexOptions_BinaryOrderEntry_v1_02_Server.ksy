@@ -170,8 +170,8 @@ types:
         type: u4
         doc: 'sequence'
       - id: timestamp
-        type: u8
-        doc: 'timestamp'
+        type: nanosecond_timestamp
+        doc: 'timestamp. Nanoseconds since Unix epoch'
       - id: block_extension
         size: _parent._parent.message_header.block_length - 20
         doc: 'Bytes the stated block holds beyond the 20 this version reads'

@@ -136,8 +136,8 @@ types:
         type: u8
         doc: 'Order quantity'
       - id: price
-        type: decimal_s4_2
-        doc: 'Signed integer price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Signed integer price'
       - id: time_in_force
         type: u1
         enum: time_in_force
@@ -183,8 +183,8 @@ types:
         type: u8
         doc: 'Order quantity'
       - id: price
-        type: decimal_s4_2
-        doc: 'Signed integer price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Signed integer price'
       - id: client_account
         type: str
         size: 16
@@ -215,8 +215,8 @@ types:
         type: u8
         doc: 'Order quantity'
       - id: price
-        type: decimal_s4_2
-        doc: 'Signed integer price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Signed integer price'
       - id: open_close
         type: u1
         enum: open_close
@@ -280,13 +280,6 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Pass-through client/account field'
-  decimal_s4_2:
-    seq:
-      - id: mantissa
-        type: s4
-    instances:
-      real:
-        value: mantissa / 100.0
 
 enums:
   client_packet_type:

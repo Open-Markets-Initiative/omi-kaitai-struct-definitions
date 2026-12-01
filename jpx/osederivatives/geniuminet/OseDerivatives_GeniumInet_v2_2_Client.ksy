@@ -201,6 +201,28 @@ enums:
     11:
       id: 'combination_series'
       doc: 'Combination Series'
+  number_of_decimals_in_nominal_value:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
+    8: 'eight_decimals'
+    9: 'nine_decimals'
+  number_of_decimals_in_strike_price:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
+    8: 'eight_decimals'
+    9: 'nine_decimals'
   put_or_call:
     0:
       id: 'futures_or_combination_series'

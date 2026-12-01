@@ -211,7 +211,7 @@ types:
         doc: 'The number of shares executed'
       - id: match_number
         type: u8
-        doc: 'The Bruce generated day unique Match Number of this execution'
+        doc: 'The Bruce generated day unique Match Number of this execution. The Match Number is also referenced in the Trade Break Message'
   order_cancel_message:
     seq:
       - id: stock_locate
@@ -250,7 +250,7 @@ types:
         doc: 'The original order reference number of the order being replaced'
       - id: new_order_reference_number
         type: u8
-        doc: 'The new reference number for this order at time of replacement'
+        doc: 'The new reference number for this order at time of replacement. Please note that Bruce will use this new order reference number for all subsequent updates'
       - id: shares
         type: u4
         doc: 'The total number of shares associated with the order being added to the book'
@@ -267,7 +267,7 @@ types:
         doc: 'Time stamp. Nanoseconds since Unix epoch'
       - id: match_number
         type: u8
-        doc: 'The Bruce generated day unique Match Number of this execution'
+        doc: 'The Bruce generated day unique Match Number of this execution. The Match Number is also referenced in the Trade Break Message'
       - id: new_match_number
         type: u8
         doc: 'The Bruce match number assigned to the adjusted execution'
@@ -287,7 +287,7 @@ types:
         doc: 'Time stamp. Nanoseconds since Unix epoch'
       - id: match_number
         type: u8
-        doc: 'The Bruce generated day unique Match Number of this execution'
+        doc: 'The Bruce generated day unique Match Number of this execution. The Match Number is also referenced in the Trade Break Message'
   nanosecond_timestamp:
     seq:
       - id: time

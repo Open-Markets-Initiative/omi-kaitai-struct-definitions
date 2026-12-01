@@ -568,8 +568,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -851,8 +851,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1039,8 +1039,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1227,8 +1227,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1415,8 +1415,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1603,8 +1603,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1791,8 +1791,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1979,8 +1979,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -2167,8 +2167,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -2355,8 +2355,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -2543,8 +2543,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -2731,8 +2731,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -2919,8 +2919,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -3110,8 +3110,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -3449,8 +3449,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -3652,8 +3652,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -3855,8 +3855,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -4058,8 +4058,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -4261,8 +4261,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -4464,8 +4464,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -4667,8 +4667,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -4870,8 +4870,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -5073,8 +5073,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -5276,8 +5276,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -5479,8 +5479,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -5682,8 +5682,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -5885,8 +5885,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -6088,8 +6088,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -6291,8 +6291,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'

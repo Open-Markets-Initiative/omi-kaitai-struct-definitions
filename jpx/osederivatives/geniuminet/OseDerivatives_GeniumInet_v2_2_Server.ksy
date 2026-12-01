@@ -161,6 +161,7 @@ types:
         doc: 'The decimal value for a trading instrument is set'
       - id: number_of_decimals_in_nominal_value
         type: u2
+        enum: number_of_decimals_in_nominal_value
         doc: 'Fixed at 0'
       - id: odd_lot_size
         type: u4
@@ -184,10 +185,11 @@ types:
         type: s4_nullable
         doc: 'Strike Price is set; if the case is futures, 0 is set. Nullable, No Value = -2147483648'
       - id: expiration_date
-        type: u4
+        type: yyyymmdd_date
         doc: 'Expiration date is set'
       - id: number_of_decimals_in_strike_price
         type: u2
+        enum: number_of_decimals_in_strike_price
         doc: 'Number of decimals in strike price is set'
       - id: put_or_call
         type: u1
@@ -435,6 +437,17 @@ types:
     instances:
       is_null:
         value: value == -2147483648
+  yyyymmdd_date:
+    seq:
+      - id: packed
+        type: s4
+    instances:
+      year:
+        value: packed / 10000
+      month:
+        value: packed / 100 % 100
+      day:
+        value: packed % 100
 
 enums:
   client_packet_type:
@@ -526,6 +539,28 @@ enums:
     11:
       id: 'combination_series'
       doc: 'Combination Series'
+  number_of_decimals_in_nominal_value:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
+    8: 'eight_decimals'
+    9: 'nine_decimals'
+  number_of_decimals_in_strike_price:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
+    8: 'eight_decimals'
+    9: 'nine_decimals'
   put_or_call:
     0:
       id: 'futures_or_combination_series'

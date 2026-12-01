@@ -349,11 +349,11 @@ types:
         enum: pos_flag
         doc: 'Indicates whether Pre-Opening Session (POS) is applicable to the security'
       - id: pos_upper_limit
-        type: decimal_s4_3
-        doc: 'Upper price limit of all orders in POS Order Input period, and At-auction Limit sell order in POS No Cancellation and Random Matching periods. 3 implied decimal places. 0 means Not available. Implied decimal with scale 1e-3'
+        type: decimal_s4_3_nullable
+        doc: 'Upper price limit of all orders in POS Order Input period, and At-auction Limit sell order in POS No Cancellation and Random Matching periods. 3 implied decimal places. 0 means Not available. Implied decimal with scale 1e-3. Nullable, Not Available = 0'
       - id: pos_lower_limit
-        type: decimal_s4_3
-        doc: 'Lower price limit of all orders in POS Order Input period, and At-auction Limit buy order in POS No Cancellation and Random Matching periods. 3 implied decimal places. 0 means Not available. Implied decimal with scale 1e-3'
+        type: decimal_s4_3_nullable
+        doc: 'Lower price limit of all orders in POS Order Input period, and At-auction Limit buy order in POS No Cancellation and Random Matching periods. 3 implied decimal places. 0 means Not available. Implied decimal with scale 1e-3. Nullable, Not Available = 0'
       - id: domain_stmt_security_code
         type: u4
         doc: 'Security code of the corresponding Domain Settlement Counter. Value is 0 if the security itself is already the domain settlement counter'
@@ -393,8 +393,8 @@ types:
         size: 44
         doc: 'Padding'
       - id: conversion_ratio
-        type: decimal_u4_3
-        doc: 'Conversion ratio for Structured Product. 3 implied decimal places. 0 means Not available. Implied decimal with scale 1e-3'
+        type: decimal_u4_3_nullable
+        doc: 'Conversion ratio for Structured Product. 3 implied decimal places. 0 means Not available. Implied decimal with scale 1e-3. Nullable, Not Available = 0'
       - id: strike_price_1
         type: decimal_s4_3
         doc: 'Strike price of the security if it has only one strike price, or Lower strike price of the security if it has lower and upper strike prices. 3 implied decimal places. Implied decimal with scale 1e-3'
@@ -710,6 +710,13 @@ types:
     instances:
       is_null:
         value: value.packed == 19000101
+  decimal_s4_3_nullable:
+    seq:
+      - id: value
+        type: decimal_s4_3
+    instances:
+      is_null:
+        value: value.mantissa == 0
   decimal_u4_3:
     seq:
       - id: mantissa
@@ -717,6 +724,13 @@ types:
     instances:
       real:
         value: mantissa / 1000.0
+  decimal_u4_3_nullable:
+    seq:
+      - id: value
+        type: decimal_u4_3
+    instances:
+      is_null:
+        value: value.mantissa == 0
   decimal_u4_4:
     seq:
       - id: mantissa

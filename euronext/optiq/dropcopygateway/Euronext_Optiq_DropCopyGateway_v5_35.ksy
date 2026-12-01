@@ -104,11 +104,11 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: emm
         type: u1
         enum: emm
@@ -238,11 +238,11 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: emm
         type: u1
         enum: emm
@@ -281,11 +281,11 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: order_event_type
         type: u1
         enum: order_event_type
@@ -304,11 +304,11 @@ types:
         type: u1_nullable
         doc: 'ackType. Nullable, No Value = 255'
       - id: book_in_optional
-        type: u8_nullable
-        doc: 'bookIn. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookIn. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: book_out_time_optional
-        type: u8_nullable
-        doc: 'bookOUTTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: client_order_id_optional
         type: s8_nullable
         doc: 'clientOrderID. Nullable, No Value = -9223372036854775808'
@@ -346,11 +346,11 @@ types:
         type: mi_fid_indicators
         doc: 'MiFIDIndicators_set bit set'
       - id: oegin_from_member_optional
-        type: u8_nullable
-        doc: 'oEGINFromMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oegout_time_to_me_optional
-        type: u8_nullable
-        doc: 'oEGOUTTimeToME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: order_id
         type: u8
         doc: 'orderID'
@@ -412,8 +412,8 @@ types:
         type: trade_qualifier_optional
         doc: 'TradeQualifier_set bit set. Nullable, No Value = 255'
       - id: trade_time
-        type: u8_nullable
-        doc: 'tradeTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'tradeTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: trade_type
         type: u1_nullable
         doc: 'tradeType. Nullable, No Value = 255'
@@ -1089,21 +1089,21 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: order_event_type
         type: u1
         enum: order_event_type
         doc: 'orderEventType'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: client_order_id
         type: s8
         doc: 'clientOrderID'
@@ -1120,11 +1120,11 @@ types:
         encoding: ASCII
         doc: 'firmID'
       - id: oegin_from_member_optional
-        type: u8_nullable
-        doc: 'oEGINFromMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oegout_time_to_me
-        type: u8
-        doc: 'oEGOUTTimeToME'
+        type: nanosecond_timestamp
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch'
       - id: order_id
         type: u8
         doc: 'orderID'
@@ -1240,11 +1240,11 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: execution_id
         type: u4
         doc: 'executionID'
@@ -1259,8 +1259,8 @@ types:
         type: u4
         doc: 'symbolIndex'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: last_traded_px
         type: s8
         doc: 'lastTradedPx'
@@ -1279,11 +1279,11 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: symbol_index
         type: u4
         doc: 'symbolIndex'
@@ -1325,11 +1325,11 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: firm_id
         type: str
         size: 8
@@ -1343,11 +1343,11 @@ types:
         enum: order_side
         doc: 'orderSide'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: book_in_time
-        type: u8
-        doc: 'bookINTime'
+        type: nanosecond_timestamp
+        doc: 'bookINTime. Nanoseconds since Unix epoch'
       - id: symbol_index
         type: u4
         doc: 'symbolIndex'
@@ -1380,8 +1380,8 @@ types:
         enum: trading_capacity
         doc: 'tradingCapacity'
       - id: oegin_from_member
-        type: u8
-        doc: 'oEGINFromMember'
+        type: nanosecond_timestamp
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch'
       - id: execution_phase
         type: u1
         enum: execution_phase
@@ -1548,17 +1548,17 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: symbol_index
         type: u4
         doc: 'symbolIndex'
@@ -1833,17 +1833,17 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: afq_reason
         type: u1_nullable
         doc: 'aFQReason. Nullable, No Value = 255'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: emm
         type: u1
         enum: emm
@@ -1874,26 +1874,26 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
         type: u8
         doc: 'messageSendingTime'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: oegin_from_member
-        type: u8
-        doc: 'oEGINFromMember'
+        type: nanosecond_timestamp
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch'
       - id: oegout_time_to_me
-        type: u8
-        doc: 'oEGOUTTimeToME'
+        type: nanosecond_timestamp
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch'
       - id: event_id
         type: u8
         doc: 'eventId'
@@ -1990,26 +1990,26 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
         type: u8
         doc: 'messageSendingTime'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: oegin_from_member
-        type: u8
-        doc: 'oEGINFromMember'
+        type: nanosecond_timestamp
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch'
       - id: oegout_time_to_me
-        type: u8
-        doc: 'oEGOUTTimeToME'
+        type: nanosecond_timestamp
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch'
       - id: event_id
         type: u8
         doc: 'eventId'
@@ -2050,26 +2050,26 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
         type: u8
         doc: 'messageSendingTime'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: oegin_from_member
-        type: u8
-        doc: 'oEGINFromMember'
+        type: nanosecond_timestamp
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch'
       - id: oegout_time_to_me
-        type: u8
-        doc: 'oEGOUTTimeToME'
+        type: nanosecond_timestamp
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch'
       - id: event_id
         type: u8
         doc: 'eventId'
@@ -2111,11 +2111,11 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: event_id
         type: u8
         doc: 'eventId'
@@ -2133,8 +2133,8 @@ types:
         type: u1
         doc: 'crossOrderIndicator'
       - id: trade_time
-        type: u8_nullable
-        doc: 'tradeTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'tradeTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: publication_time
         type: u8_nullable
         doc: 'publicationTime. Nullable, No Value = 18446744073709551615'
@@ -2200,8 +2200,8 @@ types:
         type: u4
         doc: 'logicalAccessID'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: trader_id
         type: str_16_nullable
         doc: 'traderID. Nullable, No Value = 0'
@@ -2236,14 +2236,14 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: event_id
         type: u8
         doc: 'eventId'
@@ -2272,26 +2272,26 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
         type: u8
         doc: 'messageSendingTime'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: oegin_from_member
-        type: u8
-        doc: 'oEGINFromMember'
+        type: nanosecond_timestamp
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch'
       - id: oegout_time_to_me
-        type: u8
-        doc: 'oEGOUTTimeToME'
+        type: nanosecond_timestamp
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch'
       - id: event_id
         type: u8
         doc: 'eventId'
@@ -2369,11 +2369,11 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: event_id
         type: u8
         doc: 'eventId'
@@ -2387,8 +2387,8 @@ types:
         type: s8_nullable
         doc: 'price. Nullable, No Value = -9223372036854775808'
       - id: trade_time
-        type: u8_nullable
-        doc: 'tradeTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'tradeTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: publication_time
         type: u8_nullable
         doc: 'publicationTime. Nullable, No Value = 18446744073709551615'
@@ -2489,8 +2489,8 @@ types:
         type: u4_nullable
         doc: 'logicalAccessID. Nullable, No Value = 4294967295'
       - id: book_in_optional
-        type: u8_nullable
-        doc: 'bookIn. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookIn. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: trade_qualifier_optional
         type: trade_qualifier_optional
         doc: 'TradeQualifier_set bit set. Nullable, No Value = 255'
@@ -2560,8 +2560,8 @@ types:
         type: u4_nullable
         doc: 'logicalAccessID. Nullable, No Value = 4294967295'
       - id: book_in_optional
-        type: u8_nullable
-        doc: 'bookIn. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookIn. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: account_type_optional
         type: u1_nullable
         doc: 'accountType. Nullable, No Value = 255'
@@ -2598,26 +2598,26 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
         type: u8
         doc: 'messageSendingTime'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: oegin_from_member
-        type: u8
-        doc: 'oEGINFromMember'
+        type: nanosecond_timestamp
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch'
       - id: oegout_time_to_me
-        type: u8
-        doc: 'oEGOUTTimeToME'
+        type: nanosecond_timestamp
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch'
       - id: operation_type
         type: u1
         enum: operation_type
@@ -2657,8 +2657,8 @@ types:
         type: u1
         doc: 'crossOrderIndicator'
       - id: trade_time
-        type: u8_nullable
-        doc: 'tradeTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'tradeTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: entering_counterparty
         type: str_8_nullable
         doc: 'enteringCounterparty. Nullable, No Value = 0'
@@ -2722,20 +2722,20 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: event_id
         type: u8
         doc: 'eventId'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: client_order_id
         type: s8
         doc: 'clientOrderID'
@@ -2761,11 +2761,11 @@ types:
         type: u8
         doc: 'oESessionID'
       - id: oegin_from_member
-        type: u8
-        doc: 'oEGINFromMember'
+        type: nanosecond_timestamp
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch'
       - id: oegout_time_to_me
-        type: u8
-        doc: 'oEGOUTTimeToME'
+        type: nanosecond_timestamp
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch'
       - id: order_id
         type: u8
         doc: 'orderID'
@@ -2851,17 +2851,17 @@ types:
   dc_clear_book_message:
     seq:
       - id: produce_time
-        type: u8
-        doc: 'produceTime'
+        type: nanosecond_timestamp
+        doc: 'produceTime. Nanoseconds since Unix epoch'
       - id: consume_time
-        type: u8
-        doc: 'consumeTime'
+        type: nanosecond_timestamp
+        doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: sequence_time
         type: u8_nullable
         doc: 'sequenceTime. Nullable, No Value = 18446744073709551615'
       - id: book_in_time
-        type: u8
-        doc: 'bookINTime'
+        type: nanosecond_timestamp
+        doc: 'bookINTime. Nanoseconds since Unix epoch'
       - id: symbol_index
         type: u4
         doc: 'symbolIndex'

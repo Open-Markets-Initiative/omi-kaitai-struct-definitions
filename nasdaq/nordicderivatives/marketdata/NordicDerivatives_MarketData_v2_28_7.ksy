@@ -255,10 +255,8 @@ types:
         type: u4
         doc: 'Nanoseconds portion of the timestamp'
       - id: event_code
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: event_code
         doc: 'The system supports the following event codes on a daily basis: “O” = Start of Messages. Outside of time stamp messages, the start of day message is the first message sent in any trading day. “C” = End of Messages. This is always the last mes- sage sent in any trading day'
   reported_trade:
     seq:
@@ -327,10 +325,8 @@ types:
         encoding: ASCII
         pad-right: 0x20
       - id: side
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: side
         doc: 'The side of quote being requested. Values: “B” = buy quote requested. “S” = sell quote requested. “C” = request for cross “ ” (Space) = Double-sided quote requested'
       - id: quantity
         type: u8
@@ -355,10 +351,8 @@ types:
         type: u4
         doc: 'Nanoseconds portion of the timestamp'
       - id: price_type
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: price_type
         doc: 'Type of price published. Valid values: “S” = Settlement Price “I” = Indicative “M” = Margin Price'
       - id: order_book_id
         type: u4
@@ -367,10 +361,8 @@ types:
         type: s4
         doc: 'If set to MIN_INT (decimal -2147483648), it means that no price is available'
       - id: price_source
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: price_source
         doc: '“E” = Exchange “T” = Theoretical'
   market_by_level_message:
     seq:
@@ -570,6 +562,43 @@ enums:
     0x43:
       id: 'opposite'
       doc: 'Opposite'
+  event_code:
+    0x4f:
+      id: 'start_of_messages'
+      doc: 'Start Of Messages'
+    0x43:
+      id: 'end_of_messages'
+      doc: 'End Of Messages'
+  side:
+    0x42:
+      id: 'buy_quote_requested'
+      doc: 'Buy Quote Requested'
+    0x53:
+      id: 'sell_quote_requested'
+      doc: 'Sell Quote Requested'
+    0x43:
+      id: 'request_for_cross'
+      doc: 'Request For Cross'
+    0x20:
+      id: 'double_sided_quote_requested'
+      doc: 'Double Sided Quote Requested'
+  price_type:
+    0x53:
+      id: 'settlement_price'
+      doc: 'Settlement Price'
+    0x49:
+      id: 'indicative'
+      doc: 'Indicative'
+    0x4d:
+      id: 'margin_price'
+      doc: 'Margin Price'
+  price_source:
+    0x45:
+      id: 'exchange'
+      doc: 'Exchange'
+    0x54:
+      id: 'theoretical'
+      doc: 'Theoretical'
   last_message:
     0:
       id: 'not_last_message'

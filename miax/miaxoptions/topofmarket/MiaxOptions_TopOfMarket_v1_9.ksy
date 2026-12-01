@@ -128,10 +128,8 @@ types:
         type: decimal_u4_4
         doc: 'Explicit strike price of the option. Refer to data types for field processing notes. Implied decimal with scale 1e-4'
       - id: call_or_put
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: call_or_put
         doc: 'Option Type: “C” = Call, “P” = Put'
       - id: opening_time
         type: str
@@ -146,22 +144,16 @@ types:
         pad-right: 0x20
         doc: 'Expressed in HH:MM:SS format. Eg: 16:15:00'
       - id: restricted_option
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: restricted_option
         doc: '“Y” = MIAX will accept position closing orders only'
       - id: long_term_option
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: long_term_option
         doc: '“Y” = Far month expiration, “N” = Near month expiration (as defined by MIAX rules)'
       - id: active_on_miax
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: active_on_miax
         doc: 'Indicates if this symbol is tradable on MIAX in the current session: “A” = Active (tradable) on MIAX “I” = Inactive (not tradable) on MIAX'
       - id: miax_bbo_posting_increment_indicator
         type: u1
@@ -545,6 +537,34 @@ enums:
     0x48:
       id: 'underlying_trading_status_message'
       doc: 'This message format will be used to notify firms of changes to the trading status of all the options of an underlying'
+  call_or_put:
+    0x43:
+      id: 'call'
+      doc: 'Call'
+    0x50:
+      id: 'put'
+      doc: 'Put'
+  restricted_option:
+    0x59:
+      id: 'accept_position_closing'
+      doc: 'Miax Will Accept Position Closing Orders Only'
+    0x4e:
+      id: 'accept_open_and_close'
+      doc: 'Miax Will Accept Open And Close Positions'
+  long_term_option:
+    0x59:
+      id: 'far_month_expiration'
+      doc: 'Far Month Expiration As Defined By MIAX Rules'
+    0x4e:
+      id: 'near_month_expiration'
+      doc: 'Near Month Expiration As Defined By MIAX Rules'
+  active_on_miax:
+    0x41:
+      id: 'active'
+      doc: 'Active Tradable On Miax'
+    0x49:
+      id: 'inactive'
+      doc: 'Inactive Not Tradable On Miax'
   miax_bbo_posting_increment_indicator:
     0x50:
       id: 'penny'
@@ -640,6 +660,9 @@ enums:
     0x43:
       id: 'not_firm'
       doc: 'Quote Is Not Firm On This Side'
+    0x52:
+      id: 'reserved'
+      doc: 'Reserved For Future Use'
     0x54:
       id: 'trading_halt'
       doc: 'Trading Halt'
@@ -653,6 +676,9 @@ enums:
     0x43:
       id: 'not_firm'
       doc: 'Quote Is Not Firm On This Side'
+    0x52:
+      id: 'reserved'
+      doc: 'Reserved For Future Use'
     0x54:
       id: 'trading_halt'
       doc: 'Trading Halt'
@@ -666,13 +692,79 @@ enums:
     0x43:
       id: 'not_firm'
       doc: 'Quote Is Not Firm On This Side'
+    0x52:
+      id: 'reserved'
+      doc: 'Reserved For Future Use'
     0x54:
       id: 'trading_halt'
       doc: 'Trading Halt'
   trade_condition:
+    0x20:
+      id: 'regular'
+      doc: 'Regular'
     0x41:
       id: 'cancel_of_trade'
-      doc: 'Cancel Of Trade Previously Reported Other Than As The Last Or Opening For The Particular Option'
+      doc: 'Cancel of Trade previously reported other than as the last or opening for the particular Option'
+    0x42:
+      id: 'late_and_is_out_of_sequence'
+      doc: 'Trade that is Late and is out of sequence'
+    0x43:
+      id: 'cancel_of_the_last_reported_trade'
+      doc: 'Cancel of the last reported Trade for the particular Option'
+    0x44:
+      id: 'late_and_is_in_correct_sequence'
+      doc: 'Trade that is Late and is in correct sequence'
+    0x45:
+      id: 'cancel_of_the_first_reported_trade'
+      doc: 'Cancel of the first (opening) reported Trade for the particular Option'
+    0x46:
+      id: 'late_report_of_the_opening_trade_and_is_out_of_sequence'
+      doc: 'Trade that is late report of the opening trade and is out of sequence'
+    0x47:
+      id: 'cancel_of_the_only_reported_trade'
+      doc: 'Cancel of the only reported Trade for the particular Option'
+    0x48:
+      id: 'late_report_of_the_opening_trade_and_is_in_correct_sequence'
+      doc: 'Trade that is late report of the opening trade and is in correct sequence'
+    0x49:
+      id: 'reserved_i'
+      doc: '* Reserved for future use *'
+    0x4a:
+      id: 'reopening_of_an_option'
+      doc: 'Trade due to reopening of an Option in which trading has been previously halted; process as a regular transaction.'
+    0x4b:
+      id: 'reserved_k'
+      doc: '* Reserved for future use *'
+    0x4c:
+      id: 'reserved_l'
+      doc: '* Reserved for future use *'
+    0x4d:
+      id: 'reserved_m'
+      doc: '* Reserved for future use *'
+    0x4e:
+      id: 'reserved_n'
+      doc: '* Reserved for future use *'
+    0x4f:
+      id: 'reserved_o'
+      doc: '* Reserved for future use *'
+    0x50:
+      id: 'reserved_p'
+      doc: '* Reserved for future use *'
+    0x51:
+      id: 'reserved_q'
+      doc: '* Reserved for future use *'
+    0x52:
+      id: 'execution_of_an_order_which_was_stopped_at_a_price_that_did_not_constitute_a_trade_through_on_another_market_at_the_time_of_the_stop'
+      doc: 'Trade was the execution of an order which was “stopped” at a price that did not constitute a Trade-Through on another market at the time of the stop. Process like a normal transaction except don’t update “last”.'
+    0x53:
+      id: 'execution_of_an_iso_order'
+      doc: 'Trade was the execution of an order identified as an Intermarket Sweep Order(ISO).'
+    0x54:
+      id: 'reserved_t'
+      doc: '* Reserved for future use *'
+    0x58:
+      id: 'trade_through_exempt'
+      doc: 'Trade that is Trade Through Exempt. The trade should be treated like a regular sale.'
   trading_status:
     0x48:
       id: 'halted'

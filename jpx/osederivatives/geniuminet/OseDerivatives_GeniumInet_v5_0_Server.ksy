@@ -137,8 +137,8 @@ types:
         type: u8
         doc: 'Order quantity'
       - id: price
-        type: decimal_s4_2
-        doc: 'Signed integer price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Signed integer price'
       - id: time_in_force
         type: u1
         enum: time_in_force
@@ -228,8 +228,8 @@ types:
         type: u8
         doc: 'Order quantity'
       - id: price
-        type: decimal_s4_2
-        doc: 'Signed integer price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Signed integer price'
       - id: time_in_force
         type: u1
         enum: time_in_force
@@ -303,8 +303,8 @@ types:
         type: u8
         doc: 'Quantity executed in this trade'
       - id: trade_price
-        type: decimal_s4_2
-        doc: 'Signed integer trade price. Number of decimals is defined by the Order Book Directory message in ITCH. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Signed integer trade price. Number of decimals is defined by the Order Book Directory message in ITCH'
       - id: match_id
         type: u8
         doc: 'Backend-generated match identifier. May not be unique; quantities with the same MatchID should be aggregated'
@@ -328,13 +328,6 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  decimal_s4_2:
-    seq:
-      - id: mantissa
-        type: s4
-    instances:
-      real:
-        value: mantissa / 100.0
 
 enums:
   client_packet_type:

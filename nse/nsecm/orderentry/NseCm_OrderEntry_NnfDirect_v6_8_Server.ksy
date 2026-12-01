@@ -913,8 +913,8 @@ types:
         type: s2
         doc: 'This field contains the settlement type'
       - id: freeze_percent
-        type: s2
-        doc: 'This field contains the volume freeze percent w.r.t'
+        type: decimal_s2_4
+        doc: 'This field contains the volume freeze percent w.r.t. Implied decimal with scale 1e-4'
       - id: credit_rating
         type: str
         size: 19
@@ -1573,8 +1573,8 @@ types:
         type: s2
         doc: 'Type of error'
       - id: inner_timestamp
-        type: dos_nanosecond_timestamp
-        doc: 'Time stamped at the trading system. Nanoseconds since Dos epoch'
+        type: s8
+        doc: 'Time stamped at the trading system'
       - id: inner_time_stamp_1
         type: u8_nullable
         doc: 'Time the message arrives at the trading system host. Jiffies since Dos epoch. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
@@ -2298,6 +2298,13 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  decimal_s2_4:
+    seq:
+      - id: mantissa
+        type: s2
+    instances:
+      real:
+        value: mantissa / 10000.0
   dos_nanosecond_timestamp:
     seq:
       - id: time

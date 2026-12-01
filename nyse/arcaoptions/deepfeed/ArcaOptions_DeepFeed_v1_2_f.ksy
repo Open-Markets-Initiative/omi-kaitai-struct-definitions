@@ -555,6 +555,9 @@ types:
         doc: 'This field is reserved for future use'
   options_order_execution_message:
     seq:
+      - id: source_time_ns
+        type: nanosecond_offset
+        doc: 'The nanosecond offset from the SourceTime. Nanoseconds since Second epoch'
       - id: series_index
         type: u4
         doc: 'The unique ID of this series for all products within this market'
@@ -564,9 +567,29 @@ types:
       - id: order_id
         type: u8
         doc: 'The unique ID assigned by the matching engine to this order . Can be used to match this order to the gateway Order Report'
+      - id: trade_id
+        type: u4
+        doc: 'Unique ID assigned by the matching engine to this execution. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report'
+      - id: price
+        type: s4
+        doc: 'The order price. Use with the Price Scale from the series index mapping'
+      - id: volume
+        type: u4
+        doc: 'The order quantity in contracts'
+      - id: printable_flag
+        type: u1
+        enum: printable_flag
+        doc: 'PrintableFlag'
       - id: reserved_1
         size: 1
         doc: 'This field is reserved for future use'
+      - id: trade_cond_1
+        type: u1
+        enum: trade_cond_1
+        doc: 'Valid values:'
+      - id: reserved_3
+        size: 3
+        doc: 'Reserved for future use'
   options_replace_order_message:
     seq:
       - id: source_time_ns
@@ -603,6 +626,9 @@ types:
         doc: 'Capacity of the order:'
   options_imbalance_message:
     seq:
+      - id: source_time
+        type: second_timestamp
+        doc: 'The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC. Seconds since Unix epoch'
       - id: source_time_ns
         type: nanosecond_offset
         doc: 'The nanosecond offset from the SourceTime. Nanoseconds since Second epoch'
@@ -659,6 +685,9 @@ types:
         doc: 'Indicates the Auction Status:'
   options_add_order_refresh_message:
     seq:
+      - id: source_time
+        type: second_timestamp
+        doc: 'The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC. Seconds since Unix epoch'
       - id: source_time_ns
         type: nanosecond_offset
         doc: 'The nanosecond offset from the SourceTime. Nanoseconds since Second epoch'
@@ -696,6 +725,9 @@ types:
         doc: 'Capacity of the order:'
   options_series_rfq_message:
     seq:
+      - id: source_time
+        type: second_timestamp
+        doc: 'The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC. Seconds since Unix epoch'
       - id: source_time_ns
         type: nanosecond_offset
         doc: 'The nanosecond offset from the SourceTime. Nanoseconds since Second epoch'
@@ -746,7 +778,7 @@ types:
         doc: 'The unique ID of this message in the sequence of messages published for this specific series'
       - id: trade_id
         type: u4
-        doc: 'Unique ID assigned by the matching engine to this trade event. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report'
+        doc: 'Unique ID assigned by the matching engine to this execution. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report'
       - id: price
         type: s4
         doc: 'The order price. Use with the Price Scale from the series index mapping'
@@ -805,9 +837,12 @@ types:
         doc: 'The unique ID of this message in the sequence of messages published for this specific series'
       - id: trade_id
         type: u4
-        doc: 'Unique ID assigned by the matching engine to this trade event. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report'
+        doc: 'Unique ID assigned by the matching engine to this execution. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report'
   options_outright_series_summary_message:
     seq:
+      - id: source_time
+        type: second_timestamp
+        doc: 'The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC. Seconds since Unix epoch'
       - id: source_time_ns
         type: nanosecond_offset
         doc: 'The nanosecond offset from the SourceTime. Nanoseconds since Second epoch'
@@ -1408,6 +1443,56 @@ enums:
     0x44:
       id: 'derived'
       doc: 'Derived'
+  printable_flag:
+    0:
+      id: 'trade_not_included_in_total_volume'
+      doc: 'Trade Not Included In Total Volume'
+    1:
+      id: 'trade_included_in_total_volume'
+      doc: 'Trade Included In Total Volume'
+  trade_cond_1:
+    0x61:
+      id: 'outright_series_orderquote_trading_electronically_with_a_outright_series_cube_exposed_order_or_outright_series_cube_exposed_order_trading_electronically_with_outright_series'
+      doc: 'outright series order/quote trading electronically with a outright series CUBE Exposed order or outright series CUBE Exposed order trading electronically with outright series'
+    0x63:
+      id: 'trading_of_a_outright_series_qcc_order'
+      doc: 'trading of a outright series QCC order'
+    0x65:
+      id: 'outright_series_floor_trade'
+      doc: 'outright series floor trade'
+    0x49:
+      id: 'all_outright_series_electronic_trades_excluding_away_market_executions_that_were_not_part_of_certain_transactions'
+      doc: 'all outright series electronic trades (excluding away market executions) that were not part of the following transactions: Outright series CUBE, Outright series QCC, Complex order trading electronically with the outright series orders/quotes, ISO trade'
+    0x53:
+      id: 'all_outright_series_trades_generated_as_part_of_an_intermarket_sweep_order'
+      doc: 'all outright series trades that are generated as part of an Intermarket Sweep order'
+    0x44:
+      id: 'any_of_the_above_published_after_90_seconds_of_occurring'
+      doc: 'any of the above published after 90 seconds of occurring'
+    0x66:
+      id: 'complex_order_trades_that_were_not_part_of_certain_transactions'
+      doc: 'complex order trades that were not part of the following transactions: Complex CUBE, Complex QCC, Complex order trading electronically with the outright series orders/quotes'
+    0x67:
+      id: 'complex_order_trading_electronically_with_a_complex_cube_exposed_order_or_complex_cube_exposed_order_trading_electronically_with_complex_cube_covered_order'
+      doc: 'complex order trading electronically with a complex CUBE Exposed order or complex CUBE Exposed order trading electronically with Complex CUBE Covered order'
+    0x68:
+      id: 'trading_of_a_complex_qcc_order'
+      doc: 'trading of a complex QCC order'
+    0x69:
+      id: 'complex_order_to_complex_order_floor_trade'
+      doc: 'complex order to complex order floor trade'
+    0x6a:
+      id: 'complex_order_trading_electronically_with_the_outright_series_ordersquotes'
+      doc: 'complex order trading electronically with the outright series orders/quotes'
+    0x6d:
+      id: 'complex_order_to_outright_series_order_floor_trade'
+      doc: 'complex order to outright series order floor trade'
+    0x70:
+      id: 'complex_order_with_stock_to_complex_order_with_stock_floor_trade'
+      doc: 'complex order with stock to complex order with stock floor trade'
+    0x73:
+      id: 'complex_order_with_stock_to_outright_series_order_floor_trade'
+      doc: 'complex order with stock to outright series order floor trade'
   auction_type:
     0x4d:
       id: 'core_opening_auction'
@@ -1477,56 +1562,6 @@ enums:
     0x51:
       id: 'end'
       doc: 'End of RFQ Auction'
-  printable_flag:
-    0:
-      id: 'trade_not_included_in_total_volume'
-      doc: 'Trade Not Included In Total Volume'
-    1:
-      id: 'trade_included_in_total_volume'
-      doc: 'Trade Included In Total Volume'
-  trade_cond_1:
-    0x61:
-      id: 'outright_series_orderquote_trading_electronically_with_a_outright_series_cube_exposed_order_or_outright_series_cube_exposed_order_trading_electronically_with_outright_series'
-      doc: 'outright series order/quote trading electronically with a outright series CUBE Exposed order or outright series CUBE Exposed order trading electronically with outright series'
-    0x63:
-      id: 'trading_of_a_outright_series_qcc_order'
-      doc: 'trading of a outright series QCC order'
-    0x65:
-      id: 'outright_series_floor_trade'
-      doc: 'outright series floor trade'
-    0x49:
-      id: 'all_outright_series_electronic_trades_excluding_away_market_executions_that_were_not_part_of_certain_transactions'
-      doc: 'all outright series electronic trades (excluding away market executions) that were not part of the following transactions: Outright series CUBE, Outright series QCC, Complex order trading electronically with the outright series orders/quotes, ISO trade'
-    0x53:
-      id: 'all_outright_series_trades_generated_as_part_of_an_intermarket_sweep_order'
-      doc: 'all outright series trades that are generated as part of an Intermarket Sweep order'
-    0x44:
-      id: 'any_of_the_above_published_after_90_seconds_of_occurring'
-      doc: 'any of the above published after 90 seconds of occurring'
-    0x66:
-      id: 'complex_order_trades_that_were_not_part_of_certain_transactions'
-      doc: 'complex order trades that were not part of the following transactions: Complex CUBE, Complex QCC, Complex order trading electronically with the outright series orders/quotes'
-    0x67:
-      id: 'complex_order_trading_electronically_with_a_complex_cube_exposed_order_or_complex_cube_exposed_order_trading_electronically_with_complex_cube_covered_order'
-      doc: 'complex order trading electronically with a complex CUBE Exposed order or complex CUBE Exposed order trading electronically with Complex CUBE Covered order'
-    0x68:
-      id: 'trading_of_a_complex_qcc_order'
-      doc: 'trading of a complex QCC order'
-    0x69:
-      id: 'complex_order_to_complex_order_floor_trade'
-      doc: 'complex order to complex order floor trade'
-    0x6a:
-      id: 'complex_order_trading_electronically_with_the_outright_series_ordersquotes'
-      doc: 'complex order trading electronically with the outright series orders/quotes'
-    0x6d:
-      id: 'complex_order_to_outright_series_order_floor_trade'
-      doc: 'complex order to outright series order floor trade'
-    0x70:
-      id: 'complex_order_with_stock_to_complex_order_with_stock_floor_trade'
-      doc: 'complex order with stock to complex order with stock floor trade'
-    0x73:
-      id: 'complex_order_with_stock_to_outright_series_order_floor_trade'
-      doc: 'complex order with stock to outright series order floor trade'
   price_type:
     0:
       id: 'strike_price_is_dollar_amount'

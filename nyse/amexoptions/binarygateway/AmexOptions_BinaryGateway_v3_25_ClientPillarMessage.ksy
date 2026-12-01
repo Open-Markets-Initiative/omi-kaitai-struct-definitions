@@ -243,8 +243,8 @@ types:
         type: u8
         doc: 'Original client order ID for cancel/replace; zero for new orders'
       - id: bitfield_order_instructions
-        size: 16
-        doc: 'Bitfield containing order attributes and modifiers'
+        type: bitfield_order_instructions
+        doc: 'Order instructions, attributes, and modifiers for single-leg and complex options'
       - id: price
         type: decimal_s8_8
         doc: 'Order price; net limit price for complex orders. Implied decimal with scale 1e-8'
@@ -270,6 +270,73 @@ types:
         type: optional_order_add_on
         if: _parent.seq_msg_header.seq_msg_length == 147
         doc: 'OptionalOrderAddOn'
+  bitfield_order_instructions:
+    meta:
+      bit-endian: le
+    seq:
+      - id: unused_34
+        type: b34
+        doc: 'Reserved for future use'
+      - id: security_type
+        type: b5
+        doc: 'Identifies the security type'
+      - id: customer_or_firm
+        type: b5
+        doc: 'Indicates sender capacity'
+      - id: open_close_2
+        type: b2
+        doc: 'Indicates open or close position'
+      - id: sub_id_indicator
+        type: b5
+        doc: 'Controls MPSubID usage for risk and self-trade prevention'
+      - id: special_ord_type
+        type: b5
+        doc: 'Specifies special order handling or auction types'
+      - id: locate_reqd_2
+        type: b2
+        doc: 'Indicates whether a locate is required'
+      - id: retail_indicator
+        type: b5
+        doc: 'Marks order as retail or non-retail'
+      - id: attributed_quote
+        type: b5
+        doc: 'Controls attribution and BOLD exposure'
+      - id: order_capacity
+        type: b5
+        doc: 'Defines order capacity'
+      - id: interest_type
+        type: b5
+        doc: 'Specifies market maker or special interest type'
+      - id: trading_session_id
+        type: b5
+        doc: 'Specifies eligible trading sessions'
+      - id: time_in_force
+        type: b5
+        doc: 'Defines order duration'
+      - id: proactive_if_locked
+        type: b5
+        doc: 'Controls proactive routing behavior'
+      - id: self_trade_type_5
+        type: b5
+        doc: 'Defines self-trade prevention behavior'
+      - id: cancel_instead_of_reprice
+        type: b5
+        doc: 'Specifies cancel versus reprice behavior'
+      - id: routing_inst
+        type: b5
+        doc: 'Defines routing instructions'
+      - id: extended_exec_inst
+        type: b5
+        doc: 'Specifies extended execution instructions'
+      - id: exec_inst
+        type: b5
+        doc: 'Defines execution instructions'
+      - id: ord_type
+        type: b5
+        doc: 'Specifies order type'
+      - id: side_5
+        type: b5
+        doc: 'Specifies order side'
   optional_order_add_on:
     seq:
       - id: sub_msg_header
@@ -524,8 +591,8 @@ types:
         type: u8
         doc: 'Original client order ID for cancel/replace; zero for new orders'
       - id: bitfield_order_instructions
-        size: 16
-        doc: 'Bitfield containing order attributes and modifiers'
+        type: bitfield_order_instructions
+        doc: 'Order instructions, attributes, and modifiers for single-leg and complex options'
       - id: price
         type: decimal_s8_8
         doc: 'Order price; net limit price for complex orders. Implied decimal with scale 1e-8'
@@ -577,8 +644,8 @@ types:
         type: u8
         doc: 'Original client order ID for cancel/replace; zero for new orders'
       - id: bitfield_order_instructions
-        size: 16
-        doc: 'Bitfield containing order attributes and modifiers'
+        type: bitfield_order_instructions
+        doc: 'Order instructions, attributes, and modifiers for single-leg and complex options'
       - id: price
         type: decimal_s8_8
         doc: 'Order price; net limit price for complex orders. Implied decimal with scale 1e-8'
@@ -1044,6 +1111,175 @@ enums:
     8:
       id: 'no_bold_defaulting'
       doc: 'No BOLD designation defaulting'
+  security_type:
+    0:
+      id: 'not_applicable'
+      doc: 'Not applicable'
+    1:
+      id: 'opt'
+      doc: 'Option'
+    2:
+      id: 'mleg'
+      doc: 'Multi-leg instrument'
+  customer_or_firm:
+    0:
+      id: 'not_applicable'
+      doc: 'Not applicable'
+    1:
+      id: 'customer'
+      doc: 'Customer'
+    2:
+      id: 'options_firm'
+      doc: 'Options firm'
+    3:
+      id: 'options_broker'
+      doc: 'Options broker'
+    4:
+      id: 'options_market_maker'
+      doc: 'Options market maker'
+    5:
+      id: 'options_away_market_maker'
+      doc: 'Options away market maker'
+    6:
+      id: 'prof_customer'
+      doc: 'Professional customer'
+  sub_id_indicator:
+    0:
+      id: 'risk_and_stp'
+      doc: 'Use MPSubID for both pre-trade risk controls and self-trade prevention'
+    1:
+      id: 'risk_only'
+      doc: 'Use MPSubID for pre-trade risk controls only; self-trade prevention at MPID level'
+  special_ord_type:
+    0:
+      id: 'none'
+      doc: 'No special order type'
+    5:
+      id: 'price_improvement_cube'
+      doc: 'Price Improvement CUBE'
+    7:
+      id: 'aoncube'
+      doc: 'All-or-none CUBE solicitation'
+    10:
+      id: 'qcc'
+      doc: 'Qualified contingent cross'
+    11:
+      id: 'customer_to_customer_cross'
+      doc: 'Customer to customer cross'
+  retail_indicator:
+    0:
+      id: 'not_retail'
+      doc: 'Not a retail order'
+  attributed_quote:
+    0:
+      id: 'not_attributed'
+      doc: 'Not attributed or use current session configuration'
+    4:
+      id: 'bold_expose_info_only'
+      doc: 'BOLD expose order information only'
+    5:
+      id: 'bold_expose_info_and_capacity'
+      doc: 'BOLD expose order information and capacity'
+    6:
+      id: 'bold_expose_info_and_participant_id'
+      doc: 'BOLD expose order information and participant ID'
+    7:
+      id: 'bold_expose_info_capacity_and_participant_id'
+      doc: 'BOLD expose order information, capacity, and participant ID'
+    8:
+      id: 'do_not_bold'
+      doc: 'Do not BOLD'
+  order_capacity:
+    0:
+      id: 'not_applicable'
+      doc: 'Not applicable'
+  interest_type:
+    0:
+      id: 'none'
+      doc: 'No interest type'
+  trading_session_id:
+    2:
+      id: 'core'
+      doc: 'Core trading session'
+  time_in_force:
+    1:
+      id: 'day'
+      doc: 'Day order'
+    2:
+      id: 'ioc'
+      doc: 'Immediate or cancel'
+    3:
+      id: 'at_the_opening'
+      doc: 'At the opening'
+    5:
+      id: 'gtx'
+      doc: 'Good till crossing'
+    6:
+      id: 'gtc'
+      doc: 'Good till canceled'
+  proactive_if_locked:
+    0:
+      id: 'none'
+      doc: 'No proactive behavior'
+    1:
+      id: 'proactive_route'
+      doc: 'Proactively route order when locked'
+  cancel_instead_of_reprice:
+    0:
+      id: 'not_applicable'
+      doc: 'Follow default order behavior'
+    3:
+      id: 'cancel_for_any_reason'
+      doc: 'Cancel order instead of repricing for any reason'
+    4:
+      id: 'reprice_once_then_cancel'
+      doc: 'Allow one reprice, then cancel instead of repricing'
+  routing_inst:
+    0:
+      id: 'none'
+      doc: 'No routing instruction'
+    1:
+      id: 'non_routable'
+      doc: 'Non-routable'
+    2:
+      id: 'routable'
+      doc: 'Routable'
+    9:
+      id: 'complex_book_only'
+      doc: 'Complex book only, non-legging complex order'
+  extended_exec_inst:
+    0:
+      id: 'none'
+      doc: 'No extended execution instruction'
+    8:
+      id: 'imbalance_offset'
+      doc: 'Imbalance offset'
+    17:
+      id: 'complex_order_auction'
+      doc: 'Complex order auction'
+  exec_inst:
+    0:
+      id: 'none'
+      doc: 'No execution instruction'
+    4:
+      id: 'iso'
+      doc: 'Intermarket sweep order'
+  ord_type:
+    1:
+      id: 'market'
+      doc: 'Market order'
+    2:
+      id: 'limit'
+      doc: 'Limit order'
+    5:
+      id: 'stop'
+      doc: 'Stop order'
+    6:
+      id: 'stop_limit'
+      doc: 'Stop limit order'
+    9:
+      id: 'auto_match_limit'
+      doc: 'AutoMatch limit order'
   leg_open_close:
     0:
       id: 'open'

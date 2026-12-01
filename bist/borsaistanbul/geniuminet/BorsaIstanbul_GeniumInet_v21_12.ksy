@@ -146,6 +146,7 @@ types:
         doc: 'Number of decimals used in price for this order book. A value of 256 means that the instrument is traded in fractions (each fraction is 1/256)'
       - id: decimals_in_nominal_value
         type: u2
+        enum: decimals_in_nominal_value
         doc: 'Number of decimals in Nominal Value'
       - id: odd_lot_size
         type: u4
@@ -166,13 +167,14 @@ types:
         type: u4
         doc: 'Order book ID of underlying instrument. Only applicable for derivative instruments except for combinations'
       - id: strike_price
-        type: s4
-        doc: 'Only applicable for derivative instruments'
+        type: s4_nullable
+        doc: 'Only applicable for derivative instruments. Nullable, No Value = -2147483648'
       - id: expiration_date
         type: yyyymmdd_date
         doc: 'Date of order expiration. Only applicable for derivative instruments. Valid format is YYYYMMDD'
       - id: decimals_in_strike_price
         type: u2
+        enum: decimals_in_strike_price
         doc: 'Number of decimals used in Strike Price for this order book. Only applicable for derivative instruments'
       - id: put_or_call
         type: u1
@@ -212,11 +214,11 @@ types:
         type: u8
         doc: 'Tick Size for the given price range'
       - id: price_from
-        type: s4
-        doc: 'Start of price range for this entry'
+        type: s4_nullable
+        doc: 'Start of price range for this entry. Nullable, No Value = -2147483648'
       - id: price_to
-        type: s4
-        doc: 'End of price range for this entry. Zero (0) means infinity'
+        type: s4_nullable
+        doc: 'End of price range for this entry. Zero (0) means infinity. Nullable, No Value = -2147483648. Nullable, Infinity = 0'
   short_sell_status:
     seq:
       - id: nanoseconds
@@ -274,8 +276,8 @@ types:
         type: u8
         doc: 'The visible quantity of the order. Orders with an undisclosed quantity will have this field set to 0'
       - id: price
-        type: s4
-        doc: 'The display price of the new order. If bit 31 is set (MIN_INT), this represents a market order'
+        type: s4_nullable
+        doc: 'The display price of the new order. If bit 31 is set (MIN_INT), this represents a market order. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
         doc: 'Additional order attributes. Applicable types may be defined by the marketplace'
@@ -319,8 +321,8 @@ types:
         type: u8
         doc: 'The visible quantity of the order. Orders with an undisclosed quantity will have this field set to 0'
       - id: price
-        type: s4
-        doc: 'The display price of the new order. If bit 31 is set (MIN_INT), this represents a market order'
+        type: s4_nullable
+        doc: 'The display price of the new order. If bit 31 is set (MIN_INT), this represents a market order. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
         doc: 'Additional order attributes. Applicable types may be defined by the marketplace'
@@ -389,8 +391,8 @@ types:
         size: 14
         doc: 'Reserved'
       - id: trade_price
-        type: s4
-        doc: 'Execution price'
+        type: s4_nullable
+        doc: 'Execution price. Nullable, No Value = -2147483648'
       - id: occurred_at_cross
         type: u1
         enum: occurred_at_cross
@@ -421,8 +423,8 @@ types:
         type: u8
         doc: 'The visible quantity of the order. Orders with an undisclosed quantity will have this field set to 0'
       - id: price
-        type: s4
-        doc: 'The display price of the new order. If bit 31 is set (MIN_INT), this represents a market order'
+        type: s4_nullable
+        doc: 'The display price of the new order. If bit 31 is set (MIN_INT), this represents a market order. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
         doc: 'Additional order attributes. Applicable types may be defined by the marketplace'
@@ -471,8 +473,8 @@ types:
         type: u4
         doc: 'Denotes the primary identifier of an order book. Expired Order book IDs may be reused for new instruments'
       - id: trade_price
-        type: s4
-        doc: 'Execution price'
+        type: s4_nullable
+        doc: 'Execution price. Nullable, No Value = -2147483648'
       - id: reserved_14
         size: 14
         doc: 'Reserved'
@@ -499,14 +501,14 @@ types:
         type: u8
         doc: 'Quantity at equilibrium price on the ask side'
       - id: equilibrium_price
-        type: s4
-        doc: 'Equilibrium Price. If bit 31 is set (MIN_INT) it means that no price is available'
+        type: s4_nullable
+        doc: 'Equilibrium Price. If bit 31 is set (MIN_INT) it means that no price is available. Nullable, No Value = -2147483648'
       - id: best_bid_price
-        type: s4
-        doc: 'Best Bid Price'
+        type: s4_nullable
+        doc: 'Best Bid Price. Nullable, No Value = -2147483648'
       - id: best_ask_price
-        type: s4
-        doc: 'Best Ask Price'
+        type: s4_nullable
+        doc: 'Best Ask Price. Nullable, No Value = -2147483648'
       - id: best_bid_quantity
         type: u8
         doc: 'Best Bid Quantity'
@@ -535,6 +537,13 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == -2147483648
   yyyymmdd_date:
     seq:
       - id: packed
@@ -659,6 +668,28 @@ enums:
     18:
       id: 'certificate'
       doc: 'Certificate'
+  decimals_in_nominal_value:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
+    8: 'eight_decimals'
+    9: 'nine_decimals'
+  decimals_in_strike_price:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
+    8: 'eight_decimals'
+    9: 'nine_decimals'
   put_or_call:
     0:
       id: 'undefined'

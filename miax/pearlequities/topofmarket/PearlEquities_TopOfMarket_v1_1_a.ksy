@@ -239,9 +239,18 @@ types:
         type: u4
         doc: 'Number of shares executed'
       - id: flags
-        type: str
-        size-eos: true
-        encoding: ASCII
+        type: flags
+        doc: 'Last Sale trade flags. Bit 0 indicates SIP reportability; bits 1-7 are undefined'
+  flags:
+    meta:
+      bit-endian: le
+    seq:
+      - id: reportable_to_sip
+        type: b1
+        doc: '0 - Not reportable to the SIP; 1 - Reportable to the SIP'
+      - id: reserved_7
+        type: b7
+        doc: 'Undefined'
   trade_cancel_message:
     seq:
       - id: nanoseconds

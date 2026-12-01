@@ -221,10 +221,8 @@ types:
         pad-right: 0x20
         doc: 'Product Group Code'
       - id: spread_type
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: spread_type
         doc: 'Spread Type'
       - id: exchange
         type: str
@@ -659,6 +657,7 @@ enums:
     0x50:
       id: 'product_collar_percentage_value'
       doc: 'Product Collar Percentage Value'
+  spread_type:
     0x53:
       id: 'standard_calendar_spread'
       doc: 'Standard Calendar Spread'

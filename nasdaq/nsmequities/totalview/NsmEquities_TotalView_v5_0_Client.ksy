@@ -274,6 +274,62 @@ enums:
     0x20:
       id: 'not_available'
       doc: 'Not available'
+  round_lots_only:
+    0x59:
+      id: 'only_round_lots_accepted'
+      doc: 'Nasdaq system only accepts round lots'
+    0x4e:
+      id: 'odd_and_mixed_lots_allowed'
+      doc: 'Nasdaq system does not have any order size restrictions for this security. Odd and mixed lot orders are allowed.'
+  issue_classification:
+    0x41:
+      id: 'american_depositary_share'
+      doc: 'American Depositary Share'
+    0x42:
+      id: 'bond'
+      doc: 'Bond'
+    0x43:
+      id: 'common_stock'
+      doc: 'Common Stock'
+    0x46:
+      id: 'depositary_receipt'
+      doc: 'Depositary Receipt'
+    0x49:
+      id: 'sec_144_a'
+      doc: '144A'
+    0x4c:
+      id: 'limited_partnership'
+      doc: 'Limited Partnership'
+    0x4e:
+      id: 'notes'
+      doc: 'Notes'
+    0x4f:
+      id: 'ordinary_share'
+      doc: 'Ordinary Share'
+    0x50:
+      id: 'preferred_stock'
+      doc: 'Preferred Stock'
+    0x51:
+      id: 'other_securities'
+      doc: 'Other Securities'
+    0x52:
+      id: 'right'
+      doc: 'Right'
+    0x53:
+      id: 'shares_of_beneficial_interest'
+      doc: 'Shares of Beneficial Interest'
+    0x54:
+      id: 'convertible_debenture'
+      doc: 'Convertible Debenture'
+    0x55:
+      id: 'unit'
+      doc: 'Unit'
+    0x56:
+      id: 'units_benif_int'
+      doc: 'Units/Benif Int'
+    0x57:
+      id: 'warrant'
+      doc: 'Warrant'
   authenticity:
     0x50:
       id: 'live_production'
@@ -281,6 +337,43 @@ enums:
     0x54:
       id: 'test'
       doc: 'Test'
+  short_sale_threshold_indicator:
+    0x59:
+      id: 'restricted'
+      doc: 'Issue is restricted under SEC Rule 203(b)(3)'
+    0x4e:
+      id: 'not_restricted'
+      doc: 'Issue is not restricted'
+    0x20:
+      id: 'not_available'
+      doc: 'Threshold Indicator not available'
+  luld_reference_price_tier:
+    0x31:
+      id: 'tier_1_nms_stocks_and_select_et_ps'
+      doc: 'Tier 1 NMS Stocks and select ETPs'
+    0x32:
+      id: 'tier_2_nms_stocks'
+      doc: 'Tier 2 NMS Stocks'
+    0x20:
+      id: 'not_available'
+      doc: 'Not available'
+  etp_flag:
+    0x59:
+      id: 'instrument_is_an_etp'
+      doc: 'Instrument is an ETP'
+    0x4e:
+      id: 'instrument_is_not_an_etp'
+      doc: 'Instrument is not an ETP'
+    0x20:
+      id: 'not_available'
+      doc: 'Not available'
+  inverse_indicator:
+    0x59:
+      id: 'etp_is_an_inverse_etp'
+      doc: 'ETP is an Inverse ETP'
+    0x4e:
+      id: 'etp_is_not_an_inverse_etp'
+      doc: 'ETP is not an Inverse ETP'
   trading_state:
     0x48:
       id: 'halted_across_all_us_equity_markets_sr_os'

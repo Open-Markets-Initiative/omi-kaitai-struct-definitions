@@ -13044,13 +13044,6 @@ enums:
     0x32:
       id: 'limit'
       doc: 'Limit'
-  auto_match_price:
-    1:
-      id: 'buy'
-      doc: 'Buy'
-    2:
-      id: 'sell'
-      doc: 'Sell'
   last_priority:
     0x30:
       id: 'disabled'

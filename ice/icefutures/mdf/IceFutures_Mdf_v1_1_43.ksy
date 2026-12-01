@@ -1080,11 +1080,11 @@ types:
       - id: fragment_offset
         type: s2
         doc: 'The index of the byte where this fragment starts within the total length of the fragmented message'
-      - id: fragment_length
+      - id: len_fragment_bytes
         type: s2
         doc: 'The number of bytes in this fragment'
       - id: fragment_bytes
-        size: 9
+        size: len_fragment_bytes
         doc: 'The serialized bytes of the fragmented message'
   market_snapshot_order_message:
     seq:
@@ -3152,10 +3152,10 @@ enums:
   flex_allowed:
     0x59:
       id: 'yes_field'
-      doc: 'Final'
+      doc: 'Flexible strikes can be created for the option market'
     0x4e:
       id: 'no_field'
-      doc: 'Not Final'
+      doc: 'Flexible strikes cannot be created for the option market'
   guaranteed_cross_supported:
     0x59:
       id: 'yes_field'

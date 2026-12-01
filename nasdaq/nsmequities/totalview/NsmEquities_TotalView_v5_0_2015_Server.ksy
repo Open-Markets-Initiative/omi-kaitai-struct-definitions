@@ -228,10 +228,8 @@ types:
         enum: round_lots_only
         doc: 'Indicates if NASDAQ system limits order entry for issue'
       - id: issue_classification
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: issue_classification
         doc: 'Identifies the security class for the issue as assigned by NASDAQ. See Appendix for allowable values'
       - id: issue_sub_type
         type: str
@@ -527,6 +525,55 @@ enums:
     0x4e:
       id: 'odd_and_mixed_lots_allowed'
       doc: 'odd/mixed lots are allowed'
+  issue_classification:
+    0x41:
+      id: 'american_depositary_share'
+      doc: 'American Depositary Share'
+    0x42:
+      id: 'bond'
+      doc: 'Bond'
+    0x43:
+      id: 'common_stock'
+      doc: 'Common Stock'
+    0x46:
+      id: 'depository_receipt'
+      doc: 'Depository Receipt'
+    0x49:
+      id: 'sec_144_a'
+      doc: '144A'
+    0x4c:
+      id: 'limited_partnership'
+      doc: 'Limited Partnership'
+    0x4e:
+      id: 'notes'
+      doc: 'Notes'
+    0x4f:
+      id: 'ordinary_share'
+      doc: 'Ordinary Share'
+    0x50:
+      id: 'preferred_stock'
+      doc: 'Preferred Stock'
+    0x51:
+      id: 'other_securities'
+      doc: 'Other Securities'
+    0x52:
+      id: 'right'
+      doc: 'Right'
+    0x53:
+      id: 'shares_of_beneficial_interest'
+      doc: 'Shares of Beneficial Interest'
+    0x54:
+      id: 'convertible_debenture'
+      doc: 'Convertible Debenture'
+    0x55:
+      id: 'unit'
+      doc: 'Unit'
+    0x56:
+      id: 'units_benif_int'
+      doc: 'Units/Benif Int'
+    0x57:
+      id: 'warrant'
+      doc: 'Warrant'
   authenticity:
     0x50:
       id: 'live_production'

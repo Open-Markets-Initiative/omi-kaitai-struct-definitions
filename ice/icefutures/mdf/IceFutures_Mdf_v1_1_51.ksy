@@ -111,7 +111,6 @@ types:
             'message_type::change_price_level_message': change_price_level_message
             'message_type::delete_price_level_message': delete_price_level_message
             'message_type::rfq_message': rfq_message
-            'message_type::old_style_options_trade_and_market_stats_message': old_style_options_trade_and_market_stats_message
       - id: extra_data
         size: 0
         doc: 'Message bytes past the fields this version decodes'
@@ -1103,11 +1102,11 @@ types:
       - id: fragment_offset
         type: s2
         doc: 'The index of the byte where this fragment starts within the total length of the fragmented message'
-      - id: fragment_length
+      - id: len_fragment_bytes
         type: s2
         doc: 'The number of bytes in this fragment'
       - id: fragment_bytes
-        size-eos: true
+        size: len_fragment_bytes
         doc: 'The serialized bytes of the fragmented message'
   new_options_strategy_definition_message:
     seq:
@@ -1851,55 +1850,6 @@ types:
         type: u1
         enum: side
         doc: 'Order side'
-  old_style_options_trade_and_market_stats_message:
-    seq:
-      - id: underlying_market_id
-        type: s4
-        doc: 'Unique identifier of the underlying market'
-      - id: trade_id
-        type: s8
-        doc: 'Unique identifier of the trade message, unique per market'
-      - id: price
-        type: s8
-        doc: 'DealPriceDenominator for the market should be applied to get the real price'
-      - id: quantity
-        type: s4
-      - id: old_off_market_trade_type
-        type: str
-        size: 1
-        encoding: ASCII
-        doc: 'Legacy field that supports all single character trade types on ICE. The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier than 2015), ICE anticipates the introduction of 3 character trade types that will only be available in the new field. Trade types that are longer than a single character will be represented with “#” in this field'
-      - id: transact_date_time
-        type: millisecond_timestamp
-        doc: 'Deal date time. Milliseconds since Unix epoch'
-      - id: option_type
-        type: u1
-        enum: option_type
-        doc: '“C” – Call, “P” – Put'
-      - id: strike_price
-        type: s8
-        doc: 'Strike Price of the option. Used in conjunction with the NumDecimalsStrikePrice. This is often different from the premium price decimals'
-      - id: event_code
-        type: u1
-        enum: event_code
-      - id: total_volume
-        type: s4
-        doc: 'N/A if set to -1'
-      - id: block_volume
-        type: s4
-      - id: efs_volume
-        type: s4
-      - id: efp_volume
-        type: s4
-      - id: high
-        type: s8
-        doc: 'DealPriceDenominator for the market should be applied to get the real price'
-      - id: low
-        type: s8
-        doc: 'DealPriceDenominator for the market should be applied to get the real price'
-      - id: vwap
-        type: s8
-        doc: 'Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price'
   alt_price_value:
     seq:
       - id: alt_price
@@ -2140,9 +2090,6 @@ enums:
     0x6b:
       id: 'rfq_message'
       doc: 'Request for Quote Message.'
-    0x57:
-      id: 'old_style_options_trade_and_market_stats_message'
-      doc: 'Old style options markets are not pre-defined and do not have their own market IDs.'
   trading_status:
     0x4f:
       id: 'open'
@@ -3281,14 +3228,4 @@ enums:
     0x4e:
       id: 'no_field'
       doc: 'Not Final'
-  event_code:
-    0x30:
-      id: 'normal_trade'
-      doc: 'Normal Trade'
-    0x31:
-      id: 'cancelled_trade'
-      doc: 'Cancelled Trade'
-    0x32:
-      id: 'adjusted_trade'
-      doc: 'Adjusted Trade'
 

@@ -231,10 +231,8 @@ types:
         type: u4
         doc: 'Nanoseconds portion of the timestamp'
       - id: event_code
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: event_code
         doc: 'The system supports the following event codes on a daily basis: “O” = Start of Messages. Outside of time stamp messages, the start of day message is the first message sent in any trading day. “C” = End of Messages. This is always the last mes- sage sent in any trading day'
   order_book_state_message:
     seq:
@@ -311,10 +309,8 @@ types:
         type: u4
         doc: 'Nanoseconds portion of the timestamp'
       - id: price_type
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: price_type
         doc: 'Type of price published. Valid values: “P” = Preliminary Settlement Price “F” = Final Settlement Price “I” = Index Price “U” = Underlying Price'
       - id: order_book_id
         type: u4
@@ -424,6 +420,13 @@ enums:
     0x43:
       id: 'opposite'
       doc: 'Opposite'
+  event_code:
+    0x4f:
+      id: 'start_of_messages'
+      doc: 'Start Of Messages'
+    0x43:
+      id: 'end_of_messages'
+      doc: 'End Of Messages'
   trade_type:
     1:
       id: 'block_trade'
@@ -437,4 +440,17 @@ enums:
     14:
       id: 'exchange_for_options'
       doc: 'Exchange For Options'
+  price_type:
+    0x50:
+      id: 'preliminary_settlement_price'
+      doc: 'Preliminary Settlement Price'
+    0x46:
+      id: 'final_settlement_price'
+      doc: 'Final Settlement Price'
+    0x49:
+      id: 'index_price'
+      doc: 'Index Price'
+    0x55:
+      id: 'underlying_price'
+      doc: 'Underlying Price'
 

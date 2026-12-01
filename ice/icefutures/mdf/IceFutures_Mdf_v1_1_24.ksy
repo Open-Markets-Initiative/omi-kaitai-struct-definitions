@@ -496,9 +496,8 @@ types:
       - id: market_id
         type: s4
       - id: event_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: event_type
         doc: '‘A’ – Implication Disabled for the Market'
       - id: message_date_time
         type: millisecond_timestamp
@@ -1240,9 +1239,8 @@ types:
         type: s8
         doc: 'OrderPriceDenominator should be applied to get the real value'
       - id: flex_allowed
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: flex_allowed
         doc: 'Indicates if flexible strikes can be created for the option market. ‘Y’ or ‘N’'
       - id: settlement_type
         type: u1
@@ -1644,6 +1642,10 @@ enums:
     0x4e:
       id: 'no_field'
       doc: 'Not Official Settlement Price'
+  event_type:
+    0x41:
+      id: 'implication_disabled_for_the_market'
+      doc: 'Implication Disabled For The Market'
   ipl_hold_type:
     0x53:
       id: 'ipl_hold_start'
@@ -2546,6 +2548,13 @@ enums:
     0x44:
       id: 'daily'
       doc: 'Daily'
+  flex_allowed:
+    0x59:
+      id: 'yes_field'
+      doc: 'Flexible strikes can be created for the option market'
+    0x4e:
+      id: 'no_field'
+      doc: 'Flexible strikes cannot be created for the option market'
   guaranteed_cross_supported:
     0x59:
       id: 'yes_field'

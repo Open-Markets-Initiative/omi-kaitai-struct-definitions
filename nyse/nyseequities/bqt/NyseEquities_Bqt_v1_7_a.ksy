@@ -317,12 +317,28 @@ types:
         type: u4
         doc: 'The unique ID of this message in the sequence of messages published for this specific symbol'
       - id: trade_session
-        type: u1
+        type: trade_session
         doc: 'A trading session value'
       - id: market_id
         type: u2
         enum: market_id
         doc: 'ID of the Originating Market'
+  trade_session:
+    meta:
+      bit-endian: le
+    seq:
+      - id: ok_for_morning_hours
+        type: b1
+        doc: 'Ok for morning hours'
+      - id: ok_for_national_hours_core
+        type: b1
+        doc: 'Ok for national hours (core)'
+      - id: ok_for_late_hours
+        type: b1
+        doc: 'Ok for late hours'
+      - id: reserved
+        type: b5
+        doc: 'Reserved'
   consolidated_security_status_message:
     seq:
       - id: source_time

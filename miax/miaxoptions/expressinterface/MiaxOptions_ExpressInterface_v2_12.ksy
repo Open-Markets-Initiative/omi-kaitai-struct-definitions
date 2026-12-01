@@ -886,11 +886,39 @@ types:
         enum: side
         doc: 'Side of this eQuote'
       - id: slap_codes
-        type: u1
-        doc: 'SLAP codes for Selective Mass-Cancel. This field is only applicable for Simple Mass Cancel “S” and is ignored otherwise. Resting quotes with the specified SLAP codes will be purged. • Bit 0 – SLAP Code 1 • Bit 1 – SLAP Code 2 • Bit 2 – SLAP Code 3 • Bit 3 – SLAP Code 4 • Bit 4 – SLAP Code 5 • Bit 5 – SLAP Code 6 • Bit 6 – SLAP Code 7 • Bit 7 – SLAP Code 8 Note: Bit 0 is LSB or Least Significant Bit'
+        type: slap_codes
+        doc: 'SLAP codes. Bit 0 is the least significant bit'
       - id: reserved_1
         size: 1
         doc: '** Reserved for future use **'
+  slap_codes:
+    meta:
+      bit-endian: le
+    seq:
+      - id: slap_code_1
+        type: b1
+        doc: 'Bit 0: SLAP Code 1'
+      - id: slap_code_2
+        type: b1
+        doc: 'Bit 1: SLAP Code 2'
+      - id: slap_code_3
+        type: b1
+        doc: 'Bit 2: SLAP Code 3'
+      - id: slap_code_4
+        type: b1
+        doc: 'Bit 3: SLAP Code 4'
+      - id: slap_code_5
+        type: b1
+        doc: 'Bit 4: SLAP Code 5'
+      - id: slap_code_6
+        type: b1
+        doc: 'Bit 5: SLAP Code 6'
+      - id: slap_code_7
+        type: b1
+        doc: 'Bit 6: SLAP Code 7'
+      - id: slap_code_8
+        type: b1
+        doc: 'Bit 7: SLAP Code 8'
   simple_bulk_quote_response:
     seq:
       - id: client_message_id
@@ -1088,8 +1116,8 @@ types:
         enum: complex_mass_cancel
         doc: 'Request to mass cancel all complex liquidities'
       - id: slap_codes
-        type: u1
-        doc: 'SLAP codes for Selective Mass-Cancel. This field is only applicable for Simple Mass Cancel “S” and is ignored otherwise. Resting quotes with the specified SLAP codes will be purged. • Bit 0 – SLAP Code 1 • Bit 1 – SLAP Code 2 • Bit 2 – SLAP Code 3 • Bit 3 – SLAP Code 4 • Bit 4 – SLAP Code 5 • Bit 5 – SLAP Code 6 • Bit 6 – SLAP Code 7 • Bit 7 – SLAP Code 8 Note: Bit 0 is LSB or Least Significant Bit'
+        type: slap_codes
+        doc: 'SLAP codes. Bit 0 is the least significant bit'
       - id: reserved_7
         size: 7
         doc: 'Reserved for future use'
@@ -1170,8 +1198,8 @@ types:
         enum: complex_liquidity_reset
         doc: 'Request to reset complex liquidities'
       - id: slap_codes
-        type: u1
-        doc: 'SLAP codes for Selective Mass-Cancel. This field is only applicable for Simple Mass Cancel “S” and is ignored otherwise. Resting quotes with the specified SLAP codes will be purged. • Bit 0 – SLAP Code 1 • Bit 1 – SLAP Code 2 • Bit 2 – SLAP Code 3 • Bit 3 – SLAP Code 4 • Bit 4 – SLAP Code 5 • Bit 5 – SLAP Code 6 • Bit 6 – SLAP Code 7 • Bit 7 – SLAP Code 8 Note: Bit 0 is LSB or Least Significant Bit'
+        type: slap_codes
+        doc: 'SLAP codes. Bit 0 is the least significant bit'
       - id: reserved_7
         size: 7
         doc: 'Reserved for future use'
@@ -1297,14 +1325,70 @@ types:
         pad-right: 0x20
         doc: 'Stock Symbol for the option'
       - id: requested_slap_codes
-        type: u1
-        doc: 'Provides a list of SLAP codes that were requested to be purged as specified in Liquidity Mass Cancel request: • Bit 0 – SLAP Code 1 • Bit 1 – SLAP Code 2 • Bit 2 – SLAP Code 3 • Bit 3 – SLAP Code 4 • Bit 4 – SLAP Code 5 • Bit 5 – SLAP Code 6 • Bit 6 – SLAP Code 7 • Bit 7 – SLAP Code 8 Note: Bit 0 is LSB or Least Significant Bit'
+        type: requested_slap_codes
+        doc: 'SLAP codes requested to be purged. Bit 0 is the least significant bit'
       - id: triggered_slap_codes
-        type: u1
-        doc: 'Provides a list of all SLAP codes that are currently purged and not reset • Bit 0 – SLAP Code 1 • Bit 1 – SLAP Code 2 • Bit 2 – SLAP Code 3 • Bit 3 – SLAP Code 4 • Bit 4 – SLAP Code 5 • Bit 5 – SLAP Code 6 • Bit 6 – SLAP Code 7 • Bit 7 – SLAP Code 8 Note: Bit 0 is LSB or Least Significant Bit'
+        type: triggered_slap_codes
+        doc: 'SLAP codes currently purged and not reset. Bit 0 is the least significant bit'
       - id: reserved_10
         size: 10
         doc: '** Reserved for future use **'
+  requested_slap_codes:
+    meta:
+      bit-endian: le
+    seq:
+      - id: slap_code_1
+        type: b1
+        doc: 'Bit 0: SLAP Code 1'
+      - id: slap_code_2
+        type: b1
+        doc: 'Bit 1: SLAP Code 2'
+      - id: slap_code_3
+        type: b1
+        doc: 'Bit 2: SLAP Code 3'
+      - id: slap_code_4
+        type: b1
+        doc: 'Bit 3: SLAP Code 4'
+      - id: slap_code_5
+        type: b1
+        doc: 'Bit 4: SLAP Code 5'
+      - id: slap_code_6
+        type: b1
+        doc: 'Bit 5: SLAP Code 6'
+      - id: slap_code_7
+        type: b1
+        doc: 'Bit 6: SLAP Code 7'
+      - id: slap_code_8
+        type: b1
+        doc: 'Bit 7: SLAP Code 8'
+  triggered_slap_codes:
+    meta:
+      bit-endian: le
+    seq:
+      - id: slap_code_1
+        type: b1
+        doc: 'Bit 0: SLAP Code 1'
+      - id: slap_code_2
+        type: b1
+        doc: 'Bit 1: SLAP Code 2'
+      - id: slap_code_3
+        type: b1
+        doc: 'Bit 2: SLAP Code 3'
+      - id: slap_code_4
+        type: b1
+        doc: 'Bit 3: SLAP Code 4'
+      - id: slap_code_5
+        type: b1
+        doc: 'Bit 4: SLAP Code 5'
+      - id: slap_code_6
+        type: b1
+        doc: 'Bit 5: SLAP Code 6'
+      - id: slap_code_7
+        type: b1
+        doc: 'Bit 6: SLAP Code 7'
+      - id: slap_code_8
+        type: b1
+        doc: 'Bit 7: SLAP Code 8'
   login_request:
     seq:
       - id: sesm_version

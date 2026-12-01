@@ -121,10 +121,8 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: event_code
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: event_code
         doc: 'Refer to System Event Codes below'
   complex_strategy_directory_message:
     seq:
@@ -138,10 +136,8 @@ types:
         type: u4
         doc: 'Option ID assigned daily. Valid for trading day'
       - id: strategy_type
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: strategy_type
         doc: 'Strategy Type'
       - id: underlying_symbol
         type: str
@@ -184,16 +180,12 @@ types:
         type: decimal_s4_4
         doc: 'Explicit strike price. Refer to Data Types for field processing notes. Zero (0) for Stock Leg. Implied decimal with scale 1e-4'
       - id: option_type
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: option_type
         doc: 'Option Type'
       - id: side
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: side
         doc: 'Indicates the side of the leg'
       - id: leg_ratio
         type: u4
@@ -210,10 +202,8 @@ types:
         type: u4
         doc: 'Option ID assigned daily. Valid for trading day'
       - id: current_trading_state
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: current_trading_state
         doc: 'Current Trading State'
   complex_strategy_trade_report:
     seq:
@@ -329,6 +319,101 @@ enums:
     0x4d:
       id: 'end_of_replay_sequence_message'
       doc: 'The End of replay Sequence message reflects the sequence number at the time replay of existing messages is complete.'
+  event_code:
+    0x4f:
+      id: 'start_of_messages'
+      doc: 'Start of Messages'
+    0x53:
+      id: 'start_of_system_hours'
+      doc: 'Start of System Hours'
+    0x51:
+      id: 'start_of_opening_process'
+      doc: 'Start of Opening Process'
+    0x4e:
+      id: 'start_of_normal_hours_closing_process'
+      doc: 'Start of Normal Hours Closing Process'
+    0x4c:
+      id: 'start_of_late_hours_closing_process'
+      doc: 'Start of Late Hours Closing Process'
+    0x45:
+      id: 'end_of_system_hours'
+      doc: 'End of System Hours'
+    0x43:
+      id: 'end_of_messages'
+      doc: 'End of Messages'
+    0x57:
+      id: 'end_of_wco_early_closing'
+      doc: 'End of WCO Early Closing'
+  strategy_type:
+    0x56:
+      id: 'vertical_spread'
+      doc: 'Vertical Spread'
+    0x54:
+      id: 'time_spread'
+      doc: 'Time Spread'
+    0x44:
+      id: 'diagonal_spread'
+      doc: 'Diagonal Spread'
+    0x53:
+      id: 'straddle'
+      doc: 'Straddle'
+    0x47:
+      id: 'strangle'
+      doc: 'Strangle'
+    0x43:
+      id: 'combo'
+      doc: 'Combo'
+    0x52:
+      id: 'risk_reversal'
+      doc: 'Risk Reversal'
+    0x41:
+      id: 'ratio_spread'
+      doc: 'Ratio Spread'
+    0x42:
+      id: 'box_spread'
+      doc: 'Box Spread'
+    0x46:
+      id: 'butterfly_spread'
+      doc: 'Butterfly Spread'
+    0x55:
+      id: 'custom'
+      doc: 'Custom'
+  option_type:
+    0x43:
+      id: 'call_option'
+      doc: 'Call option'
+    0x50:
+      id: 'put_option'
+      doc: 'Put option'
+    0x20:
+      id: 'stock_leg'
+      doc: 'Stock Leg'
+  side:
+    0x42:
+      id: 'buy'
+      doc: 'Buy'
+    0x53:
+      id: 'sell'
+      doc: 'Sell'
+  current_trading_state:
+    0x48:
+      id: 'halt_in_effect'
+      doc: 'Halt in effect'
+    0x54:
+      id: 'continuous_trading'
+      doc: 'Continuous Trading'
+    0x49:
+      id: 'pre_open'
+      doc: 'Pre-Open'
+    0x4f:
+      id: 'opening_auction'
+      doc: 'Opening Auction'
+    0x52:
+      id: 're_opening'
+      doc: 'Re-Opening'
+    0x58:
+      id: 'closed'
+      doc: 'Closed'
   message_type:
     0x53:
       id: 'system_event_message'

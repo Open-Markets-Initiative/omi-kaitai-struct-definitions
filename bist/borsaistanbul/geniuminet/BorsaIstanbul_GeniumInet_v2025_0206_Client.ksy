@@ -136,8 +136,8 @@ types:
         type: u8
         doc: 'Order quantity. Must be a multiple of the Round Lot Size for the order book'
       - id: price
-        type: decimal_s4_2
-        doc: 'Signed integer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Signed integer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH'
       - id: time_in_force
         type: u1
         enum: time_in_force
@@ -210,8 +210,8 @@ types:
         type: u8
         doc: 'Order quantity. Must be a multiple of the Round Lot Size for the order book'
       - id: price
-        type: decimal_s4_2
-        doc: 'Signed integer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Signed integer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH'
       - id: replace_open_close
         type: u1
         enum: replace_open_close
@@ -302,24 +302,17 @@ types:
         type: u4
         doc: 'Order book identifier'
       - id: bid_price
-        type: decimal_s4_2
-        doc: 'Bid price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Bid price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH'
       - id: offer_price
-        type: decimal_s4_2
-        doc: 'Offer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Offer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH'
       - id: bid_size
         type: u8
         doc: 'Bid quantity'
       - id: offer_size
         type: u8
         doc: 'Offer quantity'
-  decimal_s4_2:
-    seq:
-      - id: mantissa
-        type: s4
-    instances:
-      real:
-        value: mantissa / 100.0
 
 enums:
   client_packet_type:

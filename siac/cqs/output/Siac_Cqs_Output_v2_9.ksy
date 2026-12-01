@@ -392,11 +392,8 @@ types:
         type: u1
         enum: financial_status_indicator
         doc: 'Identifies the financial status of the security'
-      - id: future
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+      - id: reserved_62
+        size: 62
         doc: 'Field is reserved for future use'
   long_quote_message:
     seq:

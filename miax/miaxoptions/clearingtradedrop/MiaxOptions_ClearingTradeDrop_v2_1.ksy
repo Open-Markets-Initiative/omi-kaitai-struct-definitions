@@ -117,8 +117,8 @@ types:
         type: nanosecond_timestamp
         doc: 'Automatic Trades: Time at which the Matching Engine created this trade. Will be same as Processing Time. Manual Trades: Trade Time of the new manual trade. Trades cancels, corrections: Trade Time of the original trade. Nanoseconds since Midnight epoch'
       - id: trade_as_of_date
-        type: u4
-        doc: 'As-of Date for As-of Trades. Format: YYYYMMDD. Zero for non As-of Trades'
+        type: yyyymmdd_date_nullable
+        doc: 'As-of Date for As-of Trades. Format: YYYYMMDD. Zero for non As-of Trades. Nullable, Not Applicable = 0'
       - id: trade_action
         type: u1
         enum: trade_action
@@ -181,7 +181,7 @@ types:
         pad-right: 0x20
         doc: 'Option Security Symbol'
       - id: expiration_date
-        type: u4
+        type: yyyymmdd_date
         doc: 'Expiration date of the option in YYYYMMDD format'
       - id: strike_price
         type: decimal_u4_4
@@ -263,8 +263,8 @@ types:
         pad-right: 0x20
         doc: 'For Trades due to Orders: MPID of the EEM/OFP (SenderSubID field in FIX order or FirmMPID for MIAX PRIME/cPRIME Order; Note that this will be different than Clearing MPID for MM FIX orders). For Trades due to Quotes, eQuotes: MM MPID'
       - id: order_date
-        type: u4
-        doc: 'For Trades due to Orders: Format: YYYYMMDD. For Trades due to Quotes, eQuotes: zero'
+        type: yyyymmdd_date_nullable
+        doc: 'For Trades due to Orders: Format: YYYYMMDD. For Trades due to Quotes, eQuotes: zero. Nullable, Not Applicable = 0'
       - id: fix_order_id
         type: str
         size: 30
@@ -567,6 +567,24 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  yyyymmdd_date:
+    seq:
+      - id: packed
+        type: s4
+    instances:
+      year:
+        value: packed / 10000
+      month:
+        value: packed / 100 % 100
+      day:
+        value: packed % 100
+  yyyymmdd_date_nullable:
+    seq:
+      - id: value
+        type: yyyymmdd_date
+    instances:
+      is_null:
+        value: value.packed == 0
   decimal_u4_4:
     seq:
       - id: mantissa

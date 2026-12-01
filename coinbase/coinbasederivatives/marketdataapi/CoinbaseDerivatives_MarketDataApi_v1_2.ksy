@@ -373,11 +373,11 @@ types:
         type: instr_header
         doc: 'Instrument Header'
       - id: best_price
-        type: s8_nullable
-        doc: 'bestPrice. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'bestPrice. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: next_price
-        type: s8_nullable
-        doc: 'nextPrice. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'nextPrice. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: best_qty
         type: s4
         doc: 'bestQty'
@@ -402,8 +402,8 @@ types:
         type: decimal_s8_9
         doc: 'vwapPrice. Implied decimal with scale 1e-9'
       - id: deepest_price
-        type: s8
-        doc: 'deepestPrice'
+        type: decimal_s8_9
+        doc: 'deepestPrice. Implied decimal with scale 1e-9'
       - id: quantity
         type: s4
         doc: 'Quantity encoded with 0 decimal places'
@@ -448,11 +448,11 @@ types:
         type: s8_nullable
         doc: 'sellOrderId. Nullable, No Value = -9223372036854775808'
       - id: old_price
-        type: s8
-        doc: 'oldPrice'
+        type: decimal_s8_9
+        doc: 'oldPrice. Implied decimal with scale 1e-9'
       - id: new_price
-        type: s8
-        doc: 'newPrice'
+        type: decimal_s8_9
+        doc: 'newPrice. Implied decimal with scale 1e-9'
       - id: block_extension
         size: _parent.message_header.block_length - 62
         doc: 'Bytes the stated block holds beyond the 62 this version reads'
@@ -471,23 +471,23 @@ types:
         type: s8_nullable
         doc: 'sellOrderId. Nullable, No Value = -9223372036854775808'
       - id: old_price
-        type: s8
-        doc: 'oldPrice'
+        type: decimal_s8_9
+        doc: 'oldPrice. Implied decimal with scale 1e-9'
       - id: new_price
-        type: s8
-        doc: 'newPrice'
+        type: decimal_s8_9
+        doc: 'newPrice. Implied decimal with scale 1e-9'
       - id: old_leg_1_price
-        type: s8
-        doc: 'oldLeg1Price'
+        type: decimal_s8_9
+        doc: 'oldLeg1Price. Implied decimal with scale 1e-9'
       - id: new_leg_1_price
-        type: s8
-        doc: 'newLeg1Price'
+        type: decimal_s8_9
+        doc: 'newLeg1Price. Implied decimal with scale 1e-9'
       - id: old_leg_2_price
-        type: s8
-        doc: 'oldLeg2Price'
+        type: decimal_s8_9
+        doc: 'oldLeg2Price. Implied decimal with scale 1e-9'
       - id: new_leg_2_price
-        type: s8
-        doc: 'newLeg2Price'
+        type: decimal_s8_9
+        doc: 'newLeg2Price. Implied decimal with scale 1e-9'
       - id: block_extension
         size: _parent.message_header.block_length - 94
         doc: 'Bytes the stated block holds beyond the 94 this version reads'

@@ -223,9 +223,8 @@ types:
         type: u8
         doc: 'Unique identifier of the order'
       - id: side
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: side
         doc: 'Side'
       - id: size
         type: decimal_u8_8
@@ -268,9 +267,8 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: side
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: side
         doc: 'Side'
       - id: order_modify_flags
         type: order_modify_flags
@@ -323,9 +321,8 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: side
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: side
         doc: 'Side'
       - id: order_book_type
         type: u1
@@ -389,6 +386,7 @@ types:
         doc: 'Unique identifier of the trade'
       - id: trade_type
         type: u1
+        enum: trade_type
         doc: 'Type of the trade'
       - id: auction_type
         type: u1
@@ -553,11 +551,10 @@ types:
       - id: deleted_order_quantity
         type: decimal_u8_8
         doc: 'Order Quantity deleted due to Self Execution Prevention (SEP) during an execution. Implied decimal with scale 1e-8'
-      - id: side
-        type: str
-        size: 1
-        encoding: ASCII
-        doc: 'Side'
+      - id: trade_summary_side
+        type: u1
+        enum: trade_summary_side
+        doc: 'The side of the visible passive order(s) that triggered the trade summary'
       - id: best_bid_size
         type: decimal_sm8_8
         doc: 'Aggregated size of all orders at the best buy price available on the book at execution completion. Implied decimal with scale 1e-8'
@@ -818,6 +815,23 @@ enums:
     3:
       id: 'electronic'
       doc: 'Electronic'
+  side:
+    0x42:
+      id: 'buy_order'
+      doc: 'Buy Order'
+    0x53:
+      id: 'sell_order'
+      doc: 'Sell Order'
+  trade_type:
+    0:
+      id: 'regular'
+      doc: 'Regular (or Continuous) Trade'
+    2:
+      id: 'auction_trade'
+      doc: 'Auction Trade – Individual'
+    9:
+      id: 'trade_cancellation'
+      doc: 'On-book Trade Cancellation'
   auction_type:
     0x4c:
       id: 'frequent_lit_auctions'
@@ -872,4 +886,14 @@ enums:
     0x4d:
       id: 'call_market'
       doc: 'Call Market'
+  trade_summary_side:
+    0x20:
+      id: 'no_side_only_hidden_quantity_executed'
+      doc: 'No Side Only Hidden Quantity Executed'
+    0x42:
+      id: 'buy_side'
+      doc: 'Buy Side'
+    0x53:
+      id: 'sell_side'
+      doc: 'Sell Side'
 

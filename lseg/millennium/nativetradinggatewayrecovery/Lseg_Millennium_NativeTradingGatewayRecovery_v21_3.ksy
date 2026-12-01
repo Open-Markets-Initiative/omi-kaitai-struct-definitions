@@ -377,8 +377,8 @@ types:
         type: s4
         doc: 'Quantity that the Requester is expecting to trade'
       - id: expire_time
-        type: second_timestamp
-        doc: 'Indicates the date or the time the RFQ expires, in Unix (Posix) time format (number of seconds after 1 January 1970). Seconds since Unix epoch'
+        type: second_timestamp_nullable
+        doc: 'Indicates the date or the time the RFQ expires, in Unix (Posix) time format (number of seconds after 1 January 1970). Seconds since Unix epoch. Nullable, No Expiry = 0'
       - id: market_makers
         type: str
         size: 60
@@ -525,8 +525,8 @@ types:
         encoding: ASCII
         doc: 'The unique identifier of the initial RFQ automatically generated via the server'
       - id: expire_time
-        type: second_timestamp
-        doc: 'Indicates the date or the time the RFQ expires, in Unix (Posix) time format (number of seconds after 1 January 1970). Seconds since Unix epoch'
+        type: second_timestamp_nullable
+        doc: 'Indicates the date or the time the RFQ expires, in Unix (Posix) time format (number of seconds after 1 January 1970). Seconds since Unix epoch. Nullable, No Expiry = 0'
       - id: bid_id
         type: str
         size: 12
@@ -915,6 +915,13 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  second_timestamp_nullable:
+    seq:
+      - id: value
+        type: second_timestamp
+    instances:
+      is_null:
+        value: value.time == 0
 
 enums:
   message_type:

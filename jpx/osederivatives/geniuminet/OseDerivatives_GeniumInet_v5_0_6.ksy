@@ -143,6 +143,7 @@ types:
         doc: 'Number of decimals in price (256=fractions)'
       - id: decimals_in_nominal_value
         type: u2
+        enum: decimals_in_nominal_value
         doc: 'Number of decimals in Nominal Value'
       - id: odd_lot_size
         type: u4
@@ -163,13 +164,14 @@ types:
         type: u4
         doc: 'Underlying instrument ID'
       - id: strike_price
-        type: s4
-        doc: 'Derivative strike price'
+        type: s4_nullable
+        doc: 'Derivative strike price. Nullable, No Value = -2147483648'
       - id: expiration_date
-        type: u4
+        type: yyyymmdd_date
         doc: 'Date of expiration'
       - id: decimals_in_strike_price
         type: u2
+        enum: decimals_in_strike_price
         doc: 'Decimals in Strike Price'
       - id: put_or_call
         type: u1
@@ -205,11 +207,11 @@ types:
         type: u8
         doc: 'Tick Size for the range'
       - id: price_from
-        type: s4
-        doc: 'Start of price range'
+        type: s4_nullable
+        doc: 'Start of price range. Nullable, No Value = -2147483648'
       - id: price_to
-        type: s4
-        doc: 'End of price range'
+        type: s4_nullable
+        doc: 'End of price range. Nullable, No Value = -2147483648. Nullable, Infinity = 0'
   system_event_message:
     seq:
       - id: nanoseconds
@@ -255,8 +257,8 @@ types:
         type: u8
         doc: 'Visible quantity'
       - id: price
-        type: s4
-        doc: 'Display price'
+        type: s4_nullable
+        doc: 'Display price. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
         doc: 'Additional order attributes'
@@ -309,8 +311,8 @@ types:
         type: u8
         doc: 'Visible quantity'
       - id: price
-        type: s4
-        doc: 'Display price'
+        type: s4_nullable
+        doc: 'Display price. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
         doc: 'Additional order attributes'
@@ -397,8 +399,8 @@ types:
         pad-right: 0x20
         doc: 'Counterparty ID (blank for anonymous markets)'
       - id: trade_price
-        type: s4
-        doc: 'Execution price'
+        type: s4_nullable
+        doc: 'Execution price. Nullable, No Value = -2147483648'
       - id: occurred_at_cross
         type: u1
         enum: occurred_at_cross
@@ -429,8 +431,8 @@ types:
         type: u8
         doc: 'Visible quantity'
       - id: price
-        type: s4
-        doc: 'Display price'
+        type: s4_nullable
+        doc: 'Display price. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
         doc: 'Additional order attributes'
@@ -471,8 +473,8 @@ types:
         type: u4
         doc: 'Primary identifier of an order book'
       - id: trade_price
-        type: s4
-        doc: 'Execution price'
+        type: s4_nullable
+        doc: 'Execution price. Nullable, No Value = -2147483648'
       - id: owner_participant_id
         type: str
         size: 7
@@ -508,8 +510,8 @@ types:
         type: u8
         doc: 'Quantity at equilibrium price on the ask side'
       - id: equilibrium_price
-        type: s4
-        doc: 'Equilibrium Price'
+        type: s4_nullable
+        doc: 'Equilibrium Price. Nullable, No Value = -2147483648'
       - id: reserved_24
         size: 24
         doc: 'Reserved'
@@ -535,6 +537,24 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == -2147483648
+  yyyymmdd_date:
+    seq:
+      - id: packed
+        type: s4
+    instances:
+      year:
+        value: packed / 10000
+      month:
+        value: packed / 100 % 100
+      day:
+        value: packed % 100
 
 enums:
   message_type:
@@ -626,6 +646,28 @@ enums:
     15:
       id: 'security_lending'
       doc: 'Security Lending'
+  decimals_in_nominal_value:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
+    8: 'eight_decimals'
+    9: 'nine_decimals'
+  decimals_in_strike_price:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
+    8: 'eight_decimals'
+    9: 'nine_decimals'
   put_or_call:
     1:
       id: 'call'

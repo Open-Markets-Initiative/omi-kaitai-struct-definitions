@@ -365,8 +365,8 @@ types:
         type: s8
         doc: 'correlationId'
       - id: limit_price
-        type: s8
-        doc: 'limitPrice'
+        type: decimal_s8_9
+        doc: 'limitPrice. Implied decimal with scale 1e-9'
       - id: quantity
         type: s4
         doc: 'Quantity with 0 decimal places'
@@ -412,8 +412,8 @@ types:
         type: s8
         doc: 'correlationId'
       - id: new_limit_price
-        type: s8_nullable
-        doc: 'newLimitPrice. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'newLimitPrice. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: new_quantity
         type: s4_nullable
         doc: 'newQuantity. Nullable, No Value = -2147483648'
@@ -435,8 +435,8 @@ types:
         type: s8_nullable
         doc: 'lastProcessedFillId. Nullable, No Value = -9223372036854775808'
       - id: limit_price
-        type: s8
-        doc: 'limitPrice'
+        type: decimal_s8_9
+        doc: 'limitPrice. Implied decimal with scale 1e-9'
       - id: quantity
         type: s4
         doc: 'Quantity with 0 decimal places'
@@ -587,8 +587,8 @@ types:
         type: s8
         doc: 'correlationId'
       - id: limit_price
-        type: s8
-        doc: 'limitPrice'
+        type: decimal_s8_9
+        doc: 'limitPrice. Implied decimal with scale 1e-9'
       - id: instrument_id
         type: s4
         doc: 'instrumentId'
@@ -711,8 +711,8 @@ types:
         type: s8
         doc: 'orderId'
       - id: filled_vwap
-        type: s8
-        doc: 'filledVwap'
+        type: decimal_s8_9
+        doc: 'filledVwap. Implied decimal with scale 1e-9'
       - id: total_filled
         type: s4
         doc: 'totalFilled'
@@ -720,8 +720,8 @@ types:
         type: s4
         doc: 'availableQty'
       - id: fill_price
-        type: s8
-        doc: 'fillPrice'
+        type: decimal_s8_9
+        doc: 'fillPrice. Implied decimal with scale 1e-9'
       - id: fill_qty
         type: s4
         doc: 'fillQty'
@@ -756,8 +756,8 @@ types:
         type: s8
         doc: 'orderId'
       - id: filled_vwap
-        type: s8
-        doc: 'filledVwap'
+        type: decimal_s8_9
+        doc: 'filledVwap. Implied decimal with scale 1e-9'
       - id: total_filled
         type: s4
         doc: 'totalFilled'
@@ -765,14 +765,14 @@ types:
         type: s4
         doc: 'availableQty'
       - id: fill_price
-        type: s8
-        doc: 'fillPrice'
+        type: decimal_s8_9
+        doc: 'fillPrice. Implied decimal with scale 1e-9'
       - id: leg_1_fill_price
-        type: s8
-        doc: 'leg1FillPrice'
+        type: decimal_s8_9
+        doc: 'leg1FillPrice. Implied decimal with scale 1e-9'
       - id: leg_2_fill_price
-        type: s8
-        doc: 'leg2FillPrice'
+        type: decimal_s8_9
+        doc: 'leg2FillPrice. Implied decimal with scale 1e-9'
       - id: fill_qty
         type: s4
         doc: 'fillQty'
@@ -863,13 +863,20 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  s8_nullable:
+  decimal_s8_9:
     seq:
-      - id: value
+      - id: mantissa
         type: s8
     instances:
+      real:
+        value: mantissa / 1000000000.0
+  decimal_s8_9_nullable:
+    seq:
+      - id: value
+        type: decimal_s8_9
+    instances:
       is_null:
-        value: value == -9223372036854775808
+        value: value.mantissa == -9223372036854775808
   s4_nullable:
     seq:
       - id: value
@@ -877,6 +884,13 @@ types:
     instances:
       is_null:
         value: value == -2147483648
+  s8_nullable:
+    seq:
+      - id: value
+        type: s8
+    instances:
+      is_null:
+        value: value == -9223372036854775808
 
 enums:
   template_id:

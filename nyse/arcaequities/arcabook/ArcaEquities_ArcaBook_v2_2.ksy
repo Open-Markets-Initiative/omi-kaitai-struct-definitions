@@ -165,8 +165,9 @@ types:
         type: u1
         enum: order_idgtc_indicator
         doc: 'This field specifies if Trade Order ID is a GTC order'
-      - id: reason_code
+      - id: modify_reason_code
         type: u1
+        enum: modify_reason_code
         doc: 'Modify Reason'
   delete_order_message:
     seq:
@@ -190,9 +191,10 @@ types:
         type: u1
         enum: order_idgtc_indicator
         doc: 'This field specifies if Trade Order ID is a GTC order'
-      - id: reason_code
+      - id: delete_reason_code
         type: u1
-        doc: 'Modify Reason'
+        enum: delete_reason_code
+        doc: 'Delete Reason'
   execution_message:
     seq:
       - id: source_time_ns
@@ -217,9 +219,10 @@ types:
         type: u1
         enum: order_idgtc_indicator
         doc: 'This field specifies if Trade Order ID is a GTC order'
-      - id: reason_code
+      - id: execution_reason_code
         type: u1
-        doc: 'Modify Reason'
+        enum: execution_reason_code
+        doc: 'Execution Reason'
       - id: trade_id
         type: u4
         doc: 'The TradeID identifies a unique transaction in the matching engine and allows clients to correlate execution reports to the last sale'
@@ -513,6 +516,40 @@ enums:
     15:
       id: 'ok_for_overnight_morning_core_and_late'
       doc: 'Ok For Overnight Morning Core And Late'
+  modify_reason_code:
+    5:
+      id: 'change_lost_position_in_book'
+      doc: 'Change Lost Position In Book'
+    6:
+      id: 'routed_keep_position_in_book'
+      doc: 'Routed Keep Position In Book'
+    7:
+      id: 'modify_fill_keep_position'
+      doc: 'Modify Fill Keep Position'
+    0: 'default_field'
+  delete_reason_code:
+    1:
+      id: 'user_cancel'
+      doc: 'Delete Reason'
+    2:
+      id: 'modify_taken_off_book_order_id_may_add_again'
+      doc: 'Delete Reason'
+    3:
+      id: 'delete_filled'
+      doc: 'Delete Reason'
+    0:
+      id: 'default_field'
+      doc: 'Delete Reason'
+  execution_reason_code:
+    0:
+      id: 'default_field'
+      doc: 'Execution Reason'
+    3:
+      id: 'filled'
+      doc: 'Execution Reason'
+    7:
+      id: 'partial_fill_did_not_lose_position'
+      doc: 'Execution Reason'
   auction_type:
     0x4f:
       id: 'early_opening_auction'

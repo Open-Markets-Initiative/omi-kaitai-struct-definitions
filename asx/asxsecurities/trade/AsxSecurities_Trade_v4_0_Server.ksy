@@ -175,7 +175,7 @@ types:
         pad-right: 0x20
         doc: 'Clearing participant identifier'
       - id: crossing_key
-        type: u4
+        type: s4
         doc: 'Crossing key for Unintentional Crossing Prevention. When two orders from the same customer with the same crossing key trade out, the resulting trade is treated like a booked transaction and not published to the market as a trade. 0 (zero) means no Unintentional Crossing Prevention for this order'
       - id: regulatory_data
         type: regulatory_data
@@ -236,7 +236,7 @@ types:
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: reject_code
-        type: u4
+        type: s4
         doc: 'ASX Trade error code'
   order_replaced_message:
     seq:
@@ -307,7 +307,7 @@ types:
         pad-right: 0x20
         doc: 'Clearing participant identifier'
       - id: crossing_key
-        type: u4
+        type: s4
         doc: 'Crossing key for Unintentional Crossing Prevention. When two orders from the same customer with the same crossing key trade out, the resulting trade is treated like a booked transaction and not published to the market as a trade. 0 (zero) means no Unintentional Crossing Prevention for this order'
       - id: regulatory_data
         type: regulatory_data

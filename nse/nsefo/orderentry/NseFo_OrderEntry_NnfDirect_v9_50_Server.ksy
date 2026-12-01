@@ -81,52 +81,74 @@ types:
         doc: 'MESSAGE_HEADER'
       - id: server_message_payload
         type:
-          switch-on: message_header.transaction_code
+          switch-on: message_header.transaction_code.to_i.as<s4>
           cases:
-            'transaction_code::sign_on_request_out_message': sign_on_request_out_message
-            'transaction_code::sign_off_request_out_message': sign_off_request_out_message
-            'transaction_code::system_information_out_message': system_information_out_message
-            'transaction_code::system_information_out_message_7321': system_information_out_message
-            'transaction_code::gateway_router_response_message': server_registration_packet_gateway_router_response_message
-            'transaction_code::update_local_database_header_message': update_local_database_header_message
-            'transaction_code::update_local_database_trailer_message': update_local_database_trailer_message
-            'transaction_code::update_local_database_data_message': server_registration_packet_update_local_database_data_message
-            'transaction_code::message_record_message': server_registration_packet_message_record_message
-            'transaction_code::order_confirmation_message': order_confirmation_message
-            'transaction_code::order_modification_confirmation_message': order_modification_confirmation_message
-            'transaction_code::order_response_message': order_response_message
-            'transaction_code::order_response_message_2042': order_response_message
-            'transaction_code::order_response_message_2072': order_response_message
-            'transaction_code::order_response_message_2170': order_response_message
-            'transaction_code::order_response_message_2231': order_response_message
-            'transaction_code::order_response_message_9002': order_response_message
-            'transaction_code::trade_confirmation_message': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2212': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2282': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2286': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2287': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2288': trade_confirmation_message
-            'transaction_code::user_order_limit_update_message': user_order_limit_update_message
-            'transaction_code::dealer_limit_update_message': dealer_limit_update_message
-            'transaction_code::spread_order_limit_update_message': spread_order_limit_update_message
-            'transaction_code::control_message_to_trader_message': control_message_to_trader_message
-            'transaction_code::market_statistics_report_message': market_statistics_report_message
-            'transaction_code::enhanced_market_statistics_report_message': enhanced_market_statistics_report_message
-            'transaction_code::market_index_report_message': market_index_report_message
-            'transaction_code::industry_index_report_message': industry_index_report_message
-            'transaction_code::sector_index_report_message': sector_index_report_message
-            'transaction_code::spread_bhavcopy_message': spread_bhavcopy_message
-            'transaction_code::global_indices_message': global_indices_message
-            'transaction_code::global_contracts_message': global_contracts_message
-            'transaction_code::box_sign_on_request_out_message': box_sign_on_request_out_message
-            'transaction_code::contingency_broadcast_message': contingency_broadcast_message
-            'transaction_code::collateral_user_status_change_response_message': collateral_user_status_change_response_message
-            'transaction_code::user_trade_modify_cancel_status_change_response_message': user_trade_modify_cancel_status_change_response_message
-            'transaction_code::user_address_unlock_confirm_message': user_address_unlock_confirm_message
-            'transaction_code::user_address_unlock_approve_message': user_address_unlock_approve_message
-            'transaction_code::giveup_confirmation_message': giveup_confirmation_message
-            'transaction_code::giveup_confirmation_message_4507': giveup_confirmation_message
-            'transaction_code::order_cancellation_confirmation_message': server_registration_packet_order_cancellation_confirmation_message
+            2301: sign_on_request_out_message
+            5585: sign_on_request_out_message
+            2321: sign_off_request_out_message
+            1601: system_information_out_message
+            7321: system_information_out_message
+            2401: server_registration_packet_gateway_router_response_message
+            7307: update_local_database_header_message
+            7308: update_local_database_trailer_message
+            7304: server_registration_packet_update_local_database_data_message
+            7021: server_registration_packet_message_record_message
+            2073: order_confirmation_message
+            2074: order_modification_confirmation_message
+            2012: order_response_message
+            2042: order_response_message
+            2072: order_response_message
+            2170: order_response_message
+            2231: order_response_message
+            9002: order_response_message
+            2124: spread_order_response_message
+            2125: spread_order_response_message
+            2126: spread_order_response_message
+            2127: spread_order_response_message
+            2130: spread_order_response_message
+            2131: spread_order_response_message
+            2132: spread_order_response_message
+            2133: spread_order_response_message
+            2136: spread_order_response_message
+            2154: spread_order_response_message
+            2155: spread_order_response_message
+            2156: spread_order_response_message
+            9004: spread_order_response_message
+            2222: trade_confirmation_message
+            2212: trade_confirmation_message
+            2282: trade_confirmation_message
+            2286: trade_confirmation_message
+            2287: trade_confirmation_message
+            2288: trade_confirmation_message
+            5731: user_order_limit_update_message
+            5733: dealer_limit_update_message
+            5772: spread_order_limit_update_message
+            5295: control_message_to_trader_message
+            1833: market_statistics_report_message
+            11833: enhanced_market_statistics_report_message
+            1836: market_index_report_message
+            1837: industry_index_report_message
+            1838: sector_index_report_message
+            1862: spread_bhavcopy_message
+            7732: global_indices_message
+            7733: global_contracts_message
+            23001: box_sign_on_request_out_message
+            5294: contingency_broadcast_message
+            5745: collateral_user_status_change_response_message
+            5739: user_trade_modify_cancel_status_change_response_message
+            5428: user_address_unlock_confirm_message
+            5483: user_address_unlock_approve_message
+            5484: user_address_unlock_approve_message
+            4506: giveup_confirmation_message
+            4507: giveup_confirmation_message
+            2075: server_registration_packet_order_cancellation_confirmation_message
+            1776: exchange_portfolio_response_message
+            2302: error_response_message
+            5717: branch_order_value_limit_update_response_message
+            5741: reset_user_password_response_message
+            2322: server_registration_packet_invalid_message_length_response_message
+            5441: trade_inquiry_message
+            2223: trade_inquiry_message
   message_header:
     seq:
       - id: transaction_code
@@ -518,7 +540,7 @@ types:
         type: inner_header
         doc: 'INNER_MESSAGE_HEADER'
       - id: local_database_data
-        type: local_database_data
+        type: server_registration_packet_update_local_database_data_message_local_database_data
         size: _parent.message_header.message_length - 80
         doc: 'Record body selected by Inner Transaction Code'
   inner_header:
@@ -550,11 +572,423 @@ types:
       - id: inner_message_length
         type: s2
         doc: 'Length of the record including the inner header'
-  local_database_data:
+  server_registration_packet_update_local_database_data_message_local_database_data:
+    seq:
+      - id: local_database_record
+        size: _parent._parent.message_header.message_length - 80
+        type:
+          switch-on: _parent.inner_header.inner_transaction_code
+          cases:
+            7305: security_master_change_message
+            7306: participant_master_change_message
+            7320: security_status_change_message
+            7324: instrument_master_change_message
+            7325: download_index
+            7326: download_index_map
+            _: local_database_record_bytes
+  security_master_change_message:
+    seq:
+      - id: token
+        type: s4
+        doc: 'Token number of the contract'
+      - id: sec_info
+        type: sec_info
+        doc: 'SEC_INFO'
+      - id: permitted_to_trade
+        type: s2
+        enum: permitted_to_trade
+        doc: 'Whether the security may be traded'
+      - id: issued_capital
+        type: floating_point_integer
+        doc: 'Issued capital of the security'
+      - id: warning_quantity
+        type: s4
+        doc: 'Quantity above which a warning is raised'
+      - id: freeze_quantity
+        type: s4
+        doc: 'Quantity above which an order freezes'
+      - id: credit_rating
+        type: str
+        size: 12
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Credit rating of the security'
+      - id: st_sec_eligibility_per_mkt
+        type: st_sec_eligibility_per_mkt
+        repeat: expr
+        repeat-expr: 4
+        doc: 'ST_SEC_ELIGIBILITY_PER_MKT'
+      - id: issue_rate
+        type: s2
+        doc: 'Issue rate'
+      - id: issue_start_date
+        type: s4
+        doc: 'Date the issue starts'
+      - id: interest_payment_date
+        type: s4
+        doc: 'Date interest is paid'
+      - id: issue_maturity_date
+        type: s4
+        doc: 'Date the issue matures'
+      - id: margin_percentage
+        type: s4
+        doc: 'Margin percentage'
+      - id: minimum_lot_quantity
+        type: s4
+        doc: 'Minimum lot quantity'
+      - id: board_lot_quantity
+        type: s4
+        doc: 'Regular lot quantity'
+      - id: tick_size
+        type: s4
+        doc: 'Tick size'
+      - id: security_name
+        type: str
+        size: 25
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Name of the security'
+      - id: reserved_1
+        size: 1
+        doc: 'Reserved'
+      - id: listing_date
+        type: s4
+        doc: 'Date the security was listed'
+      - id: expulsion_date
+        type: s4
+        doc: 'Date the security was expelled'
+      - id: re_admission_date
+        type: s4
+        doc: 'Date the security was re admitted'
+      - id: record_date
+        type: s4
+        doc: 'Record date'
+      - id: low_price_range
+        type: decimal_s4_2
+        doc: 'Lowest price allowed. Implied decimal with scale 1e-2'
+      - id: high_price_range
+        type: decimal_s4_2
+        doc: 'Highest price allowed. Implied decimal with scale 1e-2'
+      - id: expiry_date
+        type: dos_second_timestamp
+        doc: 'Date the contract expires. Seconds since Dos epoch'
+      - id: no_delivery_start_date
+        type: s4
+        doc: 'Start of the no delivery period'
+      - id: no_delivery_end_date
+        type: s4
+        doc: 'End of the no delivery period'
+      - id: st_eligibility_indicators
+        type: st_eligibility_indicators
+        doc: 'Order attributes the security is eligible for'
+      - id: book_closure_start_date
+        type: s4
+        doc: 'Start of book closure'
+      - id: book_closure_end_date
+        type: s4
+        doc: 'End of book closure'
+      - id: exercise_start_date
+        type: s4
+        doc: 'Start of the exercise period'
+      - id: exercise_end_date
+        type: s4
+        doc: 'End of the exercise period'
+      - id: old_token
+        type: s4
+        doc: 'Previous token number'
+      - id: asset_instrument
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Instrument of the underlying asset'
+      - id: asset_name
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Name of the underlying asset'
+      - id: asset_token
+        type: s4
+        doc: 'Token of the underlying asset'
+      - id: intrinsic_value
+        type: s4
+        doc: 'Intrinsic value'
+      - id: extrinsic_value
+        type: s4
+        doc: 'Extrinsic value'
+      - id: st_purpose
+        type: st_purpose
+        doc: 'Purpose flags of the security'
+      - id: local_update_date_time
+        type: s4
+        doc: 'Time the record was last updated'
+      - id: delete_flag
+        type: u1
+        enum: delete_flag
+        doc: 'Y if the portfolio is deleted, N if not'
+      - id: remark
+        type: str
+        size: 25
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Remark'
+      - id: base_price
+        type: decimal_s4_2
+        doc: 'Base price of the security. Implied decimal with scale 1e-2'
+  sec_info:
+    seq:
+      - id: instrument_name
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Instrument the contract belongs to'
+      - id: symbol
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Symbol of the underlying security'
+      - id: series
+        type: str
+        size: 2
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Series of the security'
+      - id: expiry_date
+        type: dos_second_timestamp
+        doc: 'Date the contract expires. Seconds since Dos epoch'
+      - id: strike_price
+        type: decimal_s4_2
+        doc: 'Strike price of an option contract. Implied decimal with scale 1e-2'
+      - id: option_type
+        type: str
+        size: 2
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Whether the option is a call or a put. Nullable, No Value ='
+      - id: ca_level
+        type: s2
+        doc: 'Corporate action level'
+  st_sec_eligibility_per_mkt:
+    seq:
+      - id: security_eligibility_flags
+        type: security_eligibility_flags
+        doc: 'Whether the security is eligible in this market'
+      - id: filler
+        size: 1
+        doc: 'Filler'
+      - id: status
+        type: s2
+        enum: status
+        doc: 'Status of the security in this market'
+  security_eligibility_flags:
+    meta:
+      bit-endian: le
+    seq:
+      - id: reserved_17
+        type: b7
+        doc: 'Reserved'
+      - id: eligibility
+        type: b1
+        doc: 'Security is eligible in this market'
+  st_eligibility_indicators:
+    seq:
+      - id: participate_in_market_index
+        type: b1
+        doc: 'Participates in the market index'
+      - id: aon
+        type: b1
+        doc: 'All or none order'
+      - id: minimum_fill
+        type: b1
+        doc: 'Eligible for minimum fill orders'
+      - id: reserved_113
+        type: b13
+        doc: 'Reserved'
+  st_purpose:
+    seq:
+      - id: dividend
+        type: b1
+        doc: 'Dividend'
+      - id: rights
+        type: b1
+        doc: 'Rights'
+      - id: bonus
+        type: b1
+        doc: 'Bonus'
+      - id: interest
+        type: b1
+        doc: 'Interest'
+      - id: agm
+        type: b1
+        doc: 'Annual general meeting'
+      - id: egm
+        type: b1
+        doc: 'Extraordinary general meeting'
+      - id: purpose_reserved_10
+        type: b1
+        doc: 'Reserved'
+      - id: exercise_style
+        type: b1
+        doc: 'Exercise style of the option'
+      - id: ex_allowed
+        type: b1
+        doc: 'Exercise allowed'
+      - id: ex_rejection_allowed
+        type: b1
+        doc: 'Exercise rejection allowed'
+      - id: pl_allowed
+        type: b1
+        doc: 'Position liquidation allowed'
+      - id: is_this_asset
+        type: b1
+        doc: 'Record describes the asset itself'
+      - id: is_corporate_adjusted
+        type: b1
+        doc: 'Record has been adjusted for a corporate action'
+      - id: reserved_13
+        type: b3
+        doc: 'Reserved'
+  participant_master_change_message:
+    seq:
+      - id: participant_id
+        type: str
+        size: 12
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Identifier of the participant'
+      - id: participant_name
+        type: str
+        size: 25
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Name of the participant'
+      - id: participant_status
+        type: u1
+        enum: participant_status
+        doc: 'Status of the participant'
+      - id: participant_update_date_time
+        type: s4
+        doc: 'Time the record was last updated'
+      - id: delete_flag
+        type: u1
+        enum: delete_flag
+        doc: 'Y if the portfolio is deleted, N if not'
+  security_status_change_message:
+    seq:
+      - id: number_of_records
+        type: s2
+        doc: 'Number of statistics records'
+      - id: token_and_eligibility
+        type: token_and_eligibility
+        repeat: expr
+        repeat-expr: 35
+        doc: 'TOKEN_AND_ELIGIBILITY'
+  token_and_eligibility:
+    seq:
+      - id: token
+        type: s4
+        doc: 'Token number of the contract'
+      - id: st_sec_status_per_market
+        type: st_sec_status_per_market
+        repeat: expr
+        repeat-expr: 4
+        doc: 'ST_SEC_STATUS_PER_MARKET'
+  st_sec_status_per_market:
+    seq:
+      - id: status
+        type: s2
+        enum: status
+        doc: 'Status of the security in this market'
+  instrument_master_change_message:
+    seq:
+      - id: instrument_id
+        type: s2
+        doc: 'Identifier of the instrument'
+      - id: instrument_name
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Instrument the contract belongs to'
+      - id: instrument_description
+        type: str
+        size: 25
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Description of the instrument'
+      - id: instrument_update_time
+        type: dos_second_timestamp
+        doc: 'Time the record was last updated. Seconds since Dos epoch'
+      - id: delete_flag
+        type: u1
+        enum: delete_flag
+        doc: 'Y if the portfolio is deleted, N if not'
+  download_index:
+    seq:
+      - id: no_of_records
+        type: s2
+        doc: 'Number of portfolio records filled in'
+      - id: download_index_details
+        type: download_index_details
+        repeat: expr
+        repeat-expr: 17
+        doc: 'DOWNLOAD_INDEX_DETAILS'
+  download_index_details:
+    seq:
+      - id: index_name
+        type: str
+        size: 15
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Name of the index'
+      - id: token
+        type: s4
+        doc: 'Token number of the contract'
+      - id: last_update_date_time
+        type: dos_second_timestamp
+        doc: 'Time the data was modified. Seconds since Dos epoch'
+      - id: reserved_1
+        size: 1
+        doc: 'Reserved'
+  download_index_map:
+    seq:
+      - id: no_of_records
+        type: s2
+        doc: 'Number of portfolio records filled in'
+      - id: bcast_index_map_details
+        type: bcast_index_map_details
+        repeat: expr
+        repeat-expr: 10
+        doc: 'BCAST_INDEX_MAP_DETAILS'
+  bcast_index_map_details:
+    seq:
+      - id: bcast_name
+        type: str
+        size: 26
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Name of the index'
+      - id: changed_name
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Actual name of the index broadcast during market hours'
+      - id: delete_flag
+        type: u1
+        enum: delete_flag
+        doc: 'Y if the portfolio is deleted, N if not'
+      - id: last_update_date_time
+        type: dos_second_timestamp
+        doc: 'Time the data was modified. Seconds since Dos epoch'
+  local_database_record_bytes:
     seq:
       - id: data_payload
         size-eos: true
-        doc: 'Record body, opaque until the master change structures are transcribed'
+        doc: 'Local database record body no structure reads, opaque'
   server_registration_packet_message_record_message:
     seq:
       - id: download_header
@@ -601,10 +1035,10 @@ types:
           switch-on: _parent.download_header.inner_transaction_code
           cases:
             6501: broadcast_journal_vct_message
-            6511: turnover_vct_messages_body
-            6521: turnover_vct_messages_body
-            6531: turnover_vct_messages_body
-            6571: turnover_vct_messages_body
+            6511: market_status_body
+            6521: market_status_body
+            6531: market_status_body
+            6571: market_status_body
             7338: download_reference_price
             2301: download_logon_record
             2321: download_logon_record
@@ -658,7 +1092,7 @@ types:
       - id: reserved_112
         type: b12
         doc: 'Reserved'
-  turnover_vct_messages_body:
+  market_status_body:
     seq:
       - id: token
         type: s4
@@ -682,41 +1116,6 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Text of the message'
-  sec_info:
-    seq:
-      - id: instrument_name
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Instrument the contract belongs to'
-      - id: symbol
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Symbol of the underlying security'
-      - id: series
-        type: str
-        size: 2
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Series of the security'
-      - id: expiry_date
-        type: dos_second_timestamp
-        doc: 'Date the contract expires. Seconds since Dos epoch'
-      - id: strike_price
-        type: decimal_s4_2
-        doc: 'Strike price of an option contract. Implied decimal with scale 1e-2'
-      - id: option_type
-        type: str
-        size: 2
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Whether the option is a call or a put. Nullable, No Value ='
-      - id: ca_level
-        type: s2
-        doc: 'Corporate action level'
   download_reference_price:
     seq:
       - id: num_reference_price_record
@@ -1082,6 +1481,276 @@ types:
       - id: order_entry_body
         type: order_entry_body
         doc: 'Order Entry Body'
+  spread_order_response_message:
+    seq:
+      - id: spread_order_body
+        type: spread_order_body
+        doc: 'Spread Order Body'
+  spread_order_body:
+    seq:
+      - id: participant_type_1
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Type of participant the first leg belongs to'
+      - id: filler_1
+        size: 1
+        doc: 'Filler'
+      - id: competitor_period_1
+        type: s2
+        doc: 'Competitor period'
+      - id: solicitor_period_1
+        type: s2
+        doc: 'Solicitor period'
+      - id: mod_cxl_by_1
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Who modified or cancelled the order'
+      - id: filler_9
+        size: 1
+        doc: 'Filler'
+      - id: reason_code_1
+        type: s2
+        doc: 'Reason the request was rejected or the order changed'
+      - id: start_alpha_1
+        type: str
+        size: 2
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Start of the alpha range'
+      - id: end_alpha_1
+        type: str
+        size: 2
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'End of the alpha range'
+      - id: token_1
+        type: s4
+        doc: 'Token number of the first leg'
+      - id: contract_desc
+        type: contract_desc
+        doc: 'CONTRACT_DESC'
+      - id: op_broker_id_1
+        type: str
+        size: 5
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Counter party trading member Id'
+      - id: fillerx_1
+        size: 1
+        doc: 'Filler'
+      - id: filler_options_1
+        size: 3
+        doc: 'Filler'
+      - id: fillery_1
+        size: 1
+        doc: 'Filler'
+      - id: order_type_1
+        type: s2
+        doc: 'Type of the first leg order'
+      - id: order_number_1
+        type: floating_point_integer
+        doc: 'Order number of the first leg'
+      - id: account_number_1
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Account number the order is for'
+      - id: book_type_1
+        type: s2
+        enum: book_type_1
+        doc: 'Book the first leg belongs to'
+      - id: buy_sell_1
+        type: s2
+        doc: 'Whether the first leg is a buy or a sell'
+      - id: disclosed_vol_1
+        type: s4
+        doc: 'Quantity disclosed to the market'
+      - id: disclosed_vol_remaining_1
+        type: s4
+        doc: 'Disclosed quantity still outstanding'
+      - id: total_vol_remaining_1
+        type: s4
+        doc: 'Total quantity still outstanding'
+      - id: volume_1
+        type: s4
+        doc: 'Quantity of the first leg'
+      - id: volume_filled_today_1
+        type: s4
+        doc: 'Quantity traded today'
+      - id: price_1
+        type: decimal_s4_2
+        doc: 'Price of the first leg. Implied decimal with scale 1e-2'
+      - id: trigger_price_1
+        type: decimal_s4_2
+        doc: 'Price at which a stop loss order triggers. Implied decimal with scale 1e-2'
+      - id: good_till_date_1
+        type: s4
+        doc: 'Number of days a good till date order remains, from two to the maximum the market allows'
+      - id: entry_date_time_1
+        type: dos_second_timestamp
+        doc: 'Time the order entered the system. Seconds since Dos epoch'
+      - id: min_fill_aon_1
+        type: s4
+        doc: 'Minimum quantity that must be filled'
+      - id: last_modified_1
+        type: s4
+        doc: 'Time the order was last modified'
+      - id: st_order_flags
+        type: st_order_flags
+        doc: 'Terms attached to the order'
+      - id: branch_id_1
+        type: s2
+        doc: 'Branch Id of the trading member'
+      - id: trader_id_1
+        type: s4
+        doc: 'User Id that entered the order'
+      - id: broker_id_1
+        type: str
+        size: 5
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Trading member Id'
+      - id: c_ord_filler
+        type: str
+        size: 24
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Filler'
+      - id: open_close_1
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Whether the first leg opens or closes a position'
+      - id: settlor_1
+        type: str
+        size: 12
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Settlor of the order'
+      - id: pro_client_1
+        type: s2
+        doc: 'Whether the order is proprietary or for a client'
+      - id: settlement_period_1
+        type: s2
+        doc: 'Settlement period'
+      - id: additional_order_flags
+        type: additional_order_flags
+        doc: 'Further terms attached to the order'
+      - id: reserved_1
+        size: 1
+        doc: 'Reserved'
+      - id: filler_116
+        size: 2
+        doc: 'Sixteen filler bits carrying no meaning'
+      - id: filler_17
+        size: 1
+        doc: 'Filler'
+      - id: filler_18
+        size: 1
+        doc: 'Filler'
+      - id: nnf_field
+        type: floating_point_integer
+        doc: 'Non Neat front end identifier supplied by the member'
+      - id: mkt_replay
+        type: s8
+        doc: 'Market replay reference'
+      - id: pan
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Permanent account number'
+      - id: algo_id
+        type: s4
+        doc: 'Identifier of the algorithm that generated the order'
+      - id: reserved_2
+        size: 2
+        doc: 'Reserved'
+      - id: last_activity_reference
+        type: s8
+        doc: 'Reference of the last activity on the order'
+      - id: reserved_52
+        size: 52
+        doc: 'Reserved'
+      - id: price_diff
+        type: decimal_s4_2
+        doc: 'Price difference between the legs. Implied decimal with scale 1e-2'
+      - id: ms_spd_leg_info
+        type: ms_spd_leg_info
+        repeat: expr
+        repeat-expr: 2
+        doc: 'MS_SPD_LEG_INFO'
+  ms_spd_leg_info:
+    seq:
+      - id: token_2
+        type: s4
+        doc: 'Token number of the leg'
+      - id: contract_desc
+        type: contract_desc
+        doc: 'CONTRACT_DESC'
+      - id: op_broker_id_2
+        type: str
+        size: 5
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Counter party trading member Id'
+      - id: fillerx_2
+        size: 1
+        doc: 'Filler'
+      - id: order_type_2
+        type: s2
+        doc: 'Type of the leg order'
+      - id: buy_sell_2
+        type: s2
+        doc: 'Whether the leg is a buy or a sell'
+      - id: disclosed_vol_2
+        type: s4
+        doc: 'Quantity disclosed to the market'
+      - id: disclosed_vol_remaining_2
+        type: s4
+        doc: 'Disclosed quantity still outstanding'
+      - id: total_vol_remaining_2
+        type: s4
+        doc: 'Total quantity still outstanding'
+      - id: volume_2
+        type: s4
+        doc: 'Quantity of the leg'
+      - id: volume_filled_today_2
+        type: s4
+        doc: 'Quantity traded today'
+      - id: price_2
+        type: decimal_s4_2
+        doc: 'Price of the leg. Implied decimal with scale 1e-2'
+      - id: trigger_price_2
+        type: decimal_s4_2
+        doc: 'Price at which a stop loss order triggers. Implied decimal with scale 1e-2'
+      - id: min_fill_aon_2
+        type: s4
+        doc: 'Minimum quantity that must be filled'
+      - id: st_order_flags
+        type: st_order_flags
+        doc: 'Terms attached to the order'
+      - id: open_close_2
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Whether the leg opens or closes a position'
+      - id: additional_order_flags
+        type: additional_order_flags
+        doc: 'Further terms attached to the order'
+      - id: reserved_1
+        size: 1
+        doc: 'Reserved'
+      - id: filler_y
+        size: 1
+        doc: 'Filler'
   trade_confirmation_message:
     seq:
       - id: response_order_number
@@ -1710,7 +2379,7 @@ types:
         doc: 'Reserved'
       - id: no_of_records
         type: s2
-        doc: 'Number of statistics records'
+        doc: 'Number of portfolio records filled in'
       - id: spd_stats_data
         type: spd_stats_data
         repeat: expr
@@ -2105,271 +2774,199 @@ types:
           cases:
             316: order_entry_body
             480: spread_order_body
-  spread_order_body:
+  exchange_portfolio_response_message:
     seq:
-      - id: participant_type_1
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Type of participant the first leg belongs to'
-      - id: filler_1
-        size: 1
-        doc: 'Filler'
-      - id: competitor_period_1
+      - id: no_of_records
         type: s2
-        doc: 'Competitor period'
-      - id: solicitor_period_1
-        type: s2
-        doc: 'Solicitor period'
-      - id: mod_cxl_by_1
+        doc: 'Number of portfolio records filled in'
+      - id: more_records
         type: str
         size: 1
         encoding: ASCII
         pad-right: 0x20
-        doc: 'Who modified or cancelled the order'
-      - id: filler_9
+        doc: 'Y if more records follow in the next packet, N on the last'
+      - id: filler
         size: 1
         doc: 'Filler'
-      - id: reason_code_1
-        type: s2
-        doc: 'Reason the request was rejected or the order changed'
-      - id: start_alpha_1
-        type: str
-        size: 2
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Start of the alpha range'
-      - id: end_alpha_1
-        type: str
-        size: 2
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'End of the alpha range'
-      - id: token_1
-        type: s4
-        doc: 'Token number of the first leg'
-      - id: contract_desc
-        type: contract_desc
-        doc: 'CONTRACT_DESC'
-      - id: op_broker_id_1
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Counter party trading member Id'
-      - id: fillerx_1
-        size: 1
-        doc: 'Filler'
-      - id: filler_options_1
-        size: 3
-        doc: 'Filler'
-      - id: fillery_1
-        size: 1
-        doc: 'Filler'
-      - id: order_type_1
-        type: s2
-        doc: 'Type of the first leg order'
-      - id: order_number_1
-        type: floating_point_integer
-        doc: 'Order number of the first leg'
-      - id: account_number_1
+      - id: portfolio_data
+        type: portfolio_data
+        repeat: expr
+        repeat-expr: 15
+        doc: 'PORTFOLIO_DATA'
+  portfolio_data:
+    seq:
+      - id: portfolio
         type: str
         size: 10
         encoding: ASCII
         pad-right: 0x20
-        doc: 'Account number the order is for'
-      - id: book_type_1
-        type: s2
-        enum: book_type_1
-        doc: 'Book the first leg belongs to'
-      - id: buy_sell_1
-        type: s2
-        doc: 'Whether the first leg is a buy or a sell'
-      - id: disclosed_vol_1
+        doc: 'Name of the portfolio'
+      - id: token
         type: s4
-        doc: 'Quantity disclosed to the market'
-      - id: disclosed_vol_remaining_1
-        type: s4
-        doc: 'Disclosed quantity still outstanding'
-      - id: total_vol_remaining_1
-        type: s4
-        doc: 'Total quantity still outstanding'
-      - id: volume_1
-        type: s4
-        doc: 'Quantity of the first leg'
-      - id: volume_filled_today_1
-        type: s4
-        doc: 'Quantity traded today'
-      - id: price_1
-        type: decimal_s4_2
-        doc: 'Price of the first leg. Implied decimal with scale 1e-2'
-      - id: trigger_price_1
-        type: decimal_s4_2
-        doc: 'Price at which a stop loss order triggers. Implied decimal with scale 1e-2'
-      - id: good_till_date_1
-        type: s4
-        doc: 'Number of days a good till date order remains, from two to the maximum the market allows'
-      - id: entry_date_time_1
+        doc: 'Token number of the contract'
+      - id: last_update_dt_time
         type: dos_second_timestamp
-        doc: 'Time the order entered the system. Seconds since Dos epoch'
-      - id: min_fill_aon_1
-        type: s4
-        doc: 'Minimum quantity that must be filled'
-      - id: last_modified_1
-        type: s4
-        doc: 'Time the order was last modified'
-      - id: st_order_flags
-        type: st_order_flags
-        doc: 'Terms attached to the order'
-      - id: branch_id_1
-        type: s2
-        doc: 'Branch Id of the trading member'
-      - id: trader_id_1
-        type: s4
-        doc: 'User Id that entered the order'
-      - id: broker_id_1
+        doc: 'Time the portfolio information was last updated; zero downloads it all. Seconds since Dos epoch'
+      - id: delete_flag
+        type: u1
+        enum: delete_flag
+        doc: 'Y if the portfolio is deleted, N if not'
+  error_response_message:
+    seq:
+      - id: key
+        type: str
+        size: 14
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Token number of the contract'
+      - id: error_message
+        type: str
+        size: 128
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Error message'
+  branch_order_value_limit_update_response_message:
+    seq:
+      - id: broker_id
         type: str
         size: 5
         encoding: ASCII
         pad-right: 0x20
         doc: 'Trading member Id'
-      - id: c_ord_filler
-        type: str
-        size: 24
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Filler'
-      - id: open_close_1
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Whether the first leg opens or closes a position'
-      - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Settlor of the order'
-      - id: pro_client_1
+      - id: reserved_25
+        size: 25
+        doc: 'Reserved'
+      - id: branch_id
         type: s2
-        doc: 'Whether the order is proprietary or for a client'
-      - id: settlement_period_1
-        type: s2
-        doc: 'Settlement period'
-      - id: additional_order_flags
-        type: additional_order_flags
-        doc: 'Further terms attached to the order'
-      - id: reserved_1
-        size: 1
-        doc: 'Reserved'
-      - id: filler_116
-        size: 2
-        doc: 'Sixteen filler bits carrying no meaning'
-      - id: filler_17
-        size: 1
-        doc: 'Filler'
-      - id: filler_18
-        size: 1
-        doc: 'Filler'
-      - id: nnf_field
-        type: floating_point_integer
-        doc: 'Non Neat front end identifier supplied by the member'
-      - id: mkt_replay
-        type: s8
-        doc: 'Market replay reference'
-      - id: pan
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Permanent account number'
-      - id: algo_id
-        type: s4
-        doc: 'Identifier of the algorithm that generated the order'
-      - id: reserved_2
-        size: 2
-        doc: 'Reserved'
-      - id: last_activity_reference
-        type: s8
-        doc: 'Reference of the last activity on the order'
-      - id: reserved_52
-        size: 52
-        doc: 'Reserved'
-      - id: price_diff
-        type: decimal_s4_2
-        doc: 'Price difference between the legs. Implied decimal with scale 1e-2'
-      - id: ms_spd_leg_info
-        type: ms_spd_leg_info
+        doc: 'Branch Id of the trading member'
+      - id: branch_limits
+        type: branch_limits
         repeat: expr
         repeat-expr: 2
-        doc: 'MS_SPD_LEG_INFO'
-  ms_spd_leg_info:
+        doc: 'BRANCH_LIMITS'
+  branch_limits:
     seq:
-      - id: token_2
+      - id: branch_buy_value_limit
+        type: floating_point_integer
+        doc: 'Branch buy value limit'
+      - id: branch_sell_value_limit
+        type: floating_point_integer
+        doc: 'Branch sell value limit'
+      - id: reserved_16
+        size: 16
+        doc: 'Reserved'
+  reset_user_password_response_message:
+    seq:
+      - id: user_id
         type: s4
-        doc: 'Token number of the leg'
+        doc: 'Id of the user signing on'
+      - id: reserved_14
+        size: 14
+        doc: 'Reserved'
+  server_registration_packet_invalid_message_length_response_message:
+    seq:
+      - id: returned_request
+        type: returned_request
+        size: _parent.message_header.message_length - 40
+        doc: 'Body of the request as it was sent'
+  returned_request:
+    seq:
+      - id: returned_request_payload
+        size-eos: true
+        doc: 'Body of the request as it was sent, opaque'
+  trade_inquiry_message:
+    seq:
+      - id: token_no
+        type: s4
+        doc: 'Token number of the contract the order was placed for'
       - id: contract_desc
         type: contract_desc
         doc: 'CONTRACT_DESC'
-      - id: op_broker_id_2
+      - id: fill_number
+        type: s4
+        doc: 'Number of the trade'
+      - id: fill_quantity
+        type: s4
+        doc: 'Quantity traded'
+      - id: fill_price
+        type: decimal_s4_2
+        doc: 'Price the trade occurred at. Implied decimal with scale 1e-2'
+      - id: mkt_type
+        type: u1
+        enum: mkt_type
+        doc: 'Market the trade belongs to'
+      - id: buy_open_close
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Whether the buy opens or closes a position'
+      - id: reserved_4
+        size: 4
+        doc: 'Reserved'
+      - id: buy_broker_id
         type: str
         size: 5
         encoding: ASCII
         pad-right: 0x20
-        doc: 'Counter party trading member Id'
-      - id: fillerx_2
-        size: 1
-        doc: 'Filler'
-      - id: order_type_2
-        type: s2
-        doc: 'Type of the leg order'
-      - id: buy_sell_2
-        type: s2
-        doc: 'Whether the leg is a buy or a sell'
-      - id: disclosed_vol_2
+        doc: 'Trading member Id on the buy side'
+      - id: sell_broker_id
+        type: str
+        size: 5
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Trading member Id on the sell side'
+      - id: trader_id
         type: s4
-        doc: 'Quantity disclosed to the market'
-      - id: disclosed_vol_remaining_2
-        type: s4
-        doc: 'Disclosed quantity still outstanding'
-      - id: total_vol_remaining_2
-        type: s4
-        doc: 'Total quantity still outstanding'
-      - id: volume_2
-        type: s4
-        doc: 'Quantity of the leg'
-      - id: volume_filled_today_2
-        type: s4
-        doc: 'Quantity traded today'
-      - id: price_2
-        type: decimal_s4_2
-        doc: 'Price of the leg. Implied decimal with scale 1e-2'
-      - id: trigger_price_2
-        type: decimal_s4_2
-        doc: 'Price at which a stop loss order triggers. Implied decimal with scale 1e-2'
-      - id: min_fill_aon_2
-        type: s4
-        doc: 'Minimum quantity that must be filled'
-      - id: st_order_flags
-        type: st_order_flags
-        doc: 'Terms attached to the order'
-      - id: open_close_2
+        doc: 'Trader Id of the connected user'
+      - id: requested_by
         type: str
         size: 1
         encoding: ASCII
         pad-right: 0x20
-        doc: 'Whether the leg opens or closes a position'
-      - id: additional_order_flags
-        type: additional_order_flags
-        doc: 'Further terms attached to the order'
-      - id: reserved_1
+        doc: 'Which side requested the change'
+      - id: sell_open_close
+        type: str
         size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Whether the sell opens or closes a position'
+      - id: buy_account_number
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Account number on the buy side'
+      - id: sell_account_number
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Account number on the sell side'
+      - id: reserved_24
+        size: 24
         doc: 'Reserved'
-      - id: filler_y
-        size: 1
-        doc: 'Filler'
+      - id: reserved_2
+        size: 2
+        doc: 'Reserved'
+      - id: second_reserved_2
+        size: 2
+        doc: 'Reserved'
+      - id: buy_pan
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Permanent account number on the buy side'
+      - id: sell_pan
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Permanent account number on the sell side'
+      - id: reserved_60
+        size: 60
+        doc: 'Reserved'
   server_session_packet:
     seq:
       - id: checksum
@@ -2405,52 +3002,74 @@ types:
         doc: 'MESSAGE_HEADER'
       - id: server_message_payload
         type:
-          switch-on: message_header.transaction_code
+          switch-on: message_header.transaction_code.to_i.as<s4>
           cases:
-            'transaction_code::sign_on_request_out_message': sign_on_request_out_message
-            'transaction_code::sign_off_request_out_message': sign_off_request_out_message
-            'transaction_code::system_information_out_message': system_information_out_message
-            'transaction_code::system_information_out_message_7321': system_information_out_message
-            'transaction_code::gateway_router_response_message': server_full_message_gateway_router_response_message
-            'transaction_code::update_local_database_header_message': update_local_database_header_message
-            'transaction_code::update_local_database_trailer_message': update_local_database_trailer_message
-            'transaction_code::update_local_database_data_message': server_full_message_update_local_database_data_message
-            'transaction_code::message_record_message': server_full_message_message_record_message
-            'transaction_code::order_confirmation_message': order_confirmation_message
-            'transaction_code::order_modification_confirmation_message': order_modification_confirmation_message
-            'transaction_code::order_response_message': order_response_message
-            'transaction_code::order_response_message_2042': order_response_message
-            'transaction_code::order_response_message_2072': order_response_message
-            'transaction_code::order_response_message_2170': order_response_message
-            'transaction_code::order_response_message_2231': order_response_message
-            'transaction_code::order_response_message_9002': order_response_message
-            'transaction_code::trade_confirmation_message': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2212': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2282': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2286': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2287': trade_confirmation_message
-            'transaction_code::trade_confirmation_message_2288': trade_confirmation_message
-            'transaction_code::user_order_limit_update_message': user_order_limit_update_message
-            'transaction_code::dealer_limit_update_message': dealer_limit_update_message
-            'transaction_code::spread_order_limit_update_message': spread_order_limit_update_message
-            'transaction_code::control_message_to_trader_message': control_message_to_trader_message
-            'transaction_code::market_statistics_report_message': market_statistics_report_message
-            'transaction_code::enhanced_market_statistics_report_message': enhanced_market_statistics_report_message
-            'transaction_code::market_index_report_message': market_index_report_message
-            'transaction_code::industry_index_report_message': industry_index_report_message
-            'transaction_code::sector_index_report_message': sector_index_report_message
-            'transaction_code::spread_bhavcopy_message': spread_bhavcopy_message
-            'transaction_code::global_indices_message': global_indices_message
-            'transaction_code::global_contracts_message': global_contracts_message
-            'transaction_code::box_sign_on_request_out_message': box_sign_on_request_out_message
-            'transaction_code::contingency_broadcast_message': contingency_broadcast_message
-            'transaction_code::collateral_user_status_change_response_message': collateral_user_status_change_response_message
-            'transaction_code::user_trade_modify_cancel_status_change_response_message': user_trade_modify_cancel_status_change_response_message
-            'transaction_code::user_address_unlock_confirm_message': user_address_unlock_confirm_message
-            'transaction_code::user_address_unlock_approve_message': user_address_unlock_approve_message
-            'transaction_code::giveup_confirmation_message': giveup_confirmation_message
-            'transaction_code::giveup_confirmation_message_4507': giveup_confirmation_message
-            'transaction_code::order_cancellation_confirmation_message': server_full_message_order_cancellation_confirmation_message
+            2301: sign_on_request_out_message
+            5585: sign_on_request_out_message
+            2321: sign_off_request_out_message
+            1601: system_information_out_message
+            7321: system_information_out_message
+            2401: server_full_message_gateway_router_response_message
+            7307: update_local_database_header_message
+            7308: update_local_database_trailer_message
+            7304: server_full_message_update_local_database_data_message
+            7021: server_full_message_message_record_message
+            2073: order_confirmation_message
+            2074: order_modification_confirmation_message
+            2012: order_response_message
+            2042: order_response_message
+            2072: order_response_message
+            2170: order_response_message
+            2231: order_response_message
+            9002: order_response_message
+            2124: spread_order_response_message
+            2125: spread_order_response_message
+            2126: spread_order_response_message
+            2127: spread_order_response_message
+            2130: spread_order_response_message
+            2131: spread_order_response_message
+            2132: spread_order_response_message
+            2133: spread_order_response_message
+            2136: spread_order_response_message
+            2154: spread_order_response_message
+            2155: spread_order_response_message
+            2156: spread_order_response_message
+            9004: spread_order_response_message
+            2222: trade_confirmation_message
+            2212: trade_confirmation_message
+            2282: trade_confirmation_message
+            2286: trade_confirmation_message
+            2287: trade_confirmation_message
+            2288: trade_confirmation_message
+            5731: user_order_limit_update_message
+            5733: dealer_limit_update_message
+            5772: spread_order_limit_update_message
+            5295: control_message_to_trader_message
+            1833: market_statistics_report_message
+            11833: enhanced_market_statistics_report_message
+            1836: market_index_report_message
+            1837: industry_index_report_message
+            1838: sector_index_report_message
+            1862: spread_bhavcopy_message
+            7732: global_indices_message
+            7733: global_contracts_message
+            23001: box_sign_on_request_out_message
+            5294: contingency_broadcast_message
+            5745: collateral_user_status_change_response_message
+            5739: user_trade_modify_cancel_status_change_response_message
+            5428: user_address_unlock_confirm_message
+            5483: user_address_unlock_approve_message
+            5484: user_address_unlock_approve_message
+            4506: giveup_confirmation_message
+            4507: giveup_confirmation_message
+            2075: server_full_message_order_cancellation_confirmation_message
+            1776: exchange_portfolio_response_message
+            2302: error_response_message
+            5717: branch_order_value_limit_update_response_message
+            5741: reset_user_password_response_message
+            2322: server_full_message_invalid_message_length_response_message
+            5441: trade_inquiry_message
+            2223: trade_inquiry_message
   server_full_message_gateway_router_response_message:
     seq:
       - id: box_id
@@ -2503,9 +3122,23 @@ types:
         type: inner_header
         doc: 'INNER_MESSAGE_HEADER'
       - id: local_database_data
-        type: local_database_data
+        type: server_full_message_update_local_database_data_message_local_database_data
         size: _parent.message_header.message_length - 80
         doc: 'Record body selected by Inner Transaction Code'
+  server_full_message_update_local_database_data_message_local_database_data:
+    seq:
+      - id: local_database_record
+        size: _parent._parent.message_header.message_length - 80
+        type:
+          switch-on: _parent.inner_header.inner_transaction_code
+          cases:
+            7305: security_master_change_message
+            7306: participant_master_change_message
+            7320: security_status_change_message
+            7324: instrument_master_change_message
+            7325: download_index
+            7326: download_index_map
+            _: local_database_record_bytes
   server_full_message_message_record_message:
     seq:
       - id: download_header
@@ -2523,10 +3156,10 @@ types:
           switch-on: _parent.download_header.inner_transaction_code
           cases:
             6501: broadcast_journal_vct_message
-            6511: turnover_vct_messages_body
-            6521: turnover_vct_messages_body
-            6531: turnover_vct_messages_body
-            6571: turnover_vct_messages_body
+            6511: market_status_body
+            6521: market_status_body
+            6531: market_status_body
+            6571: market_status_body
             7338: download_reference_price
             2301: download_logon_record
             2321: download_logon_record
@@ -2539,6 +3172,12 @@ types:
           cases:
             316: order_entry_body
             480: spread_order_body
+  server_full_message_invalid_message_length_response_message:
+    seq:
+      - id: returned_request
+        type: returned_request
+        size: _parent.message_header.message_length - 40
+        doc: 'Body of the request as it was sent'
   trimmed_message:
     seq:
       - id: transaction_code
@@ -3239,12 +3878,18 @@ enums:
     6501:
       id: 'broadcast_journal_vct_message'
       doc: 'Carries a general message broadcast to the trading terminals'
+    6532:
+      id: 'broadcast_journal_vct_message_6532'
+      doc: 'Carries a general message broadcast to the trading terminals'
     6013:
       id: 'security_open_price_message'
       doc: 'Carries the open price of a security once it opens'
     7305:
       id: 'security_master_change_message'
-      doc: 'Broadcasts a change to the security master'
+      doc: 'Broadcasts a change to the security master, and periodically the securities changed during the day'
+    7340:
+      id: 'security_master_change_message_7340'
+      doc: 'Broadcasts a change to the security master, and periodically the securities changed during the day'
     7324:
       id: 'instrument_master_change_message'
       doc: 'Broadcasts a change to the instrument master'
@@ -3253,7 +3898,10 @@ enums:
       doc: 'Broadcasts a change to the participant master'
     7320:
       id: 'security_status_change_message'
-      doc: 'Broadcasts the status of securities across markets'
+      doc: 'Broadcasts the status of securities across markets, and in pre open'
+    7210:
+      id: 'security_status_change_message_7210'
+      doc: 'Broadcasts the status of securities across markets, and in pre open'
     7200:
       id: 'market_by_order_and_market_by_price_message'
       doc: 'Broadcasts the order book of a contract, order by order and aggregated by price'
@@ -3301,15 +3949,48 @@ enums:
       doc: 'Broadcasts the call auction reference price for a set of contracts'
     9010:
       id: 'turnover_exceeded_message'
-      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated. Message Length selects the layout'
+      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated'
     9011:
       id: 'turnover_exceeded_message_9011'
-      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated. Message Length selects the layout'
+      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated'
+    6511:
+      id: 'market_status_message'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6521:
+      id: 'market_status_message_6521'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6522:
+      id: 'market_status_message_6522'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6531:
+      id: 'market_status_message_6531'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6571:
+      id: 'market_status_message_6571'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6541:
+      id: 'circuit_check_message'
+      doc: 'Pulse sent when there has been no data on the broadcast circuit for a stipulated period, carrying no body beyond the header'
+    7309:
+      id: 'spread_combination_master_change_message'
+      doc: 'Broadcasts a change to the spread combination master, and periodically the combinations changed during the day'
+    7341:
+      id: 'spread_combination_master_change_message_7341'
+      doc: 'Broadcasts a change to the spread combination master, and periodically the combinations changed during the day'
+    7206:
+      id: 'system_information_broadcast_message'
+      doc: 'Broadcast when a global operating parameter or the status of a market changes'
     2300:
       id: 'sign_on_request_in_message'
       doc: 'Logs a trader on to the trading system'
+    5584:
+      id: 'sign_on_request_in_message_5584'
+      doc: 'Logs a trader on to the trading system'
     2301:
       id: 'sign_on_request_out_message'
+      doc: 'Confirms that the trader has been signed on'
+    5585:
+      id: 'sign_on_request_out_message_5585'
       doc: 'Confirms that the trader has been signed on'
     2321:
       id: 'sign_off_request_out_message'
@@ -3400,85 +4081,79 @@ enums:
       doc: 'Modifies the price of a live order, and its acknowledgement'
     5445:
       id: 'trade_inquiry_message'
-      doc: 'Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation'
+      doc: 'Trade modification and cancellation requests in the shared trade structure, which the exchange also answers in (TRADE_CANCEL_OUT 5441, TRADE_ERROR 2223). Transaction Code in the header names the operation'
     5440:
       id: 'trade_inquiry_message_5440'
-      doc: 'Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation'
-    5441:
-      id: 'trade_inquiry_message_5441'
-      doc: 'Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation'
-    2223:
-      id: 'trade_inquiry_message_2223'
-      doc: 'Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation'
+      doc: 'Trade modification and cancellation requests in the shared trade structure, which the exchange also answers in (TRADE_CANCEL_OUT 5441, TRADE_ERROR 2223). Transaction Code in the header names the operation'
     2100:
       id: 'spread_order_entry_message'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     2102:
       id: 'spread_order_entry_message_2102'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     2104:
       id: 'spread_order_entry_message_2104'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     2106:
       id: 'spread_order_entry_message_2106'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     2118:
       id: 'spread_order_entry_message_2118'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2124:
-      id: 'spread_order_entry_message_2124'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2125:
-      id: 'spread_order_entry_message_2125'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2126:
-      id: 'spread_order_entry_message_2126'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2127:
-      id: 'spread_order_entry_message_2127'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2130:
-      id: 'spread_order_entry_message_2130'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2131:
-      id: 'spread_order_entry_message_2131'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2132:
-      id: 'spread_order_entry_message_2132'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2133:
-      id: 'spread_order_entry_message_2133'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2136:
-      id: 'spread_order_entry_message_2136'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2154:
-      id: 'spread_order_entry_message_2154'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2155:
-      id: 'spread_order_entry_message_2155'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2156:
-      id: 'spread_order_entry_message_2156'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    9004:
-      id: 'spread_order_entry_message_9004'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20408:
       id: 'spread_order_entry_message_20408'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20410:
       id: 'spread_order_entry_message_20410'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20412:
       id: 'spread_order_entry_message_20412'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20414:
       id: 'spread_order_entry_message_20414'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20416:
       id: 'spread_order_entry_message_20416'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
+    2124:
+      id: 'spread_order_response_message'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2125:
+      id: 'spread_order_response_message_2125'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2126:
+      id: 'spread_order_response_message_2126'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2127:
+      id: 'spread_order_response_message_2127'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2130:
+      id: 'spread_order_response_message_2130'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2131:
+      id: 'spread_order_response_message_2131'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2132:
+      id: 'spread_order_response_message_2132'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2133:
+      id: 'spread_order_response_message_2133'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2136:
+      id: 'spread_order_response_message_2136'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2154:
+      id: 'spread_order_response_message_2154'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2155:
+      id: 'spread_order_response_message_2155'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2156:
+      id: 'spread_order_response_message_2156'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    9004:
+      id: 'spread_order_response_message_9004'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
     2222:
       id: 'trade_confirmation_message'
       doc: 'Trade confirmation, stop loss trigger notification, and trade cancellation and modification confirmations and rejections. Transaction Code in the header names the operation'
@@ -3563,6 +4238,9 @@ enums:
     5732:
       id: 'normal_order_limit_update_message'
       doc: 'Sets the order quantity and value limits for a user'
+    5771:
+      id: 'normal_order_limit_update_message_5771'
+      doc: 'Sets the order quantity and value limits for a user'
     5740:
       id: 'reset_user_password_message'
       doc: 'Requests a reset of the user password'
@@ -3587,6 +4265,9 @@ enums:
     5483:
       id: 'user_address_unlock_approve_message'
       doc: 'Approves the unlock of a user address'
+    5484:
+      id: 'user_address_unlock_approve_message_5484'
+      doc: 'Approves the unlock of a user address'
     4506:
       id: 'giveup_confirmation_message'
       doc: 'Confirms or rejects a give up of a trade to another trading member. Transaction Code in the header names which'
@@ -3596,6 +4277,24 @@ enums:
     2075:
       id: 'order_cancellation_confirmation_message'
       doc: 'Confirms an order cancellation. Message Length selects the ordinary or the two and three leg layout'
+    1775:
+      id: 'exchange_portfolio_request_message'
+      doc: 'Requests the exchange defined portfolios updated since a time'
+    1776:
+      id: 'exchange_portfolio_response_message'
+      doc: 'Exchange defined portfolios, up to fifteen a packet'
+    2302:
+      id: 'error_response_message'
+      doc: 'Describes an error returned for a request'
+    5717:
+      id: 'branch_order_value_limit_update_response_message'
+      doc: 'Confirms the buy and sell value limits set for a branch'
+    5741:
+      id: 'reset_user_password_response_message'
+      doc: 'Confirms a reset of the user password'
+    2322:
+      id: 'invalid_message_length_response_message'
+      doc: 'Returns a request sent with a message length the host does not expect'
   error_code:
     293:
       id: 'invalid_instrument_type'
@@ -4679,6 +5378,49 @@ enums:
     2:
       id: 'special_terms_order'
       doc: 'Special Terms Order'
+  permitted_to_trade:
+    0:
+      id: 'listed_but_not_permitted_to_trade'
+      doc: 'Listed But Not Permitted To Trade'
+    1:
+      id: 'permitted_to_trade'
+      doc: 'Permitted To Trade'
+    2:
+      id: 'bse_listed'
+      doc: 'Trading allowed only in case of outage at Bse'
+  status:
+    1:
+      id: 'pre_open'
+      doc: 'Only for Normal market'
+    2:
+      id: 'open'
+      doc: 'Open'
+    3:
+      id: 'suspended'
+      doc: 'Suspended'
+    4:
+      id: 'pre_open_extended'
+      doc: 'Pre Open Extended'
+    5:
+      id: 'stock_open_with_market'
+      doc: 'Stock Open With Market'
+    6:
+      id: 'price_discovery'
+      doc: 'Price Discovery'
+  delete_flag:
+    0x59:
+      id: 'deleted'
+      doc: 'Deleted'
+    0x4e:
+      id: 'not_deleted'
+      doc: 'Not Deleted'
+  participant_status:
+    0x53:
+      id: 'suspended'
+      doc: 'Suspended'
+    0x41:
+      id: 'active'
+      doc: 'Active'
   market_type:
     1:
       id: 'normal_market'

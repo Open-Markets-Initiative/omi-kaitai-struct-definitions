@@ -733,7 +733,7 @@ types:
       - id: trade_date
         type: epoch_date_u2
         doc: 'Trade Date of event as applicable, if Event Code is “P” or “R”, applies to all active trade dates. Days since Unix epoch'
-      - id: buyer
+      - id: buyer_contract_number
         type: u4
         doc: 'Buyer Contract Number Field Element Identifier'
       - id: side_of_buyer

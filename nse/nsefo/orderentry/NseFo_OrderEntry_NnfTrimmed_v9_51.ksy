@@ -320,8 +320,8 @@ types:
         type: dos_second_timestamp
         doc: 'Time the order entered the system. Seconds since Dos epoch'
       - id: last_modified
-        type: s4
-        doc: 'Time the order was last modified'
+        type: dos_second_timestamp
+        doc: 'Time the order was last modified. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'Terms attached to the order'
@@ -463,8 +463,8 @@ types:
         type: dos_second_timestamp
         doc: 'Time the order entered the system. Seconds since Dos epoch'
       - id: last_modified
-        type: s4
-        doc: 'Time the order was last modified'
+        type: dos_second_timestamp
+        doc: 'Time the order was last modified. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'Terms attached to the order'
@@ -508,8 +508,8 @@ types:
         type: floating_point_integer
         doc: 'Non Neat front end identifier'
       - id: time_stamp
-        type: s8
-        doc: 'Time stamped at the matching engine'
+        type: dos_nanosecond_timestamp
+        doc: 'Time stamped at the matching engine. Nanoseconds since Dos epoch'
       - id: pan
         type: str
         size: 10
@@ -537,8 +537,8 @@ types:
         type: s4
         doc: 'User Id that entered the order'
       - id: time_stamp
-        type: s8
-        doc: 'Time stamped at the matching engine'
+        type: dos_nanosecond_timestamp
+        doc: 'Time stamped at the matching engine. Nanoseconds since Dos epoch'
       - id: timestamp_1_double
         type: floating_point_integer
         doc: 'Time the message arrived at the host'
@@ -662,8 +662,8 @@ types:
         type: s4
         doc: 'User Id that entered the order'
       - id: time_stamp
-        type: s8
-        doc: 'Time stamped at the matching engine'
+        type: dos_nanosecond_timestamp
+        doc: 'Time stamped at the matching engine. Nanoseconds since Dos epoch'
       - id: reference
         type: s4
         doc: 'Reference supplied with the request'
@@ -716,6 +716,21 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: text == " "
+  dos_nanosecond_timestamp:
+    seq:
+      - id: time
+        type: s8
+    instances:
+      unix_seconds:
+        value: time / 1000000000 + 315532800
+      hour:
+        value: time / 3600000000000 % 24
+      minute:
+        value: time / 60000000000 % 60
+      second:
+        value: time / 1000000000 % 60
+      millisecond:
+        value: time / 1000000 % 1000
 
 enums:
   transaction_code:

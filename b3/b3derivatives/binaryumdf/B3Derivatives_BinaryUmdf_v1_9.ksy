@@ -315,8 +315,8 @@ types:
         type: decimal_s8_8_nullable
         doc: 'priceDivisor. Implied decimal with scale 1e-8. Nullable, No Value = -9223372036854775808'
       - id: security_validity_timestamp
-        type: s8_nullable
-        doc: 'securityValidityTimestamp. Nullable, No Value = -9223372036854775808'
+        type: second_timestamp_nullable
+        doc: 'securityValidityTimestamp. Seconds since Unix epoch. Nullable, No Value = -9223372036854775808'
       - id: no_shares_issued
         type: u8_nullable
         doc: 'noSharesIssued. Nullable, No Value = 0'
@@ -1568,13 +1568,24 @@ types:
     instances:
       is_null:
         value: value.mantissa == -9223372036854775808
-  s8_nullable:
+  second_timestamp:
     seq:
-      - id: value
+      - id: time
         type: s8
     instances:
+      hour:
+        value: time / 3600 % 24
+      minute:
+        value: time / 60 % 60
+      second:
+        value: time % 60
+  second_timestamp_nullable:
+    seq:
+      - id: value
+        type: second_timestamp
+    instances:
       is_null:
-        value: value == -9223372036854775808
+        value: value.time == -9223372036854775808
   u8_nullable:
     seq:
       - id: value
@@ -1582,6 +1593,13 @@ types:
     instances:
       is_null:
         value: value == 0
+  s8_nullable:
+    seq:
+      - id: value
+        type: s8
+    instances:
+      is_null:
+        value: value == -9223372036854775808
   epoch_date_s4:
     seq:
       - id: days
@@ -1871,6 +1889,10 @@ enums:
     17:
       id: 'spot'
       doc: 'Spot Market.'
+  security_validity_timestamp:
+    253402300799:
+      id: 'no_end_date'
+      doc: '9999-12-31 23:59:59'
   issue_date:
     2932896:
       id: 'no_end_date'

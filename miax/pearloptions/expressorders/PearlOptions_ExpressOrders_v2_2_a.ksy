@@ -120,10 +120,7 @@ types:
         pad-right: 0x20
         doc: 'Option Security Symbol'
       - id: expiration_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Expiration date of the option in YYYYMMDD format'
       - id: strike_price
         type: decimal_u4_4
@@ -1248,6 +1245,19 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  yyyymmdd_ascii_date:
+    seq:
+      - id: text
+        type: str
+        size: 8
+        encoding: ASCII
+    instances:
+      year:
+        value: text.substring(0, 4).to_i
+      month:
+        value: text.substring(4, 6).to_i
+      day:
+        value: text.substring(6, 8).to_i
   decimal_u4_4:
     seq:
       - id: mantissa

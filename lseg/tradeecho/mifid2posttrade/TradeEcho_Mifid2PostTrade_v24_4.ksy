@@ -439,65 +439,75 @@ types:
         enum: modification_indicator
         doc: 'Modification Indicator'
       - id: reference_price_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: reference_price_indicator
         doc: 'Reference Price Indicator'
       - id: special_dividend_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: special_dividend_indicator
         doc: 'Special Dividend Indicator'
       - id: off_book_automated_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: off_book_automated_indicator
         doc: 'Off Book Automated Indicator'
       - id: price_formation_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: price_formation_indicator
         doc: 'Price Formation Indicator'
       - id: algorithmic_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: algorithmic_indicator
         doc: 'Algorithmic Indicator'
       - id: post_trade_deferral_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: post_trade_deferral_reason
         doc: 'Post-Trade Deferral Reason'
       - id: deferral_enrichment_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: deferral_enrichment_type
         doc: 'Deferral/ Enrichment Type'
       - id: duplicative_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: duplicative_indicator
         doc: 'Duplicative Indicator'
       - id: third_country_trading_venue_of_execution
         type: str_4_nullable
         doc: 'Identification of the third-country trading venue where the transaction was executed'
       - id: portfolio_transaction_flag
-        type: str_4_nullable
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
         doc: 'Portfolio Transaction Flag'
       - id: contingent_transaction_flag
-        type: str_4_nullable
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
         doc: 'Contingent Transaction Flag'
       - id: price_conditions
-        type: str_4_nullable
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
         doc: 'Missing Price (ESMA) / Price Conditions (FCA)'
       - id: market_closing_price_flag
-        type: str_4_nullable
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
         doc: 'Market Closing Price Flag'
       - id: nt_large_in_scale_flag
-        type: str_4_nullable
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
         doc: 'NT Large in Scale Flag'
       - id: nt_pre_trade_transparency_flag
-        type: str_4_nullable
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
         doc: 'NT Pre-Trade Transparency Flag'
   nanosecond_timestamp:
     seq:
@@ -797,4 +807,159 @@ enums:
     0x2d:
       id: 'new_trade'
       doc: 'New Trade'
+  reference_price_indicator:
+    0x42:
+      id: 'benchmark_trade_benc'
+      doc: 'Benchmark Trade Benc'
+    0x53:
+      id: 'reference_price_trade_rfpt'
+      doc: 'Reference Price Trade Rfpt'
+    0x4f:
+      id: 'benchmark_trade_benc_portfolio_transaction_port_contingent_transaction_cont'
+      doc: 'Benchmark Trade Benc Portfolio Transaction Port Contingent Transaction Cont'
+    0x4e:
+      id: 'portfolio_transaction_port_contingent_transaction_cont'
+      doc: 'Portfolio Transaction Port Contingent Transaction Cont'
+    0x4d:
+      id: 'benchmark_trade_benc_contingent_transaction_cont'
+      doc: 'Benchmark Trade Benc Contingent Transaction Cont'
+    0x59:
+      id: 'benchmark_trade_benc_portfolio_transaction_port'
+      doc: 'Benchmark Trade Benc Portfolio Transaction Port'
+    0x43:
+      id: 'contingent_transaction_cont'
+      doc: 'Contingent Transaction Cont'
+    0x50:
+      id: 'portfolio_transaction_port'
+      doc: 'Portfolio Transaction Port'
+    0x31:
+      id: 'market_closing_price_clse'
+      doc: 'Market Closing Price Clse'
+    0x32:
+      id: 'market_closing_price_clse_portfolio_transaction_port'
+      doc: 'Market Closing Price Clse Portfolio Transaction Port'
+    0x2d:
+      id: 'not_a_reference_price_trade'
+      doc: 'Not A Reference Price Trade'
+  special_dividend_indicator:
+    0x45:
+      id: 'special_dividend_trade_sdiv'
+      doc: 'Special Dividend Trade Sdiv'
+    0x2d:
+      id: 'no_special_dividend_trade'
+      doc: 'No Special Dividend Trade'
+  off_book_automated_indicator:
+    0x4d:
+      id: 'off_book_non_automated'
+      doc: 'Off Book Non Automated'
+    0x51:
+      id: 'off_book_automated'
+      doc: 'Off Book Automated'
+    0x2d:
+      id: 'unspecified_or_does_not_apply'
+      doc: 'Unspecified Or Does Not Apply'
+  price_formation_indicator:
+    0x50:
+      id: 'plain_vanilla_trade'
+      doc: 'Plain Vanilla Trade'
+    0x54:
+      id: 'non_price_forming_trade_npft'
+      doc: 'Non Price Forming Trade Npft'
+    0x4a:
+      id: 'trade_not_contributing_to_price_discovery_tncp'
+      doc: 'Trade Not Contributing To Price Discovery Tncp'
+    0x4e:
+      id: 'pending_price_pndg'
+      doc: 'Pending Price Pndg'
+    0x5a:
+      id: 'price_is_not_applicable_noap_esma_only'
+      doc: 'Price Is Not Applicable Noap Esma Only'
+  algorithmic_indicator:
+    0x48:
+      id: 'algorithmic_trade_algo'
+      doc: 'Algorithmic Trade Algo'
+    0x2d:
+      id: 'not_an_algorithmic_trade'
+      doc: 'Not An Algorithmic Trade'
+  post_trade_deferral_reason:
+    0x32:
+      id: 'non_immediate_publication_deferral_for_large_in_scale_lrgs'
+      doc: 'Non Immediate Publication Deferral For Large In Scale Lrgs'
+    0x33:
+      id: 'non_immediate_publication_deferral_for_illiquid_instrument_ilqd'
+      doc: 'Non Immediate Publication Deferral For Illiquid Instrument Ilqd'
+    0x34:
+      id: 'non_immediate_publication_deferral_for_size_specific_size'
+      doc: 'Non Immediate Publication Deferral For Size Specific Size'
+    0x35:
+      id: 'non_immediate_publication_deferrals_of_ilqd_and_size'
+      doc: 'Non Immediate Publication Deferrals Of Ilqd And Size'
+    0x36:
+      id: 'non_immediate_publication_deferrals_of_ilqd_and_lrgs'
+      doc: 'Non Immediate Publication Deferrals Of Ilqd And Lrgs'
+    0x2d:
+      id: 'immediate_publication'
+      doc: 'Immediate Publication'
+  deferral_enrichment_type:
+    0x31:
+      id: 'lmtf'
+      doc: 'Lmtf'
+    0x32:
+      id: 'datf'
+      doc: 'Datf'
+    0x33:
+      id: 'volo'
+      doc: 'Volo'
+    0x34:
+      id: 'fwaf'
+      doc: 'Fwaf'
+    0x35:
+      id: 'idaf'
+      doc: 'Idaf'
+    0x36:
+      id: 'volw'
+      doc: 'Volw'
+    0x37:
+      id: 'fulf'
+      doc: 'Fulf'
+    0x38:
+      id: 'fula'
+      doc: 'Fula'
+    0x39:
+      id: 'fulv'
+      doc: 'Fulv'
+    0x56:
+      id: 'fulj'
+      doc: 'Fulj'
+    0x57:
+      id: 'coaf'
+      doc: 'Coaf'
+    0x2d:
+      id: 'not_applicable_no_relevant_enrichment_type'
+      doc: 'Not Applicable No Relevant Enrichment Type'
+  duplicative_indicator:
+    0x31:
+      id: 'duplicative_trade_report_dupl'
+      doc: 'Duplicative Trade Report Dupl'
+    0x32:
+      id: 'intra_group_trade_igrp'
+      doc: 'Intra Group Trade Igrp'
+    0x33:
+      id: 'duplicative_trade_report_dupl_and_intra_group_trade_igrp'
+      doc: 'Duplicative Trade Report Dupl And Intra Group Trade Igrp'
+    0x34:
+      id: 'cross_border_duplicative_trade_report_xbdt'
+      doc: 'Cross Border Duplicative Trade Report Xbdt'
+    0x35:
+      id: 'duplicative_trade_report_dupl_and_cross_border_duplicative_trade_report_xbdt'
+      doc: 'Duplicative Trade Report Dupl And Cross Border Duplicative Trade Report Xbdt'
+    0x36:
+      id: 'duplicative_trade_report_dupl_and_intra_group_trade_igrp_and_cross_border_duplicative_trade_report_xbdt'
+      doc: 'Duplicative Trade Report Dupl And Intra Group Trade Igrp And Cross Border Duplicative Trade Report Xbdt'
+    0x37:
+      id: 'intra_group_trade_igrp_and_cross_border_duplicative_trade_report_xbdt'
+      doc: 'Intra Group Trade Igrp And Cross Border Duplicative Trade Report Xbdt'
+    0x2d:
+      id: 'unique_trade_report'
+      doc: 'Unique Trade Report'
 

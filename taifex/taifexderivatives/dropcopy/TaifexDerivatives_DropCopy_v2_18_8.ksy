@@ -327,7 +327,7 @@ types:
         repeat: expr
         repeat-expr: 2
         doc: 'Buy/sell code for both legs, where 0 in the first element means a single order'
-      - id: leg_px
+      - id: both_leg_pxs
         type: s4
         repeat: expr
         repeat-expr: 2
@@ -494,7 +494,7 @@ types:
         repeat: expr
         repeat-expr: 2
         doc: 'Buy/sell code for both legs, where 0 in the first element means a single order'
-      - id: leg_px
+      - id: both_leg_pxs
         type: s4
         repeat: expr
         repeat-expr: 2
@@ -624,14 +624,14 @@ types:
         size: 8
         encoding: ASCII
         doc: 'FCM defined variable, which the trading system updates in the order status when it adds, cancels or changes an order'
-      - id: sym_flex_product_x
+      - id: sym_flex_report_product_x
         type:
           switch-on: sub_hdr.msg_type_ext
           cases:
             'msg_type_ext::single_leg_order_with_a_numeric_product_serial_number': symbol_num_x
             'msg_type_ext::single_leg_order_with_a_textual_product_symbol': symbol_txt_x
-            'msg_type_ext::multi_leg_order_with_a_numeric_product_serial_number': multi_leg_num
-            'msg_type_ext::multi_leg_order_with_a_textual_product_symbol': multi_leg_txt
+            'msg_type_ext::multi_leg_order_with_a_numeric_product_serial_number': multi_leg_report_num
+            'msg_type_ext::multi_leg_order_with_a_textual_product_symbol': multi_leg_report_txt
       - id: price
         type: s4
         doc: 'Order price, an integer whose number of decimal digits is the Decimal_Locator of the product definition file'
@@ -717,21 +717,18 @@ types:
         size: 20
         encoding: ASCII
         doc: 'Textual Product Symbol, referring to the product symbol in XP08'
-  multi_leg_num:
+  multi_leg_report_num:
     seq:
-      - id: num_leg_entry_num
-        type: u1
-        doc: 'Number of legs, which is 1 for a single-leg product and by which the content of the NoLeg related block is modified'
       - id: comb_op
         type: u1
         enum: comb_op
         doc: 'ID of multi-leg order'
-      - id: leg_entry_num
-        type: leg_entry_num
+      - id: leg_report_num
+        type: leg_report_num
         repeat: expr
-        repeat-expr: num_leg_entry_num
-        doc: 'One leg of a multi leg FLEX order whose product is named by a numeric product serial number'
-  leg_entry_num:
+        repeat-expr: _parent.no_leg
+        doc: 'One leg of a multi leg FLEX order status report whose product is named by a numeric product serial number'
+  leg_report_num:
     seq:
       - id: leg_sym_symbol_num_x
         type: leg_sym_symbol_num_x
@@ -740,6 +737,9 @@ types:
         type: u1
         enum: leg_side
         doc: 'Buy/sell code for one leg'
+      - id: leg_px
+        type: s4
+        doc: 'Execution price for one leg, referring to Order Price'
       - id: leg_qty
         type: u2
         doc: 'Quantity for one leg'
@@ -748,21 +748,18 @@ types:
       - id: pseq
         type: u4
         doc: 'Numeric product serial number, referring to the product serial number in XP08'
-  multi_leg_txt:
+  multi_leg_report_txt:
     seq:
-      - id: num_leg_entry_txt
-        type: u1
-        doc: 'Number of legs, which is 1 for a single-leg product and by which the content of the NoLeg related block is modified'
       - id: comb_op
         type: u1
         enum: comb_op
         doc: 'ID of multi-leg order'
-      - id: leg_entry_txt
-        type: leg_entry_txt
+      - id: leg_report_txt
+        type: leg_report_txt
         repeat: expr
-        repeat-expr: num_leg_entry_txt
-        doc: 'One leg of a multi leg FLEX order whose product is named by a textual product symbol'
-  leg_entry_txt:
+        repeat-expr: _parent.no_leg
+        doc: 'One leg of a multi leg FLEX order status report whose product is named by a textual product symbol'
+  leg_report_txt:
     seq:
       - id: leg_sym_symbol_txt_x
         type: leg_sym_symbol_txt_x
@@ -771,6 +768,9 @@ types:
         type: u1
         enum: leg_side
         doc: 'Buy/sell code for one leg'
+      - id: leg_px
+        type: s4
+        doc: 'Execution price for one leg, referring to Order Price'
       - id: leg_qty
         type: u2
         doc: 'Quantity for one leg'

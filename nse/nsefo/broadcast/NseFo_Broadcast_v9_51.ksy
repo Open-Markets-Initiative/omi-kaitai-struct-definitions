@@ -95,9 +95,11 @@ types:
             'transaction_code::broadcast_journal_vct_message_6532': broadcast_journal_vct_message
             'transaction_code::security_open_price_message': security_open_price_message
             'transaction_code::security_master_change_message': security_master_change_message
+            'transaction_code::security_master_change_message_7340': security_master_change_message
             'transaction_code::instrument_master_change_message': instrument_master_change_message
             'transaction_code::participant_master_change_message': participant_master_change_message
             'transaction_code::security_status_change_message': security_status_change_message
+            'transaction_code::security_status_change_message_7210': security_status_change_message
             'transaction_code::market_by_order_and_market_by_price_message': market_by_order_and_market_by_price_message
             'transaction_code::only_market_by_price_message': only_market_by_price_message
             'transaction_code::enhanced_only_market_by_price_message': enhanced_only_market_by_price_message
@@ -115,6 +117,14 @@ types:
             'transaction_code::cas_reference_price_message': cas_reference_price_message
             'transaction_code::turnover_exceeded_message': turnover_exceeded_message
             'transaction_code::turnover_exceeded_message_9011': turnover_exceeded_message
+            'transaction_code::market_status_message': market_status_message
+            'transaction_code::market_status_message_6521': market_status_message
+            'transaction_code::market_status_message_6522': market_status_message
+            'transaction_code::market_status_message_6531': market_status_message
+            'transaction_code::market_status_message_6571': market_status_message
+            'transaction_code::spread_combination_master_change_message': spread_combination_master_change_message
+            'transaction_code::spread_combination_master_change_message_7341': spread_combination_master_change_message
+            'transaction_code::system_information_broadcast_message': system_information_broadcast_message
   bcast_header:
     seq:
       - id: reserved_0
@@ -1406,20 +1416,12 @@ types:
         doc: 'Token number of the security'
       - id: reference_price
         type: decimal_s4_2
-        doc: 'Call auction reference price. Implied decimal with scale 1e-2'
+        doc: 'Settlement price of the first leg, the base of the price difference ranges. Implied decimal with scale 1e-2'
   turnover_exceeded_message:
     seq:
-      - id: turnover_body
-        type: turnover_body
-        doc: 'Record body selected by Message Length'
-  turnover_body:
-    seq:
-      - id: turnover_payload
-        type:
-          switch-on: _parent._parent.bcast_header.message_length
-          cases:
-            98: turnover_limit_exceeded_body
-            320: turnover_vct_messages_body
+      - id: turnover_limit_exceeded_body
+        type: turnover_limit_exceeded_body
+        doc: 'Turnover Limit Exceeded Body'
   turnover_limit_exceeded_body:
     seq:
       - id: broker_code
@@ -1486,7 +1488,12 @@ types:
       - id: filler
         size: 1
         doc: 'Filler'
-  turnover_vct_messages_body:
+  market_status_message:
+    seq:
+      - id: market_status_body
+        type: market_status_body
+        doc: 'Market Status Body'
+  market_status_body:
     seq:
       - id: token
         type: s4
@@ -1510,6 +1517,264 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Text of the broadcast message'
+  spread_combination_master_change_message:
+    seq:
+      - id: token_1
+        type: s4
+        doc: 'Token number of the first leg'
+      - id: token_2
+        type: s4
+        doc: 'Token number of the second leg'
+      - id: sec_info_1
+        type: sec_info_1
+        doc: 'SecInfo1'
+      - id: sec_info_2
+        type: sec_info_2
+        doc: 'SecInfo2'
+      - id: reference_price
+        type: decimal_s4_2
+        doc: 'Settlement price of the first leg, the base of the price difference ranges. Implied decimal with scale 1e-2'
+      - id: day_low_price_diff_range
+        type: s4
+        doc: 'Day low price difference range'
+      - id: day_high_price_diff_range
+        type: s4
+        doc: 'Day high price difference range'
+      - id: op_low_price_diff_range
+        type: s4
+        doc: 'Operating low price difference range'
+      - id: op_high_price_diff_range
+        type: s4
+        doc: 'Operating high price difference range'
+      - id: st_spd_eligibility
+        type: st_spd_eligibility
+        doc: 'Whether the spread combination is allowed to trade'
+      - id: reserved_1
+        size: 1
+        doc: 'Reserved'
+      - id: delete_flag
+        type: u1
+        enum: delete_flag
+        doc: 'Whether the record is deleted'
+      - id: second_reserved_1
+        size: 1
+        doc: 'Reserved'
+  sec_info_1:
+    seq:
+      - id: instrument_name
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Name of the instrument'
+      - id: symbol
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Symbol of the security'
+      - id: series
+        type: str
+        size: 2
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Series of the security'
+      - id: expiry_date
+        type: dos_second_timestamp
+        doc: 'Date the contract expires. Seconds since Dos epoch'
+      - id: strike_price
+        type: decimal_s4_2
+        doc: 'Strike price of an option. Implied decimal with scale 1e-2'
+      - id: option_type
+        type: str
+        size: 2
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Whether the option is a call or a put'
+      - id: ca_level
+        type: s2
+        doc: 'Corporate action level'
+  sec_info_2:
+    seq:
+      - id: instrument_name
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Name of the instrument'
+      - id: symbol
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Symbol of the security'
+      - id: series
+        type: str
+        size: 2
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Series of the security'
+      - id: expiry_date
+        type: dos_second_timestamp
+        doc: 'Date the contract expires. Seconds since Dos epoch'
+      - id: strike_price
+        type: decimal_s4_2
+        doc: 'Strike price of an option. Implied decimal with scale 1e-2'
+      - id: option_type
+        type: str
+        size: 2
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Whether the option is a call or a put'
+      - id: ca_level
+        type: s2
+        doc: 'Corporate action level'
+  st_spd_eligibility:
+    meta:
+      bit-endian: le
+    seq:
+      - id: reserved_17
+        type: b7
+        doc: 'Reserved'
+      - id: eligibility
+        type: b1
+        doc: 'Security is eligible in this market'
+  system_information_broadcast_message:
+    seq:
+      - id: st_market_status
+        type: st_market_status
+        doc: 'ST_MARKET_STATUS'
+      - id: st_ex_market_status
+        type: st_ex_market_status
+        doc: 'ST_EX_MARKET_STATUS'
+      - id: st_pl_market_status
+        type: st_pl_market_status
+        doc: 'ST_PL_MARKET_STATUS'
+      - id: update_portfolio
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Whether the portfolio is to be updated'
+      - id: reserved_1
+        size: 1
+        doc: 'Reserved'
+      - id: market_index
+        type: s4
+        doc: 'Current market index'
+      - id: default_settlement_period_normal
+        type: s2
+        doc: 'Default settlement period for the normal market'
+      - id: default_settlement_period_spot
+        type: s2
+        doc: 'Default settlement period for the spot market'
+      - id: default_settlement_period_auction
+        type: s2
+        doc: 'Default settlement period for the auction market'
+      - id: competitor_period
+        type: s2
+        doc: 'Competitor period'
+      - id: solicitor_period
+        type: s2
+        doc: 'Solicitor period'
+      - id: warning_percent
+        type: s2
+        doc: 'Warning percentage'
+      - id: volume_freeze_percent
+        type: s2
+        doc: 'Volume freeze percentage'
+      - id: snap_quote_time
+        type: s2
+        doc: 'Snap quote time'
+      - id: reserved_2
+        size: 2
+        doc: 'Reserved'
+      - id: board_lot_quantity
+        type: s4
+        doc: 'Regular lot quantity'
+      - id: tick_size
+        type: s4
+        doc: 'Tick size'
+      - id: maximum_gtc_days
+        type: s2
+        doc: 'Maximum number of days a Gtc order may live'
+      - id: st_stock_eligible_indicators
+        type: st_stock_eligible_indicators
+        doc: 'Order attributes the security is eligible for'
+      - id: disclosed_quantity_percent_allowed
+        type: s2
+        doc: 'Minimum disclosed quantity percentage allowed'
+      - id: risk_free_interest_rate
+        type: s4
+        doc: 'Risk free interest rate'
+  st_market_status:
+    seq:
+      - id: market_status_normal
+        type: s2
+        enum: market_status_normal
+        doc: 'Status of the normal market'
+      - id: market_status_oddlot
+        type: s2
+        enum: market_status_oddlot
+        doc: 'Status of the odd lot market'
+      - id: market_status_spot
+        type: s2
+        enum: market_status_spot
+        doc: 'Status of the spot market'
+      - id: market_status_auction
+        type: s2
+        enum: market_status_auction
+        doc: 'Status of the auction market'
+  st_ex_market_status:
+    seq:
+      - id: ex_market_status_normal
+        type: s2
+        enum: ex_market_status_normal
+        doc: 'Status of the normal market'
+      - id: ex_market_status_oddlot
+        type: s2
+        enum: ex_market_status_oddlot
+        doc: 'Status of the odd lot market'
+      - id: ex_market_status_spot
+        type: s2
+        enum: ex_market_status_spot
+        doc: 'Status of the spot market'
+      - id: ex_market_status_auction
+        type: s2
+        enum: ex_market_status_auction
+        doc: 'Status of the auction market'
+  st_pl_market_status:
+    seq:
+      - id: pl_market_status_normal
+        type: s2
+        enum: pl_market_status_normal
+        doc: 'Status of the normal market'
+      - id: pl_market_status_oddlot
+        type: s2
+        enum: pl_market_status_oddlot
+        doc: 'Status of the odd lot market'
+      - id: pl_market_status_spot
+        type: s2
+        enum: pl_market_status_spot
+        doc: 'Status of the spot market'
+      - id: pl_market_status_auction
+        type: s2
+        enum: pl_market_status_auction
+        doc: 'Status of the auction market'
+  st_stock_eligible_indicators:
+    seq:
+      - id: eligible_aon
+        type: b1
+        doc: 'Eligible for all or none orders'
+      - id: minimum_fill
+        type: b1
+        doc: 'Eligible for minimum fill orders'
+      - id: books_merged
+        type: b1
+        doc: 'Whether the books are merged'
+      - id: reserved_113
+        type: b13
+        doc: 'Reserved'
   dos_second_timestamp:
     seq:
       - id: time
@@ -1551,7 +1816,10 @@ enums:
       doc: 'Carries the open price of a security once it opens'
     7305:
       id: 'security_master_change_message'
-      doc: 'Broadcasts a change to the security master'
+      doc: 'Broadcasts a change to the security master, and periodically the securities changed during the day'
+    7340:
+      id: 'security_master_change_message_7340'
+      doc: 'Broadcasts a change to the security master, and periodically the securities changed during the day'
     7324:
       id: 'instrument_master_change_message'
       doc: 'Broadcasts a change to the instrument master'
@@ -1560,7 +1828,10 @@ enums:
       doc: 'Broadcasts a change to the participant master'
     7320:
       id: 'security_status_change_message'
-      doc: 'Broadcasts the status of securities across markets'
+      doc: 'Broadcasts the status of securities across markets, and in pre open'
+    7210:
+      id: 'security_status_change_message_7210'
+      doc: 'Broadcasts the status of securities across markets, and in pre open'
     7200:
       id: 'market_by_order_and_market_by_price_message'
       doc: 'Broadcasts the order book of a contract, order by order and aggregated by price'
@@ -1608,10 +1879,37 @@ enums:
       doc: 'Broadcasts the call auction reference price for a set of contracts'
     9010:
       id: 'turnover_exceeded_message'
-      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated. Message Length selects the layout'
+      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated'
     9011:
       id: 'turnover_exceeded_message_9011'
-      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated. Message Length selects the layout'
+      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated'
+    6511:
+      id: 'market_status_message'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6521:
+      id: 'market_status_message_6521'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6522:
+      id: 'market_status_message_6522'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6531:
+      id: 'market_status_message_6531'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6571:
+      id: 'market_status_message_6571'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6541:
+      id: 'circuit_check_message'
+      doc: 'Pulse sent when there has been no data on the broadcast circuit for a stipulated period, carrying no body beyond the header'
+    7309:
+      id: 'spread_combination_master_change_message'
+      doc: 'Broadcasts a change to the spread combination master, and periodically the combinations changed during the day'
+    7341:
+      id: 'spread_combination_master_change_message_7341'
+      doc: 'Broadcasts a change to the spread combination master, and periodically the combinations changed during the day'
+    7206:
+      id: 'system_information_broadcast_message'
+      doc: 'Broadcast when a global operating parameter or the status of a market changes'
   permitted_to_trade:
     0:
       id: 'listed_but_not_permitted_to_trade'
@@ -1739,4 +2037,196 @@ enums:
     2:
       id: 'turnover_limit_exceeded'
       doc: 'The broker has been deactivated'
+  market_status_normal:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  market_status_oddlot:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  market_status_spot:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  market_status_auction:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  ex_market_status_normal:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  ex_market_status_oddlot:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  ex_market_status_spot:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  ex_market_status_auction:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  pl_market_status_normal:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  pl_market_status_oddlot:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  pl_market_status_spot:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
+  pl_market_status_auction:
+    0:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    1:
+      id: 'open'
+      doc: 'Open'
+    2:
+      id: 'closed'
+      doc: 'Closed'
+    3:
+      id: 'pre_open_ended'
+      doc: 'Pre Open Ended'
+    4:
+      id: 'postclose'
+      doc: 'Postclose'
 

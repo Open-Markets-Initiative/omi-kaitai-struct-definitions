@@ -341,17 +341,17 @@ types:
         enum: leg_deals_suppressed
         doc: 'legDealsSuppressed'
       - id: increment_price
-        type: s8
-        doc: 'incrementPrice'
+        type: decimal_s8_9
+        doc: 'incrementPrice. Implied decimal with scale 1e-9'
       - id: increment_qty
-        type: s8
-        doc: 'incrementQty'
+        type: decimal_s8_9
+        doc: 'incrementQty. Implied decimal with scale 1e-9'
       - id: min_price
-        type: s8
-        doc: 'minPrice'
+        type: decimal_s8_9
+        doc: 'minPrice. Implied decimal with scale 1e-9'
       - id: max_price
-        type: s8
-        doc: 'maxPrice'
+        type: decimal_s8_9
+        doc: 'maxPrice. Implied decimal with scale 1e-9'
       - id: num_of_decimal_price
         type: s1
         doc: 'numOfDecimalPrice'
@@ -371,11 +371,11 @@ types:
         type: str_1_nullable
         doc: 'impliedType. Nullable, No Value = 0'
       - id: off_exchange_increment_price_optional
-        type: s8_nullable
-        doc: 'offExchangeIncrementPrice. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'offExchangeIncrementPrice. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: off_exchange_increment_qty_optional
-        type: s8_nullable
-        doc: 'offExchangeIncrementQty. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'offExchangeIncrementQty. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: num_of_decimal_strike_price
         type: s1_nullable
         doc: 'numOfDecimalStrikePrice. Nullable, No Value = -128'
@@ -383,8 +383,8 @@ types:
         type: s2_nullable
         doc: 'numOfCycles. Nullable, No Value = -32768'
       - id: lot_size_multiplier_optional
-        type: s8_nullable
-        doc: 'lotSizeMultiplier. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'lotSizeMultiplier. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: block_only
         type: u1_nullable
         doc: 'blockOnly. Nullable, No Value = 255'
@@ -412,11 +412,11 @@ types:
         enum: test_market_indicator
         doc: 'testMarketIndicator'
       - id: screen_tick_value
-        type: s8
-        doc: 'screenTickValue'
+        type: decimal_s8_9
+        doc: 'screenTickValue. Implied decimal with scale 1e-9'
       - id: block_tick_value
-        type: s8
-        doc: 'blockTickValue'
+        type: decimal_s8_9
+        doc: 'blockTickValue. Implied decimal with scale 1e-9'
       - id: block_extension
         size: _parent.message_header.block_length - 146
         doc: 'Bytes the stated block holds beyond the 146 this version reads'
@@ -493,8 +493,8 @@ types:
         type: str_3_nullable
         doc: 'blockDetailsTradeType. Nullable, No Value = 0'
       - id: block_details_min_qty
-        type: s8
-        doc: 'blockDetailsMinQty'
+        type: decimal_s8_9
+        doc: 'blockDetailsMinQty. Implied decimal with scale 1e-9'
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 12
         doc: 'Bytes the stated block holds beyond the 12 this version reads'
@@ -546,8 +546,8 @@ types:
         enum: leg_side
         doc: 'legSide'
       - id: leg_price
-        type: s8_nullable
-        doc: 'Required if legSecurityType is FUT. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'Required if legSecurityType is FUT. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: leg_option_delta
         type: s4_nullable
         doc: 'Required if legSecurityType is FUT or CS. Nullable, No Value = -2147483648'
@@ -732,8 +732,8 @@ types:
         type: u1_nullable
         doc: 'putOrCall. Nullable, No Value = 255'
       - id: strike_price
-        type: s8_nullable
-        doc: 'strikePrice. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'strikePrice. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: security_trading_status
         type: u1
         enum: security_trading_status
@@ -749,29 +749,29 @@ types:
         type: u1_nullable
         doc: 'strikeExerciseStyle. Nullable, No Value = 255'
       - id: increment_qty
-        type: s8
-        doc: 'incrementQty'
+        type: decimal_s8_9
+        doc: 'incrementQty. Implied decimal with scale 1e-9'
       - id: increment_price
-        type: s8
-        doc: 'incrementPrice'
+        type: decimal_s8_9
+        doc: 'incrementPrice. Implied decimal with scale 1e-9'
       - id: min_price
-        type: s8
-        doc: 'minPrice'
+        type: decimal_s8_9
+        doc: 'minPrice. Implied decimal with scale 1e-9'
       - id: max_price
-        type: s8
-        doc: 'maxPrice'
+        type: decimal_s8_9
+        doc: 'maxPrice. Implied decimal with scale 1e-9'
       - id: off_exchange_increment_price
-        type: s8
-        doc: 'offExchangeIncrementPrice'
+        type: decimal_s8_9
+        doc: 'offExchangeIncrementPrice. Implied decimal with scale 1e-9'
       - id: off_exchange_increment_qty
-        type: s8
-        doc: 'offExchangeIncrementQty'
+        type: decimal_s8_9
+        doc: 'offExchangeIncrementQty. Implied decimal with scale 1e-9'
       - id: screen_tick_value
-        type: s8
-        doc: 'screenTickValue'
+        type: decimal_s8_9
+        doc: 'screenTickValue. Implied decimal with scale 1e-9'
       - id: block_tick_value
-        type: s8
-        doc: 'blockTickValue'
+        type: decimal_s8_9
+        doc: 'blockTickValue. Implied decimal with scale 1e-9'
       - id: lot_size
         type: s4
         doc: 'lotSize'
@@ -793,8 +793,8 @@ types:
         type: s4_nullable
         doc: 'baseNumLots. Nullable, No Value = -2147483648'
       - id: tick_value
-        type: s8
-        doc: 'tickValue'
+        type: decimal_s8_9
+        doc: 'tickValue. Implied decimal with scale 1e-9'
       - id: product_id
         type: s4
         doc: 'productID'
@@ -830,8 +830,8 @@ types:
         type: s2
         doc: 'numOfCycles'
       - id: lot_size_multiplier
-        type: s8
-        doc: 'lotSizeMultiplier'
+        type: decimal_s8_9
+        doc: 'lotSizeMultiplier. Implied decimal with scale 1e-9'
       - id: strip_type
         type: s2
         doc: 'stripType'
@@ -939,8 +939,8 @@ types:
         type: str_3_nullable
         doc: 'blockDetailsTradeType. Nullable, No Value = 0'
       - id: block_details_min_qty
-        type: s8
-        doc: 'blockDetailsMinQty'
+        type: decimal_s8_9
+        doc: 'blockDetailsMinQty. Implied decimal with scale 1e-9'
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 12
         doc: 'Bytes the stated block holds beyond the 12 this version reads'
@@ -1285,11 +1285,11 @@ types:
   new_order_request_message:
     seq:
       - id: price_optional
-        type: s8_nullable
-        doc: 'price. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'price. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: order_qty
-        type: s8
-        doc: 'orderQty'
+        type: decimal_s8_9
+        doc: 'orderQty. Implied decimal with scale 1e-9'
       - id: symbol
         type: s4
         doc: 'symbol'
@@ -1317,11 +1317,11 @@ types:
         type: s8
         doc: 'clOrdID'
       - id: max_show
-        type: s8_nullable
-        doc: 'maxShow. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'maxShow. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: stop_px
-        type: s8_nullable
-        doc: 'stopPx. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'stopPx. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: give_up_clearing_firm
         type: s4_nullable
         doc: 'giveUpClearingFirm. Nullable, No Value = -2147483648'
@@ -1414,11 +1414,11 @@ types:
   cancel_replace_request_message:
     seq:
       - id: price_optional
-        type: s8_nullable
-        doc: 'price. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'price. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: order_qty
-        type: s8
-        doc: 'orderQty'
+        type: decimal_s8_9
+        doc: 'orderQty. Implied decimal with scale 1e-9'
       - id: symbol
         type: s4
         doc: 'symbol'
@@ -1449,11 +1449,11 @@ types:
         type: s8
         doc: 'origClOrdID'
       - id: max_show
-        type: s8_nullable
-        doc: 'maxShow. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'maxShow. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: stop_px
-        type: s8_nullable
-        doc: 'stopPx. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'stopPx. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: give_up_clearing_firm
         type: s4_nullable
         doc: 'giveUpClearingFirm. Nullable, No Value = -2147483648'
@@ -1569,8 +1569,8 @@ types:
         type: u1_nullable
         doc: 'side. Nullable, No Value = 255'
       - id: order_qty_optional
-        type: s8_nullable
-        doc: 'orderQty. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'orderQty. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: rfq_req_id
         type: s8
         doc: 'rfqReqID'
@@ -1602,11 +1602,11 @@ types:
   new_order_cross_request_message:
     seq:
       - id: price
-        type: s8
-        doc: 'price'
+        type: decimal_s8_9
+        doc: 'price. Implied decimal with scale 1e-9'
       - id: order_qty
-        type: s8
-        doc: 'orderQty'
+        type: decimal_s8_9
+        doc: 'orderQty. Implied decimal with scale 1e-9'
       - id: symbol
         type: s4
         doc: 'symbol'
@@ -1643,8 +1643,8 @@ types:
         type: u1_nullable
         doc: 'hedgeOnly. Nullable, No Value = 255'
       - id: benchmark_price
-        type: s8_nullable
-        doc: 'benchmarkPrice. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'benchmarkPrice. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: bench_mark_price_type
         type: u1_nullable
         doc: 'benchMarkPriceType. Nullable, No Value = 255'
@@ -1790,11 +1790,11 @@ types:
         type: s4_nullable
         doc: 'legOptAttribute. Nullable, No Value = -2147483648'
       - id: leg_qty
-        type: s8_nullable
-        doc: 'legQty. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'legQty. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: leg_price
-        type: s8_nullable
-        doc: 'Required if legSecurityType is FUT. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'Required if legSecurityType is FUT. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: leg_security_type
         type: u1
         enum: leg_security_type
@@ -1831,8 +1831,8 @@ types:
         type: s4_nullable
         doc: 'marketTypeID. Nullable, No Value = -2147483648'
       - id: price_optional
-        type: s8_nullable
-        doc: 'price. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'price. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: mass_cancel_request_type
         type: u1
         enum: mass_cancel_request_type
@@ -1921,17 +1921,17 @@ types:
         type: s4
         doc: 'symbol'
       - id: bid_px
-        type: s8
-        doc: 'bidPx'
+        type: decimal_s8_9
+        doc: 'bidPx. Implied decimal with scale 1e-9'
       - id: offer_px
-        type: s8
-        doc: 'offerPx'
+        type: decimal_s8_9
+        doc: 'offerPx. Implied decimal with scale 1e-9'
       - id: bid_sz
-        type: s8
-        doc: 'bidSz'
+        type: decimal_s8_9
+        doc: 'bidSz. Implied decimal with scale 1e-9'
       - id: offer_sz
-        type: s8
-        doc: 'offerSz'
+        type: decimal_s8_9
+        doc: 'offerSz. Implied decimal with scale 1e-9'
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 48
         doc: 'Bytes the stated block holds beyond the 48 this version reads'
@@ -2043,8 +2043,8 @@ types:
         type: s2_nullable
         doc: 'Required if legSecurityType is OPT or FUT. Nullable, No Value = -32768'
       - id: leg_price
-        type: s8_nullable
-        doc: 'Required if legSecurityType is FUT. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'Required if legSecurityType is FUT. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: leg_option_delta
         type: s4_nullable
         doc: 'Required if legSecurityType is FUT or CS. Nullable, No Value = -2147483648'
@@ -2077,8 +2077,8 @@ types:
         type: s4_nullable
         doc: 'symbol. Nullable, No Value = -2147483648'
       - id: strike_price
-        type: s8_nullable
-        doc: 'strikePrice. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'strikePrice. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: block_extension
         size: _parent.message_header.block_length - 28
         doc: 'Bytes the stated block holds beyond the 28 this version reads'
@@ -2110,11 +2110,11 @@ types:
         type: orig_order_id
         doc: 'ExecutionReport_NewMessage'
       - id: leaves_qty
-        type: s8
-        doc: 'leavesQty'
+        type: decimal_s8_9
+        doc: 'leavesQty. Implied decimal with scale 1e-9'
       - id: price_optional
-        type: s8_nullable
-        doc: 'price. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'price. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: me_acceptance_time
         type: nanosecond_timestamp
         doc: 'meAcceptanceTime. Nanoseconds since Unix epoch'
@@ -2180,14 +2180,14 @@ types:
         type: s8_nullable
         doc: 'origClOrdID. Nullable, No Value = -9223372036854775808'
       - id: leaves_qty
-        type: s8
-        doc: 'leavesQty'
+        type: decimal_s8_9
+        doc: 'leavesQty. Implied decimal with scale 1e-9'
       - id: cum_qty
-        type: s8
-        doc: 'cumQty'
+        type: decimal_s8_9
+        doc: 'cumQty. Implied decimal with scale 1e-9'
       - id: price_optional
-        type: s8_nullable
-        doc: 'price. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'price. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: me_acceptance_time
         type: nanosecond_timestamp
         doc: 'meAcceptanceTime. Nanoseconds since Unix epoch'
@@ -2356,20 +2356,20 @@ types:
         type: orig_order_id
         doc: 'ExecutionReport_NewMessage'
       - id: max_show
-        type: s8_nullable
-        doc: 'maxShow. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'maxShow. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: leaves_qty
-        type: s8
-        doc: 'leavesQty'
+        type: decimal_s8_9
+        doc: 'leavesQty. Implied decimal with scale 1e-9'
       - id: cum_qty
-        type: s8
-        doc: 'cumQty'
+        type: decimal_s8_9
+        doc: 'cumQty. Implied decimal with scale 1e-9'
       - id: price_optional
-        type: s8_nullable
-        doc: 'price. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'price. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: stop_px
-        type: s8_nullable
-        doc: 'stopPx. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'stopPx. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: expire_date
         type: epoch_date_u2_nullable
         doc: 'expireDate. Days since Unix epoch. Nullable, No Value = 0'
@@ -2497,17 +2497,17 @@ types:
         type: orig_order_id
         doc: 'ExecutionReport_NewMessage'
       - id: leaves_qty
-        type: s8
-        doc: 'leavesQty'
+        type: decimal_s8_9
+        doc: 'leavesQty. Implied decimal with scale 1e-9'
       - id: cum_qty
-        type: s8
-        doc: 'cumQty'
+        type: decimal_s8_9
+        doc: 'cumQty. Implied decimal with scale 1e-9'
       - id: last_px
-        type: s8_nullable
-        doc: 'lastPx. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'lastPx. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: last_shares
-        type: s8
-        doc: 'lastShares'
+        type: decimal_s8_9
+        doc: 'lastShares. Implied decimal with scale 1e-9'
       - id: transact_time
         type: nanosecond_timestamp
         doc: 'transactTime. Nanoseconds since Unix epoch'
@@ -2543,8 +2543,8 @@ types:
         type: s8_nullable
         doc: 'linkExecID. Nullable, No Value = -9223372036854775808'
       - id: last_par_px
-        type: s8_nullable
-        doc: 'lastParPx. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'lastParPx. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: delivery_start_date
         type: nanosecond_timestamp_nullable
         doc: 'deliveryStartDate. Nanoseconds since Unix epoch. Nullable, No Value = 0'
@@ -2603,8 +2603,8 @@ types:
         type: nanosecond_timestamp
         doc: 'transactTime. Nanoseconds since Unix epoch'
       - id: order_qty_optional
-        type: s8_nullable
-        doc: 'orderQty. Nullable, No Value = -9223372036854775808'
+        type: decimal_s8_9_nullable
+        doc: 'orderQty. Implied decimal with scale 1e-9. Nullable, No Value = -9223372036854775808'
       - id: quote_ack_status
         type: u2
         enum: quote_ack_status
@@ -2866,6 +2866,13 @@ types:
     instances:
       is_null:
         value: value.days == 0
+  decimal_s8_9:
+    seq:
+      - id: mantissa
+        type: s8
+    instances:
+      real:
+        value: mantissa / 1000000000.0
   str_1_nullable:
     seq:
       - id: value
@@ -2875,13 +2882,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: text == "0"
-  s8_nullable:
+  decimal_s8_9_nullable:
     seq:
       - id: value
-        type: s8
+        type: decimal_s8_9
     instances:
       is_null:
-        value: value == -9223372036854775808
+        value: value.mantissa == -9223372036854775808
   s1_nullable:
     seq:
       - id: value
@@ -2932,6 +2939,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 0
+  s8_nullable:
+    seq:
+      - id: value
+        type: s8
+    instances:
+      is_null:
+        value: value == -9223372036854775808
   str_20_nullable:
     seq:
       - id: value

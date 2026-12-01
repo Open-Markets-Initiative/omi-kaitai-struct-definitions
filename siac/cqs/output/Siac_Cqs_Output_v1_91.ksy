@@ -562,9 +562,8 @@ types:
         enum: sip_generated_message_identifier
         doc: 'Identifies CQS as the originator of a message'
       - id: luld_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
+        enum: luld_indicator
         doc: 'Indicates the affect the Quote has on the Limit Up-Limit Down Price Band range'
       - id: national_bbo_luld_indicator
         type: u1
@@ -1341,6 +1340,16 @@ enums:
     0x53:
       id: 'consolidated_quotation_system'
       doc: 'Consolidated Quotation System'
+  luld_indicator:
+    0x20:
+      id: 'limit_up_limit_down_not_applicable'
+      doc: 'Limit Up Limit Down Not Applicable'
+    0x41:
+      id: 'bid_is_non_executable'
+      doc: 'Bid Price above Upper Limit Price Band – Bid is Non-Executable'
+    0x42:
+      id: 'offer_is_non_executable'
+      doc: 'Offer Price below Lower Limit Price Band - Offer is Non-Executable'
   national_bbo_luld_indicator:
     0x20:
       id: 'not_applicable'

@@ -256,6 +256,9 @@ types:
       - id: compact_size
         type: u2
         doc: 'Aggregate size at MIAX Best Price at the time stated in Timestamp and side specified in Message Type'
+      - id: reserved_2
+        size: 2
+        doc: 'Reserved for future use'
       - id: top_of_market_quote_condition
         type: u1
         enum: top_of_market_quote_condition

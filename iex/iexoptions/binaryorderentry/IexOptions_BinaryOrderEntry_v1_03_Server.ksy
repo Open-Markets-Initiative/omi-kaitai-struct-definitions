@@ -170,8 +170,8 @@ types:
         type: u4
         doc: 'sequence'
       - id: timestamp
-        type: u8
-        doc: 'timestamp'
+        type: nanosecond_timestamp
+        doc: 'timestamp. Nanoseconds since Unix epoch'
       - id: block_extension
         size: _parent._parent.message_header.block_length - 20
         doc: 'Bytes the stated block holds beyond the 20 this version reads'
@@ -1223,15 +1223,6 @@ types:
       - id: block_extension
         size: _parent._parent.message_header.block_length - 34
         doc: 'Bytes the stated block holds beyond the 34 this version reads'
-  str_16_nullable:
-    seq:
-      - id: value
-        size: 16
-    instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -1245,6 +1236,15 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   str_4_nullable:
     seq:
       - id: value

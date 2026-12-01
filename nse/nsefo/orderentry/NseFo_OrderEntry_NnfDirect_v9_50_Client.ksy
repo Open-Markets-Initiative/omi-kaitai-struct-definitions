@@ -84,6 +84,7 @@ types:
           switch-on: message_header.transaction_code
           cases:
             'transaction_code::sign_on_request_in_message': sign_on_request_in_message
+            'transaction_code::sign_on_request_in_message_5584': sign_on_request_in_message
             'transaction_code::system_information_in_message': system_information_in_message
             'transaction_code::gateway_router_request_message': gateway_router_request_message
             'transaction_code::update_local_database_in_message': update_local_database_in_message
@@ -96,26 +97,11 @@ types:
             'transaction_code::price_modification_message_20406': price_modification_message
             'transaction_code::trade_inquiry_message': trade_inquiry_message
             'transaction_code::trade_inquiry_message_5440': trade_inquiry_message
-            'transaction_code::trade_inquiry_message_5441': trade_inquiry_message
-            'transaction_code::trade_inquiry_message_2223': trade_inquiry_message
             'transaction_code::spread_order_entry_message': spread_order_entry_message
             'transaction_code::spread_order_entry_message_2102': spread_order_entry_message
             'transaction_code::spread_order_entry_message_2104': spread_order_entry_message
             'transaction_code::spread_order_entry_message_2106': spread_order_entry_message
             'transaction_code::spread_order_entry_message_2118': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2124': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2125': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2126': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2127': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2130': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2131': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2132': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2133': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2136': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2154': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2155': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2156': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_9004': spread_order_entry_message
             'transaction_code::spread_order_entry_message_20408': spread_order_entry_message
             'transaction_code::spread_order_entry_message_20410': spread_order_entry_message
             'transaction_code::spread_order_entry_message_20412': spread_order_entry_message
@@ -127,10 +113,12 @@ types:
             'transaction_code::branch_order_value_limit_update_message': branch_order_value_limit_update_message
             'transaction_code::user_order_value_limit_update_message': user_order_value_limit_update_message
             'transaction_code::normal_order_limit_update_message': normal_order_limit_update_message
+            'transaction_code::normal_order_limit_update_message_5771': normal_order_limit_update_message
             'transaction_code::reset_user_password_message': reset_user_password_message
             'transaction_code::collateral_user_status_change_request_message': collateral_user_status_change_request_message
             'transaction_code::user_trade_modify_cancel_status_change_request_message': user_trade_modify_cancel_status_change_request_message
             'transaction_code::user_address_unlock_request_message': user_address_unlock_request_message
+            'transaction_code::exchange_portfolio_request_message': exchange_portfolio_request_message
   message_header:
     seq:
       - id: transaction_code
@@ -1273,6 +1261,11 @@ types:
       - id: reserved_70
         size: 70
         doc: 'Reserved'
+  exchange_portfolio_request_message:
+    seq:
+      - id: last_update_dt_time
+        type: dos_second_timestamp
+        doc: 'Time the portfolio information was last updated; zero downloads it all. Seconds since Dos epoch'
   client_session_packet:
     seq:
       - id: checksum
@@ -1305,6 +1298,7 @@ types:
           switch-on: message_header.transaction_code
           cases:
             'transaction_code::sign_on_request_in_message': sign_on_request_in_message
+            'transaction_code::sign_on_request_in_message_5584': sign_on_request_in_message
             'transaction_code::system_information_in_message': system_information_in_message
             'transaction_code::gateway_router_request_message': gateway_router_request_message
             'transaction_code::update_local_database_in_message': update_local_database_in_message
@@ -1317,26 +1311,11 @@ types:
             'transaction_code::price_modification_message_20406': price_modification_message
             'transaction_code::trade_inquiry_message': trade_inquiry_message
             'transaction_code::trade_inquiry_message_5440': trade_inquiry_message
-            'transaction_code::trade_inquiry_message_5441': trade_inquiry_message
-            'transaction_code::trade_inquiry_message_2223': trade_inquiry_message
             'transaction_code::spread_order_entry_message': spread_order_entry_message
             'transaction_code::spread_order_entry_message_2102': spread_order_entry_message
             'transaction_code::spread_order_entry_message_2104': spread_order_entry_message
             'transaction_code::spread_order_entry_message_2106': spread_order_entry_message
             'transaction_code::spread_order_entry_message_2118': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2124': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2125': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2126': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2127': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2130': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2131': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2132': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2133': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2136': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2154': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2155': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_2156': spread_order_entry_message
-            'transaction_code::spread_order_entry_message_9004': spread_order_entry_message
             'transaction_code::spread_order_entry_message_20408': spread_order_entry_message
             'transaction_code::spread_order_entry_message_20410': spread_order_entry_message
             'transaction_code::spread_order_entry_message_20412': spread_order_entry_message
@@ -1348,10 +1327,12 @@ types:
             'transaction_code::branch_order_value_limit_update_message': branch_order_value_limit_update_message
             'transaction_code::user_order_value_limit_update_message': user_order_value_limit_update_message
             'transaction_code::normal_order_limit_update_message': normal_order_limit_update_message
+            'transaction_code::normal_order_limit_update_message_5771': normal_order_limit_update_message
             'transaction_code::reset_user_password_message': reset_user_password_message
             'transaction_code::collateral_user_status_change_request_message': collateral_user_status_change_request_message
             'transaction_code::user_trade_modify_cancel_status_change_request_message': user_trade_modify_cancel_status_change_request_message
             'transaction_code::user_address_unlock_request_message': user_address_unlock_request_message
+            'transaction_code::exchange_portfolio_request_message': exchange_portfolio_request_message
   trimmed_message:
     seq:
       - id: transaction_code
@@ -2045,12 +2026,18 @@ enums:
     6501:
       id: 'broadcast_journal_vct_message'
       doc: 'Carries a general message broadcast to the trading terminals'
+    6532:
+      id: 'broadcast_journal_vct_message_6532'
+      doc: 'Carries a general message broadcast to the trading terminals'
     6013:
       id: 'security_open_price_message'
       doc: 'Carries the open price of a security once it opens'
     7305:
       id: 'security_master_change_message'
-      doc: 'Broadcasts a change to the security master'
+      doc: 'Broadcasts a change to the security master, and periodically the securities changed during the day'
+    7340:
+      id: 'security_master_change_message_7340'
+      doc: 'Broadcasts a change to the security master, and periodically the securities changed during the day'
     7324:
       id: 'instrument_master_change_message'
       doc: 'Broadcasts a change to the instrument master'
@@ -2059,7 +2046,10 @@ enums:
       doc: 'Broadcasts a change to the participant master'
     7320:
       id: 'security_status_change_message'
-      doc: 'Broadcasts the status of securities across markets'
+      doc: 'Broadcasts the status of securities across markets, and in pre open'
+    7210:
+      id: 'security_status_change_message_7210'
+      doc: 'Broadcasts the status of securities across markets, and in pre open'
     7200:
       id: 'market_by_order_and_market_by_price_message'
       doc: 'Broadcasts the order book of a contract, order by order and aggregated by price'
@@ -2107,15 +2097,48 @@ enums:
       doc: 'Broadcasts the call auction reference price for a set of contracts'
     9010:
       id: 'turnover_exceeded_message'
-      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated. Message Length selects the layout'
+      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated'
     9011:
       id: 'turnover_exceeded_message_9011'
-      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated. Message Length selects the layout'
+      doc: 'Broadcast when a broker''s turnover limit is exceeded or the broker is reactivated'
+    6511:
+      id: 'market_status_message'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6521:
+      id: 'market_status_message_6521'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6522:
+      id: 'market_status_message_6522'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6531:
+      id: 'market_status_message_6531'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6571:
+      id: 'market_status_message_6571'
+      doc: 'Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which'
+    6541:
+      id: 'circuit_check_message'
+      doc: 'Pulse sent when there has been no data on the broadcast circuit for a stipulated period, carrying no body beyond the header'
+    7309:
+      id: 'spread_combination_master_change_message'
+      doc: 'Broadcasts a change to the spread combination master, and periodically the combinations changed during the day'
+    7341:
+      id: 'spread_combination_master_change_message_7341'
+      doc: 'Broadcasts a change to the spread combination master, and periodically the combinations changed during the day'
+    7206:
+      id: 'system_information_broadcast_message'
+      doc: 'Broadcast when a global operating parameter or the status of a market changes'
     2300:
       id: 'sign_on_request_in_message'
       doc: 'Logs a trader on to the trading system'
+    5584:
+      id: 'sign_on_request_in_message_5584'
+      doc: 'Logs a trader on to the trading system'
     2301:
       id: 'sign_on_request_out_message'
+      doc: 'Confirms that the trader has been signed on'
+    5585:
+      id: 'sign_on_request_out_message_5585'
       doc: 'Confirms that the trader has been signed on'
     2321:
       id: 'sign_off_request_out_message'
@@ -2206,85 +2229,79 @@ enums:
       doc: 'Modifies the price of a live order, and its acknowledgement'
     5445:
       id: 'trade_inquiry_message'
-      doc: 'Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation'
+      doc: 'Trade modification and cancellation requests in the shared trade structure, which the exchange also answers in (TRADE_CANCEL_OUT 5441, TRADE_ERROR 2223). Transaction Code in the header names the operation'
     5440:
       id: 'trade_inquiry_message_5440'
-      doc: 'Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation'
-    5441:
-      id: 'trade_inquiry_message_5441'
-      doc: 'Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation'
-    2223:
-      id: 'trade_inquiry_message_2223'
-      doc: 'Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation'
+      doc: 'Trade modification and cancellation requests in the shared trade structure, which the exchange also answers in (TRADE_CANCEL_OUT 5441, TRADE_ERROR 2223). Transaction Code in the header names the operation'
     2100:
       id: 'spread_order_entry_message'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     2102:
       id: 'spread_order_entry_message_2102'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     2104:
       id: 'spread_order_entry_message_2104'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     2106:
       id: 'spread_order_entry_message_2106'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     2118:
       id: 'spread_order_entry_message_2118'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2124:
-      id: 'spread_order_entry_message_2124'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2125:
-      id: 'spread_order_entry_message_2125'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2126:
-      id: 'spread_order_entry_message_2126'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2127:
-      id: 'spread_order_entry_message_2127'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2130:
-      id: 'spread_order_entry_message_2130'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2131:
-      id: 'spread_order_entry_message_2131'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2132:
-      id: 'spread_order_entry_message_2132'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2133:
-      id: 'spread_order_entry_message_2133'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2136:
-      id: 'spread_order_entry_message_2136'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2154:
-      id: 'spread_order_entry_message_2154'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2155:
-      id: 'spread_order_entry_message_2155'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    2156:
-      id: 'spread_order_entry_message_2156'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
-    9004:
-      id: 'spread_order_entry_message_9004'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20408:
       id: 'spread_order_entry_message_20408'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20410:
       id: 'spread_order_entry_message_20410'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20412:
       id: 'spread_order_entry_message_20412'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20414:
       id: 'spread_order_entry_message_20414'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
     20416:
       id: 'spread_order_entry_message_20416'
-      doc: 'Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation'
+      doc: 'Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation'
+    2124:
+      id: 'spread_order_response_message'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2125:
+      id: 'spread_order_response_message_2125'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2126:
+      id: 'spread_order_response_message_2126'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2127:
+      id: 'spread_order_response_message_2127'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2130:
+      id: 'spread_order_response_message_2130'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2131:
+      id: 'spread_order_response_message_2131'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2132:
+      id: 'spread_order_response_message_2132'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2133:
+      id: 'spread_order_response_message_2133'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2136:
+      id: 'spread_order_response_message_2136'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2154:
+      id: 'spread_order_response_message_2154'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2155:
+      id: 'spread_order_response_message_2155'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    2156:
+      id: 'spread_order_response_message_2156'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
+    9004:
+      id: 'spread_order_response_message_9004'
+      doc: 'Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response'
     2222:
       id: 'trade_confirmation_message'
       doc: 'Trade confirmation, stop loss trigger notification, and trade cancellation and modification confirmations and rejections. Transaction Code in the header names the operation'
@@ -2369,6 +2386,9 @@ enums:
     5732:
       id: 'normal_order_limit_update_message'
       doc: 'Sets the order quantity and value limits for a user'
+    5771:
+      id: 'normal_order_limit_update_message_5771'
+      doc: 'Sets the order quantity and value limits for a user'
     5740:
       id: 'reset_user_password_message'
       doc: 'Requests a reset of the user password'
@@ -2393,6 +2413,9 @@ enums:
     5483:
       id: 'user_address_unlock_approve_message'
       doc: 'Approves the unlock of a user address'
+    5484:
+      id: 'user_address_unlock_approve_message_5484'
+      doc: 'Approves the unlock of a user address'
     4506:
       id: 'giveup_confirmation_message'
       doc: 'Confirms or rejects a give up of a trade to another trading member. Transaction Code in the header names which'
@@ -2402,6 +2425,24 @@ enums:
     2075:
       id: 'order_cancellation_confirmation_message'
       doc: 'Confirms an order cancellation. Message Length selects the ordinary or the two and three leg layout'
+    1775:
+      id: 'exchange_portfolio_request_message'
+      doc: 'Requests the exchange defined portfolios updated since a time'
+    1776:
+      id: 'exchange_portfolio_response_message'
+      doc: 'Exchange defined portfolios, up to fifteen a packet'
+    2302:
+      id: 'error_response_message'
+      doc: 'Describes an error returned for a request'
+    5717:
+      id: 'branch_order_value_limit_update_response_message'
+      doc: 'Confirms the buy and sell value limits set for a branch'
+    5741:
+      id: 'reset_user_password_response_message'
+      doc: 'Confirms a reset of the user password'
+    2322:
+      id: 'invalid_message_length_response_message'
+      doc: 'Returns a request sent with a message length the host does not expect'
   error_code:
     293:
       id: 'invalid_instrument_type'
@@ -3485,6 +3526,49 @@ enums:
     2:
       id: 'special_terms_order'
       doc: 'Special Terms Order'
+  permitted_to_trade:
+    0:
+      id: 'listed_but_not_permitted_to_trade'
+      doc: 'Listed But Not Permitted To Trade'
+    1:
+      id: 'permitted_to_trade'
+      doc: 'Permitted To Trade'
+    2:
+      id: 'bse_listed'
+      doc: 'Trading allowed only in case of outage at Bse'
+  status:
+    1:
+      id: 'pre_open'
+      doc: 'Only for Normal market'
+    2:
+      id: 'open'
+      doc: 'Open'
+    3:
+      id: 'suspended'
+      doc: 'Suspended'
+    4:
+      id: 'pre_open_extended'
+      doc: 'Pre Open Extended'
+    5:
+      id: 'stock_open_with_market'
+      doc: 'Stock Open With Market'
+    6:
+      id: 'price_discovery'
+      doc: 'Price Discovery'
+  delete_flag:
+    0x59:
+      id: 'deleted'
+      doc: 'Deleted'
+    0x4e:
+      id: 'not_deleted'
+      doc: 'Not Deleted'
+  participant_status:
+    0x53:
+      id: 'suspended'
+      doc: 'Suspended'
+    0x41:
+      id: 'active'
+      doc: 'Active'
   market_type:
     1:
       id: 'normal_market'

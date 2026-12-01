@@ -478,9 +478,11 @@ types:
         doc: 'Unique numeric ID assigned by MIAX Futures Onyx for a Simple instrument and is permanent for the life of a Simple instrument'
       - id: trading_status
         type: u1
+        enum: trading_status
         doc: '1 - Pre-Open 2 - Opening Freeze 3 - Trading 4 - Halt 5 - Operational Halt 6 - Closed'
       - id: market_state
         type: u1
+        enum: market_state
         doc: '1 - Pre-Opening 2 - Extended 1 Trading Session 3 - Regular Trading Session 4 - Extended 2 Trading Session'
   best_bid_and_offer_message:
     seq:
@@ -902,6 +904,38 @@ enums:
     0x32:
       id: 'end_of_test_session'
       doc: 'End Of Test Session'
+  trading_status:
+    1:
+      id: 'pre_open'
+      doc: 'Pre Open'
+    2:
+      id: 'opening_freeze'
+      doc: 'Opening Freeze'
+    3:
+      id: 'trading'
+      doc: 'Trading'
+    4:
+      id: 'halt'
+      doc: 'Halt'
+    5:
+      id: 'operational_halt'
+      doc: 'Operational Halt'
+    6:
+      id: 'closed'
+      doc: 'Closed'
+  market_state:
+    1:
+      id: 'pre_opening'
+      doc: 'Pre Opening'
+    2:
+      id: 'extended_1_trading_session'
+      doc: 'Extended 1 Trading Session'
+    3:
+      id: 'regular_trading_session'
+      doc: 'Regular Trading Session'
+    4:
+      id: 'extended_2_trading_session'
+      doc: 'Extended 2 Trading Session'
   trade_type:
     0x4f:
       id: 'outright_trade_between_two_simple_orders'
