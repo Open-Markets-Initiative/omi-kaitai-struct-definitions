@@ -145,7 +145,7 @@ types:
         doc: 'Nullable, No Value = 0xFF'
       - id: compliance_text
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: instrmt_leg_grp_comp
         type: instrmt_leg_grp_comp
@@ -2640,7 +2640,7 @@ types:
         type: str_20_nullable
       - id: party_id_take_up_trading_firm
         type: str_5_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   srqs_hit_quote_request:
     seq:
@@ -2732,7 +2732,7 @@ types:
         type: str_20_nullable
       - id: party_id_take_up_trading_firm
         type: str_5_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: srqs_hit_quote_grp_comp
         type: srqs_hit_quote_grp_comp
@@ -3116,7 +3116,7 @@ types:
       - id: trade_publish_indicator
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   unsubscribe_request:
     seq:

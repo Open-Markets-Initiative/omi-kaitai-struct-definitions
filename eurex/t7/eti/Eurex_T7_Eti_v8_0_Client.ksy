@@ -139,7 +139,7 @@ types:
         doc: 'Nullable, No Value = 0xFF'
       - id: compliance_text
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: instrmt_leg_grp_comp
         type: instrmt_leg_grp_comp
@@ -387,7 +387,7 @@ types:
         type: str_20_nullable
       - id: basket_side_trade_report_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: basket_side_alloc_ext_grp_comp
         type: basket_side_alloc_ext_grp_comp
@@ -706,7 +706,7 @@ types:
       - id: party_id_investment_decision_maker_qualifier
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: cross_request_id
         type: s4_nullable
@@ -1465,7 +1465,7 @@ types:
         type: str_20_nullable
       - id: trade_report_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: basket_root_party_grp_comp
         type: basket_root_party_grp_comp
@@ -1687,7 +1687,7 @@ types:
       - id: executing_trader_qualifier
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   modify_order_single_request:
     seq:
@@ -2139,7 +2139,7 @@ types:
       - id: executing_trader_qualifier
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   new_order_single_request:
     seq:
@@ -2733,7 +2733,7 @@ types:
         type: str_132_nullable
       - id: quote_req_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: quot_req_legs_grp_comp
         type: quot_req_legs_grp_comp

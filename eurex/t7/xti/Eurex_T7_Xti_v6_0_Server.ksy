@@ -157,7 +157,7 @@ types:
       - id: quote_event_side
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   rbc_header_me_comp:
     seq:
@@ -386,7 +386,7 @@ types:
       - id: exec_inst
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   delete_all_order_response:
     seq:
@@ -565,7 +565,7 @@ types:
         doc: 'Nullable, No Value = 0xFF'
       - id: fix_cl_ord_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   delete_order_nr_response:
     seq:
@@ -1044,7 +1044,7 @@ types:
         size: 5
         encoding: ASCII
         pad-right: 0x20
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   logout_response:
     seq:
@@ -1821,7 +1821,7 @@ types:
         doc: 'Nullable, No Value = 0xFF'
       - id: party_executing_firm
         type: str_5_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   rfq_response:
     seq:

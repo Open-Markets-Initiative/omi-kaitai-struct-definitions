@@ -128,7 +128,7 @@ types:
         doc: 'Nullable, No Value = 0xFF'
       - id: compliance_text
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: instrmt_leg_grp_comp
         type: instrmt_leg_grp_comp
@@ -415,7 +415,7 @@ types:
         doc: 'Nullable, No Value = 0xFF'
       - id: fix_cl_ord_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   delete_order_single_request:
     seq:
@@ -991,7 +991,7 @@ types:
       - id: num_leg_ord_grp_comp
         type: u1
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: leg_ord_grp_comp
         type: leg_ord_grp_comp
@@ -1238,7 +1238,7 @@ types:
         type: str_20_nullable
       - id: trade_report_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: side_alloc_grp_comp
         type: side_alloc_grp_comp

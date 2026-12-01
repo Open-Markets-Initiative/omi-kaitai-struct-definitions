@@ -2253,7 +2253,7 @@ types:
       - id: check_sum_correction
         type: u2_nullable
         doc: 'Nullable, No Value = 0xFFFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   modify_order_single_request:
     seq:
@@ -2950,7 +2950,7 @@ types:
       - id: check_sum_correction
         type: u2_nullable
         doc: 'Nullable, No Value = 0xFFFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   new_order_single_request:
     seq:
@@ -3429,7 +3429,7 @@ types:
         type: str_20_nullable
       - id: party_id_take_up_trading_firm
         type: str_5_nullable
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   srqs_hit_quote_request:
     seq:

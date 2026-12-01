@@ -3020,7 +3020,7 @@ types:
         type: str_20_nullable
       - id: party_end_client_identification
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   new_order_single_short_request:
     seq:
@@ -3375,7 +3375,7 @@ types:
         type: str_20_nullable
       - id: party_id_take_up_trading_firm
         type: str_5_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   srqs_hit_quote_request:
     seq:
@@ -3853,7 +3853,7 @@ types:
       - id: trade_publish_indicator
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   unsubscribe_request:
     seq:

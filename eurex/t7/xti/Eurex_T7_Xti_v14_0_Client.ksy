@@ -796,7 +796,7 @@ types:
       - id: party_id_investment_decision_maker_qualifier
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: party_id_investment_decision_maker
         type: u8_nullable
@@ -934,7 +934,7 @@ types:
       - id: check_sum_correction
         type: u2_nullable
         doc: 'Nullable, No Value = 0xFFFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   modify_order_single_request:
     seq:
@@ -1429,7 +1429,7 @@ types:
       - id: check_sum_correction
         type: u2_nullable
         doc: 'Nullable, No Value = 0xFFFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   new_order_single_request:
     seq:
@@ -1751,7 +1751,7 @@ types:
         type: str_3_nullable
       - id: party_detail_executing_unit
         type: str_5_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: risk_limit_amount_grp_comp
         type: risk_limit_amount_grp_comp

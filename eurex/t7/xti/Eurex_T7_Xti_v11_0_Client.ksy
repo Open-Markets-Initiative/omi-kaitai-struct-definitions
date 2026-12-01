@@ -1020,7 +1020,7 @@ types:
         type: str_16_nullable
       - id: fix_cl_ord_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   new_order_single_short_request:
     seq:
@@ -1129,7 +1129,7 @@ types:
         type: str_3_nullable
       - id: party_detail_executing_unit
         type: str_5_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: risk_limit_amount_grp_comp
         type: risk_limit_amount_grp_comp

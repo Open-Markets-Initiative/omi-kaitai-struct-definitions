@@ -1620,14 +1620,11 @@ types:
         type: s2_nullable
         doc: 'Error code of the record. Nullable, No Error = 0'
       - id: timestamp_1_long_long
-        type: s8
-        doc: 'Time the message arrived at the host'
+        type: u8
+        doc: 'Time the message arrived at the host. Jiffies since Dos epoch'
       - id: timestamp_2_char
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Time the message reached the gateway'
+        type: u1
+        doc: 'Number of the machine the packet came from'
       - id: modified_cancelled_by
         type: u1
         enum: modified_cancelled_by
@@ -1773,7 +1770,7 @@ types:
         doc: 'Time the message arrived at the host'
       - id: timestamp_2_double
         type: floating_point_integer
-        doc: 'Time the message reached the gateway'
+        doc: 'Number of the machine the packet came from'
       - id: response_order_number
         type: floating_point_integer
         doc: 'Order number the confirmation relates to'

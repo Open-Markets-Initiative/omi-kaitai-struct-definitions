@@ -679,7 +679,7 @@ types:
         doc: 'Nullable, No Value = 0xFF'
       - id: trade_report_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v4
         size: 2
       - id: old_basket_data_grp_comp
         type: old_basket_data_grp_comp
@@ -1243,7 +1243,7 @@ types:
         type: str_20_nullable
       - id: trade_report_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v4
         size: 2
       - id: basket_root_party_grp_comp
         type: basket_root_party_grp_comp
@@ -2503,7 +2503,7 @@ types:
       - id: check_sum_correction
         type: u2_nullable
         doc: 'Nullable, No Value = 0xFFFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   modify_order_single_request:
     seq:
@@ -3192,7 +3192,7 @@ types:
       - id: check_sum_correction
         type: u2_nullable
         doc: 'Nullable, No Value = 0xFFFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   new_order_single_request:
     seq:
@@ -3666,7 +3666,7 @@ types:
         type: str_20_nullable
       - id: party_id_take_up_trading_firm
         type: str_5_nullable
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   srqs_hit_quote_request:
     seq:

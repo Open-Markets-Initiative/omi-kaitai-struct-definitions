@@ -359,7 +359,7 @@ types:
       - id: side
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: not_affected_orders_grp_comp
         type: not_affected_orders_grp_comp
@@ -434,7 +434,7 @@ types:
       - id: exec_inst
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   delete_all_order_response:
     seq:
@@ -1019,7 +1019,7 @@ types:
         size: 5
         encoding: ASCII
         pad-right: 0x20
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   logout_response:
     seq:
@@ -1545,7 +1545,7 @@ types:
       - id: crossed_indicator
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: leg_ord_grp_comp
         type: leg_ord_grp_comp
@@ -2810,7 +2810,7 @@ types:
         type: str_3_nullable
       - id: underlying_issuer
         type: str_30_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: trd_instrmnt_leg_grp_comp
         type: trd_instrmnt_leg_grp_comp

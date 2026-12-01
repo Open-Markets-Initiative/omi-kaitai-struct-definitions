@@ -223,7 +223,7 @@ types:
         doc: 'Nullable, No Value = 0xFF'
       - id: fix_cl_ord_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   enter_best_quote_request:
     seq:
@@ -775,7 +775,7 @@ types:
         type: str_16_nullable
       - id: fix_cl_ord_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   new_order_single_short_request:
     seq:

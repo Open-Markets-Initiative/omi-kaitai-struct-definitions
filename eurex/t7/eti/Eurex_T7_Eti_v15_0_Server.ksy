@@ -733,7 +733,7 @@ types:
         enum: message_event_source
       - id: basket_side_trade_report_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v4
         size: 2
       - id: basket_exec_grp_comp
         type: basket_exec_grp_comp
@@ -1207,7 +1207,7 @@ types:
       - id: num_fills_grp_comp
         type: u1
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
       - id: fills_grp_comp
         type: fills_grp_comp
@@ -1411,7 +1411,7 @@ types:
       - id: exec_inst
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   delete_all_order_response:
     seq:
@@ -1634,7 +1634,7 @@ types:
       - id: transaction_delay_indicator
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   delete_order_response:
     seq:
@@ -1678,7 +1678,7 @@ types:
       - id: transaction_delay_indicator
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   forced_logout_notification:
     seq:
@@ -2838,7 +2838,7 @@ types:
       - id: mass_action_reason
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
       - id: not_affected_securities_grp_comp
         type: not_affected_securities_grp_comp
@@ -3350,7 +3350,7 @@ types:
       - id: num_smart_party_detail_grp_comp
         type: u2
         doc: 'Nullable, No Value = 0xFFFF'
-      - id: pad2v2
+      - id: pad2v4
         size: 2
       - id: smart_party_detail_grp_comp
         type: smart_party_detail_grp_comp
@@ -3716,7 +3716,7 @@ types:
         type: str_132_nullable
       - id: charge_id
         type: str_132_nullable
-      - id: pad2v2
+      - id: pad2v4
         size: 2
       - id: quot_req_legs_grp_comp
         type: quot_req_legs_grp_comp
@@ -4603,7 +4603,7 @@ types:
         enum: message_event_source
       - id: trade_report_id
         type: str_20_nullable
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   tes_execution_broadcast:
     seq:
@@ -4641,7 +4641,7 @@ types:
       - id: message_event_source
         type: u1
         enum: message_event_source
-      - id: pad2v2
+      - id: pad2v4
         size: 2
   tes_inquire_boundary_prices_response:
     seq:
@@ -5039,7 +5039,7 @@ types:
         type: str_3_nullable
       - id: underlying_issuer
         type: str_30_nullable
-      - id: pad2v2
+      - id: pad2v4
         size: 2
       - id: side_alloc_ext_grp_comp
         type: side_alloc_ext_grp_comp

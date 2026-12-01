@@ -185,7 +185,7 @@ types:
       - id: quote_event_side
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   rbc_header_me_comp:
     seq:
@@ -427,7 +427,7 @@ types:
       - id: exec_inst
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   delete_all_order_response:
     seq:
@@ -447,7 +447,7 @@ types:
       - id: num_affected_order_requests_grp_comp
         type: u2
         doc: 'Nullable, No Value = 0xFFFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: not_affected_orders_grp_comp
         type: not_affected_orders_grp_comp
@@ -623,7 +623,7 @@ types:
         type: str_5_nullable
       - id: party_entering_trader
         type: str_6_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   delete_order_nr_response:
     seq:
@@ -1135,7 +1135,7 @@ types:
         size: 5
         encoding: ASCII
         pad-right: 0x20
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   logout_response:
     seq:
@@ -1485,7 +1485,7 @@ types:
       - id: num_fills_grp_comp
         type: u1
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: fills_grp_comp
         type: fills_grp_comp
@@ -2165,7 +2165,7 @@ types:
       - id: mass_action_reason
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: affected_ord_grp_comp
         type: affected_ord_grp_comp
@@ -2549,7 +2549,7 @@ types:
         type: str_5_nullable
       - id: root_party_executing_trader
         type: str_6_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: side_alloc_grp_bc_comp
         type: side_alloc_grp_bc_comp
@@ -3613,7 +3613,7 @@ types:
         type: str_20_nullable
       - id: free_text_5
         type: str_132_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: xetra_en_light_target_parties_comp
         type: xetra_en_light_target_parties_comp

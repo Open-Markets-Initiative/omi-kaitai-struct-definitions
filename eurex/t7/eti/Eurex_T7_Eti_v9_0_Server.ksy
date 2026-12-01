@@ -866,7 +866,7 @@ types:
       - id: num_fills_grp_comp
         type: u1
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: fills_grp_comp
         type: fills_grp_comp
@@ -1064,7 +1064,7 @@ types:
       - id: exec_inst
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   delete_all_order_response:
     seq:
@@ -1287,7 +1287,7 @@ types:
       - id: transaction_delay_indicator
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   delete_order_response:
     seq:
@@ -1331,7 +1331,7 @@ types:
       - id: transaction_delay_indicator
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   forced_logout_notification:
     seq:
@@ -1585,7 +1585,7 @@ types:
         size: 5
         encoding: ASCII
         pad-right: 0x20
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   logout_response:
     seq:
@@ -2073,7 +2073,7 @@ types:
       - id: crossed_indicator
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: leg_ord_grp_comp
         type: leg_ord_grp_comp
@@ -2322,7 +2322,7 @@ types:
       - id: mass_action_reason
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: not_affected_securities_grp_comp
         type: not_affected_securities_grp_comp
@@ -2807,7 +2807,7 @@ types:
       - id: num_smart_party_detail_grp_comp
         type: u2
         doc: 'Nullable, No Value = 0xFFFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: smart_party_detail_grp_comp
         type: smart_party_detail_grp_comp
@@ -3334,7 +3334,7 @@ types:
       - id: trading_capacity
         type: u1_nullable
         doc: 'Nullable, No Value = 0xFF'
-      - id: pad2v2
+      - id: pad2v3
         size: 2
       - id: party_id_executing_trader
         type: u4_nullable
@@ -4671,7 +4671,7 @@ types:
         type: str_52_nullable
       - id: root_party_id_execution_venue
         type: str_4_nullable
-      - id: pad2v2
+      - id: pad2v3
         size: 2
   trading_session_status_broadcast:
     seq:
