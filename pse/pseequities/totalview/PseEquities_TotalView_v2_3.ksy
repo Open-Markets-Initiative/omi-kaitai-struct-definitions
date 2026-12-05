@@ -271,6 +271,13 @@ types:
         type: u4
         enum: cb_limit_decimals
         doc: 'Decimals to apply to the CB Limit Up % and CB Limit Down % values'
+    instances:
+      scaled_cb_limit_up:
+        value: 'cb_limit_decimals == cb_limit_decimals::zero_decimals ? cb_limit_up.value * 1.0 : cb_limit_decimals == cb_limit_decimals::one_decimals ? cb_limit_up.value / 10.0 : cb_limit_decimals == cb_limit_decimals::two_decimals ? cb_limit_up.value / 100.0 : cb_limit_decimals == cb_limit_decimals::three_decimals ? cb_limit_up.value / 1000.0 : cb_limit_decimals == cb_limit_decimals::four_decimals ? cb_limit_up.value / 10000.0 : cb_limit_decimals == cb_limit_decimals::five_decimals ? cb_limit_up.value / 100000.0 : cb_limit_decimals == cb_limit_decimals::six_decimals ? cb_limit_up.value / 1000000.0 : cb_limit_decimals == cb_limit_decimals::seven_decimals ? cb_limit_up.value / 10000000.0 : cb_limit_decimals == cb_limit_decimals::eight_decimals ? cb_limit_up.value / 100000000.0 : cb_limit_decimals == cb_limit_decimals::nine_decimals ? cb_limit_up.value / 1000000000.0 : cb_limit_up.value * 1.0'
+        doc: 'Cb Limit Up scaled by the decimals Cb Limit Decimals states'
+      scaled_cb_limit_down:
+        value: 'cb_limit_decimals == cb_limit_decimals::zero_decimals ? cb_limit_down.value * 1.0 : cb_limit_decimals == cb_limit_decimals::one_decimals ? cb_limit_down.value / 10.0 : cb_limit_decimals == cb_limit_decimals::two_decimals ? cb_limit_down.value / 100.0 : cb_limit_decimals == cb_limit_decimals::three_decimals ? cb_limit_down.value / 1000.0 : cb_limit_decimals == cb_limit_decimals::four_decimals ? cb_limit_down.value / 10000.0 : cb_limit_decimals == cb_limit_decimals::five_decimals ? cb_limit_down.value / 100000.0 : cb_limit_decimals == cb_limit_decimals::six_decimals ? cb_limit_down.value / 1000000.0 : cb_limit_decimals == cb_limit_decimals::seven_decimals ? cb_limit_down.value / 10000000.0 : cb_limit_decimals == cb_limit_decimals::eight_decimals ? cb_limit_down.value / 100000000.0 : cb_limit_decimals == cb_limit_decimals::nine_decimals ? cb_limit_down.value / 1000000000.0 : cb_limit_down.value * 1.0'
+        doc: 'Cb Limit Down scaled by the decimals Cb Limit Decimals states'
   orderbook_trading_action_message:
     seq:
       - id: timestamp

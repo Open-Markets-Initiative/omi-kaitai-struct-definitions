@@ -146,10 +146,7 @@ types:
         type: u4
         doc: 'Option id assigned by exchange daily'
       - id: security_symbol
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Option root symbol'
       - id: expiration
         type: expiration
@@ -292,10 +289,7 @@ types:
         type: u4
         doc: 'Option id assigned by exchange daily'
       - id: security_symbol
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Option root symbol'
       - id: expiration
         type: expiration
@@ -354,10 +348,7 @@ types:
         pad-right: 0x20
         doc: 'Underlying stock symbol (left justified, space filled). The document types this field Integer'
       - id: security_symbol
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Option root symbol'
       - id: expiration
         type: expiration
@@ -554,10 +545,7 @@ types:
         type: order_date
         doc: 'Date when a FIX order is entered, packed into 2 bytes: Bits 0-6 = Year (0-99), Bits 7-10 = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit. 0 if the order is not a GTC or GTD order'
       - id: order_id
-        type: str
-        size: 30
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_30_nullable
         doc: 'Right padded FIX/OTTO order id or spaces. Populated with CLOrderID. Not populated when the origin source is FBMS FIX'
       - id: quote_id
         type: u8
@@ -572,10 +560,7 @@ types:
         pad-right: 0x20
         doc: 'Open/Close indicator from FIX/OTTO orders. Space for stock leg'
       - id: customer_strategy_leg
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Leg reference id of a complex order as sent by the customer or spaces'
       - id: short_sell
         type: u1
@@ -698,10 +683,7 @@ types:
         pad-right: 0x20
         doc: 'Underlying stock symbol (left justified, space filled). The document types this field Integer'
       - id: security_symbol
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Option root symbol'
       - id: expiration
         type: expiration
@@ -732,6 +714,15 @@ types:
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use'
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_u4_4:
     seq:
       - id: mantissa
@@ -746,6 +737,24 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_30_nullable:
+    seq:
+      - id: value
+        size: 30
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   client_packet_type:

@@ -128,16 +128,10 @@ types:
         enum: option_type
         doc: 'Call or Put. Space if Contract Type is Future'
       - id: cfi_code
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'The instrument classification according to ISO 10962'
       - id: isin
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'ISIN Code. Not applicable if the Instrument belongs to an algorithmic test contract'
   tradable_instrument_definition_message:
     seq:
@@ -217,32 +211,20 @@ types:
         type: decimal_s8_6_nullable
         doc: 'Option Exercise Price, in implicit six decimal place format. Null for futures. Implied decimal with scale 1e-6. Nullable, No Value = -9223372036854775808'
       - id: cfi_code
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'The instrument classification according to ISO 10962'
       - id: isin
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'ISIN Code. Not applicable if the Instrument belongs to an algorithmic test contract'
       - id: trade_at_reference
         type: u1
         enum: trade_at_reference
         doc: 'A flag to indicate that the instrument is a TaS or TaR type'
       - id: price_code
-        type: str
-        size: 2
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_2_nullable
         doc: 'The price code that specifies the type of TaS or TaR instrument. Not applicable for non Trade at Reference tradable instruments'
       - id: prompt_date_label
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Prompt Date Label. Not applicable for a strategy'
       - id: prompt_type
         type: u1
@@ -364,6 +346,24 @@ types:
     instances:
       is_null:
         value: value.mantissa == -9223372036854775808
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   u4_nullable:
     seq:
       - id: value
@@ -371,6 +371,15 @@ types:
     instances:
       is_null:
         value: value == 4294967295
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_u8_3:
     seq:
       - id: mantissa

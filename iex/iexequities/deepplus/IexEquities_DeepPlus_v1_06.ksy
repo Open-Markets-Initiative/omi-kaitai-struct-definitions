@@ -349,12 +349,12 @@ types:
     meta:
       bit-endian: le
     seq:
-      - id: unused_7
-        type: b7
-        doc: 'Unused'
       - id: priority
         type: b1
         doc: 'Order Priority'
+      - id: unused_7
+        type: b7
+        doc: 'Unused'
   order_delete_message:
     seq:
       - id: reserved_1

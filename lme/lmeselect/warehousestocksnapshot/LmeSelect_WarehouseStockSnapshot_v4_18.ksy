@@ -127,16 +127,10 @@ types:
         pad-right: 0x20
         doc: 'Product code. This identifies the commodity'
       - id: location
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Location where the commodity exists, as a four character code. Space if ReportLevel is Summary or Grade'
       - id: grade_code
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Grade of the commodity. Space if ReportLevel is Summary or Location'
       - id: stock_status
         type: str
@@ -176,6 +170,15 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   msg_type:

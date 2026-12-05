@@ -118,16 +118,10 @@ types:
         type: s4
         doc: 'Id of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the security is suspended'
       - id: settlor
         type: str
@@ -308,16 +302,10 @@ types:
         type: s4
         doc: 'Id of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the security is suspended'
       - id: settlor
         type: str
@@ -440,16 +428,10 @@ types:
         type: s4
         doc: 'Id of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the security is suspended'
       - id: settlor
         type: str
@@ -521,10 +503,7 @@ types:
         pad-right: 0x20
         doc: 'Reserved for the host'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: trader_num
         type: s4
@@ -632,6 +611,24 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   floating_point_integer:
     seq:
       - id: value

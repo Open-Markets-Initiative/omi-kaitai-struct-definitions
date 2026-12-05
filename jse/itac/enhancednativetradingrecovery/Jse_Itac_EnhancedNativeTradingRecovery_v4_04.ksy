@@ -85,19 +85,13 @@ types:
   logon_message:
     seq:
       - id: comp_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Interface User ID (CompID) assigned to the client'
       - id: password
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         doc: 'Password assigned to the Interface User ID (CompID)'
       - id: new_password
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         doc: 'New password for Interface User ID (CompID)'
       - id: protocol_version
         type: s4
@@ -113,9 +107,7 @@ types:
   logout_message:
     seq:
       - id: reason
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Reason for the logout'
   reject_message:
     seq:
@@ -123,18 +115,14 @@ types:
         type: s4
         doc: 'Will be zero or three if login is accepted'
       - id: reject_reason
-        type: str
-        size: 30
-        encoding: ASCII
+        type: str_30_nullable
         doc: 'Reason for the reject'
       - id: message_type
         type: u1
         enum: message_type
         doc: 'Type of message rejected'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the rejected message if it is available'
   missed_message_request_message:
     seq:
@@ -174,19 +162,13 @@ types:
         type: s4
         doc: 'Sequence number immediately after that of the last message received from the partition'
       - id: execution_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         doc: 'Unique Identifier of the Execution Report'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the rejected message if it is available'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Server specified identifier of the order'
       - id: execution_type
         type: u1
@@ -220,14 +202,10 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: trader_mnemonic
-        type: str
-        size: 17
-        encoding: ASCII
+        type: str_17_nullable
         doc: 'Concatenated identifier of the Trader Group and the JSE Trader ID'
       - id: account
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Client Account information'
       - id: is_market_ops_request
         type: u1
@@ -255,9 +233,7 @@ types:
         type: decimal_s8_8
         doc: 'Volatility or Converted Volatility of the executed price of the options instrument. Implied decimal with scale 1e-8'
       - id: secondary_trade_report_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Client specified additional order identifier of the new order or order cancel replace request'
       - id: indicator_flags
         type: indicator_flags
@@ -288,14 +264,10 @@ types:
         type: s4
         doc: 'Sequence number immediately after that of the last message received from the partition'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the rejected message if it is available'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Server specified identifier of the order'
       - id: transact_time
         type: transact_time
@@ -308,9 +280,7 @@ types:
         enum: order_book
         doc: 'Order book the order belongs to'
       - id: rfq_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Client specified RFQ ID for a rejected order cancel submitted for a quote'
   order_mass_cancel_report_message:
     seq:
@@ -321,9 +291,7 @@ types:
         type: s4
         doc: 'Sequence number immediately after that of the last message received from the partition'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the rejected message if it is available'
       - id: mass_cancel_status
         type: u1
@@ -342,9 +310,7 @@ types:
   security_definition_response_message:
     seq:
       - id: security_request_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Security Request ID of the Security Definition Request'
       - id: security_response_type
         type: u1
@@ -369,43 +335,29 @@ types:
         type: s4
         doc: 'Sequence number immediately after that of the last message received from the partition'
       - id: orig_time
-        type: str
-        size: 24
-        encoding: ASCII
+        type: str_24_nullable
         doc: 'Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format'
       - id: urgency
         type: u1
         enum: urgency
         doc: 'Urgency of the announcement'
       - id: headline
-        type: str
-        size: 100
-        encoding: ASCII
+        type: str_100_nullable
         doc: 'Headline or subject of market operations announcement'
       - id: text
-        type: str
-        size: 750
-        encoding: ASCII
+        type: str_750_nullable
         doc: 'Text of the market operations announcement'
       - id: instruments
-        type: str
-        size: 100
-        encoding: ASCII
+        type: str_100_nullable
         doc: 'Pipe separated list of symbols of the instruments the announcements relate to'
       - id: underlyings
-        type: str
-        size: 100
-        encoding: ASCII
+        type: str_100_nullable
         doc: 'Pipe separated list of symbols of underlyings the instruments relate to'
       - id: firm_list
-        type: str
-        size: 54
-        encoding: ASCII
+        type: str_54_nullable
         doc: 'Pipe separated list of firms that the announcement should be sent to'
       - id: user_list
-        type: str
-        size: 54
-        encoding: ASCII
+        type: str_54_nullable
         doc: 'Pipe separated list of users that the announcement should be sent to'
   business_reject_message:
     seq:
@@ -419,18 +371,68 @@ types:
         type: s4
         doc: 'Will be zero or three if login is accepted'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the rejected message if it is available'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Server specified identifier of the order'
       - id: transact_time
         type: transact_time
         doc: 'Time the Execution Report was generated. Nanoseconds since Unix epoch'
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_30_nullable:
+    seq:
+      - id: value
+        size: 30
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_21_nullable:
+    seq:
+      - id: value
+        size: 21
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_8:
     seq:
       - id: mantissa
@@ -438,6 +440,24 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
+  str_17_nullable:
+    seq:
+      - id: value
+        size: 17
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -473,6 +493,42 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  str_24_nullable:
+    seq:
+      - id: value
+        size: 24
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_100_nullable:
+    seq:
+      - id: value
+        size: 100
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_750_nullable:
+    seq:
+      - id: value
+        size: 750
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_54_nullable:
+    seq:
+      - id: value
+        size: 54
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   message_type:

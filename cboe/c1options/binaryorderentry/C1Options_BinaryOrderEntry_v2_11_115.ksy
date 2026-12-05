@@ -118,19 +118,13 @@ types:
   login_request_message:
     seq:
       - id: session_sub_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Sub ID supplied by Cboe'
       - id: username
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Username supplied by Cboe'
       - id: password
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Password supplied by Cboe'
       - id: num_param_group
         type: u1
@@ -155,9 +149,7 @@ types:
         enum: login_response_status
         doc: 'Accepted, or the reason for the rejection. A = Login Accepted N = Not authorized (invalid username/password) D = Session is disabled B = Session in use S = Invalid session Q = Sequence ahead in Login message I = Invalid unit given in Login message F = Invalid return bit field in login message M = Invalid Login Request message structure'
       - id: login_response_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary'
       - id: no_unspecified_unit_replay
         type: u1
@@ -196,9 +188,7 @@ types:
         enum: logout_reason
         doc: 'The reason why the Logout message was sent. U = User Requested E = End of Day A = Administrative ! = Protocol Violation'
       - id: logout_reason_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for logout. Particularly useful if LogoutReason = ! (Protocol Violation)'
       - id: last_received_sequence_number
         type: u4
@@ -214,9 +204,7 @@ types:
   new_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: side
         type: u1
@@ -273,14 +261,10 @@ types:
         if: number_of_new_order_bitfields >= 11
         doc: 'BitSet NewOrder byte 11'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 1 and new_order_bitfield_1.new_order_bitfield_1_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 1 and new_order_bitfield_1.new_order_bitfield_1_clearing_account
       - id: price_long
         type: decimal_s8_4
@@ -305,32 +289,24 @@ types:
         type: u4
         if: number_of_new_order_bitfields >= 1 and new_order_bitfield_1.new_order_bitfield_1_max_floor
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_order_bitfields >= 2 and new_order_bitfield_2.new_order_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_new_order_bitfields >= 2 and new_order_bitfield_2.new_order_bitfield_2_capacity
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 2 and new_order_bitfield_2.new_order_bitfield_2_routing_inst
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_account
       - id: display_indicator
         type: u1
         enum: display_indicator
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_display_indicator
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_prevent_match
       - id: expire_time
         type: nanosecond_timestamp
@@ -348,9 +324,7 @@ types:
         enum: put_or_call
         if: number_of_new_order_bitfields >= 4 and new_order_bitfield_4.new_order_bitfield_4_put_or_call
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_order_bitfields >= 4 and new_order_bitfield_4.new_order_bitfield_4_risk_reset
       - id: open_close
         type: u1
@@ -360,9 +334,7 @@ types:
         type: u4
         if: number_of_new_order_bitfields >= 4 and new_order_bitfield_4.new_order_bitfield_4_cmta_number
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 4 and new_order_bitfield_4.new_order_bitfield_4_target_party_id
       - id: session_eligibility
         type: u1
@@ -394,53 +366,39 @@ types:
         enum: ex_destination
         if: number_of_new_order_bitfields >= 6 and new_order_bitfield_6.new_order_bitfield_6_ex_destination
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_new_order_bitfields >= 6 and new_order_bitfield_6.new_order_bitfield_6_echo_text
       - id: auction_id
         type: u8
         if: number_of_new_order_bitfields >= 6 and new_order_bitfield_6.new_order_bitfield_6_auction_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 6 and new_order_bitfield_6.new_order_bitfield_6_routing_firm_id
       - id: custom_group_id
         type: u2
         if: number_of_new_order_bitfields >= 7 and new_order_bitfield_7.new_order_bitfield_7_custom_group_id
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_new_order_bitfields >= 8 and new_order_bitfield_8.new_order_bitfield_8_clearing_optional_data
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 8 and new_order_bitfield_8.new_order_bitfield_8_client_id_attr
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_new_order_bitfields >= 8 and new_order_bitfield_8.new_order_bitfield_8_frequent_trader_id
       - id: compression
         type: u1
         enum: compression
         if: number_of_new_order_bitfields >= 8 and new_order_bitfield_8.new_order_bitfield_8_compression
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 8 and new_order_bitfield_8.new_order_bitfield_8_floor_destination
       - id: floor_routing_inst
         type: u1
         enum: floor_routing_inst
         if: number_of_new_order_bitfields >= 8 and new_order_bitfield_8.new_order_bitfield_8_floor_routing_inst
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_new_order_bitfields >= 9 and new_order_bitfield_9.new_order_bitfield_9_order_origin
       - id: ors
         type: u1
@@ -677,9 +635,7 @@ types:
   new_order_cross_message:
     seq:
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: cross_type
         type: u1
@@ -723,9 +679,7 @@ types:
         repeat-expr: num_order_allocations
         doc: 'Repeating group stated GroupCnt times'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_order_cross_bitfields >= 1 and new_order_cross_bitfield_1.new_order_cross_bitfield_1_symbol
       - id: maturity_date
         type: yyyymmdd_date
@@ -747,14 +701,10 @@ types:
         enum: attributed_quote
         if: number_of_new_order_cross_bitfields >= 1 and new_order_cross_bitfield_1.new_order_cross_bitfield_1_attributed_quote
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_bitfields >= 1 and new_order_cross_bitfield_1.new_order_cross_bitfield_1_target_party_id
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_new_order_cross_bitfields >= 1 and new_order_cross_bitfield_1.new_order_cross_bitfield_1_prevent_match
       - id: auto_match
         type: u1
@@ -769,14 +719,10 @@ types:
         enum: last_priority
         if: number_of_new_order_cross_bitfields >= 2 and new_order_cross_bitfield_2.new_order_cross_bitfield_2_last_priority
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_bitfields >= 2 and new_order_cross_bitfield_2.new_order_cross_bitfield_2_routing_firm_id
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_bitfields >= 3 and new_order_cross_bitfield_3.new_order_cross_bitfield_3_client_id_attr
       - id: equity_trade_price
         type: decimal_s8_4
@@ -794,14 +740,10 @@ types:
         if: number_of_new_order_cross_bitfields >= 3 and new_order_cross_bitfield_3.new_order_cross_bitfield_3_equity_transact_time
         doc: 'Nanoseconds since Unix epoch'
       - id: equity_buy_clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_bitfields >= 3 and new_order_cross_bitfield_3.new_order_cross_bitfield_3_equity_buy_clearing_firm
       - id: equity_sell_clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_bitfields >= 3 and new_order_cross_bitfield_3.new_order_cross_bitfield_3_equity_sell_clearing_firm
       - id: session_eligibility
         type: u1
@@ -904,9 +846,7 @@ types:
       - id: alloc_qty
         type: u4
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: capacity
         type: u1
@@ -915,38 +855,26 @@ types:
         type: u1
         enum: open_close
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_new_order_cross_bitfields >= 2 and _parent.new_order_cross_bitfield_2.new_order_cross_bitfield_2_account
       - id: cmta_number
         type: u4
         if: _parent.number_of_new_order_cross_bitfields >= 2 and _parent.new_order_cross_bitfield_2.new_order_cross_bitfield_2_cmta_number
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_new_order_cross_bitfields >= 2 and _parent.new_order_cross_bitfield_2.new_order_cross_bitfield_2_clearing_account
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_new_order_cross_bitfields >= 2 and _parent.new_order_cross_bitfield_2.new_order_cross_bitfield_2_clearing_optional_data
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: _parent.number_of_new_order_cross_bitfields >= 4 and _parent.new_order_cross_bitfield_4.new_order_cross_bitfield_4_frequent_trader_id
   new_complex_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: side
         type: u1
@@ -1003,14 +931,10 @@ types:
         repeat-expr: num_complex_leg_order_info
         doc: 'Repeating group stated NoLegs times'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 1 and new_complex_order_bitfield_1.new_complex_order_bitfield_1_clearing_f_irm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 1 and new_complex_order_bitfield_1.new_complex_order_bitfield_1_clearing_account
       - id: price_long
         type: decimal_s8_4
@@ -1025,28 +949,20 @@ types:
         enum: time_in_force
         if: number_of_new_complex_order_bitfields >= 1 and new_complex_order_bitfield_1.new_complex_order_bitfield_1_time_in_force
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_complex_order_bitfields >= 1 and new_complex_order_bitfield_1.new_complex_order_bitfield_1_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_new_complex_order_bitfields >= 1 and new_complex_order_bitfield_1.new_complex_order_bitfield_1_capacity
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 1 and new_complex_order_bitfield_1.new_complex_order_bitfield_1_routing_inst
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_new_complex_order_bitfields >= 2 and new_complex_order_bitfield_2.new_complex_order_bitfield_2_account
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_new_complex_order_bitfields >= 2 and new_complex_order_bitfield_2.new_complex_order_bitfield_2_prevent_match
       - id: expire_time
         type: nanosecond_timestamp
@@ -1056,58 +972,42 @@ types:
         type: u4
         if: number_of_new_complex_order_bitfields >= 2 and new_complex_order_bitfield_2.new_complex_order_bitfield_2_cmta_number
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 2 and new_complex_order_bitfield_2.new_complex_order_bitfield_2_target_party_id
       - id: attributed_quote
         type: u1
         enum: attributed_quote
         if: number_of_new_complex_order_bitfields >= 2 and new_complex_order_bitfield_2.new_complex_order_bitfield_2_attributed_quote
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_new_complex_order_bitfields >= 2 and new_complex_order_bitfield_2.new_complex_order_bitfield_2_echo_text
       - id: auction_id
         type: u8
         if: number_of_new_complex_order_bitfields >= 2 and new_complex_order_bitfield_2.new_complex_order_bitfield_2_auction_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 3 and new_complex_order_bitfield_3.new_complex_order_bitfield_3_routing_firm_id
       - id: drill_thru_protection
         type: decimal_s8_4
         if: number_of_new_complex_order_bitfields >= 3 and new_complex_order_bitfield_3.new_complex_order_bitfield_3_drill_thru_protection
         doc: 'Implied decimal with scale 1e-4'
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_complex_order_bitfields >= 3 and new_complex_order_bitfield_3.new_complex_order_bitfield_3_risk_reset
       - id: custom_group_id
         type: u2
         if: number_of_new_complex_order_bitfields >= 3 and new_complex_order_bitfield_3.new_complex_order_bitfield_3_custom_group_id
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 3 and new_complex_order_bitfield_3.new_complex_order_bitfield_3_equity_party_id
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_new_complex_order_bitfields >= 3 and new_complex_order_bitfield_3.new_complex_order_bitfield_3_clearing_optional_data
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 4 and new_complex_order_bitfield_4.new_complex_order_bitfield_4_client_id_attr
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_new_complex_order_bitfields >= 4 and new_complex_order_bitfield_4.new_complex_order_bitfield_4_frequent_trader_id
       - id: session_eligibility
         type: u1
@@ -1136,9 +1036,7 @@ types:
         enum: equity_leg_short_sell
         if: number_of_new_complex_order_bitfields >= 5 and new_complex_order_bitfield_5.new_complex_order_bitfield_5_equity_leg_short_sell
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 5 and new_complex_order_bitfield_5.new_complex_order_bitfield_5_floor_destination
       - id: floor_routing_inst
         type: u1
@@ -1149,9 +1047,7 @@ types:
         enum: multi_class_sprd
         if: number_of_new_complex_order_bitfields >= 5 and new_complex_order_bitfield_5.new_complex_order_bitfield_5_multi_class_sprd
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_new_complex_order_bitfields >= 5 and new_complex_order_bitfield_5.new_complex_order_bitfield_5_order_origin
       - id: ors
         type: u1
@@ -1178,23 +1074,17 @@ types:
         enum: held
         if: number_of_new_complex_order_bitfields >= 7 and new_complex_order_bitfield_7.new_complex_order_bitfield_7_held
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 8 and new_complex_order_bitfield_8.new_complex_order_bitfield_8_cross_initiator
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_order_bitfields >= 8 and new_complex_order_bitfield_8.new_complex_order_bitfield_8_cross_on_behalf_of_id
       - id: stop_px
         type: decimal_s8_4
         if: number_of_new_complex_order_bitfields >= 8 and new_complex_order_bitfield_8.new_complex_order_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: stop_px_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_new_complex_order_bitfields >= 8 and new_complex_order_bitfield_8.new_complex_order_bitfield_8_stop_px_type
   new_complex_order_bitfield_1:
     meta:
@@ -1385,9 +1275,7 @@ types:
   new_order_cross_multileg_message:
     seq:
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: cross_type
         type: u1
@@ -1439,9 +1327,7 @@ types:
         repeat-expr: num_new_order_cross_multileg_order_allocations
         doc: 'Repeating group stated GroupCnt times'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_order_cross_multileg_bitfields >= 1 and new_order_cross_multileg_bitfield_1.new_order_cross_multileg_bitfield_1_symbol
       - id: exec_inst
         type: u1
@@ -1452,14 +1338,10 @@ types:
         enum: attributed_quote
         if: number_of_new_order_cross_multileg_bitfields >= 1 and new_order_cross_multileg_bitfield_1.new_order_cross_multileg_bitfield_1_attributed_quote
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_multileg_bitfields >= 1 and new_order_cross_multileg_bitfield_1.new_order_cross_multileg_bitfield_1_target_party_id
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_new_order_cross_multileg_bitfields >= 1 and new_order_cross_multileg_bitfield_1.new_order_cross_multileg_bitfield_1_prevent_match
       - id: auto_match
         type: u1
@@ -1474,14 +1356,10 @@ types:
         enum: last_priority
         if: number_of_new_order_cross_multileg_bitfields >= 2 and new_order_cross_multileg_bitfield_2.new_order_cross_multileg_bitfield_2_last_priority
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_multileg_bitfields >= 2 and new_order_cross_multileg_bitfield_2.new_order_cross_multileg_bitfield_2_routing_firm_id
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_multileg_bitfields >= 3 and new_order_cross_multileg_bitfield_3.new_order_cross_multileg_bitfield_3_client_id_attr
       - id: equity_trade_price
         type: decimal_s8_4
@@ -1499,14 +1377,10 @@ types:
         if: number_of_new_order_cross_multileg_bitfields >= 3 and new_order_cross_multileg_bitfield_3.new_order_cross_multileg_bitfield_3_equity_transact_time
         doc: 'Nanoseconds since Unix epoch'
       - id: equity_buy_clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_multileg_bitfields >= 3 and new_order_cross_multileg_bitfield_3.new_order_cross_multileg_bitfield_3_equity_buy_clearing_firm
       - id: equity_sell_clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_multileg_bitfields >= 3 and new_order_cross_multileg_bitfield_3.new_order_cross_multileg_bitfield_3_equity_sell_clearing_firm
       - id: session_eligibility
         type: u1
@@ -1529,14 +1403,10 @@ types:
         enum: ors
         if: number_of_new_order_cross_multileg_bitfields >= 5 and new_order_cross_multileg_bitfield_5.new_order_cross_multileg_bitfield_5_ors
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_multileg_bitfields >= 5 and new_order_cross_multileg_bitfield_5.new_order_cross_multileg_bitfield_5_cross_initiator
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_cross_multileg_bitfields >= 5 and new_order_cross_multileg_bitfield_5.new_order_cross_multileg_bitfield_5_cross_on_behalf_of_id
   new_order_cross_multileg_bitfield_1:
     meta:
@@ -1667,66 +1537,46 @@ types:
       - id: alloc_qty
         type: u4
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: capacity
         type: u1
         enum: capacity
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: leg_position_effects
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Indicates status of the client position in the option for each complex option leg. This value String of characters ‘O’, ‘C’, and ‘N’, equal in length to the number of option legs of the instrument. If an equity leg is present it will always be the last leg, and the position effect must be set to ‘N’. This field can be used for complex instruments with up to 12 legs. For more than 12 legs, fill this field with spaces (0x20) and use the optional LegPositionEffectsExt field. O=Open C=Close N=None* *Orders with Capacity = M or ‘N’ will not be required to specify a position effect on their orders or may specify a value of ‘N’, in which case<blank> will be sent to clearing. If the leg is limited to closing only transactions, only Capacity = M will be permitted to submit OpenClose = O if the order has TimeInForce= ‘3’ (IOC) and RoutingInst = B'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_new_order_cross_multileg_bitfields >= 2 and _parent.new_order_cross_multileg_bitfield_2.new_order_cross_multileg_bitfield_2_account
       - id: cmta_number
         type: u4
         if: _parent.number_of_new_order_cross_multileg_bitfields >= 2 and _parent.new_order_cross_multileg_bitfield_2.new_order_cross_multileg_bitfield_2_cmta_number
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_new_order_cross_multileg_bitfields >= 2 and _parent.new_order_cross_multileg_bitfield_2.new_order_cross_multileg_bitfield_2_clearing_account
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_new_order_cross_multileg_bitfields >= 2 and _parent.new_order_cross_multileg_bitfield_2.new_order_cross_multileg_bitfield_2_clearing_optional_data
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_new_order_cross_multileg_bitfields >= 4 and _parent.new_order_cross_multileg_bitfield_4.new_order_cross_multileg_bitfield_4_equity_party_id
       - id: equity_leg_short_sell
         type: u1
         enum: equity_leg_short_sell
         if: _parent.number_of_new_order_cross_multileg_bitfields >= 4 and _parent.new_order_cross_multileg_bitfield_4.new_order_cross_multileg_bitfield_4_equity_leg_short_sell
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: _parent.number_of_new_order_cross_multileg_bitfields >= 5 and _parent.new_order_cross_multileg_bitfield_5.new_order_cross_multileg_bitfield_5_frequent_trader_id
       - id: leg_position_effects_ext
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_new_order_cross_multileg_bitfields >= 5 and _parent.new_order_cross_multileg_bitfield_5.new_order_cross_multileg_bitfield_5_leg_position_effects_ext
         doc: 'See List of Optional Fields'
   cancel_order_message:
     seq:
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: number_of_cancel_order_bitfields
         type: u1
@@ -1740,29 +1590,19 @@ types:
         if: number_of_cancel_order_bitfields >= 2
         doc: 'BitSet CancelOrder byte 2'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_clearing_firm
       - id: risk_root
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_risk_root
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_mass_cancel_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_routing_firm_id
       - id: mass_cancel_inst
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_cancel_order_bitfields >= 2 and cancel_order_bitfield_2.cancel_order_bitfield_2_mass_cancel_inst
       - id: send_time
         type: nanosecond_timestamp
@@ -1811,14 +1651,10 @@ types:
   modify_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: number_of_modify_order_bitfields
         type: u1
@@ -1832,9 +1668,7 @@ types:
         if: number_of_modify_order_bitfields >= 2
         doc: 'BitSet ModifyOrder byte 2'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_modify_order_bitfields >= 1 and modify_order_bitfield_1.modify_order_bitfield_1_clearing_firm
       - id: order_qty_long
         type: u4
@@ -1864,9 +1698,7 @@ types:
         if: number_of_modify_order_bitfields >= 2 and modify_order_bitfield_2.modify_order_bitfield_2_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_modify_order_bitfields >= 2 and modify_order_bitfield_2.modify_order_bitfield_2_routing_firm_id
   modify_order_bitfield_1:
     meta:
@@ -1911,24 +1743,16 @@ types:
   quote_update_message:
     seq:
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: cmta_number
         type: u4
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
       - id: custom_group_id
         type: u2
       - id: capacity
@@ -1958,9 +1782,7 @@ types:
   quote:
     seq:
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Cboe native identifier'
       - id: side
         type: u1
@@ -1981,18 +1803,12 @@ types:
   quote_update_short_message:
     seq:
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: custom_group_id
         type: u2
       - id: capacity
@@ -2022,9 +1838,7 @@ types:
   quote_update_short_quote:
     seq:
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Cboe native identifier'
       - id: side
         type: u1
@@ -2045,24 +1859,16 @@ types:
   complex_quote_update_message:
     seq:
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: cmta_number
         type: u4
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
       - id: custom_group_id
         type: u2
       - id: capacity
@@ -2092,18 +1898,12 @@ types:
   complex_quote_update_short_message:
     seq:
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: custom_group_id
         type: u2
       - id: capacity
@@ -2133,9 +1933,7 @@ types:
   complex_quote_update_short_quote:
     seq:
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Cboe native identifier'
       - id: side
         type: u1
@@ -2178,29 +1976,19 @@ types:
         repeat-expr: num_custom_group_i_ds
         doc: 'Repeating group stated CustomGroupIDCnt times'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_clearing_firm
       - id: mass_cancel_inst
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_mass_cancel_inst
       - id: risk_root
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_risk_root
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_mass_cancel_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_routing_firm_id
       - id: send_time
         type: nanosecond_timestamp
@@ -2256,14 +2044,10 @@ types:
   reset_risk_message:
     seq:
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique identifier for this Reset Risk request. Response message will have this corresponding identifier. Note: Cboe only enforces uniqueness of RiskStatusID values among currently unacknowledged requests. However, we strongly recommend that you keep your RiskStatusID values day-unique'
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: target_matching_unit
         type: u1
         doc: 'Direct the reset risk to a specific matching unit. A zero value will cause the reset risk to be sent to all matching units. Ignored for risk root level resets'
@@ -2271,21 +2055,15 @@ types:
         size: 3
         doc: 'Reserved for future expansion. To maintain forward compatibility, fill with 0'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: risk_root
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
       - id: custom_group_id
         type: u2
   new_complex_instrument_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: number_of_new_complex_instrument_bitfields
         type: u1
@@ -2303,9 +2081,7 @@ types:
         repeat-expr: num_complex_leg
         doc: 'Repeating group stated NoLegs times'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_complex_instrument_bitfields >= 1 and new_complex_instrument_bitfield_1.new_complex_instrument_bitfield_1_clearing_firm
       - id: leg_cfi_code
         type: str
@@ -2344,9 +2120,7 @@ types:
   complex_leg:
     seq:
       - id: leg_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Corresponds to LegSymbol (600) in Cboe FIX. Entire Cboe format symbol or OSI Root. Must send LegCFICode, LegMaturityDate, and LegStrikePrice if using OSI format'
       - id: leg_cfi_code
         type: str
@@ -2369,14 +2143,10 @@ types:
   add_floor_trade_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: put_or_call
         type: u1
         enum: put_or_call
@@ -2393,23 +2163,15 @@ types:
         type: u1
         enum: combo_order
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: cmta_number
         type: u4
       - id: floor_trader_acronym
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Floor acronym of participant submitting trade'
       - id: side
         type: u1
@@ -2431,9 +2193,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Trade time. Nanoseconds since Unix epoch'
       - id: contra_trader
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Displays the EFID (ClearingFirm) of the contra side firm on all internally matched executions'
       - id: reserved_16
         size: 16
@@ -2441,17 +2201,13 @@ types:
   floor_trade_confirmation_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: exec_id
         type: u8
         doc: 'Corresponds to ExecID (17) in Cboe FIX. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as nine character, base 36 ASCII. Leading zeros should be added if the converted base 36 value is shorter than nine characters. Table 2. Example Conversion Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: put_or_call
         type: u1
         enum: put_or_call
@@ -2472,17 +2228,13 @@ types:
   delete_floor_trade_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: exec_id
         type: u8
         doc: 'Corresponds to ExecID (17) in Cboe FIX. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as nine character, base 36 ASCII. Leading zeros should be added if the converted base 36 value is shorter than nine characters. Table 2. Example Conversion Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: put_or_call
         type: u1
         enum: put_or_call
@@ -2504,9 +2256,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_id
         type: u8
@@ -2629,28 +2379,20 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_acknowledgment_return_bitfield_1.order_acknowledgment_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_acknowledgment_return_bitfield_2.order_acknowledgment_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_acknowledgment_return_bitfield_2.order_acknowledgment_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -2664,9 +2406,7 @@ types:
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -2687,9 +2427,7 @@ types:
         type: u4
         if: number_of_return_bitfields >= 4 and order_acknowledgment_return_bitfield_4.order_acknowledgment_return_bitfield_4_corrected_size
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and order_acknowledgment_return_bitfield_5.order_acknowledgment_return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -2722,9 +2460,7 @@ types:
         type: u8
         if: number_of_return_bitfields >= 6 and order_acknowledgment_return_bitfield_6.order_acknowledgment_return_bitfield_6_secondary_order_id
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 6 and order_acknowledgment_return_bitfield_6.order_acknowledgment_return_bitfield_6_contra_capacity
       - id: attributed_quote
         type: u1
@@ -2735,18 +2471,14 @@ types:
         enum: sub_liquidity_indicator
         if: number_of_return_bitfields >= 7 and order_acknowledgment_return_bitfield_7.order_acknowledgment_return_bitfield_7_sub_liquidity_indicator
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and order_acknowledgment_return_bitfield_8.order_acknowledgment_return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and order_acknowledgment_return_bitfield_8.order_acknowledgment_return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and order_acknowledgment_return_bitfield_8.order_acknowledgment_return_bitfield_8_routing_inst
       - id: rout_strategy
         type: str
@@ -2763,14 +2495,10 @@ types:
         enum: ex_destination
         if: number_of_return_bitfields >= 8 and order_acknowledgment_return_bitfield_8.order_acknowledgment_return_bitfield_8_ex_destination
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 9 and order_acknowledgment_return_bitfield_9.order_acknowledgment_return_bitfield_9_marketing_fee_code
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and order_acknowledgment_return_bitfield_9.order_acknowledgment_return_bitfield_9_target_party_id
       - id: auction_id
         type: u8
@@ -2779,51 +2507,37 @@ types:
         type: u4
         if: number_of_return_bitfields >= 9 and order_acknowledgment_return_bitfield_9.order_acknowledgment_return_bitfield_9_cmta_number
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 10 and order_acknowledgment_return_bitfield_10.order_acknowledgment_return_bitfield_10_cross_id
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: alloc_qty
         type: u4
         if: number_of_return_bitfields >= 10 and order_acknowledgment_return_bitfield_10.order_acknowledgment_return_bitfield_10_alloc_qty
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_acknowledgment_return_bitfield_10.order_acknowledgment_return_bitfield_10_give_up_firm_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_acknowledgment_return_bitfield_10.order_acknowledgment_return_bitfield_10_routing_firm_id
       - id: cross_exclusion_indicator
         type: u1
         enum: cross_exclusion_indicator
         if: number_of_return_bitfields >= 10 and order_acknowledgment_return_bitfield_10.order_acknowledgment_return_bitfield_10_cross_exclusion_indicator
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 12 and order_acknowledgment_return_bitfield_12.order_acknowledgment_return_bitfield_12_clearing_optional_data
       - id: drill_thru_protection
         type: decimal_s8_4
         if: number_of_return_bitfields >= 13 and order_acknowledgment_return_bitfield_13.order_acknowledgment_return_bitfield_13_drill_thru_protection
         doc: 'Implied decimal with scale 1e-4'
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and order_acknowledgment_return_bitfield_15.order_acknowledgment_return_bitfield_15_equity_party_id
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and order_acknowledgment_return_bitfield_15.order_acknowledgment_return_bitfield_15_client_id_attr
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_acknowledgment_return_bitfield_16.order_acknowledgment_return_bitfield_16_frequent_trader_id
       - id: session_eligibility
         type: u1
@@ -2838,9 +2552,7 @@ types:
         enum: compression
         if: number_of_return_bitfields >= 16 and order_acknowledgment_return_bitfield_16.order_acknowledgment_return_bitfield_16_compression
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 16 and order_acknowledgment_return_bitfield_16.order_acknowledgment_return_bitfield_16_floor_destination
       - id: floor_routing_inst
         type: u1
@@ -2851,9 +2563,7 @@ types:
         enum: multi_class_sprd
         if: number_of_return_bitfields >= 16 and order_acknowledgment_return_bitfield_16.order_acknowledgment_return_bitfield_16_multi_class_sprd
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 16 and order_acknowledgment_return_bitfield_16.order_acknowledgment_return_bitfield_16_order_origin
       - id: price_type
         type: u1
@@ -2864,23 +2574,17 @@ types:
         enum: strategy_id
         if: number_of_return_bitfields >= 17 and order_acknowledgment_return_bitfield_17.order_acknowledgment_return_bitfield_17_strategy_id
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 18 and order_acknowledgment_return_bitfield_18.order_acknowledgment_return_bitfield_18_cross_initiator
       - id: held
         type: u1
         enum: held
         if: number_of_return_bitfields >= 18 and order_acknowledgment_return_bitfield_18.order_acknowledgment_return_bitfield_18_held
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 19 and order_acknowledgment_return_bitfield_19.order_acknowledgment_return_bitfield_19_cross_on_behalf_of_id
       - id: stop_px_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 19 and order_acknowledgment_return_bitfield_19.order_acknowledgment_return_bitfield_19_stop_px_type
   order_acknowledgment_return_bitfield_1:
     meta:
@@ -3308,9 +3012,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: auction_id
         type: u8
@@ -3416,18 +3118,14 @@ types:
         enum: exec_inst
         if: number_of_return_bitfields >= 1 and cross_order_acknowledgment_return_bitfield_1.cross_order_acknowledgment_return_bitfield_1_exec_inst
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and cross_order_acknowledgment_return_bitfield_2.cross_order_acknowledgment_return_bitfield_2_symbol
       - id: order_qty_long
         type: u4
         if: number_of_return_bitfields >= 3 and cross_order_acknowledgment_return_bitfield_3.cross_order_acknowledgment_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and cross_order_acknowledgment_return_bitfield_3.cross_order_acknowledgment_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -3445,9 +3143,7 @@ types:
         enum: attributed_quote
         if: number_of_return_bitfields >= 6 and cross_order_acknowledgment_return_bitfield_6.cross_order_acknowledgment_return_bitfield_6_attributed_quote
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and cross_order_acknowledgment_return_bitfield_9.cross_order_acknowledgment_return_bitfield_9_target_party_id
       - id: cross_type
         type: u1
@@ -3460,43 +3156,29 @@ types:
         if: number_of_return_bitfields >= 9 and cross_order_acknowledgment_return_bitfield_9.cross_order_acknowledgment_return_bitfield_9_cross_prioritization
         doc: 'Corresponds to CrossPrioritization (550) in Cboe FIX. Indicates which side of the cross order will be prioritized for execution. This identifies the Agency side. 1 = Buy 2 = Sell'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and cross_order_acknowledgment_return_bitfield_10.cross_order_acknowledgment_return_bitfield_10_routing_firm_id
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 12 and cross_order_acknowledgment_return_bitfield_12.cross_order_acknowledgment_return_bitfield_12_clearing_optional_data
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and cross_order_acknowledgment_return_bitfield_15.cross_order_acknowledgment_return_bitfield_15_equity_party_id
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and cross_order_acknowledgment_return_bitfield_15.cross_order_acknowledgment_return_bitfield_15_client_id_attr
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and cross_order_acknowledgment_return_bitfield_16.cross_order_acknowledgment_return_bitfield_16_frequent_trader_id
       - id: compression
         type: u1
         enum: compression
         if: number_of_return_bitfields >= 16 and cross_order_acknowledgment_return_bitfield_16.cross_order_acknowledgment_return_bitfield_16_compression
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 18 and cross_order_acknowledgment_return_bitfield_18.cross_order_acknowledgment_return_bitfield_18_cross_initiator
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 19 and cross_order_acknowledgment_return_bitfield_19.cross_order_acknowledgment_return_bitfield_19_cross_on_behalf_of_id
   cross_order_acknowledgment_return_bitfield_1:
     meta:
@@ -3881,9 +3563,7 @@ types:
   cross_order_acknowledgment_order_allocations:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_id
         type: u8
@@ -3905,22 +3585,16 @@ types:
         enum: open_close
         if: _parent.number_of_return_bitfields >= 4 and _parent.cross_order_acknowledgment_return_bitfield_4.cross_order_acknowledgment_return_bitfield_4_open_close
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_return_bitfields >= 10 and _parent.cross_order_acknowledgment_return_bitfield_10.cross_order_acknowledgment_return_bitfield_10_give_up_firm_id
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_return_bitfields >= 3 and _parent.cross_order_acknowledgment_return_bitfield_3.cross_order_acknowledgment_return_bitfield_3_account
       - id: cmta_number
         type: u4
         if: _parent.number_of_return_bitfields >= 9 and _parent.cross_order_acknowledgment_return_bitfield_9.cross_order_acknowledgment_return_bitfield_9_cmta_number
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_return_bitfields >= 3 and _parent.cross_order_acknowledgment_return_bitfield_3.cross_order_acknowledgment_return_bitfield_3_clearing_account
   quote_update_acknowledgment_message:
     seq:
@@ -3928,9 +3602,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: quote_reject_reason
         type: u1
@@ -3971,18 +3643,14 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_reject_reason
         type: u1
         enum: order_reject_reason
         doc: 'Reason for an order rejection. See Order Reason Codes for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -4099,28 +3767,20 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_rejected_return_bitfield_1.order_rejected_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_rejected_return_bitfield_2.order_rejected_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_rejected_return_bitfield_2.order_rejected_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -4134,9 +3794,7 @@ types:
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -4160,27 +3818,21 @@ types:
         type: u8
         if: number_of_return_bitfields >= 6 and order_rejected_return_bitfield_6.order_rejected_return_bitfield_6_secondary_order_id
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 6 and order_rejected_return_bitfield_6.order_rejected_return_bitfield_6_contra_capacity
       - id: attributed_quote
         type: u1
         enum: attributed_quote
         if: number_of_return_bitfields >= 6 and order_rejected_return_bitfield_6.order_rejected_return_bitfield_6_attributed_quote
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and order_rejected_return_bitfield_8.order_rejected_return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and order_rejected_return_bitfield_8.order_rejected_return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and order_rejected_return_bitfield_8.order_rejected_return_bitfield_8_routing_inst
       - id: rout_strategy
         type: str
@@ -4197,14 +3849,10 @@ types:
         enum: ex_destination
         if: number_of_return_bitfields >= 8 and order_rejected_return_bitfield_8.order_rejected_return_bitfield_8_ex_destination
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 9 and order_rejected_return_bitfield_9.order_rejected_return_bitfield_9_marketing_fee_code
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and order_rejected_return_bitfield_9.order_rejected_return_bitfield_9_target_party_id
       - id: auction_id
         type: u8
@@ -4213,47 +3861,33 @@ types:
         type: u4
         if: number_of_return_bitfields >= 9 and order_rejected_return_bitfield_9.order_rejected_return_bitfield_9_cmta_number
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 10 and order_rejected_return_bitfield_10.order_rejected_return_bitfield_10_cross_id
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: alloc_qty
         type: u4
         if: number_of_return_bitfields >= 10 and order_rejected_return_bitfield_10.order_rejected_return_bitfield_10_alloc_qty
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_rejected_return_bitfield_10.order_rejected_return_bitfield_10_give_up_firm_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_rejected_return_bitfield_10.order_rejected_return_bitfield_10_routing_firm_id
       - id: cross_exclusion_indicator
         type: u1
         enum: cross_exclusion_indicator
         if: number_of_return_bitfields >= 10 and order_rejected_return_bitfield_10.order_rejected_return_bitfield_10_cross_exclusion_indicator
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 12 and order_rejected_return_bitfield_12.order_rejected_return_bitfield_12_clearing_optional_data
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and order_rejected_return_bitfield_15.order_rejected_return_bitfield_15_equity_party_id
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and order_rejected_return_bitfield_15.order_rejected_return_bitfield_15_client_id_attr
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_rejected_return_bitfield_16.order_rejected_return_bitfield_16_frequent_trader_id
       - id: session_eligibility
         type: u1
@@ -4268,9 +3902,7 @@ types:
         enum: compression
         if: number_of_return_bitfields >= 16 and order_rejected_return_bitfield_16.order_rejected_return_bitfield_16_compression
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 16 and order_rejected_return_bitfield_16.order_rejected_return_bitfield_16_floor_destination
       - id: floor_routing_inst
         type: u1
@@ -4281,9 +3913,7 @@ types:
         enum: multi_class_sprd
         if: number_of_return_bitfields >= 16 and order_rejected_return_bitfield_16.order_rejected_return_bitfield_16_multi_class_sprd
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 16 and order_rejected_return_bitfield_16.order_rejected_return_bitfield_16_order_origin
       - id: price_type
         type: u1
@@ -4294,9 +3924,7 @@ types:
         enum: strategy_id
         if: number_of_return_bitfields >= 17 and order_rejected_return_bitfield_17.order_rejected_return_bitfield_17_strategy_id
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 18 and order_rejected_return_bitfield_18.order_rejected_return_bitfield_18_cross_initiator
       - id: subreason
         type: u1
@@ -4307,14 +3935,10 @@ types:
         enum: held
         if: number_of_return_bitfields >= 18 and order_rejected_return_bitfield_18.order_rejected_return_bitfield_18_held
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 19 and order_rejected_return_bitfield_19.order_rejected_return_bitfield_19_cross_on_behalf_of_id
       - id: stop_px_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 19 and order_rejected_return_bitfield_19.order_rejected_return_bitfield_19_stop_px_type
   order_rejected_return_bitfield_1:
     meta:
@@ -4742,18 +4366,14 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: order_reject_reason
         type: u1
         enum: order_reject_reason
         doc: 'Reason for an order rejection. See Order Reason Codes for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -4854,18 +4474,14 @@ types:
         enum: exec_inst
         if: number_of_return_bitfields >= 1 and cross_order_rejected_return_bitfield_1.cross_order_rejected_return_bitfield_1_exec_inst
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and cross_order_rejected_return_bitfield_2.cross_order_rejected_return_bitfield_2_symbol
       - id: order_qty_long
         type: u4
         if: number_of_return_bitfields >= 3 and cross_order_rejected_return_bitfield_3.cross_order_rejected_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and cross_order_rejected_return_bitfield_3.cross_order_rejected_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -4883,9 +4499,7 @@ types:
         enum: attributed_quote
         if: number_of_return_bitfields >= 6 and cross_order_rejected_return_bitfield_6.cross_order_rejected_return_bitfield_6_attributed_quote
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and cross_order_rejected_return_bitfield_9.cross_order_rejected_return_bitfield_9_target_party_id
       - id: cross_type
         type: u1
@@ -4898,37 +4512,27 @@ types:
         if: number_of_return_bitfields >= 9 and cross_order_rejected_return_bitfield_9.cross_order_rejected_return_bitfield_9_cross_prioritization
         doc: 'Corresponds to CrossPrioritization (550) in Cboe FIX. Indicates which side of the cross order will be prioritized for execution. This identifies the Agency side. 1 = Buy 2 = Sell'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and cross_order_rejected_return_bitfield_10.cross_order_rejected_return_bitfield_10_routing_firm_id
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and cross_order_rejected_return_bitfield_15.cross_order_rejected_return_bitfield_15_equity_party_id
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and cross_order_rejected_return_bitfield_16.cross_order_rejected_return_bitfield_16_frequent_trader_id
       - id: compression
         type: u1
         enum: compression
         if: number_of_return_bitfields >= 16 and cross_order_rejected_return_bitfield_16.cross_order_rejected_return_bitfield_16_compression
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 18 and cross_order_rejected_return_bitfield_18.cross_order_rejected_return_bitfield_18_cross_initiator
       - id: subreason
         type: u1
         enum: subreason
         if: number_of_return_bitfields >= 18 and cross_order_rejected_return_bitfield_18.cross_order_rejected_return_bitfield_18_subreason
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 19 and cross_order_rejected_return_bitfield_19.cross_order_rejected_return_bitfield_19_cross_on_behalf_of_id
   cross_order_rejected_return_bitfield_1:
     meta:
@@ -5356,9 +4960,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: quote_reject_reason
         type: u1
@@ -5373,9 +4975,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_id
         type: u8
@@ -5495,24 +5095,16 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_modified_return_bitfield_1.order_modified_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_modified_return_bitfield_2.order_modified_return_bitfield_2_symbol
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -5526,14 +5118,10 @@ types:
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_prevent_match
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and order_modified_return_bitfield_5.order_modified_return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -5566,27 +5154,21 @@ types:
         type: u8
         if: number_of_return_bitfields >= 6 and order_modified_return_bitfield_6.order_modified_return_bitfield_6_secondary_order_id
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 6 and order_modified_return_bitfield_6.order_modified_return_bitfield_6_contra_capacity
       - id: attributed_quote
         type: u1
         enum: attributed_quote
         if: number_of_return_bitfields >= 6 and order_modified_return_bitfield_6.order_modified_return_bitfield_6_attributed_quote
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and order_modified_return_bitfield_8.order_modified_return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and order_modified_return_bitfield_8.order_modified_return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and order_modified_return_bitfield_8.order_modified_return_bitfield_8_routing_inst
       - id: rout_strategy
         type: str
@@ -5603,14 +5185,10 @@ types:
         enum: ex_destination
         if: number_of_return_bitfields >= 8 and order_modified_return_bitfield_8.order_modified_return_bitfield_8_ex_destination
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 9 and order_modified_return_bitfield_9.order_modified_return_bitfield_9_marketing_fee_code
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and order_modified_return_bitfield_9.order_modified_return_bitfield_9_target_party_id
       - id: auction_id
         type: u8
@@ -5619,32 +5197,24 @@ types:
         type: u4
         if: number_of_return_bitfields >= 9 and order_modified_return_bitfield_9.order_modified_return_bitfield_9_cmta_number
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 10 and order_modified_return_bitfield_10.order_modified_return_bitfield_10_cross_id
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: alloc_qty
         type: u4
         if: number_of_return_bitfields >= 10 and order_modified_return_bitfield_10.order_modified_return_bitfield_10_alloc_qty
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_modified_return_bitfield_10.order_modified_return_bitfield_10_give_up_firm_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_modified_return_bitfield_10.order_modified_return_bitfield_10_routing_firm_id
       - id: cross_exclusion_indicator
         type: u1
         enum: cross_exclusion_indicator
         if: number_of_return_bitfields >= 10 and order_modified_return_bitfield_10.order_modified_return_bitfield_10_cross_exclusion_indicator
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_modified_return_bitfield_16.order_modified_return_bitfield_16_frequent_trader_id
       - id: combo_order
         type: u1
@@ -5655,9 +5225,7 @@ types:
         enum: compression
         if: number_of_return_bitfields >= 16 and order_modified_return_bitfield_16.order_modified_return_bitfield_16_compression
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 16 and order_modified_return_bitfield_16.order_modified_return_bitfield_16_floor_destination
       - id: floor_routing_inst
         type: u1
@@ -5668,9 +5236,7 @@ types:
         enum: multi_class_sprd
         if: number_of_return_bitfields >= 16 and order_modified_return_bitfield_16.order_modified_return_bitfield_16_multi_class_sprd
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 16 and order_modified_return_bitfield_16.order_modified_return_bitfield_16_order_origin
       - id: price_type
         type: u1
@@ -5685,9 +5251,7 @@ types:
         enum: held
         if: number_of_return_bitfields >= 18 and order_modified_return_bitfield_18.order_modified_return_bitfield_18_held
       - id: stop_px_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 19 and order_modified_return_bitfield_19.order_modified_return_bitfield_19_stop_px_type
   order_modified_return_bitfield_1:
     meta:
@@ -6115,9 +5679,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_id
         type: u8
@@ -6233,28 +5795,20 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_restated_return_bitfield_1.order_restated_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_restated_return_bitfield_2.order_restated_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_restated_return_bitfield_2.order_restated_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_restated_return_bitfield_3.order_restated_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_restated_return_bitfield_3.order_restated_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_restated_return_bitfield_3.order_restated_return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -6268,9 +5822,7 @@ types:
         if: number_of_return_bitfields >= 3 and order_restated_return_bitfield_3.order_restated_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_restated_return_bitfield_3.order_restated_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -6291,9 +5843,7 @@ types:
         type: u4
         if: number_of_return_bitfields >= 4 and order_restated_return_bitfield_4.order_restated_return_bitfield_4_corrected_size
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and order_restated_return_bitfield_5.order_restated_return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -6326,27 +5876,21 @@ types:
         type: u8
         if: number_of_return_bitfields >= 6 and order_restated_return_bitfield_6.order_restated_return_bitfield_6_secondary_order_id
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 6 and order_restated_return_bitfield_6.order_restated_return_bitfield_6_contra_capacity
       - id: attributed_quote
         type: u1
         enum: attributed_quote
         if: number_of_return_bitfields >= 6 and order_restated_return_bitfield_6.order_restated_return_bitfield_6_attributed_quote
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and order_restated_return_bitfield_8.order_restated_return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and order_restated_return_bitfield_8.order_restated_return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and order_restated_return_bitfield_8.order_restated_return_bitfield_8_routing_inst
       - id: rout_strategy
         type: str
@@ -6363,14 +5907,10 @@ types:
         enum: ex_destination
         if: number_of_return_bitfields >= 8 and order_restated_return_bitfield_8.order_restated_return_bitfield_8_ex_destination
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 9 and order_restated_return_bitfield_9.order_restated_return_bitfield_9_marketing_fee_code
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and order_restated_return_bitfield_9.order_restated_return_bitfield_9_target_party_id
       - id: auction_id
         type: u8
@@ -6379,37 +5919,27 @@ types:
         type: u4
         if: number_of_return_bitfields >= 9 and order_restated_return_bitfield_9.order_restated_return_bitfield_9_cmta_number
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 10 and order_restated_return_bitfield_10.order_restated_return_bitfield_10_cross_id
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: alloc_qty
         type: u4
         if: number_of_return_bitfields >= 10 and order_restated_return_bitfield_10.order_restated_return_bitfield_10_alloc_qty
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_restated_return_bitfield_10.order_restated_return_bitfield_10_give_up_firm_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_restated_return_bitfield_10.order_restated_return_bitfield_10_routing_firm_id
       - id: cross_exclusion_indicator
         type: u1
         enum: cross_exclusion_indicator
         if: number_of_return_bitfields >= 10 and order_restated_return_bitfield_10.order_restated_return_bitfield_10_cross_exclusion_indicator
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and order_restated_return_bitfield_15.order_restated_return_bitfield_15_client_id_attr
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_restated_return_bitfield_16.order_restated_return_bitfield_16_frequent_trader_id
       - id: combo_order
         type: u1
@@ -6420,9 +5950,7 @@ types:
         enum: compression
         if: number_of_return_bitfields >= 16 and order_restated_return_bitfield_16.order_restated_return_bitfield_16_compression
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 16 and order_restated_return_bitfield_16.order_restated_return_bitfield_16_floor_destination
       - id: floor_routing_inst
         type: u1
@@ -6433,9 +5961,7 @@ types:
         enum: multi_class_sprd
         if: number_of_return_bitfields >= 16 and order_restated_return_bitfield_16.order_restated_return_bitfield_16_multi_class_sprd
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 16 and order_restated_return_bitfield_16.order_restated_return_bitfield_16_order_origin
       - id: price_type
         type: u1
@@ -6450,9 +5976,7 @@ types:
         enum: held
         if: number_of_return_bitfields >= 18 and order_restated_return_bitfield_18.order_restated_return_bitfield_18_held
       - id: stop_px_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 19 and order_restated_return_bitfield_19.order_restated_return_bitfield_19_stop_px_type
   order_restated_return_bitfield_1:
     meta:
@@ -6840,9 +6364,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: order_id
         type: u8
@@ -6853,9 +6375,7 @@ types:
         type: decimal_s8_4
         doc: 'Implied decimal with scale 1e-4'
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Cboe native identifier'
       - id: side
         type: u1
@@ -6871,18 +6391,14 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: modify_reject_reason
         type: u1
         enum: modify_reject_reason
         doc: 'Reason for a modify rejection. See Order Reason Codes for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -6975,23 +6491,17 @@ types:
         if: number_of_return_bitfields >= 21
         doc: 'BitSet UserModifyRejected byte 21'
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 10 and user_modify_rejected_return_bitfield_10.user_modify_rejected_return_bitfield_10_cross_id
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: alloc_qty
         type: u4
         if: number_of_return_bitfields >= 10 and user_modify_rejected_return_bitfield_10.user_modify_rejected_return_bitfield_10_alloc_qty
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and user_modify_rejected_return_bitfield_10.user_modify_rejected_return_bitfield_10_give_up_firm_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and user_modify_rejected_return_bitfield_10.user_modify_rejected_return_bitfield_10_routing_firm_id
       - id: cross_exclusion_indicator
         type: u1
@@ -7423,9 +6933,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: cancel_reason
         type: u1
@@ -7546,28 +7054,20 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_cancelled_return_bitfield_1.order_cancelled_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_cancelled_return_bitfield_2.order_cancelled_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_cancelled_return_bitfield_2.order_cancelled_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -7581,9 +7081,7 @@ types:
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -7604,9 +7102,7 @@ types:
         type: u4
         if: number_of_return_bitfields >= 4 and order_cancelled_return_bitfield_4.order_cancelled_return_bitfield_4_corrected_size
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and order_cancelled_return_bitfield_5.order_cancelled_return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -7639,27 +7135,21 @@ types:
         type: u8
         if: number_of_return_bitfields >= 6 and order_cancelled_return_bitfield_6.order_cancelled_return_bitfield_6_secondary_order_id
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 6 and order_cancelled_return_bitfield_6.order_cancelled_return_bitfield_6_contra_capacity
       - id: attributed_quote
         type: u1
         enum: attributed_quote
         if: number_of_return_bitfields >= 6 and order_cancelled_return_bitfield_6.order_cancelled_return_bitfield_6_attributed_quote
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and order_cancelled_return_bitfield_8.order_cancelled_return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and order_cancelled_return_bitfield_8.order_cancelled_return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and order_cancelled_return_bitfield_8.order_cancelled_return_bitfield_8_routing_inst
       - id: rout_strategy
         type: str
@@ -7676,14 +7166,10 @@ types:
         enum: ex_destination
         if: number_of_return_bitfields >= 8 and order_cancelled_return_bitfield_8.order_cancelled_return_bitfield_8_ex_destination
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 9 and order_cancelled_return_bitfield_9.order_cancelled_return_bitfield_9_marketing_fee_code
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and order_cancelled_return_bitfield_9.order_cancelled_return_bitfield_9_target_party_id
       - id: auction_id
         type: u8
@@ -7692,42 +7178,30 @@ types:
         type: u4
         if: number_of_return_bitfields >= 9 and order_cancelled_return_bitfield_9.order_cancelled_return_bitfield_9_cmta_number
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 10 and order_cancelled_return_bitfield_10.order_cancelled_return_bitfield_10_cross_id
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: alloc_qty
         type: u4
         if: number_of_return_bitfields >= 10 and order_cancelled_return_bitfield_10.order_cancelled_return_bitfield_10_alloc_qty
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_cancelled_return_bitfield_10.order_cancelled_return_bitfield_10_give_up_firm_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_cancelled_return_bitfield_10.order_cancelled_return_bitfield_10_routing_firm_id
       - id: cross_exclusion_indicator
         type: u1
         enum: cross_exclusion_indicator
         if: number_of_return_bitfields >= 10 and order_cancelled_return_bitfield_10.order_cancelled_return_bitfield_10_cross_exclusion_indicator
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 12 and order_cancelled_return_bitfield_12.order_cancelled_return_bitfield_12_clearing_optional_data
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and order_cancelled_return_bitfield_15.order_cancelled_return_bitfield_15_equity_party_id
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_cancelled_return_bitfield_16.order_cancelled_return_bitfield_16_frequent_trader_id
       - id: combo_order
         type: u1
@@ -7738,9 +7212,7 @@ types:
         enum: compression
         if: number_of_return_bitfields >= 16 and order_cancelled_return_bitfield_16.order_cancelled_return_bitfield_16_compression
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 16 and order_cancelled_return_bitfield_16.order_cancelled_return_bitfield_16_floor_destination
       - id: floor_routing_inst
         type: u1
@@ -7751,9 +7223,7 @@ types:
         enum: multi_class_sprd
         if: number_of_return_bitfields >= 16 and order_cancelled_return_bitfield_16.order_cancelled_return_bitfield_16_multi_class_sprd
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 16 and order_cancelled_return_bitfield_16.order_cancelled_return_bitfield_16_order_origin
       - id: price_type
         type: u1
@@ -7764,9 +7234,7 @@ types:
         enum: strategy_id
         if: number_of_return_bitfields >= 17 and order_cancelled_return_bitfield_17.order_cancelled_return_bitfield_17_strategy_id
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 18 and order_cancelled_return_bitfield_18.order_cancelled_return_bitfield_18_cross_initiator
       - id: subreason
         type: u1
@@ -7777,14 +7245,10 @@ types:
         enum: held
         if: number_of_return_bitfields >= 18 and order_cancelled_return_bitfield_18.order_cancelled_return_bitfield_18_held
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 19 and order_cancelled_return_bitfield_19.order_cancelled_return_bitfield_19_cross_on_behalf_of_id
       - id: stop_px_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 19 and order_cancelled_return_bitfield_19.order_cancelled_return_bitfield_19_stop_px_type
   order_cancelled_return_bitfield_1:
     meta:
@@ -8212,17 +7676,13 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: order_id
         type: u8
         doc: 'Corresponds to OrderID (37) in Cboe FIX. Order identifier supplied by Cboe. This identifier corresponds to the identifiers used in Cboe market data products'
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Cboe native identifier'
       - id: side
         type: u1
@@ -8242,9 +7702,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: cancel_reason
         type: u1
@@ -8357,23 +7815,17 @@ types:
         enum: exec_inst
         if: number_of_return_bitfields >= 1 and cross_order_cancelled_return_bitfield_1.cross_order_cancelled_return_bitfield_1_exec_inst
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and cross_order_cancelled_return_bitfield_2.cross_order_cancelled_return_bitfield_2_symbol
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and cross_order_cancelled_return_bitfield_3.cross_order_cancelled_return_bitfield_3_clearing_firm
       - id: order_qty_long
         type: u4
         if: number_of_return_bitfields >= 3 and cross_order_cancelled_return_bitfield_3.cross_order_cancelled_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and cross_order_cancelled_return_bitfield_3.cross_order_cancelled_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -8391,9 +7843,7 @@ types:
         enum: attributed_quote
         if: number_of_return_bitfields >= 6 and cross_order_cancelled_return_bitfield_6.cross_order_cancelled_return_bitfield_6_attributed_quote
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and cross_order_cancelled_return_bitfield_9.cross_order_cancelled_return_bitfield_9_target_party_id
       - id: auction_id
         type: u8
@@ -8409,33 +7859,23 @@ types:
         if: number_of_return_bitfields >= 9 and cross_order_cancelled_return_bitfield_9.cross_order_cancelled_return_bitfield_9_cross_prioritization
         doc: 'Corresponds to CrossPrioritization (550) in Cboe FIX. Indicates which side of the cross order will be prioritized for execution. This identifies the Agency side. 1 = Buy 2 = Sell'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and cross_order_cancelled_return_bitfield_10.cross_order_cancelled_return_bitfield_10_routing_firm_id
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and cross_order_cancelled_return_bitfield_15.cross_order_cancelled_return_bitfield_15_equity_party_id
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and cross_order_cancelled_return_bitfield_16.cross_order_cancelled_return_bitfield_16_frequent_trader_id
       - id: compression
         type: u1
         enum: compression
         if: number_of_return_bitfields >= 16 and cross_order_cancelled_return_bitfield_16.cross_order_cancelled_return_bitfield_16_compression
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 18 and cross_order_cancelled_return_bitfield_18.cross_order_cancelled_return_bitfield_18_cross_initiator
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 19 and cross_order_cancelled_return_bitfield_19.cross_order_cancelled_return_bitfield_19_cross_on_behalf_of_id
   cross_order_cancelled_return_bitfield_1:
     meta:
@@ -8860,9 +8300,7 @@ types:
   cross_order_cancelled_order_allocations:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_id
         type: u8
@@ -8884,40 +8322,30 @@ types:
         enum: open_close
         if: _parent.number_of_return_bitfields >= 4 and _parent.cross_order_cancelled_return_bitfield_4.cross_order_cancelled_return_bitfield_4_open_close
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_return_bitfields >= 10 and _parent.cross_order_cancelled_return_bitfield_10.cross_order_cancelled_return_bitfield_10_give_up_firm_id
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_return_bitfields >= 3 and _parent.cross_order_cancelled_return_bitfield_3.cross_order_cancelled_return_bitfield_3_account
       - id: cmta_number
         type: u4
         if: _parent.number_of_return_bitfields >= 9 and _parent.cross_order_cancelled_return_bitfield_9.cross_order_cancelled_return_bitfield_9_cmta_number
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
   cancel_rejected_message:
     seq:
       - id: transaction_time
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: cancel_reject_reason
         type: u1
         enum: cancel_reject_reason
         doc: 'Reason for the order cancellation. See Order Reason Codes for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -9026,9 +8454,7 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and cancel_rejected_return_bitfield_1.cancel_rejected_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and cancel_rejected_return_bitfield_2.cancel_rejected_return_bitfield_2_symbol
       - id: capacity
         type: u1
@@ -9053,23 +8479,17 @@ types:
         type: u4
         if: number_of_return_bitfields >= 4 and cancel_rejected_return_bitfield_4.cancel_rejected_return_bitfield_4_corrected_size
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and cancel_rejected_return_bitfield_8.cancel_rejected_return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and cancel_rejected_return_bitfield_8.cancel_rejected_return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 9 and cancel_rejected_return_bitfield_9.cancel_rejected_return_bitfield_9_marketing_fee_code
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and cancel_rejected_return_bitfield_9.cancel_rejected_return_bitfield_9_target_party_id
       - id: auction_id
         type: u8
@@ -9078,42 +8498,30 @@ types:
         type: u4
         if: number_of_return_bitfields >= 9 and cancel_rejected_return_bitfield_9.cancel_rejected_return_bitfield_9_cmta_number
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 10 and cancel_rejected_return_bitfield_10.cancel_rejected_return_bitfield_10_cross_id
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: alloc_qty
         type: u4
         if: number_of_return_bitfields >= 10 and cancel_rejected_return_bitfield_10.cancel_rejected_return_bitfield_10_alloc_qty
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and cancel_rejected_return_bitfield_10.cancel_rejected_return_bitfield_10_give_up_firm_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and cancel_rejected_return_bitfield_10.cancel_rejected_return_bitfield_10_routing_firm_id
       - id: cross_exclusion_indicator
         type: u1
         enum: cross_exclusion_indicator
         if: number_of_return_bitfields >= 10 and cancel_rejected_return_bitfield_10.cancel_rejected_return_bitfield_10_cross_exclusion_indicator
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 12 and cancel_rejected_return_bitfield_12.cancel_rejected_return_bitfield_12_clearing_optional_data
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 15 and cancel_rejected_return_bitfield_15.cancel_rejected_return_bitfield_15_mass_cancel_id
       - id: stop_px_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 19 and cancel_rejected_return_bitfield_19.cancel_rejected_return_bitfield_19_stop_px_type
   cancel_rejected_return_bitfield_1:
     meta:
@@ -9501,9 +8909,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: exec_id
         type: u8
@@ -9641,34 +9047,24 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_execution_return_bitfield_1.order_execution_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_execution_return_bitfield_2.order_execution_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_execution_return_bitfield_2.order_execution_return_bitfield_2_capacity
       - id: contra_trader
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 2 and order_execution_return_bitfield_2.order_execution_return_bitfield_2_contra_trader
         doc: 'Displays the EFID (ClearingFirm) of the contra side firm on all internally matched executions'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -9682,9 +9078,7 @@ types:
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -9705,32 +9099,24 @@ types:
         type: u4
         if: number_of_return_bitfields >= 4 and order_execution_return_bitfield_4.order_execution_return_bitfield_4_corrected_size
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 6 and order_execution_return_bitfield_6.order_execution_return_bitfield_6_contra_capacity
       - id: attributed_quote
         type: u1
         enum: attributed_quote
         if: number_of_return_bitfields >= 6 and order_execution_return_bitfield_6.order_execution_return_bitfield_6_attributed_quote
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 8 and order_execution_return_bitfield_8.order_execution_return_bitfield_8_fee_code
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and order_execution_return_bitfield_8.order_execution_return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and order_execution_return_bitfield_8.order_execution_return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and order_execution_return_bitfield_8.order_execution_return_bitfield_8_routing_inst
       - id: rout_strategy
         type: str
@@ -9747,14 +9133,10 @@ types:
         enum: ex_destination
         if: number_of_return_bitfields >= 8 and order_execution_return_bitfield_8.order_execution_return_bitfield_8_ex_destination
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 9 and order_execution_return_bitfield_9.order_execution_return_bitfield_9_marketing_fee_code
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and order_execution_return_bitfield_9.order_execution_return_bitfield_9_target_party_id
       - id: auction_id
         type: u8
@@ -9773,23 +9155,17 @@ types:
         if: number_of_return_bitfields >= 9 and order_execution_return_bitfield_9.order_execution_return_bitfield_9_cross_prioritization
         doc: 'Corresponds to CrossPrioritization (550) in Cboe FIX. Indicates which side of the cross order will be prioritized for execution. This identifies the Agency side. 1 = Buy 2 = Sell'
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 10 and order_execution_return_bitfield_10.order_execution_return_bitfield_10_cross_id
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: alloc_qty
         type: u4
         if: number_of_return_bitfields >= 10 and order_execution_return_bitfield_10.order_execution_return_bitfield_10_alloc_qty
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_execution_return_bitfield_10.order_execution_return_bitfield_10_give_up_firm_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and order_execution_return_bitfield_10.order_execution_return_bitfield_10_routing_firm_id
       - id: cross_exclusion_indicator
         type: u1
@@ -9799,9 +9175,7 @@ types:
         type: yyyymmdd_date
         if: number_of_return_bitfields >= 12 and order_execution_return_bitfield_12.order_execution_return_bitfield_12_trade_date
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 12 and order_execution_return_bitfield_12.order_execution_return_bitfield_12_clearing_optional_data
       - id: cum_qty
         type: u4
@@ -9829,19 +9203,13 @@ types:
         type: u8
         if: number_of_return_bitfields >= 14 and order_execution_return_bitfield_14.order_execution_return_bitfield_14_secondary_exec_id
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and order_execution_return_bitfield_15.order_execution_return_bitfield_15_equity_party_id
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 15 and order_execution_return_bitfield_15.order_execution_return_bitfield_15_client_id_attr
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_execution_return_bitfield_16.order_execution_return_bitfield_16_frequent_trader_id
       - id: combo_order
         type: u1
@@ -9852,9 +9220,7 @@ types:
         enum: compression
         if: number_of_return_bitfields >= 16 and order_execution_return_bitfield_16.order_execution_return_bitfield_16_compression
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 16 and order_execution_return_bitfield_16.order_execution_return_bitfield_16_floor_destination
       - id: floor_routing_inst
         type: u1
@@ -9865,9 +9231,7 @@ types:
         enum: multi_class_sprd
         if: number_of_return_bitfields >= 16 and order_execution_return_bitfield_16.order_execution_return_bitfield_16_multi_class_sprd
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 16 and order_execution_return_bitfield_16.order_execution_return_bitfield_16_order_origin
       - id: price_type
         type: u1
@@ -9891,9 +9255,7 @@ types:
         encoding: ASCII
         if: number_of_return_bitfields >= 17 and order_execution_return_bitfield_17.order_execution_return_bitfield_17_exec_leg_cfi_code
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 18 and order_execution_return_bitfield_18.order_execution_return_bitfield_18_cross_initiator
       - id: held
         type: u1
@@ -9904,14 +9266,10 @@ types:
         if: number_of_return_bitfields >= 19 and order_execution_return_bitfield_19.order_execution_return_bitfield_19_floor_trade_time
         doc: 'Trade time. Nanoseconds since Unix epoch'
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 19 and order_execution_return_bitfield_19.order_execution_return_bitfield_19_cross_on_behalf_of_id
       - id: stop_px_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 19 and order_execution_return_bitfield_19.order_execution_return_bitfield_19_stop_px_type
   order_execution_return_bitfield_1:
     meta:
@@ -10339,9 +9697,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: order_id
         type: u8
@@ -10350,14 +9706,10 @@ types:
         type: u8
         doc: 'Corresponds to ExecID (17) in Cboe FIX. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as nine character, base 36 ASCII. Leading zeros should be added if the converted base 36 value is shorter than nine characters. Table 2. Example Conversion Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Cboe native identifier'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: last_shares
         type: u4
       - id: last_px
@@ -10366,14 +9718,10 @@ types:
       - id: leaves_qty
         type: u4
       - id: contra_trader
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Displays the EFID (ClearingFirm) of the contra side firm on all internally matched executions'
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
       - id: side
         type: u1
         enum: side
@@ -10387,22 +9735,16 @@ types:
         enum: sub_liquidity_indicato
         doc: 'Cboe may add additional values without notice. Members must gracefully ignore unknown values. ASCII NUL ( 0x00) = No additional information S = Execution from order that set the NBBO B = Step Up Mechanism (C1 and EDGX Only) U = Market Turner (C1 Only) b = AIM (C1 and EDGX Only) s = SAM (C1 and EDGX Only)'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
   complex_quote_execution_message:
     seq:
       - id: transaction_time
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes. Responses, both to the Quote Update and any Quote Executions, Quote Cancellations, and Quote Modification messages will include this identifier. Note: Cboe strongly recommends that QuoteUpdateID be kept unique for a trading day, and CAT reporting requirements mandate that QuoteUpdateID is unique for each Quote Update message sent to the Exchange'
       - id: order_id
         type: u8
@@ -10411,14 +9753,10 @@ types:
         type: u8
         doc: 'Corresponds to ExecID (17) in Cboe FIX. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as nine character, base 36 ASCII. Leading zeros should be added if the converted base 36 value is shorter than nine characters. Table 2. Example Conversion Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Cboe native identifier'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: last_shares
         type: u4
       - id: last_px
@@ -10427,14 +9765,10 @@ types:
       - id: leaves_qty
         type: u4
       - id: contra_trader
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Displays the EFID (ClearingFirm) of the contra side firm on all internally matched executions'
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
       - id: side
         type: u1
         enum: side
@@ -10448,13 +9782,9 @@ types:
         enum: sub_liquidity_indicato
         doc: 'Cboe may add additional values without notice. Members must gracefully ignore unknown values. ASCII NUL ( 0x00) = No additional information S = Execution from order that set the NBBO B = Step Up Mechanism (C1 and EDGX Only) U = Market Turner (C1 Only) b = AIM (C1 and EDGX Only) s = SAM (C1 and EDGX Only)'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
       - id: multileg_reporting_type
         type: u1
         enum: multileg_reporting_type
@@ -10467,9 +9797,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_id
         type: u8
@@ -10485,13 +9813,9 @@ types:
         type: u1
         enum: base_liquidity_indicator
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: last_shares
         type: u4
       - id: last_px
@@ -10597,9 +9921,7 @@ types:
         if: number_of_return_bitfields >= 21
         doc: 'BitSet TradeCancelorCorrect byte 21'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and trade_cancelor_correct_return_bitfield_2.trade_cancelor_correct_return_bitfield_2_symbol
       - id: capacity
         type: u1
@@ -10628,14 +9950,10 @@ types:
         enum: sub_liquidity_indicator
         if: number_of_return_bitfields >= 7 and trade_cancelor_correct_return_bitfield_7.trade_cancelor_correct_return_bitfield_7_sub_liquidity_indicator
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 9 and trade_cancelor_correct_return_bitfield_9.trade_cancelor_correct_return_bitfield_9_marketing_fee_code
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 9 and trade_cancelor_correct_return_bitfield_9.trade_cancelor_correct_return_bitfield_9_target_party_id
       - id: auction_id
         type: u8
@@ -10644,20 +9962,14 @@ types:
         type: u4
         if: number_of_return_bitfields >= 9 and trade_cancelor_correct_return_bitfield_9.trade_cancelor_correct_return_bitfield_9_cmta_number
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 10 and trade_cancelor_correct_return_bitfield_10.trade_cancelor_correct_return_bitfield_10_cross_id
         doc: 'Corresponds to CrossID (548) in Cboe FIX. Day-unique identifier for the cross order chosen by the client. Characters in the ASCII range 33- 126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol and double quotes'
       - id: give_up_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and trade_cancelor_correct_return_bitfield_10.trade_cancelor_correct_return_bitfield_10_give_up_firm_id
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 10 and trade_cancelor_correct_return_bitfield_10.trade_cancelor_correct_return_bitfield_10_routing_firm_id
       - id: cross_exclusion_indicator
         type: u1
@@ -11093,9 +10405,7 @@ types:
         enum: purge_reject_reason
         doc: 'Reason for a purge rejection. See Order Reason Codes for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -11188,9 +10498,7 @@ types:
         if: number_of_return_bitfields >= 21
         doc: 'BitSet PurgeRejected byte 21'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 15 and purge_rejected_return_bitfield_15.purge_rejected_return_bitfield_15_mass_cancel_id
   purge_rejected_return_bitfield_1:
     meta:
@@ -11615,9 +10923,7 @@ types:
   reset_risk_acknowledgment_message:
     seq:
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique identifier for this Reset Risk request. Response message will have this corresponding identifier. Note: Cboe only enforces uniqueness of RiskStatusID values among currently unacknowledged requests. However, we strongly recommend that you keep your RiskStatusID values day-unique'
       - id: risk_reset_result
         type: u1
@@ -11629,9 +10935,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
       - id: cancelled_order_count
         type: u4
         doc: 'Number of orders cancelled. This field corresponds to CancelledOrderCount (7696) in Cboe FIX'
@@ -11647,9 +10951,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
       - id: cancelled_order_count
         type: u4
         doc: 'Number of orders cancelled. This field corresponds to CancelledOrderCount (7696) in Cboe FIX'
@@ -11657,13 +10959,9 @@ types:
         type: u1
         doc: 'Matching unit number on which orders were cancelled by Purge Orders. The default value of this field is ''0'' unless MassCancelInst, 2nd character = ‘I''. This field corresponds to MatchingUnit (25017) in Cboe FIX'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: risk_root
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
       - id: mass_cancel_lock_out
         type: u1
         enum: mass_cancel_lock_out
@@ -12139,14 +11437,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: revised_legs
         type: u1
         enum: revised_legs
@@ -12695,18 +11989,14 @@ types:
         type: nanosecond_timestamp
         doc: 'Report send time (for audit). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_reject_reason
         type: u1
         enum: order_reject_reason
         doc: 'Reason for an order rejection. See Order Reason Codes for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: no_of_securities
         type: u4
@@ -13227,9 +12517,7 @@ types:
         type: u8
         doc: 'Corresponds to ExecID (17) in Cboe FIX. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as nine character, base 36 ASCII. Leading zeros should be added if the converted base 36 value is shorter than nine characters. Table 2. Example Conversion Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: put_or_call
         type: u1
         enum: put_or_call
@@ -13249,14 +12537,10 @@ types:
         enum: side
         doc: 'Corresponds to Side (54) in Cboe FIX. 1 = Buy 2 = Sell'
       - id: contra_trader
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Displays the EFID (ClearingFirm) of the contra side firm on all internally matched executions'
       - id: floor_trader_acronym
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Floor acronym of participant submitting trade'
       - id: floor_trade_time
         type: nanosecond_timestamp
@@ -13273,14 +12557,10 @@ types:
   add_floor_trade_rejected_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: put_or_call
         type: u1
         enum: put_or_call
@@ -13297,23 +12577,15 @@ types:
         type: u1
         enum: combo_order
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: cmta_number
         type: u4
       - id: floor_trader_acronym
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Floor acronym of participant submitting trade'
       - id: side
         type: u1
@@ -13335,32 +12607,24 @@ types:
         type: nanosecond_timestamp
         doc: 'Trade time. Nanoseconds since Unix epoch'
       - id: contra_trader
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Displays the EFID (ClearingFirm) of the contra side firm on all internally matched executions'
       - id: reserved_16
         size: 16
         doc: 'Reserved'
       - id: reject_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
   floor_trade_confirmation_rejected_message:
     seq:
       - id: cl_ord
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Echoed back from the original request'
       - id: exec_id
         type: u8
         doc: 'Corresponds to ExecID (17) in Cboe FIX. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as nine character, base 36 ASCII. Leading zeros should be added if the converted base 36 value is shorter than nine characters. Table 2. Example Conversion Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: put_or_call
         type: u1
         enum: put_or_call
@@ -13379,24 +12643,18 @@ types:
         size: 15
         doc: 'Reserved for future expansion. To maintain forward compatibility, fill with 0'
       - id: reject_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
   delete_floor_trade_rejected_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: exec_id
         type: u8
         doc: 'Corresponds to ExecID (17) in Cboe FIX. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as nine character, base 36 ASCII. Leading zeros should be added if the converted base 36 value is shorter than nine characters. Table 2. Example Conversion Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: put_or_call
         type: u1
         enum: put_or_call
@@ -13413,16 +12671,12 @@ types:
         size: 16
         doc: 'Reserved'
       - id: reject_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
   delete_floor_trade_acknowledgement_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in Cboe FIX. ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, pipe, the ‘at’ symbol (@) and double quotes. If the ClOrdID matches a live order, the order will be rejected as duplicate. Note: Cboe only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived, persisting GTC/GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: exec_id
         type: u8
@@ -13430,6 +12684,42 @@ types:
       - id: reserved_16
         size: 16
         doc: 'Reserved'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -13437,6 +12727,33 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -13461,6 +12778,42 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_64_nullable:
+    seq:
+      - id: value
+        size: 64
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s4_4:
     seq:
       - id: mantissa
@@ -13468,6 +12821,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   message_type:

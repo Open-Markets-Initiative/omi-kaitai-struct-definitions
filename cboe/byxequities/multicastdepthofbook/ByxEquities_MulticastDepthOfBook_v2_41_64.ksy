@@ -208,10 +208,7 @@ types:
         type: add_flags
         doc: 'Add Flags'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified the MPID or Executing Firm ID of firm attributed to this quote. Space filled otherwise'
       - id: customer_indicator
         type: u1
@@ -463,8 +460,8 @@ types:
         enum: auction_type
         doc: 'Auction Type'
       - id: reference_price
-        type: u8
-        doc: 'BBO Collared auction price'
+        type: decimal_u8_4
+        doc: 'BBO Collared auction price. Implied decimal with scale 1e-4'
       - id: buy_shares
         type: u4
         doc: 'Number of shares on buy side at the Reference Price'
@@ -472,11 +469,11 @@ types:
         type: u4
         doc: 'Number of shares on sell side at the Reference Price'
       - id: indicative_price
-        type: u8
-        doc: 'Price at which the auction book and the continuous book would match'
+        type: decimal_u8_4
+        doc: 'Price at which the auction book and the continuous book would match. Implied decimal with scale 1e-4'
       - id: auction_only_price
-        type: u8
-        doc: 'Price at which the auction book would match using only Eligible Auction Orders'
+        type: decimal_u8_4
+        doc: 'Price at which the auction book would match using only Eligible Auction Orders. Implied decimal with scale 1e-4'
   eq_auction_summary_message:
     seq:
       - id: time_offset
@@ -549,6 +546,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

@@ -88,19 +88,13 @@ types:
   login_request_message:
     seq:
       - id: session_sub_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Sub ID supplied by Cboe'
       - id: username
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Username supplied by Cboe'
       - id: password
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Password supplied by Cboe'
       - id: num_param_group
         type: u1
@@ -565,9 +559,7 @@ types:
         enum: login_response_status
         doc: 'Accepted, or the reason for the rejection'
       - id: login_response_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary'
       - id: no_unspecified_unit_replay
         type: u1
@@ -599,9 +591,7 @@ types:
         enum: logout_reason
         doc: 'The reason why the Logout message was sent'
       - id: logout_reason_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for logout. Particularly useful if LogoutReason = ! (Protocol Violation)'
       - id: last_received_sequence_number
         type: u4
@@ -617,9 +607,7 @@ types:
   new_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: side
         type: u1
@@ -660,14 +648,10 @@ types:
         if: number_of_new_order_bitfields >= 7
         doc: 'BitSet NewOrder byte 7'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 1 and new_order_bitfield_1.new_order_bitfield_1_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 1 and new_order_bitfield_1.new_order_bitfield_1_clearing_account
       - id: price
         type: decimal_s8_4
@@ -692,28 +676,20 @@ types:
         type: u4
         if: number_of_new_order_bitfields >= 1 and new_order_bitfield_1.new_order_bitfield_1_max_floor
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_order_bitfields >= 2 and new_order_bitfield_2.new_order_bitfield_2_symbol
       - id: symbol_sfx
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_order_bitfields >= 2 and new_order_bitfield_2.new_order_bitfield_2_symbol_sfx
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_new_order_bitfields >= 2 and new_order_bitfield_2.new_order_bitfield_2_capacity
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 2 and new_order_bitfield_2.new_order_bitfield_2_routing_inst
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_account
       - id: display_indicator
         type: u1
@@ -731,23 +707,17 @@ types:
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_peg_difference
         doc: 'Implied decimal with scale 1e-4'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_prevent_match
       - id: locate_reqd
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_locate_reqd
       - id: expire_time
         type: nanosecond_timestamp
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_expire_time
         doc: 'Nanoseconds since Unix epoch'
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_order_bitfields >= 4 and new_order_bitfield_4.new_order_bitfield_4_risk_reset
       - id: attributed_quote
         type: u1
@@ -765,23 +735,17 @@ types:
         if: number_of_new_order_bitfields >= 6 and new_order_bitfield_6.new_order_bitfield_6_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_new_order_bitfields >= 6 and new_order_bitfield_6.new_order_bitfield_6_rout_strategy
       - id: route_delivery_method
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_new_order_bitfields >= 6 and new_order_bitfield_6.new_order_bitfield_6_route_delivery_method
       - id: ex_destination
         type: u1
         enum: ex_destination
         if: number_of_new_order_bitfields >= 6 and new_order_bitfield_6.new_order_bitfield_6_ex_destination
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_new_order_bitfields >= 6 and new_order_bitfield_6.new_order_bitfield_6_echo_text
       - id: custom_group_id
         type: u2
@@ -929,9 +893,7 @@ types:
   cancel_order_message:
     seq:
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: number_of_cancel_order_bitfields
         type: u1
@@ -945,9 +907,7 @@ types:
         if: number_of_cancel_order_bitfields >= 2
         doc: 'BitSet CancelOrder byte 2'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_clearing_firm
   cancel_order_bitfield_1:
     meta:
@@ -992,14 +952,10 @@ types:
   modify_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: number_of_modify_order_bitfields
         type: u1
@@ -1013,9 +969,7 @@ types:
         if: number_of_modify_order_bitfields >= 2
         doc: 'BitSet ModifyOrder byte 2'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_modify_order_bitfields >= 1 and modify_order_bitfield_1.modify_order_bitfield_1_clearing_firm
       - id: order_qty
         type: u4
@@ -1030,9 +984,7 @@ types:
         enum: ord_type
         if: number_of_modify_order_bitfields >= 1 and modify_order_bitfield_1.modify_order_bitfield_1_ord_type
       - id: cancel_orig_on_reject
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_modify_order_bitfields >= 1 and modify_order_bitfield_1.modify_order_bitfield_1_cancel_orig_on_reject
       - id: exec_inst
         type: u1
@@ -1115,29 +1067,19 @@ types:
         repeat-expr: num_custom_group_i_ds
         doc: 'Repeating CustomGroupID value appended after CustomGroupIDCnt in the Purge Orders message. CustomGroupIDCnt instances follow (count may be 0). Each names a custom group whose orders are to be cancelled; the filter cannot be combined with the symbol filter'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_purge_order_bitfields >= 1 and purge_order_bitfield_1.purge_order_bitfield_1_clearing_firm
       - id: mass_cancel_inst
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_purge_order_bitfields >= 1 and purge_order_bitfield_1.purge_order_bitfield_1_mass_cancel_inst
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_purge_order_bitfields >= 1 and purge_order_bitfield_1.purge_order_bitfield_1_mass_cancel_id
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_purge_order_bitfields >= 2 and purge_order_bitfield_2.purge_order_bitfield_2_symbol
       - id: symbol_sfx
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_purge_order_bitfields >= 2 and purge_order_bitfield_2.purge_order_bitfield_2_symbol_sfx
   purge_order_bitfield_1:
     meta:
@@ -1189,9 +1131,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE matching engine. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: order_id
         type: u8
@@ -1302,33 +1242,23 @@ types:
         type: u1
         if: number_of_return_bitfields >= 1 and return_bitfield_1.return_bitfield_1_max_remove_pct
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol
       - id: symbol_sfx
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol_sfx
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -1346,14 +1276,10 @@ types:
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_order_qty
         doc: 'Order quantity. System limit is 999,999 shares'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_prevent_match
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and return_bitfield_5.return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -1398,28 +1324,20 @@ types:
         enum: sub_liquidity_indicator
         if: number_of_return_bitfields >= 7 and return_bitfield_7.return_bitfield_7_sub_liquidity_indicator
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_routing_inst
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_rout_strategy
       - id: route_delivery_method
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_route_delivery_method
       - id: ex_destination
         type: u1
@@ -1431,18 +1349,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Cboe Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: order_reject_reason
         type: u1
         enum: order_reject_reason
         doc: 'Reason for an order rejection'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -1550,33 +1464,23 @@ types:
         type: u1
         if: number_of_return_bitfields >= 1 and return_bitfield_1.return_bitfield_1_max_remove_pct
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol
       - id: symbol_sfx
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol_sfx
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -1594,9 +1498,7 @@ types:
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_order_qty
         doc: 'Order quantity. System limit is 999,999 shares'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_prevent_match
       - id: secondary_order_id
         type: u8
@@ -1610,28 +1512,20 @@ types:
         enum: ext_exec_inst
         if: number_of_return_bitfields >= 6 and return_bitfield_6.return_bitfield_6_ext_exec_inst
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_routing_inst
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_rout_strategy
       - id: route_delivery_method
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_route_delivery_method
       - id: ex_destination
         type: u1
@@ -1643,9 +1537,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Cboe Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: order_id
         type: u8
@@ -1756,24 +1648,16 @@ types:
         type: u1
         if: number_of_return_bitfields >= 1 and return_bitfield_1.return_bitfield_1_max_remove_pct
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -1791,14 +1675,10 @@ types:
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_order_qty
         doc: 'Order quantity. System limit is 999,999 shares'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_prevent_match
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and return_bitfield_5.return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -1839,28 +1719,20 @@ types:
         enum: ext_exec_inst
         if: number_of_return_bitfields >= 6 and return_bitfield_6.return_bitfield_6_ext_exec_inst
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_routing_inst
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_rout_strategy
       - id: route_delivery_method
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_route_delivery_method
       - id: ex_destination
         type: u1
@@ -1872,9 +1744,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Cboe Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: order_id
         type: u8
@@ -1989,33 +1859,23 @@ types:
         type: u1
         if: number_of_return_bitfields >= 1 and return_bitfield_1.return_bitfield_1_max_remove_pct
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol
       - id: symbol_sfx
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol_sfx
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -2033,14 +1893,10 @@ types:
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_order_qty
         doc: 'Order quantity. System limit is 999,999 shares'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_prevent_match
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and return_bitfield_5.return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -2081,28 +1937,20 @@ types:
         enum: ext_exec_inst
         if: number_of_return_bitfields >= 6 and return_bitfield_6.return_bitfield_6_ext_exec_inst
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_routing_inst
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_rout_strategy
       - id: route_delivery_method
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_route_delivery_method
       - id: ex_destination
         type: u1
@@ -2114,18 +1962,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Cboe Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: modify_reject_reason
         type: u1
         enum: modify_reject_reason
         doc: 'Reason for a modify rejection'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -2207,9 +2051,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE matching engine. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: cancel_reason
         type: u1
@@ -2321,33 +2163,23 @@ types:
         type: u1
         if: number_of_return_bitfields >= 1 and return_bitfield_1.return_bitfield_1_max_remove_pct
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol
       - id: symbol_sfx
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol_sfx
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -2365,14 +2197,10 @@ types:
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_order_qty
         doc: 'Order quantity. System limit is 999,999 shares'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_prevent_match
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and return_bitfield_5.return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -2413,28 +2241,20 @@ types:
         enum: ext_exec_inst
         if: number_of_return_bitfields >= 6 and return_bitfield_6.return_bitfield_6_ext_exec_inst
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_routing_inst
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_rout_strategy
       - id: route_delivery_method
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_route_delivery_method
       - id: ex_destination
         type: u1
@@ -2446,18 +2266,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Cboe Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: cancel_reject_reason
         type: u1
         enum: cancel_reject_reason
         doc: 'Reason for the order cancellation'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -2565,23 +2381,17 @@ types:
         type: u1
         if: number_of_return_bitfields >= 1 and return_bitfield_1.return_bitfield_1_max_remove_pct
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol
       - id: symbol_sfx
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol_sfx
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_capacity
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
@@ -2593,9 +2403,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Cboe Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: exec_id
         type: u8
@@ -2614,9 +2422,7 @@ types:
         type: u1
         enum: sub_liquidity_indicator
       - id: contra_broker
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to ContraBroker (375) in Cboe FIX'
       - id: reserved_1
         size: 1
@@ -2724,33 +2530,23 @@ types:
         type: u1
         if: number_of_return_bitfields >= 1 and return_bitfield_1.return_bitfield_1_max_remove_pct
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol
       - id: symbol_sfx
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol_sfx
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_clearing_account
       - id: display_indicator
         type: u1
@@ -2768,9 +2564,7 @@ types:
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_order_qty
         doc: 'Order quantity. System limit is 999,999 shares'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and return_bitfield_3.return_bitfield_3_prevent_match
       - id: attributed_quote
         type: u1
@@ -2781,33 +2575,23 @@ types:
         enum: ext_exec_inst
         if: number_of_return_bitfields >= 6 and return_bitfield_6.return_bitfield_6_ext_exec_inst
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_fee_code
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_echo_text
       - id: stop_px
         type: decimal_s8_4
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_routing_inst
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_rout_strategy
       - id: route_delivery_method
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 8 and return_bitfield_8.return_bitfield_8_route_delivery_method
       - id: ex_destination
         type: u1
@@ -2819,9 +2603,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Cboe Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe'
       - id: order_id
         type: u8
@@ -2837,13 +2619,9 @@ types:
         type: u1
         enum: base_liquidity_indicator
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: last_shares
         type: u4
       - id: last_px
@@ -2930,14 +2708,10 @@ types:
         if: number_of_return_bitfields >= 17
         doc: 'BitSet OrderAcknowledgment byte 17'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol
       - id: symbol_sfx
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and return_bitfield_2.return_bitfield_2_symbol_sfx
       - id: capacity
         type: u1
@@ -2953,9 +2727,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Cboe Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
       - id: cancelled_order_count
         type: u4
         doc: 'Number of orders cancelled. This field corresponds to CancelledOrderCount (7696) in Cboe FIX'
@@ -2972,9 +2744,7 @@ types:
         enum: purge_reject_reason
         doc: 'Reason for a purge rejection'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -3051,10 +2821,44 @@ types:
         if: number_of_return_bitfields >= 17
         doc: 'BitSet OrderAcknowledgment byte 17'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 15 and return_bitfield_15.return_bitfield_15_mass_cancel_id
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -3062,6 +2866,24 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s2_2:
     seq:
       - id: mantissa
@@ -3069,6 +2891,24 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -3082,6 +2922,33 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_64_nullable:
+    seq:
+      - id: value
+        size: 64
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   message_type:

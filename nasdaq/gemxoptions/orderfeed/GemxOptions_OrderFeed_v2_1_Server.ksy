@@ -250,22 +250,13 @@ types:
         enum: open_close_indicator
         doc: 'Open Close Indicator'
       - id: owner_id
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Attributable Order may provide Firm ID to disseminate with order; Spaces when not set'
       - id: giveup
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Attributable Order may provide Give-up to disseminate with order; Spaces when not set'
       - id: cmta
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Attributable Order may provide CMTA to disseminate with order; Spaces when not set'
   auction_message:
     seq:
@@ -314,22 +305,13 @@ types:
         enum: order_capacity
         doc: 'Order Capacity'
       - id: owner_id
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Attributable Order may provide Firm ID to disseminate with order; Spaces when not set'
       - id: giveup
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Attributable Order may provide Give-up to disseminate with order; Spaces when not set'
       - id: cmta
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Attributable Order may provide CMTA to disseminate with order; Spaces when not set'
       - id: reserved_16
         size: 16
@@ -362,6 +344,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   client_packet_type:

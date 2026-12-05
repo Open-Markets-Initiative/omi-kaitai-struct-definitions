@@ -99,6 +99,9 @@ types:
             'transaction_code::user_order_value_limit_update_out_message': user_order_value_limit_update_out_message
             'transaction_code::trade_modification_cancellation_status_response_message': trade_modification_cancellation_status_response_message
             'transaction_code::update_local_database_data_message': update_local_database_data_message
+            'transaction_code::contingency_broadcast_message': contingency_broadcast_message
+            'transaction_code::market_statistics_report_message': market_statistics_report_message
+            'transaction_code::market_index_report_message': market_index_report_message
   message_header:
     seq:
       - id: transaction_code
@@ -178,10 +181,7 @@ types:
   branch_order_value_limit_update_out_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_25
         size: 25
@@ -259,10 +259,7 @@ types:
         type: s2
         doc: 'Exchange provided Box ID to be used for this connection 165 SECURE_BOX_REGISTRATION_RESPONSE Exchange provided Box ID to be used for this connection 166 Exchange provided Box ID used for this connection Exchange provided Box ID used for this connection 170'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: filler
         size: 1
@@ -353,10 +350,7 @@ types:
         type: floating_point_integer
         doc: 'Response Order Number'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -419,10 +413,7 @@ types:
         type: floating_point_integer
         doc: 'This field will always be blank'
       - id: op_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field will always be blank'
       - id: sec_info
         type: sec_info
@@ -547,16 +538,10 @@ types:
         type: s2
         doc: 'Auction number is available when initiation of auction is broadcast (Auction Status Change Broadcast)'
       - id: op_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field will always be blank'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field specifies whether the security is suspended or not'
       - id: order_number
         type: floating_point_integer
@@ -617,10 +602,7 @@ types:
         type: s4
         doc: 'This field should contain the user ID'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: oe_remarks
         type: str
@@ -706,16 +688,10 @@ types:
         type: s2
         doc: 'Auction number is available when initiation of auction is broadcast (Auction Status Change Broadcast)'
       - id: op_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field will always be blank'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field specifies whether the security is suspended or not'
       - id: order_number
         type: floating_point_integer
@@ -776,10 +752,7 @@ types:
         type: s4
         doc: 'This field should contain the user ID'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: oe_remarks
         type: str
@@ -811,10 +784,7 @@ types:
   order_limit_update_out_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -864,7 +834,7 @@ types:
       - id: status
         type: s2
         enum: status
-        doc: 'Status of the security in one market'
+        doc: 'Whether the outage is starting or ending'
   security_master_change_message:
     seq:
       - id: token
@@ -1006,7 +976,7 @@ types:
       - id: status
         type: s2
         enum: status
-        doc: 'Status of the security in one market'
+        doc: 'Whether the outage is starting or ending'
   security_eligibility_indicator:
     meta:
       bit-endian: le
@@ -1092,25 +1062,16 @@ types:
         size: 8
         doc: 'Reserved for future use 172 173'
       - id: new_password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'This field should contain the new password entered by the user'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'This field when received from the host contains the user’s name'
       - id: last_password_change_date_time
         type: dos_second_timestamp
         doc: 'Last Password Change Date Time. Seconds since Dos epoch'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -1137,10 +1098,7 @@ types:
         pad-right: 0x20
         doc: 'Workstation Number'
       - id: broker_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: show_index
         type: str
@@ -1152,10 +1110,7 @@ types:
         type: broker_eligibility_per_market
         doc: 'Flags packed into 2 bytes'
       - id: broker_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'This field should be set to blank This field contains the broker’s name (trading member name)'
       - id: reserved_16
         size: 16
@@ -1213,25 +1168,16 @@ types:
         size: 8
         doc: 'Reserved for future use 172 173'
       - id: new_password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'This field should contain the new password entered by the user'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'This field when received from the host contains the user’s name'
       - id: last_password_change_date
         type: dos_second_timestamp
         doc: 'Last Password Change Date. Seconds since Dos epoch'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -1258,10 +1204,7 @@ types:
         size: 14
         doc: 'Reserved for future use 172 173'
       - id: broker_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: second_reserved_1
         size: 1
@@ -1270,10 +1213,7 @@ types:
         type: broker_eligibility_per_market
         doc: 'Flags packed into 2 bytes'
       - id: broker_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'This field should be set to blank This field contains the broker’s name (trading member name)'
       - id: reserved_16
         size: 16
@@ -1468,10 +1408,7 @@ types:
   user_order_value_limit_update_out_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -1562,6 +1499,176 @@ types:
       - id: data_payload
         size-eos: true
         doc: 'Record body, opaque until the master change structures are transcribed'
+  contingency_broadcast_message:
+    seq:
+      - id: stream_number
+        type: s2
+        doc: 'Impacted stream number, or 0 when all streams are impacted'
+      - id: outage_status
+        type: s2
+        enum: outage_status
+        doc: 'Whether the outage is starting or ending'
+      - id: reserved_200
+        size: 200
+        doc: 'Reserved for future use'
+  market_statistics_report_message:
+    seq:
+      - id: message_type
+        type: u1
+        enum: message_type
+        doc: 'Selects the header, report data or trailer record'
+      - id: report_body
+        type:
+          switch-on: message_type
+          cases:
+            'message_type::header': report_header_body
+            'message_type::report_data': report_statistics_body
+            'message_type::data': report_statistics_body
+            'message_type::trailer': report_trailer_body
+  report_header_body:
+    seq:
+      - id: report_date
+        type: dos_second_timestamp
+        doc: 'Report date. Seconds since Dos epoch'
+      - id: user_type
+        type: s2
+        doc: 'This field indicates the type of user'
+      - id: broker_id
+        type: str_5_nullable
+        doc: 'This field should contain the trading member ID'
+      - id: broker_name_char_25
+        type: str_25_nullable
+        doc: 'Name of the broker, set to blanks'
+      - id: trader_number
+        type: s2
+        doc: 'Trader or user ID, set to zero'
+      - id: trader_name
+        type: str_26_nullable
+        doc: 'This field when received from the host contains the user’s name'
+  report_statistics_body:
+    seq:
+      - id: reserved_1
+        size: 1
+        doc: 'Reserved for future use 172 173'
+      - id: number_of_records
+        type: s2
+        doc: 'This field contains the number of markets for which Market Statistics is being sent'
+      - id: market_statistics_data
+        type: market_statistics_data
+        repeat: expr
+        repeat-expr: 7
+        doc: 'MARKET STATISTICS DATA'
+  market_statistics_data:
+    seq:
+      - id: sec_info
+        type: sec_info
+        doc: 'SEC_INFO'
+      - id: market_type
+        type: s2
+        enum: market_type
+        doc: 'This field should contain the value to denote the type of market, • ‘1’ for Normal Market'
+      - id: open_price
+        type: decimal_s4_2
+        doc: 'Open price of a security. Implied decimal with scale 1e-2'
+      - id: high_price
+        type: decimal_s4_2
+        doc: 'Highest trade price. Implied decimal with scale 1e-2'
+      - id: low_price
+        type: decimal_s4_2
+        doc: 'Lowest trade price. Implied decimal with scale 1e-2'
+      - id: closing_price
+        type: decimal_s4_2
+        doc: 'Closing price of a security. Implied decimal with scale 1e-2'
+      - id: total_quantity_traded
+        type: s8
+        doc: 'Total quantity of the security traded today'
+      - id: total_value_traded
+        type: floating_point_integer
+        doc: 'Total value of the securities traded'
+      - id: previous_close_price
+        type: decimal_s4_2
+        doc: 'Previous day''s closing price of the security. Implied decimal with scale 1e-2'
+      - id: fifty_two_week_high
+        type: decimal_s4_2
+        doc: 'Highest trade price in the immediately previous 52 weeks. Implied decimal with scale 1e-2'
+      - id: fifty_two_week_low
+        type: decimal_s4_2
+        doc: 'Lowest trade price in the immediately previous 52 weeks. Implied decimal with scale 1e-2'
+      - id: corporate_action_indicator
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Corporate Action'
+  report_trailer_body:
+    seq:
+      - id: number_of_records_long_4
+        type: s4
+        doc: 'Number of data packets sent in the bhav copy'
+      - id: reserved_1
+        size: 1
+        doc: 'Reserved for future use 172 173'
+  market_index_report_message:
+    seq:
+      - id: msg_type
+        type: u1
+        enum: msg_type
+        doc: 'Selects the header, index report or trailer record'
+      - id: index_report_body
+        type:
+          switch-on: msg_type
+          cases:
+            'msg_type::header': report_header_body
+            'msg_type::report': market_index_body
+            'msg_type::trailer': report_trailer_body
+  market_index_body:
+    seq:
+      - id: reserved_1
+        size: 1
+        doc: 'Reserved for future use 172 173'
+      - id: no_of_index_recs
+        type: s2
+        doc: 'Number of index records in the packet'
+      - id: mkt_index
+        type: mkt_index
+        repeat: expr
+        repeat-expr: 7
+        doc: 'MKT_INDEX'
+  mkt_index:
+    seq:
+      - id: ind_name
+        type: str
+        size: 24
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Name of the index being broadcast'
+      - id: mkt_index_prev_close
+        type: s4
+        doc: 'Previous day''s closing index'
+      - id: mkt_index_opening
+        type: s4
+        doc: 'Today''s opening index'
+      - id: mkt_index_high
+        type: s4
+        doc: 'Today''s high index'
+      - id: mkt_index_low
+        type: s4
+        doc: 'Today''s low index'
+      - id: mkt_index_closing
+        type: s4
+        doc: 'Today''s closing index'
+      - id: mkt_index_percent
+        type: s4
+        doc: 'Percent change today'
+      - id: mkt_index_yr_hi
+        type: s4
+        doc: '52-week high index'
+      - id: mkt_index_yr_lo
+        type: s4
+        doc: '52-week low index'
+      - id: mkt_index_start
+        type: s4
+        doc: 'Index start value'
   dos_second_timestamp:
     seq:
       - id: time
@@ -1612,6 +1719,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   floating_point_integer:
     seq:
       - id: value
@@ -1619,6 +1735,15 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s2_4:
     seq:
       - id: mantissa
@@ -1626,6 +1751,33 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_26_nullable:
+    seq:
+      - id: value
+        size: 26
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   transaction_code:
@@ -1842,6 +1994,21 @@ enums:
     7304:
       id: 'update_local_database_data_message'
       doc: 'Carries one local database record wrapped in an inner header'
+    2320:
+      id: 'sign_off_request_message'
+      doc: 'Carries the message header and no body: SIGN_OFF_REQUEST_IN'
+    5294:
+      id: 'contingency_broadcast_message'
+      doc: 'Signals the start or end of an outage on one or all matching engine streams'
+    18201:
+      id: 'market_statistics_report_message'
+      doc: 'Security bhav copy header, market statistics records or trailer'
+    1836:
+      id: 'market_index_report_message'
+      doc: 'Index bhav copy header, index records or trailer'
+    23506:
+      id: 'heartbeat_message'
+      doc: 'Keeps the interactive connection alive, carrying only the message header'
   book_type:
     1:
       id: 'regular_lot_order'
@@ -1924,4 +2091,34 @@ enums:
     6:
       id: 'price_discovery'
       doc: 'Price Discovery'
+  outage_status:
+    0:
+      id: 'end_of_outage'
+      doc: 'End of outage'
+    1:
+      id: 'start_of_outage'
+      doc: 'Start of outage'
+  message_type:
+    0x48:
+      id: 'header'
+      doc: 'Header of report on market statistics'
+    0x52:
+      id: 'report_data'
+      doc: 'Report on market statistics'
+    0x44:
+      id: 'data'
+      doc: 'Data for depository securities begins'
+    0x54:
+      id: 'trailer'
+      doc: 'Trailer record'
+  msg_type:
+    0x48:
+      id: 'header'
+      doc: 'Header of report on market statistics'
+    0x52:
+      id: 'report'
+      doc: 'Report for index data'
+    0x54:
+      id: 'trailer'
+      doc: 'Trailer record'
 

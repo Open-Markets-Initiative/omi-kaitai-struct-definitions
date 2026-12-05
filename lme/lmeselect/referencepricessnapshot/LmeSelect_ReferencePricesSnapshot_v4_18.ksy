@@ -202,10 +202,7 @@ types:
         type: yyyymmdd_date_nullable
         doc: 'The date to which the price relates, as YYYYMMDD. For a spread this is the second leg. Null if not applicable. Nullable, No Value = 4294967295'
       - id: prompt_date_label_2
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'The label representing date2. For a spread the date label associated with the second leg, if there is one. Not applicable for all dates'
   reference_fx_rate_message:
     seq:
@@ -353,6 +350,15 @@ types:
     instances:
       is_null:
         value: value.packed == -1
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   msg_type:

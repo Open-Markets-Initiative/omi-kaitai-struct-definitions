@@ -211,10 +211,7 @@ types:
         type: u4
         doc: 'Number of displayed shares of the order'
       - id: attributable_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'MPID of the firm if attributed as such. “RTAL” if attributed as such. Space-filled if no attribution specified on the order by firm'
   modify_order_message:
     seq:
@@ -372,6 +369,15 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   mach_packet_type:

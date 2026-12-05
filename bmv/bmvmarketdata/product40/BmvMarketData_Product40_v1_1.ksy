@@ -330,10 +330,7 @@ types:
         pad-right: 0x20
         doc: 'Class name'
       - id: maturity
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Maturity code. Blank space for swaps'
       - id: option_type
         type: u1
@@ -518,10 +515,7 @@ types:
         pad-right: 0x20
         doc: 'Class name'
       - id: maturity
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Maturity code. Blank space for swaps'
       - id: type_of_strategy
         type: u1
@@ -629,6 +623,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   market_data_group:

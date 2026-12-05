@@ -212,10 +212,7 @@ types:
         type: add_flags
         doc: 'Add Flags bitfield struct'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified, MPID (equities) or Executing Broker (options) of firm attributed to this quote. Alternatively “RTAL” for retail specified orders (equities). Space filled otherwise'
       - id: customer_indicator
         type: u1
@@ -573,10 +570,7 @@ types:
         enum: customer_indicator
         doc: 'BZX/EDGX Options Only (space filled on C2 Options and all equities markets). N = Non-Customer C = Customer'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified, MPID (equities) or Executing Broker (options) of firm attributed to this quote. Alternatively “RTAL” for retail specified orders (equities). Space filled otherwise'
       - id: auction_end_offset
         type: nanosecond_timestamp
@@ -657,6 +651,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   nanosecond_timestamp:
     seq:
       - id: time

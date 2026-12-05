@@ -1878,10 +1878,6 @@ enums:
     17:
       id: 'spot'
       doc: 'Spot Market.'
-  security_validity_timestamp:
-    253402300799:
-      id: 'no_end_date'
-      doc: '9999-12-31 23:59:59'
   issue_date:
     2932896:
       id: 'no_end_date'

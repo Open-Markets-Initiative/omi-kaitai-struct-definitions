@@ -105,10 +105,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds since last Time Stamp seconds message. Nanoseconds since Second epoch'
       - id: group
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Id for symbol grouping Board level only'
       - id: event_code
         type: u1
@@ -172,10 +169,7 @@ types:
         pad-right: 0x20
         doc: 'Trading currency'
       - id: group
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Id for symbol grouping Board level only'
       - id: minimum_quantity
         type: u8
@@ -199,16 +193,10 @@ types:
         type: hhmmss_time
         doc: 'Hhmmss, ignore if delisting date is 0'
       - id: turnover_ratio
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'High, Medium or Low, blank if Opel-W'
       - id: quotation_basis
-        type: str
-        size: 3
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_3_nullable
         doc: 'Quotation basis indicator, blank if not set'
       - id: instrument
         type: str
@@ -352,6 +340,15 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   yyyymmdd_date:
     seq:
       - id: packed
@@ -374,6 +371,24 @@ types:
         value: time / 100 % 100
       second:
         value: time % 100
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

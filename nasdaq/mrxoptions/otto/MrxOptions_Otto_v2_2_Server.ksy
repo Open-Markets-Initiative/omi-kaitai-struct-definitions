@@ -283,10 +283,7 @@ types:
         enum: order_capacity
         doc: 'See Order Capacity Field'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: occ_account
         type: u4
@@ -316,10 +313,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: instrument_id
         type: u4
@@ -352,10 +346,7 @@ types:
         pad-right: 0x20
         doc: 'Account on the customer system (pass-through)'
       - id: preferred_party
-        type: str
-        size: 3
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_3_nullable
         doc: 'IFI of the preferred Market Maker. Blank if none'
       - id: alo_inst
         type: u1
@@ -437,10 +428,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: instrument_id
         type: u4
@@ -499,10 +487,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: instrument_id
         type: u4
@@ -570,10 +555,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: instrument_id
         type: u4
@@ -591,10 +573,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: product_id
         type: u2
@@ -648,10 +627,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: product_id
         type: u2
@@ -758,10 +734,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: instrument_id
         type: u4
@@ -903,16 +876,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
       - id: target_firm_id
         type: str
@@ -929,16 +896,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
       - id: num_cancelled
         type: u4
@@ -952,16 +913,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
       - id: instrument_id
         type: u4
@@ -972,16 +927,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
       - id: cl_ord_id
         type: str
@@ -1001,16 +950,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
   reject_message:
     seq:
@@ -1039,10 +982,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Nanoseconds since midnight. Nanoseconds since Midnight epoch'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: instrument_id
         type: u4
@@ -1082,6 +1022,24 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   millisecond_timestamp:
     seq:
       - id: time
@@ -1095,6 +1053,15 @@ types:
         value: time / 1000 % 60
       millisecond:
         value: time % 1000
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   client_packet_type:

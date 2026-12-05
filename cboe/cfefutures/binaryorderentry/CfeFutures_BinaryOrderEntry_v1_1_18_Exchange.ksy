@@ -104,9 +104,7 @@ types:
         enum: login_response_status
         doc: 'Accepted, or the reason for the rejection'
       - id: login_response_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary'
       - id: client_sequence
         type: u4
@@ -134,9 +132,7 @@ types:
         enum: logout_reason
         doc: 'reason for the logout'
       - id: logout_reason_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for logout'
   order_acknowledgement:
     seq:
@@ -144,9 +140,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: order_id
         type: u8
@@ -170,28 +164,20 @@ types:
         type: u4
         doc: 'Minimum fill quantity for IOC orders'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'Capacity'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique account identifier associated with an order'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: order_qty
         type: u4
@@ -234,17 +220,13 @@ types:
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
       - id: cum_qty
         type: u4
         doc: 'Total quantity filled'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Supplemental customer identifier used for billing related programs'
       - id: cust_order_handling_inst
         type: u1
@@ -264,9 +246,7 @@ types:
         enum: unique_id_level
         doc: 'Gtc Order Filter'
       - id: trading_group_id
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Trading Group Id'
   order_acknowledgement_option:
     seq:
@@ -274,9 +254,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: order_id
         type: u8
@@ -297,33 +275,23 @@ types:
         enum: time_in_force
         doc: 'Time In Force'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: security_desc
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'The options on futures identifier name'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'Capacity'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique account identifier associated with an order'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: order_qty
         type: u4
@@ -360,26 +328,20 @@ types:
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
       - id: cum_qty
         type: u4
         doc: 'Total quantity filled'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Supplemental customer identifier used for billing related programs'
       - id: cust_order_handling_inst
         type: u1
         enum: cust_order_handling_inst
         doc: 'Execution source code provided during order entry to describe broker service. Nullable, Apply Default = 0'
       - id: country_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Identifies the country code of the person or system submitting the order using the ISO 3166 two-character code'
       - id: request_received_time
         type: nanosecond_timestamp
@@ -399,23 +361,17 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: order_reject_reason
         type: u1
         enum: order_reject_reason
         doc: 'Reason for the order rejection'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
   order_modified:
     seq:
@@ -423,22 +379,16 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The ClOrdId of the original order'
       - id: order_id
         type: u8
         doc: 'Order identifier supplied by CFE'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: price
         type: decimal_s8_4
@@ -461,9 +411,7 @@ types:
         type: decimal_s8_4
         doc: 'Stop price. Implied decimal with scale 1e-4'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Supplemental customer identifier used for billing related programs'
       - id: cust_order_handling_inst
         type: u1
@@ -478,28 +426,20 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The ClOrdId of the original order'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: modify_reject_reason
         type: u1
         enum: modify_reject_reason
         doc: 'SeeOrder Reason Codes on page 174'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
   order_execution:
     seq:
@@ -507,9 +447,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: exec_id
         type: u8
@@ -536,22 +474,16 @@ types:
         enum: side
         doc: 'Side'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: maturity_date
         type: yyyymmdd_date
         doc: 'used to specify the expiration date of the symbol within the specified product class'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Indicates fee associated with an execution'
       - id: trade_date
         type: yyyymmdd_date
@@ -576,9 +508,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: exec_id
         type: u8
@@ -605,24 +535,16 @@ types:
         enum: side
         doc: 'Side'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: security_desc
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'The options on futures identifier name'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Indicates fee associated with an execution'
       - id: trade_date
         type: yyyymmdd_date
@@ -647,14 +569,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: cancel_reason
         type: u1
@@ -669,23 +587,17 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: cancel_reject_reason
         type: u1
         enum: cancel_reject_reason
         doc: 'Cancel reject reason'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
   mass_cancel_acknowledgement:
     seq:
@@ -693,9 +605,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
       - id: cancelled_order_count
         type: u4
@@ -709,18 +619,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
       - id: mass_cancel_reject_reason
         type: u1
         enum: mass_cancel_reject_reason
         doc: 'Reason for the mass cancel rejection'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
   purge_acknowledgement:
     seq:
@@ -728,9 +634,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
       - id: cancelled_order_count
         type: u4
@@ -744,18 +648,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
       - id: purge_reject_reason
         type: u1
         enum: purge_reject_reason
         doc: 'Reason for the purge rejection'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
   trade_cancel_correct:
     seq:
@@ -763,9 +663,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: exec_ref_id
         type: u8
@@ -779,14 +677,10 @@ types:
         enum: base_liquidity_indicator
         doc: 'Indicates whether the trade added or removed liquidity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: last_shares
         type: u4
@@ -801,9 +695,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The date and time of the original trade, in GMT. Nanoseconds since Unix epoch'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: capacity
         type: u1
@@ -825,9 +717,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: exec_ref_id
         type: u8
@@ -841,14 +731,10 @@ types:
         enum: base_liquidity_indicator
         doc: 'Indicates whether the trade added or removed liquidity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: last_shares
         type: u4
@@ -863,18 +749,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The date and time of the original trade, in GMT. Nanoseconds since Unix epoch'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'Capacity'
       - id: security_desc
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'The options on futures identifier name'
       - id: open_close
         type: u1
@@ -889,14 +771,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: exec_id
         type: u8
@@ -909,9 +787,7 @@ types:
         type: decimal_s8_4
         doc: 'Limit price. Implied decimal with scale 1e-4'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: maturity_date
         type: yyyymmdd_date
@@ -923,9 +799,7 @@ types:
         type: decimal_s8_4
         doc: 'Price of this fill. Implied decimal with scale 1e-4'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Indicates fee associated with an execution'
       - id: trade_date
         type: yyyymmdd_date
@@ -934,9 +808,7 @@ types:
         type: decimal_s8_4
         doc: 'Price as sent to clearing after applying post-close conversions to the original LastPx value. Implied decimal with scale 1e-4'
       - id: clearing_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Symbol as sent to clearing; after applying post-close conversions to the original Symbol'
       - id: multileg_reporting_type
         type: u1
@@ -951,9 +823,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Id chosen by the client'
       - id: request_received_time
         type: nanosecond_timestamp
@@ -984,9 +854,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Id chosen by the client'
       - id: quote_reject_reason
         type: u1
@@ -998,9 +866,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Id chosen by the client'
       - id: order_id
         type: u8
@@ -1012,9 +878,7 @@ types:
         type: decimal_s8_4
         doc: 'The price at which the quote is working on the order book. Implied decimal with scale 1e-4'
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier of the instrument being quoted'
       - id: side
         type: u1
@@ -1030,9 +894,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Id chosen by the client'
       - id: order_id
         type: u8
@@ -1041,14 +903,10 @@ types:
         type: u8
         doc: 'Sent to the OCC in the Trade Id field'
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier of the instrument being quoted'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: last_shares
         type: u4
@@ -1072,9 +930,7 @@ types:
         enum: sub_liquidity_indicator
         doc: 'Additional information about the liquidity of an order. Nullable, No Additional Information = 0'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Indicates fee associated with an execution'
   quote_cancelled:
     seq:
@@ -1082,17 +938,13 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Id chosen by the client'
       - id: order_id
         type: u8
         doc: 'Order identifier supplied by CFE'
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier of the instrument being quoted'
       - id: side
         type: u1
@@ -1108,22 +960,16 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Id chosen by the client'
       - id: exec_id
         type: u8
         doc: 'Sent to the OCC in the Trade Id field'
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier of the instrument being quoted'
       - id: clearing_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Symbol as sent to clearing; after applying post-close conversions to the original Symbol'
       - id: clearing_price
         type: decimal_s8_4
@@ -1131,9 +977,7 @@ types:
   reset_risk_acknowledgement:
     seq:
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique identifier for this Reset Risk request'
       - id: risk_reset_result
         type: u1
@@ -1148,14 +992,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: no_of_complex_instruments
         type: u4
@@ -1170,9 +1010,7 @@ types:
   option_leg:
     seq:
       - id: leg_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'The symbol id for the Simple Options on Futures instrument'
       - id: leg_ratio_qty
         type: u4
@@ -1187,25 +1025,26 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: complex_instrument_reject_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Complex Instrument reject reason'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -1219,6 +1058,15 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -1226,6 +1074,51 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   yyyymmdd_date:
     seq:
       - id: packed
@@ -1237,6 +1130,33 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_18_nullable:
+    seq:
+      - id: value
+        size: 18
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   firm_message_type:

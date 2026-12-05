@@ -83,19 +83,13 @@ types:
   login_request_v_2_message:
     seq:
       - id: session_sub_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Sub ID supplied by Bats'
       - id: username
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Username supplied by Bats'
       - id: password
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Password supplied by Bats'
       - id: num_param_group
         type: u1
@@ -166,9 +160,7 @@ types:
         enum: login_response_status
         doc: 'Accepted, or the reason for the rejection. A = Login Accepted N = Not authorized (invalid user- name/password) D = Session is disabled B = Session in use S = Invalid session Q = Sequence ahead in Login message I = Invalid unit given in Login message F = Invalid return bitfield in login message M = Invalid Login Request message structure'
       - id: login_response_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional informa- tion about the reason for rejection. For suc- cessful logins, this is empty. ASCII NUL (0x00) filled on the right, if necessary'
       - id: no_unspecified_unit_replay
         type: u1
@@ -199,9 +191,7 @@ types:
         enum: logout_reason
         doc: 'The reason why the Logout message was sent. U = User Requested E = End of Day A = Administrative ! = Protocol Violation'
       - id: logout_reason_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional informa- tion about the reason for logout. Particularly useful if LogoutReason = ! (Protocol Viola- tion)'
       - id: last_received_sequence_number
         type: u4
@@ -217,9 +207,7 @@ types:
   trade_capture_report_v_2_message:
     seq:
       - id: trade_report_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to TradeReportID (571) in Bats FIX. Day-unique ID chosen by client. 20 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi- colon, and pipe. If the TradeReportID matches a live trade report (one that has been acked, but not confirmed or declined), it will be rejected as duplicate. Note: Bats only enforces the uniqueness of TradeReportID values among currently live trade reports. However, we strongly rec- ommend that you keep your TradeReportID values day unique'
       - id: last_shares
         type: u4
@@ -259,28 +247,20 @@ types:
         repeat-expr: num_trd_cap_rpt_side_grp
         doc: 'Repeating group stated NoSides times'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_trade_capture_report_v_2_bitfields >= 1 and trade_capture_report_v_2_bitfield_1.trade_capture_report_v_2_bitfield_1_symbol
       - id: currency
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_trade_capture_report_v_2_bitfields >= 1 and trade_capture_report_v_2_bitfield_1.trade_capture_report_v_2_bitfield_1_currency
       - id: id_source
         type: u1
         enum: id_source
         if: number_of_trade_capture_report_v_2_bitfields >= 1 and trade_capture_report_v_2_bitfield_1.trade_capture_report_v_2_bitfield_1_id_source
       - id: security_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_trade_capture_report_v_2_bitfields >= 1 and trade_capture_report_v_2_bitfield_1.trade_capture_report_v_2_bitfield_1_security_id
       - id: security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_trade_capture_report_v_2_bitfields >= 1 and trade_capture_report_v_2_bitfield_1.trade_capture_report_v_2_bitfield_1_security_exchange
       - id: transaction_category
         type: u1
@@ -465,28 +445,20 @@ types:
         enum: capacity
         if: _parent.number_of_trade_capture_report_v_2_bitfields >= 2 and _parent.trade_capture_report_v_2_bitfield_2.trade_capture_report_v_2_bitfield_2_capacity
       - id: party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to PartyID (448) in Bats FIX. The end-client responsible for the trade. Must be an identifier (4 uppercase letters) known to Bats'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_trade_capture_report_v_2_bitfields >= 2 and _parent.trade_capture_report_v_2_bitfield_2.trade_capture_report_v_2_bitfield_2_account
         doc: 'Corresponds to Account (1) in Bats FIX. Contains the Account specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. Allowed charac- ters are alphanumeric and colon'
       - id: party_role
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: _parent.number_of_trade_capture_report_v_2_bitfields >= 2 and _parent.trade_capture_report_v_2_bitfield_2.trade_capture_report_v_2_bitfield_2_party_role
         doc: 'Corresponds to PartyRole (452) in Bats FIX. Contains the PartyRole specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. 2 = EnteringFirm (the party reporting the trade)'
   quote_v_2_message:
     seq:
       - id: quote_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to QuoteID (117) in Bats FIX. Mandatory unique ID chosen by client for a Quote or QuoteCancel. 18 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi- colon, and pipe. Please note that the last two bytes are for inter- nal use. Note: Bats only enforces the uniqueness of QuoteID values among currently live quotes. However, we strongly recommend that you keep your QuoteID values day unique'
       - id: number_of_quote_v_2_bitfields
         type: u1
@@ -496,28 +468,20 @@ types:
         if: number_of_quote_v_2_bitfields >= 1
         doc: 'BitSet QuoteV2 byte 1'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_quote_v_2_bitfields >= 1 and quote_v_2_bitfield_1.quote_v_2_bitfield_1_symbol
       - id: currency
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_quote_v_2_bitfields >= 1 and quote_v_2_bitfield_1.quote_v_2_bitfield_1_currency
       - id: id_source
         type: u1
         enum: id_source
         if: number_of_quote_v_2_bitfields >= 1 and quote_v_2_bitfield_1.quote_v_2_bitfield_1_id_source
       - id: security_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_quote_v_2_bitfields >= 1 and quote_v_2_bitfield_1.quote_v_2_bitfield_1_security_id
       - id: security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_quote_v_2_bitfields >= 1 and quote_v_2_bitfield_1.quote_v_2_bitfield_1_security_exchange
       - id: bid_px
         type: decimal_s8_4
@@ -534,9 +498,7 @@ types:
         type: u4
         if: number_of_quote_v_2_bitfields >= 1 and quote_v_2_bitfield_1.quote_v_2_bitfield_1_offer
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_quote_v_2_bitfields >= 1 and quote_v_2_bitfield_1.quote_v_2_bitfield_1_clearing_firm
   quote_v_2_bitfield_1:
     meta:
@@ -561,9 +523,7 @@ types:
   quote_cancel_v_2_message:
     seq:
       - id: quote_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to QuoteID (117) in Bats FIX. Mandatory unique ID chosen by client for a Quote or QuoteCancel. 18 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi- colon, and pipe. Please note that the last two bytes are for inter- nal use. Note: Bats only enforces the uniqueness of QuoteID values among currently live quotes. However, we strongly recommend that you keep your QuoteID values day unique'
       - id: number_of_quote_cancel_v_2_bitfields
         type: u1
@@ -581,9 +541,7 @@ types:
         repeat-expr: num_quote_cancel_rpt_grp
         doc: 'Repeating group stated NoQuoteEntries times'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_quote_cancel_v_2_bitfields >= 1 and quote_cancel_v_2_bitfield_1.quote_cancel_v_2_bitfield_1_clearing_firm
   quote_cancel_v_2_bitfield_1:
     meta:
@@ -608,28 +566,20 @@ types:
   quote_cancel_rpt_grp:
     seq:
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: _parent.number_of_quote_cancel_v_2_bitfields >= 1 and _parent.quote_cancel_v_2_bitfield_1.quote_cancel_v_2_bitfield_1_symbol
       - id: currency
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: _parent.number_of_quote_cancel_v_2_bitfields >= 1 and _parent.quote_cancel_v_2_bitfield_1.quote_cancel_v_2_bitfield_1_currency
       - id: id_source
         type: u1
         enum: id_source
         if: _parent.number_of_quote_cancel_v_2_bitfields >= 1 and _parent.quote_cancel_v_2_bitfield_1.quote_cancel_v_2_bitfield_1_id_source
       - id: security_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_quote_cancel_v_2_bitfields >= 1 and _parent.quote_cancel_v_2_bitfield_1.quote_cancel_v_2_bitfield_1_security_id
       - id: security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_quote_cancel_v_2_bitfields >= 1 and _parent.quote_cancel_v_2_bitfield_1.quote_cancel_v_2_bitfield_1_security_exchange
   trade_capture_report_acknowledgment_v_2_message:
     seq:
@@ -637,9 +587,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Bats match- ing engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trade_report_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to TradeReportID (571) in Bats FIX. Day-unique ID chosen by client. 20 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi- colon, and pipe. If the TradeReportID matches a live trade report (one that has been acked, but not confirmed or declined), it will be rejected as duplicate. Note: Bats only enforces the uniqueness of TradeReportID values among currently live trade reports. However, we strongly rec- ommend that you keep your TradeReportID values day unique'
       - id: reserved_1
         size: 1
@@ -716,33 +664,23 @@ types:
         enum: exec_inst
         if: number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 1 and trade_capture_report_acknowledgment_v_2_bitfield_1.trade_capture_report_acknowledgment_v_2_bitfield_1_exec_inst
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 2 and trade_capture_report_acknowledgment_v_2_bitfield_2.trade_capture_report_acknowledgment_v_2_bitfield_2_symbol
       - id: currency
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 2 and trade_capture_report_acknowledgment_v_2_bitfield_2.trade_capture_report_acknowledgment_v_2_bitfield_2_currency
       - id: id_source
         type: u1
         enum: id_source
         if: number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 2 and trade_capture_report_acknowledgment_v_2_bitfield_2.trade_capture_report_acknowledgment_v_2_bitfield_2_id_source
       - id: security_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 2 and trade_capture_report_acknowledgment_v_2_bitfield_2.trade_capture_report_acknowledgment_v_2_bitfield_2_security_id
       - id: security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 2 and trade_capture_report_acknowledgment_v_2_bitfield_2.trade_capture_report_acknowledgment_v_2_bitfield_2_security_exchange
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 3 and trade_capture_report_acknowledgment_v_2_bitfield_3.trade_capture_report_acknowledgment_v_2_bitfield_3_clearing_firm
       - id: order_qty
         type: u4
@@ -754,9 +692,7 @@ types:
         type: u8
         if: number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 7 and trade_capture_report_acknowledgment_v_2_bitfield_7.trade_capture_report_acknowledgment_v_2_bitfield_7_large_size
       - id: trade_report_ref_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 8 and trade_capture_report_acknowledgment_v_2_bitfield_8.trade_capture_report_acknowledgment_v_2_bitfield_8_trade_report_ref_id
       - id: order_category
         type: u1
@@ -1070,21 +1006,15 @@ types:
         enum: capacity
         if: _parent.number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 2 and _parent.trade_capture_report_acknowledgment_v_2_bitfield_2.trade_capture_report_acknowledgment_v_2_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 3 and _parent.trade_capture_report_acknowledgment_v_2_bitfield_3.trade_capture_report_acknowledgment_v_2_bitfield_3_account
         doc: 'Corresponds to Account (1) in Bats FIX. Contains the Account specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. Allowed charac- ters are alphanumeric and colon'
       - id: party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 4 and _parent.trade_capture_report_acknowledgment_v_2_bitfield_4.trade_capture_report_acknowledgment_v_2_bitfield_4_party_id
         doc: 'Corresponds to PartyID (448) in Bats FIX. The end-client responsible for the trade. Must be an identifier (4 uppercase letters) known to Bats'
       - id: party_role
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: _parent.number_of_trade_capture_report_acknowledgment_v_2_bitfields >= 6 and _parent.trade_capture_report_acknowledgment_v_2_bitfield_6.trade_capture_report_acknowledgment_v_2_bitfield_6_party_role
         doc: 'Corresponds to PartyRole (452) in Bats FIX. Contains the PartyRole specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. 2 = EnteringFirm (the party reporting the trade)'
   trade_capture_report_reject_v_2_message:
@@ -1093,18 +1023,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Bats match- ing engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trade_report_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to TradeReportID (571) in Bats FIX. Day-unique ID chosen by client. 20 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi- colon, and pipe. If the TradeReportID matches a live trade report (one that has been acked, but not confirmed or declined), it will be rejected as duplicate. Note: Bats only enforces the uniqueness of TradeReportID values among currently live trade reports. However, we strongly rec- ommend that you keep your TradeReportID values day unique'
       - id: reason
         type: u1
         enum: reason
         doc: 'Reason for a Trade Capture Report reject or decline. See Reason Codes (§ 8, p. 61) for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -1181,33 +1107,23 @@ types:
         enum: exec_inst
         if: number_of_return_bitfields >= 1 and trade_capture_report_reject_v_2_return_bitfield_1.trade_capture_report_reject_v_2_return_bitfield_1_exec_inst
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and trade_capture_report_reject_v_2_return_bitfield_2.trade_capture_report_reject_v_2_return_bitfield_2_symbol
       - id: currency
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 2 and trade_capture_report_reject_v_2_return_bitfield_2.trade_capture_report_reject_v_2_return_bitfield_2_currency
       - id: id_source
         type: u1
         enum: id_source
         if: number_of_return_bitfields >= 2 and trade_capture_report_reject_v_2_return_bitfield_2.trade_capture_report_reject_v_2_return_bitfield_2_id_source
       - id: security_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 2 and trade_capture_report_reject_v_2_return_bitfield_2.trade_capture_report_reject_v_2_return_bitfield_2_security_id
       - id: security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 2 and trade_capture_report_reject_v_2_return_bitfield_2.trade_capture_report_reject_v_2_return_bitfield_2_security_exchange
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and trade_capture_report_reject_v_2_return_bitfield_3.trade_capture_report_reject_v_2_return_bitfield_3_clearing_firm
       - id: order_qty
         type: u4
@@ -1227,9 +1143,7 @@ types:
         type: u8
         if: number_of_return_bitfields >= 7 and trade_capture_report_reject_v_2_return_bitfield_7.trade_capture_report_reject_v_2_return_bitfield_7_large_size
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and trade_capture_report_reject_v_2_return_bitfield_8.trade_capture_report_reject_v_2_return_bitfield_8_echo_text
       - id: waiver_type
         type: u1
@@ -1539,21 +1453,15 @@ types:
         enum: capacity
         if: _parent.number_of_return_bitfields >= 2 and _parent.trade_capture_report_reject_v_2_return_bitfield_2.trade_capture_report_reject_v_2_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_return_bitfields >= 3 and _parent.trade_capture_report_reject_v_2_return_bitfield_3.trade_capture_report_reject_v_2_return_bitfield_3_account
         doc: 'Corresponds to Account (1) in Bats FIX. Contains the Account specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. Allowed charac- ters are alphanumeric and colon'
       - id: party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_return_bitfields >= 4 and _parent.trade_capture_report_reject_v_2_return_bitfield_4.trade_capture_report_reject_v_2_return_bitfield_4_party_id
         doc: 'Corresponds to PartyID (448) in Bats FIX. The end-client responsible for the trade. Must be an identifier (4 uppercase letters) known to Bats'
       - id: party_role
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: _parent.number_of_return_bitfields >= 6 and _parent.trade_capture_report_reject_v_2_return_bitfield_6.trade_capture_report_reject_v_2_return_bitfield_6_party_role
         doc: 'Corresponds to PartyRole (452) in Bats FIX. Contains the PartyRole specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. 2 = EnteringFirm (the party reporting the trade)'
   trade_capture_confirm_v_2_message:
@@ -1562,14 +1470,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Bats match- ing engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trade_report_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to TradeReportID (571) in Bats FIX. Day-unique ID chosen by client. 20 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi- colon, and pipe. If the TradeReportID matches a live trade report (one that has been acked, but not confirmed or declined), it will be rejected as duplicate. Note: Bats only enforces the uniqueness of TradeReportID values among currently live trade reports. However, we strongly rec- ommend that you keep your TradeReportID values day unique'
       - id: trade_report_ref_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
       - id: trade_id
         type: u8
       - id: last_shares
@@ -1579,9 +1483,7 @@ types:
         type: decimal_u8_7
         doc: 'Corresponds to LastPx (31) in Bats FIX. Price of this fill. A value of zero or an indicative price may be used if the price is pending, as denoted by PriceFormation. Implied decimal with scale 1e-7'
       - id: contra_broker
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to ContraBroker (375) in Bats FIX. Indicates the market of execution. 1'
       - id: reserved_1
         size: 1
@@ -1658,33 +1560,23 @@ types:
         enum: exec_inst
         if: number_of_trade_capture_confirm_v_2_bitfields >= 1 and trade_capture_confirm_v_2_bitfield_1.trade_capture_confirm_v_2_bitfield_1_exec_inst
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_trade_capture_confirm_v_2_bitfields >= 2 and trade_capture_confirm_v_2_bitfield_2.trade_capture_confirm_v_2_bitfield_2_symbol
       - id: currency
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_trade_capture_confirm_v_2_bitfields >= 2 and trade_capture_confirm_v_2_bitfield_2.trade_capture_confirm_v_2_bitfield_2_currency
       - id: id_source
         type: u1
         enum: id_source
         if: number_of_trade_capture_confirm_v_2_bitfields >= 2 and trade_capture_confirm_v_2_bitfield_2.trade_capture_confirm_v_2_bitfield_2_id_source
       - id: security_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_trade_capture_confirm_v_2_bitfields >= 2 and trade_capture_confirm_v_2_bitfield_2.trade_capture_confirm_v_2_bitfield_2_security_id
       - id: security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_trade_capture_confirm_v_2_bitfields >= 2 and trade_capture_confirm_v_2_bitfield_2.trade_capture_confirm_v_2_bitfield_2_security_exchange
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_trade_capture_confirm_v_2_bitfields >= 3 and trade_capture_confirm_v_2_bitfield_3.trade_capture_confirm_v_2_bitfield_3_clearing_firm
       - id: order_qty
         type: u4
@@ -1704,18 +1596,14 @@ types:
         if: number_of_trade_capture_confirm_v_2_bitfields >= 7 and trade_capture_confirm_v_2_bitfield_7.trade_capture_confirm_v_2_bitfield_7_trade_publish_ind_return
         doc: 'Nanoseconds since Unix epoch'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         if: number_of_trade_capture_confirm_v_2_bitfields >= 7 and trade_capture_confirm_v_2_bitfield_7.trade_capture_confirm_v_2_bitfield_7_text
         doc: 'Human readable text with more information about the reject reason'
       - id: large_size
         type: u8
         if: number_of_trade_capture_confirm_v_2_bitfields >= 7 and trade_capture_confirm_v_2_bitfield_7.trade_capture_confirm_v_2_bitfield_7_large_size
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_trade_capture_confirm_v_2_bitfields >= 8 and trade_capture_confirm_v_2_bitfield_8.trade_capture_confirm_v_2_bitfield_8_echo_text
       - id: order_category
         type: u1
@@ -2029,33 +1917,23 @@ types:
         enum: capacity
         if: _parent.number_of_trade_capture_confirm_v_2_bitfields >= 2 and _parent.trade_capture_confirm_v_2_bitfield_2.trade_capture_confirm_v_2_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_trade_capture_confirm_v_2_bitfields >= 3 and _parent.trade_capture_confirm_v_2_bitfield_3.trade_capture_confirm_v_2_bitfield_3_account
         doc: 'Corresponds to Account (1) in Bats FIX. Contains the Account specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. Allowed charac- ters are alphanumeric and colon'
       - id: party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_trade_capture_confirm_v_2_bitfields >= 4 and _parent.trade_capture_confirm_v_2_bitfield_4.trade_capture_confirm_v_2_bitfield_4_party_id
         doc: 'Corresponds to PartyID (448) in Bats FIX. The end-client responsible for the trade. Must be an identifier (4 uppercase letters) known to Bats'
       - id: central_counterparty
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: _parent.number_of_trade_capture_confirm_v_2_bitfields >= 6 and _parent.trade_capture_confirm_v_2_bitfield_6.trade_capture_confirm_v_2_bitfield_6_central_counterparty
         doc: 'The CCP handling the trade Counterparty N = None'
       - id: party_role
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: _parent.number_of_trade_capture_confirm_v_2_bitfields >= 6 and _parent.trade_capture_confirm_v_2_bitfield_6.trade_capture_confirm_v_2_bitfield_6_party_role
         doc: 'Corresponds to PartyRole (452) in Bats FIX. Contains the PartyRole specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. 2 = EnteringFirm (the party reporting the trade)'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: _parent.number_of_trade_capture_confirm_v_2_bitfields >= 8 and _parent.trade_capture_confirm_v_2_bitfield_8.trade_capture_confirm_v_2_bitfield_8_fee_code
         doc: 'Indicates fee associated with an execution. Fee codes are published in the pricing schedule. New fee codes may be sent with little to no notice. Participants are encouraged to code their sys- tems to accept unknown fee codes'
   trade_capture_report_decline_v_2_message:
@@ -2064,14 +1942,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Bats match- ing engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trade_report_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to TradeReportID (571) in Bats FIX. Day-unique ID chosen by client. 20 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi- colon, and pipe. If the TradeReportID matches a live trade report (one that has been acked, but not confirmed or declined), it will be rejected as duplicate. Note: Bats only enforces the uniqueness of TradeReportID values among currently live trade reports. However, we strongly rec- ommend that you keep your TradeReportID values day unique'
       - id: trade_report_ref_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
       - id: trade_id
         type: u8
       - id: last_shares
@@ -2081,18 +1955,14 @@ types:
         type: decimal_u8_7
         doc: 'Corresponds to LastPx (31) in Bats FIX. Price of this fill. A value of zero or an indicative price may be used if the price is pending, as denoted by PriceFormation. Implied decimal with scale 1e-7'
       - id: contra_broker
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to ContraBroker (375) in Bats FIX. Indicates the market of execution. 1'
       - id: reason
         type: u1
         enum: reason
         doc: 'Reason for a Trade Capture Report reject or decline. See Reason Codes (§ 8, p. 61) for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -2169,33 +2039,23 @@ types:
         enum: exec_inst
         if: number_of_return_bitfields >= 1 and trade_capture_report_decline_v_2_return_bitfield_1.trade_capture_report_decline_v_2_return_bitfield_1_exec_inst
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and trade_capture_report_decline_v_2_return_bitfield_2.trade_capture_report_decline_v_2_return_bitfield_2_symbol
       - id: currency
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 2 and trade_capture_report_decline_v_2_return_bitfield_2.trade_capture_report_decline_v_2_return_bitfield_2_currency
       - id: id_source
         type: u1
         enum: id_source
         if: number_of_return_bitfields >= 2 and trade_capture_report_decline_v_2_return_bitfield_2.trade_capture_report_decline_v_2_return_bitfield_2_id_source
       - id: security_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 2 and trade_capture_report_decline_v_2_return_bitfield_2.trade_capture_report_decline_v_2_return_bitfield_2_security_id
       - id: security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 2 and trade_capture_report_decline_v_2_return_bitfield_2.trade_capture_report_decline_v_2_return_bitfield_2_security_exchange
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and trade_capture_report_decline_v_2_return_bitfield_3.trade_capture_report_decline_v_2_return_bitfield_3_clearing_firm
       - id: order_qty
         type: u4
@@ -2215,9 +2075,7 @@ types:
         type: u8
         if: number_of_return_bitfields >= 7 and trade_capture_report_decline_v_2_return_bitfield_7.trade_capture_report_decline_v_2_return_bitfield_7_large_size
       - id: echo_text
-        type: str
-        size: 64
-        encoding: ASCII
+        type: str_64_nullable
         if: number_of_return_bitfields >= 8 and trade_capture_report_decline_v_2_return_bitfield_8.trade_capture_report_decline_v_2_return_bitfield_8_echo_text
       - id: waiver_type
         type: u1
@@ -2527,29 +2385,21 @@ types:
         enum: capacity
         if: _parent.number_of_return_bitfields >= 2 and _parent.trade_capture_report_decline_v_2_return_bitfield_2.trade_capture_report_decline_v_2_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.number_of_return_bitfields >= 3 and _parent.trade_capture_report_decline_v_2_return_bitfield_3.trade_capture_report_decline_v_2_return_bitfield_3_account
         doc: 'Corresponds to Account (1) in Bats FIX. Contains the Account specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. Allowed charac- ters are alphanumeric and colon'
       - id: party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: _parent.number_of_return_bitfields >= 4 and _parent.trade_capture_report_decline_v_2_return_bitfield_4.trade_capture_report_decline_v_2_return_bitfield_4_party_id
         doc: 'Corresponds to PartyID (448) in Bats FIX. The end-client responsible for the trade. Must be an identifier (4 uppercase letters) known to Bats'
       - id: party_role
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: _parent.number_of_return_bitfields >= 6 and _parent.trade_capture_report_decline_v_2_return_bitfield_6.trade_capture_report_decline_v_2_return_bitfield_6_party_role
         doc: 'Corresponds to PartyRole (452) in Bats FIX. Contains the PartyRole specified on this leg on the trade capture, if any. Reflected back on trade capture report confirmations. 2 = EnteringFirm (the party reporting the trade)'
   quote_status_v_2_message:
     seq:
       - id: quote_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to QuoteID (117) in Bats FIX. Mandatory unique ID chosen by client for a Quote or QuoteCancel. 18 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi- colon, and pipe. Please note that the last two bytes are for inter- nal use. Note: Bats only enforces the uniqueness of QuoteID values among currently live quotes. However, we strongly recommend that you keep your QuoteID values day unique'
       - id: status
         type: u1
@@ -2618,37 +2468,27 @@ types:
         if: number_of_return_bitfields >= 14
         doc: 'BitSet QuoteStatusV2 byte 14'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and quote_status_v_2_return_bitfield_2.quote_status_v_2_return_bitfield_2_symbol
       - id: currency
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 2 and quote_status_v_2_return_bitfield_2.quote_status_v_2_return_bitfield_2_currency
       - id: id_source
         type: u1
         enum: id_source
         if: number_of_return_bitfields >= 2 and quote_status_v_2_return_bitfield_2.quote_status_v_2_return_bitfield_2_id_source
       - id: security_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 2 and quote_status_v_2_return_bitfield_2.quote_status_v_2_return_bitfield_2_security_id
       - id: security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 2 and quote_status_v_2_return_bitfield_2.quote_status_v_2_return_bitfield_2_security_exchange
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and quote_status_v_2_return_bitfield_2.quote_status_v_2_return_bitfield_2_capacity
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and quote_status_v_2_return_bitfield_3.quote_status_v_2_return_bitfield_3_clearing_firm
       - id: bid_px
         type: decimal_s8_4
@@ -2947,18 +2787,14 @@ types:
   quote_reject_v_2_message:
     seq:
       - id: quote_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to QuoteID (117) in Bats FIX. Mandatory unique ID chosen by client for a Quote or QuoteCancel. 18 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi- colon, and pipe. Please note that the last two bytes are for inter- nal use. Note: Bats only enforces the uniqueness of QuoteID values among currently live quotes. However, we strongly recommend that you keep your QuoteID values day unique'
       - id: reason
         type: u1
         enum: reason
         doc: 'Reason for a Trade Capture Report reject or decline. See Reason Codes (§ 8, p. 61) for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -3023,37 +2859,27 @@ types:
         if: number_of_return_bitfields >= 14
         doc: 'BitSet QuoteRejectV2 byte 14'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and quote_reject_v_2_return_bitfield_2.quote_reject_v_2_return_bitfield_2_symbol
       - id: currency
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 2 and quote_reject_v_2_return_bitfield_2.quote_reject_v_2_return_bitfield_2_currency
       - id: id_source
         type: u1
         enum: id_source
         if: number_of_return_bitfields >= 2 and quote_reject_v_2_return_bitfield_2.quote_reject_v_2_return_bitfield_2_id_source
       - id: security_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 2 and quote_reject_v_2_return_bitfield_2.quote_reject_v_2_return_bitfield_2_security_id
       - id: security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 2 and quote_reject_v_2_return_bitfield_2.quote_reject_v_2_return_bitfield_2_security_exchange
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and quote_reject_v_2_return_bitfield_2.quote_reject_v_2_return_bitfield_2_capacity
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and quote_reject_v_2_return_bitfield_3.quote_reject_v_2_return_bitfield_3_clearing_firm
       - id: bid_px
         type: decimal_s8_4
@@ -3349,6 +3175,42 @@ types:
         type: b1
       - id: quote_reject_v_2_return_bitfield_14_reserved_128
         type: b1
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_u8_7:
     seq:
       - id: mantissa
@@ -3356,6 +3218,42 @@ types:
     instances:
       real:
         value: mantissa / 10000000.0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -3376,6 +3274,24 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_64_nullable:
+    seq:
+      - id: value
+        size: 64
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   message_type:

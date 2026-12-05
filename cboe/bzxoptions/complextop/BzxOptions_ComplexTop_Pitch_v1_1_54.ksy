@@ -170,10 +170,7 @@ types:
         enum: symbol_condition
         doc: 'N = Normal, C = Closing Only'
       - id: underlying
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable'
   single_side_update_expanded_short_message:
     seq:
@@ -444,6 +441,15 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s2_2:
     seq:
       - id: mantissa

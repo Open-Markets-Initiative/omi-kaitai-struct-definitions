@@ -1151,9 +1151,7 @@ types:
         type: u2
         doc: 'Number of orders in the Book at the price of the current order'
       - id: side
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Indicates the side of the order'
       - id: order_type
         type: u1
@@ -1443,6 +1441,15 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   yyyymmdd_date:
     seq:
       - id: packed

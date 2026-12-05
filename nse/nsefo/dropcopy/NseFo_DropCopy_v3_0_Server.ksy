@@ -2203,10 +2203,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -2228,10 +2225,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -2342,10 +2336,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -2367,10 +2358,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -2431,10 +2419,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -2456,10 +2441,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -2520,10 +2502,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -2545,10 +2524,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -2609,10 +2585,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -2634,10 +2607,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -2698,10 +2668,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -2723,10 +2690,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -2787,10 +2751,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -2812,10 +2773,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -2876,10 +2834,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -2901,10 +2856,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -2965,10 +2917,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -2990,10 +2939,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -3054,10 +3000,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -3079,10 +3022,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -3143,10 +3083,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -3168,10 +3105,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -3232,10 +3166,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -3257,10 +3188,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -3321,10 +3249,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number, blank for a broker''s own order'
       - id: pro_client_1
         type: str
@@ -3346,10 +3271,7 @@ types:
         size: 1
         doc: 'Reserved, not to be used'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades through the custodian, blank for a broker''s own order'
       - id: price_diff
         type: decimal_s4_2
@@ -3395,6 +3317,24 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   transaction_code:

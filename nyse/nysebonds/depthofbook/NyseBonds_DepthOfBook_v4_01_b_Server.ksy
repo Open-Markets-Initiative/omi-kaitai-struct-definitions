@@ -163,9 +163,7 @@ types:
         encoding: ASCII
         doc: 'A Nyse Bonds specific identity for this bond'
       - id: cusip_isin
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Cusip or Isin for the bond. Null unless the client requested the data and holds a licence'
       - id: quote_id
         type: str
@@ -180,6 +178,10 @@ types:
       - id: minimum_quantity
         type: u4
         doc: 'For an All or None order the size of the order, for a Minimum Quantity order the minimum size of the order, and 0 for other order types'
+    instances:
+      scaled_price:
+        value: 'price_scale_code == price_scale_code::no_division ? price * 1.0 : price_scale_code == price_scale_code::ten ? price / 10.0 : price_scale_code == price_scale_code::one_hundred ? price / 100.0 : price_scale_code == price_scale_code::one_thousand ? price / 1000.0 : price_scale_code == price_scale_code::ten_thousand ? price / 10000.0 : price_scale_code == price_scale_code::one_hundred_thousand ? price / 100000.0 : price_scale_code == price_scale_code::one_million ? price / 1000000.0 : price * 1.0'
+        doc: 'Price scaled by the decimals Price Scale Code states'
   modify_order_message:
     seq:
       - id: time
@@ -235,9 +237,7 @@ types:
         encoding: ASCII
         doc: 'A Nyse Bonds specific identity for this bond'
       - id: cusip_isin
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Cusip or Isin for the bond. Null unless the client requested the data and holds a licence'
       - id: quote_id
         type: str
@@ -252,6 +252,10 @@ types:
       - id: minimum_quantity
         type: u4
         doc: 'For an All or None order the size of the order, for a Minimum Quantity order the minimum size of the order, and 0 for other order types'
+    instances:
+      scaled_price:
+        value: 'price_scale_code == price_scale_code::no_division ? price * 1.0 : price_scale_code == price_scale_code::ten ? price / 10.0 : price_scale_code == price_scale_code::one_hundred ? price / 100.0 : price_scale_code == price_scale_code::one_thousand ? price / 1000.0 : price_scale_code == price_scale_code::ten_thousand ? price / 10000.0 : price_scale_code == price_scale_code::one_hundred_thousand ? price / 100000.0 : price_scale_code == price_scale_code::one_million ? price / 1000000.0 : price * 1.0'
+        doc: 'Price scaled by the decimals Price Scale Code states'
   delete_order_message:
     seq:
       - id: time
@@ -297,9 +301,7 @@ types:
         encoding: ASCII
         doc: 'A Nyse Bonds specific identity for this bond'
       - id: cusip_isin
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Cusip or Isin for the bond. Null unless the client requested the data and holds a licence'
       - id: quote_id
         type: str
@@ -363,13 +365,15 @@ types:
         encoding: ASCII
         doc: 'A Nyse Bonds specific identity for this bond'
       - id: cusip_isin
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Cusip or Isin for the bond. Null unless the client requested the data and holds a licence'
       - id: auction_time
         type: hhmm_ascii_time
         doc: 'Projected auction time, formatted hhmm'
+    instances:
+      scaled_price:
+        value: 'price_scale_code == price_scale_code::no_division ? price * 1.0 : price_scale_code == price_scale_code::ten ? price / 10.0 : price_scale_code == price_scale_code::one_hundred ? price / 100.0 : price_scale_code == price_scale_code::one_thousand ? price / 1000.0 : price_scale_code == price_scale_code::ten_thousand ? price / 10000.0 : price_scale_code == price_scale_code::one_hundred_thousand ? price / 100000.0 : price_scale_code == price_scale_code::one_million ? price / 1000000.0 : price * 1.0'
+        doc: 'Price scaled by the decimals Price Scale Code states'
   system_event_message:
     seq:
       - id: time
@@ -395,9 +399,7 @@ types:
         encoding: ASCII
         doc: 'A Nyse Bonds specific identity for this bond'
       - id: cusip_isin
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Cusip or Isin for the bond. Null unless the client requested the data and holds a licence'
       - id: padding_ascii_2
         type: str
@@ -417,6 +419,15 @@ types:
         value: time / 1000 % 60
       millisecond:
         value: time % 1000
+  str_14_nullable:
+    seq:
+      - id: value
+        size: 14
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   hhmm_ascii_time:
     seq:
       - id: text

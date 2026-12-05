@@ -125,10 +125,7 @@ types:
   new_order_long_form_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: instrument_id
         type: u4
@@ -158,10 +155,7 @@ types:
         pad-right: 0x20
         doc: 'Account on the customer system (pass-through)'
       - id: preferred_party
-        type: str
-        size: 3
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_3_nullable
         doc: 'IFI of the preferred Market Maker. Blank if none'
       - id: alo_inst
         type: u1
@@ -243,10 +237,7 @@ types:
   new_order_short_form_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: instrument_id
         type: u4
@@ -299,10 +290,7 @@ types:
   replace_order_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: orig_cl_ord_id
         type: str
@@ -332,10 +320,7 @@ types:
   cancel_order_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_ord_id
         type: str
@@ -346,16 +331,10 @@ types:
   mass_cancel_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
       - id: instrument_type
         type: u1
@@ -380,10 +359,7 @@ types:
   new_cross_order_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: instrument_id
         type: u4
@@ -513,16 +489,10 @@ types:
   add_complex_instrument_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
       - id: product_id
         type: u2
@@ -558,16 +528,10 @@ types:
   modify_trade_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
       - id: cl_ord_id
         type: str
@@ -637,16 +601,10 @@ types:
   member_kill_switch_request_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
       - id: target_firm_id
         type: str
@@ -660,16 +618,10 @@ types:
   subscription_request_message:
     seq:
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Firm ID (e.g. ABCD, 123A)'
       - id: cl_request_id
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Client''s identifier of the request. It is echoed back with either Mass Cancel Response or Reject'
       - id: subscription
         type: str
@@ -677,6 +629,24 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'A list of notification types to be included in the current session. This field can contain 0 or more types and should be padded with spaces on the right: S=Simple Instrument Directory, s=Complex Instrument Directory, H=Instrument Trading Action, A=Auction Notification, T=Trade Details (only for the OTTO connection the subscription request was sent)'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s8_6:
     seq:
       - id: mantissa
@@ -684,6 +654,15 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   millisecond_timestamp:
     seq:
       - id: time

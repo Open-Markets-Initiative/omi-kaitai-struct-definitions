@@ -138,10 +138,7 @@ types:
   branch_order_value_limit_update_in_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_25
         size: 25
@@ -232,10 +229,7 @@ types:
         type: s2
         doc: 'Exchange provided Box ID to be used for this connection 165 SECURE_BOX_REGISTRATION_RESPONSE Exchange provided Box ID to be used for this connection 166 Exchange provided Box ID used for this connection Exchange provided Box ID used for this connection 170'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_5
         size: 5
@@ -252,10 +246,7 @@ types:
         type: s2
         doc: 'Exchange provided Box ID to be used for this connection 165 SECURE_BOX_REGISTRATION_RESPONSE Exchange provided Box ID to be used for this connection 166 Exchange provided Box ID used for this connection Exchange provided Box ID used for this connection 170'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: filler
         size: 1
@@ -299,16 +290,10 @@ types:
         type: s2
         doc: 'Auction number is available when initiation of auction is broadcast (Auction Status Change Broadcast)'
       - id: op_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field will always be blank'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field specifies whether the security is suspended or not'
       - id: order_number
         type: floating_point_integer
@@ -369,10 +354,7 @@ types:
         type: s4
         doc: 'This field should contain the user ID'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: oe_remarks
         type: str
@@ -472,10 +454,7 @@ types:
   order_limit_update_in_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -518,25 +497,16 @@ types:
         size: 8
         doc: 'Reserved for future use 172 173'
       - id: new_password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'This field should contain the new password entered by the user'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'This field when received from the host contains the user’s name'
       - id: last_password_change_date_time
         type: dos_second_timestamp
         doc: 'Last Password Change Date Time. Seconds since Dos epoch'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -563,10 +533,7 @@ types:
         pad-right: 0x20
         doc: 'Workstation Number'
       - id: broker_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: show_index
         type: str
@@ -578,10 +545,7 @@ types:
         type: broker_eligibility_per_market
         doc: 'Flags packed into 2 bytes'
       - id: broker_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'This field should be set to blank This field contains the broker’s name (trading member name)'
       - id: reserved_16
         size: 16
@@ -750,10 +714,7 @@ types:
   user_order_value_limit_update_in_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -814,6 +775,7 @@ types:
         type: message_header
         doc: 'MESSAGE_HEADER'
       - id: client_message_payload
+        size: message_header.message_length - 40
         type:
           switch-on: message_header.transaction_code
           cases:
@@ -912,16 +874,10 @@ types:
         type: s4
         doc: 'This field should contain User ID of user/broker'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field specifies whether the security is suspended or not'
       - id: settlor
         type: str
@@ -1039,16 +995,10 @@ types:
         type: s4
         doc: 'Id of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field specifies whether the security is suspended or not'
       - id: settlor
         type: str
@@ -1172,16 +1122,10 @@ types:
         type: s4
         doc: 'Id of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field specifies whether the security is suspended or not'
       - id: settlor
         type: str
@@ -1253,10 +1197,7 @@ types:
         pad-right: 0x20
         doc: 'Reserved for the host'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: trader_num
         type: s4
@@ -1401,6 +1342,15 @@ types:
     instances:
       is_null:
         value: value == 0 or value == 3472328296227680304
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   floating_point_integer:
     seq:
       - id: value
@@ -1408,6 +1358,15 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s4_2:
     seq:
       - id: mantissa
@@ -1415,6 +1374,24 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_26_nullable:
+    seq:
+      - id: value
+        size: 26
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   dos_nanosecond_timestamp:
     seq:
       - id: time

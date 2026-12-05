@@ -234,28 +234,16 @@ types:
         type: s1_nullable
         doc: 'Exercise Style. Null for futures. Nullable, No Value = -128'
       - id: prompt_date_label
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Prompt Date Label'
       - id: price_code
-        type: str
-        size: 2
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_2_nullable
         doc: 'A code to represent the Trade at Reference or Trade at Settlement price code'
       - id: isin
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'ISIN Code. Space if not applicable'
       - id: cfi_code
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'The instrument classification code'
       - id: market_code
         type: str
@@ -337,10 +325,7 @@ types:
         type: s1_nullable
         doc: 'Exercise Style. Null for futures. Nullable, No Value = -128'
       - id: price_code
-        type: str
-        size: 2
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_2_nullable
         doc: 'A code to represent the Trade at Reference or Trade at Settlement price code'
       - id: market_code
         type: str
@@ -509,6 +494,33 @@ types:
     instances:
       is_null:
         value: value.mantissa == -9223372036854775808
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   u4_nullable:
     seq:
       - id: value

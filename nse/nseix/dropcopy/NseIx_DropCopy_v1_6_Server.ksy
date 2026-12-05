@@ -2073,10 +2073,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -2088,10 +2085,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -2255,10 +2249,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -2270,10 +2261,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -2437,10 +2425,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -2452,10 +2437,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -2619,10 +2601,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -2634,10 +2613,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -2801,10 +2777,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -2816,10 +2789,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -2983,10 +2953,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -2998,10 +2965,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -3165,10 +3129,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -3180,10 +3141,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -3347,10 +3305,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -3362,10 +3317,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -3529,10 +3481,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -3544,10 +3493,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -3711,10 +3657,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -3726,10 +3669,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -3893,10 +3833,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -3908,10 +3845,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -4075,10 +4009,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -4090,10 +4021,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -4257,10 +4185,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -4272,10 +4197,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -4439,10 +4361,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -4454,10 +4373,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -4621,10 +4537,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -4636,10 +4549,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -4803,10 +4713,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -4818,10 +4725,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -4985,10 +4889,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -5000,10 +4901,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the approved individual order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type
         type: s2
@@ -5186,10 +5084,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -5258,10 +5153,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -5518,10 +5410,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -5590,10 +5479,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -5716,10 +5602,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -5788,10 +5671,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -5914,10 +5794,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -5986,10 +5863,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -6112,10 +5986,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -6184,10 +6055,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -6310,10 +6178,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -6382,10 +6247,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -6508,10 +6370,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -6580,10 +6439,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -6706,10 +6562,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -6778,10 +6631,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -6904,10 +6754,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -6976,10 +6823,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -7102,10 +6946,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -7174,10 +7015,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -7300,10 +7138,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -7372,10 +7207,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -7498,10 +7330,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -7570,10 +7399,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -7696,10 +7522,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -7768,10 +7591,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -7894,10 +7714,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -7966,10 +7783,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -8092,10 +7906,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -8164,10 +7975,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -8290,10 +8098,7 @@ types:
         type: floating_point_integer
         doc: 'Order number assigned to the order'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Trader account number when the order is entered on behalf of a trader, blank for a broker''s own order'
       - id: book_type_1
         type: s2
@@ -8362,10 +8167,7 @@ types:
         enum: open_close_1
         doc: 'Open or close order indicator'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Id of the participant responsible for settling the trades through the custodians, blank for a broker''s own order'
       - id: pro_client_1
         type: s2
@@ -8539,6 +8341,33 @@ types:
     instances:
       is_null:
         value: value == -1
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   transaction_code:

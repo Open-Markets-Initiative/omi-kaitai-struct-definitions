@@ -203,10 +203,7 @@ types:
         pad-right: 0x20
         doc: 'Set to ''Y'''
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified, MPID or ''RTAL'' for retail specified orders (equities) of firm attributed to this quote. Space filled otherwise'
       - id: customer_indicator
         type: u1
@@ -246,10 +243,7 @@ types:
         pad-right: 0x20
         doc: 'Y = The order is aggregated in the Cboe SIP quote'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified, MPID or ''RTAL'' for retail specified orders (equities) of firm attributed to this quote. Space filled otherwise'
       - id: customer_indicator
         type: u1
@@ -602,6 +596,15 @@ types:
         value: text.to_i / 1000 % 60
       millisecond:
         value: text.to_i % 1000
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   second_ascii_timestamp:
     seq:
       - id: text

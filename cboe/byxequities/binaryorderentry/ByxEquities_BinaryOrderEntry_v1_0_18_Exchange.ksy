@@ -91,9 +91,7 @@ types:
         enum: login_response_status
         doc: 'Accepted, or the reason for the rejection'
       - id: login_response_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary'
       - id: client_sequence
         type: u4
@@ -121,9 +119,7 @@ types:
         enum: logout_reason
         doc: 'reason for the logout'
       - id: logout_reason_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for logout'
   order_acknowledgement_us_equities_v_1:
     seq:
@@ -134,9 +130,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: order_id
         type: u8
@@ -153,14 +147,10 @@ types:
         enum: ord_type
         doc: 'Order type'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: leaves_qty
         type: u4
@@ -188,23 +178,17 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: order_reject_reason
         type: u1
         enum: order_reject_reason
         doc: 'Single character code for an order rejection reason'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
   order_modified_us_equities_v_1:
     seq:
@@ -215,27 +199,19 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX'
       - id: order_id
         type: u8
         doc: 'Order identifier supplied by Cboe'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: side
         type: u1
@@ -282,22 +258,16 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: order_id
         type: u8
         doc: 'Order identifier supplied by Cboe'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: order_restatement_reason
         type: u1
@@ -343,28 +313,20 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX'
       - id: modify_reject_reason
         type: u1
         enum: modify_reject_reason
         doc: 'Single character code for the Modify Rejection reason'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
   order_cancelled_us_equities_v_1:
     seq:
@@ -375,14 +337,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: cancel_reason
         type: u1
@@ -397,23 +355,17 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: cancel_reject_reason
         type: u1
         enum: cancel_reject_reason
         doc: 'Single character code for the cancellation Rejection reason'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
   order_execution_us_equities_v_1:
     seq:
@@ -424,14 +376,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: exec_id
         type: u8
@@ -463,14 +411,10 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Indicates fee associated with an execution'
       - id: access_fee
         type: decimal_s8_5
@@ -484,9 +428,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: order_id
         type: u8
@@ -507,14 +449,10 @@ types:
         enum: sub_liquidity_indicator
         doc: 'Additional information about an execution. Nullable, No Additional Information = 0'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: last_shares
         type: u4
@@ -529,9 +467,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The date and time of the original trade, in GMT. Nanoseconds since Unix epoch'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: capacity
         type: u1
@@ -546,18 +482,14 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Copied from the MassCancelID passed on the original Purge Orders message'
       - id: purge_reject_reason
         type: u1
         enum: purge_reject_reason
         doc: 'Single character code for a purge rejection reason'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
   reset_risk_acknowledgement_us_equities_v_1:
     seq:
@@ -565,9 +497,7 @@ types:
         type: u2
         doc: 'Total number of messages received by the order handler which have not yet been acknowledged by the matching engine'
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'User defined identifier of a Reset Risk message'
       - id: risk_reset_result
         type: u1
@@ -582,13 +512,20 @@ types:
         type: nanosecond_timestamp
         doc: 'Transaction Time. Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Copied from the MassCancelID passed on the original Purge Orders message'
       - id: cancelled_order_count
         type: u4
         doc: 'Number of orders cancelled'
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -602,6 +539,15 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_6:
     seq:
       - id: mantissa
@@ -609,6 +555,33 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_5:
     seq:
       - id: mantissa
@@ -616,6 +589,15 @@ types:
     instances:
       real:
         value: mantissa / 100000.0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   firm_message_type:

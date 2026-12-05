@@ -357,9 +357,7 @@ types:
         enum: market_state
         doc: 'The current Market State, which this msg updates if the Security Status field contains a Market State Code'
       - id: session_state
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Unused. Defaulted to 0x00'
   refresh_header_message:
     seq:
@@ -513,6 +511,15 @@ types:
     instances:
       is_null:
         value: value.time == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   delivery_flag:

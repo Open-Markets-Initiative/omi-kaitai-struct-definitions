@@ -308,10 +308,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: old_pan
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Previous Permanent Account Number'
       - id: algo_id
         type: s4
@@ -563,10 +560,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: old_pan
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Previous Permanent Account Number'
       - id: algo_id
         type: s4
@@ -732,10 +726,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: old_pan
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Previous Permanent Account Number'
       - id: algo_id
         type: s4
@@ -901,10 +892,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: old_pan
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Previous Permanent Account Number'
       - id: algo_id
         type: s4
@@ -1070,10 +1058,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent Account Number'
       - id: old_pan
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Previous Permanent Account Number'
       - id: algo_id
         type: s4
@@ -1375,6 +1360,15 @@ types:
     instances:
       is_null:
         value: value.mantissa == -1
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   transaction_code:

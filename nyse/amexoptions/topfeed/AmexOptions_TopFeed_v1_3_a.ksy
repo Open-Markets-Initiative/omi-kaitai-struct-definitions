@@ -336,10 +336,7 @@ types:
         type: s4
         doc: 'Price of the trade. Use the Price Scale Code from the symbol index mapping message.symbol index mapping message'
       - id: participant
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'OCC code for the Clearing firm specified with the order'
   outright_summary_message:
     seq:
@@ -697,6 +694,15 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   delivery_flag:

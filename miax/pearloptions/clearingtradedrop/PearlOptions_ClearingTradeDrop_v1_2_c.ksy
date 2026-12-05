@@ -240,10 +240,7 @@ types:
         type: yyyymmdd_date_nullable
         doc: 'For Trades due to FIX Orders: Format: YYYYMMDD. For Binary orders: zero. Nullable, Not Applicable = 0'
       - id: fix_order_id
-        type: str
-        size: 30
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_30_nullable
         doc: 'For Trades due to FIX Orders: Firm assigned Order ID sent via the ClOrdID FIX field. For Trades due to Binary Orders: Spaces'
       - id: client_order_id
         type: u4
@@ -528,6 +525,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_30_nullable:
+    seq:
+      - id: value
+        size: 30
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   sesm_packet_type:

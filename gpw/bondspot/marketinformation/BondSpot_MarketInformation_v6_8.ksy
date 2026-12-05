@@ -685,7 +685,7 @@ types:
         size: 5
         encoding: ASCII
         pad-right: 0x20
-        doc: 'A depository organization of the instrument, 5 characters padded with zeros. The document gives Null - Not significant for an entry that is not populated, without stating its form on the wire, so no sentinel is declared. Nullable, Not Significant = 0'
+        doc: 'A depository organization of the instrument, 5 characters padded with zeros. The document gives Null - Not significant for an entry that is not populated, and ''00000'' - No depository organization as a value of its own; its nulls are binary NULLs (page 2, All FILLERs in XDP messages are filled with binary NULLs; page 31, blank (binary null)). Nullable, Not Significant = 0'
   session_summary_message:
     seq:
       - id: symbol_index

@@ -83,10 +83,7 @@ types:
         type: contract_desc_tr
         doc: 'CONTRACT_DESC_TR'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: book_type
         type: s2
@@ -118,20 +115,14 @@ types:
         type: s4
         doc: 'User Id of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: open_close
         type: u1
         enum: open_close
         doc: 'Whether the order opens or closes a position'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades'
       - id: pro_client_indicator
         type: s2
@@ -150,10 +141,7 @@ types:
         type: floating_point_integer
         doc: 'Fifteen digit Non Neat front end identifier supplied by the member'
       - id: echo_back
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Echo back field, carrying the algo Id in bytes 11 to 14'
       - id: last_activity_reference
         type: s8
@@ -281,10 +269,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the order to be modified or cancelled'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: book_type
         type: s2
@@ -331,20 +316,14 @@ types:
         type: s4
         doc: 'User Id of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: open_close
         type: u1
         enum: open_close
         doc: 'Whether the order opens or closes a position'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades'
       - id: pro_client_indicator
         type: s2
@@ -363,10 +342,7 @@ types:
         type: floating_point_integer
         doc: 'Fifteen digit Non Neat front end identifier supplied by the member'
       - id: echo_back
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Echo back field, carrying the algo Id in bytes 11 to 14'
       - id: last_activity_reference
         type: s8
@@ -409,10 +385,7 @@ types:
         type: contract_desc_tr
         doc: 'CONTRACT_DESC_TR'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the order closes out a position of a broker in closeout'
       - id: reserved_1
         size: 1
@@ -421,10 +394,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the order to be modified or cancelled'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: book_type
         type: s2
@@ -471,20 +441,14 @@ types:
         type: s4
         doc: 'User Id of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: open_close
         type: u1
         enum: open_close
         doc: 'Whether the order opens or closes a position'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades'
       - id: pro_client_indicator
         type: s2
@@ -506,10 +470,7 @@ types:
         size: 8
         doc: 'Reserved'
       - id: echo_back
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Echo back field, carrying the algo Id in bytes 11 to 14'
       - id: last_activity_reference
         type: s8
@@ -538,19 +499,13 @@ types:
         type: floating_point_integer
         doc: 'Order number of the trader''s order taking part in the trade'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_1
         size: 1
         doc: 'Padding to the two byte alignment of the next field'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: buy_sell_indicator
         type: s2
@@ -627,10 +582,7 @@ types:
         size: 1
         doc: 'Padding to the two byte alignment of the next field'
       - id: echo_back
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Echo back field, carrying the algo Id in bytes 11 to 14'
       - id: last_activity_reference
         type: s8
@@ -658,6 +610,15 @@ types:
         value: time / 60 % 60
       second:
         value: time % 60
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   s4_nullable:
     seq:
       - id: value
@@ -665,6 +626,24 @@ types:
     instances:
       is_null:
         value: value == 0
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   floating_point_integer:
     seq:
       - id: value
@@ -672,6 +651,24 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   transaction_code:

@@ -205,16 +205,10 @@ types:
         type: add_flags
         doc: 'Add Flags'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified the Executing Broker of firm attributed to this quote'
       - id: customer_indicator
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer Indicator'
   order_executed_message:
     seq:
@@ -479,6 +473,24 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

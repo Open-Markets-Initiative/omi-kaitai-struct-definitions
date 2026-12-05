@@ -208,16 +208,10 @@ types:
         type: add_flags
         doc: 'Add Flags'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified the Executing Broker of firm attributed to this quote'
       - id: customer_indicator
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer Indicator'
   order_executed_message:
     seq:
@@ -462,8 +456,8 @@ types:
         enum: auction_type
         doc: 'Auction Type'
       - id: reference_price
-        type: u8
-        doc: 'Collared price at which the periodic auction would trade'
+        type: decimal_u8_4
+        doc: 'Collared price at which the periodic auction would trade. Implied decimal with scale 1e-4'
       - id: buy_shares
         type: u4
         doc: 'Paired size of eligible periodic auction orders at the Reference Price'
@@ -471,11 +465,11 @@ types:
         type: u4
         doc: 'Paired size of eligible periodic auction orders at the Reference Price'
       - id: indicative_price
-        type: u8
-        doc: 'N/A. Populated with zero'
+        type: decimal_u8_4
+        doc: 'N/A. Populated with zero. Implied decimal with scale 1e-4'
       - id: auction_only_price
-        type: u8
-        doc: 'N/A. Populated with zero'
+        type: decimal_u8_4
+        doc: 'N/A. Populated with zero. Implied decimal with scale 1e-4'
   auction_summary_message:
     seq:
       - id: time_offset
@@ -550,6 +544,24 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

@@ -112,9 +112,7 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: instrument_id
         type: u4
@@ -141,14 +139,10 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: original_client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Target Client Order ID that is being modified'
       - id: instrument_id
         type: u4
@@ -178,14 +172,10 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: original_client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Target Client Order ID that is being modified'
       - id: instrument_id
         type: u4
@@ -212,9 +202,7 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: mass_cancel_status
         type: u1
@@ -235,9 +223,7 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: instrument_id
         type: u4
@@ -288,24 +274,16 @@ types:
         type: nanosecond_timestamp
         doc: 'Firm’s send time. Nanoseconds since Unix epoch'
       - id: operator_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'This must contain a 2 to 18 character Operator'
       - id: operator_location
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The location associated with Operator ID'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Customer ID defined by the firm'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: instrument_id
         type: u4
@@ -334,15 +312,10 @@ types:
         type: self_trade_protection
         doc: 'Self Trade Protection'
       - id: self_trade_protection_group
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Customer specified protection group, if empty string, group is not specified'
       - id: purge_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified purge group'
       - id: customer_order_handling_instruction
         type: u1
@@ -365,9 +338,7 @@ types:
         enum: cti_code
         doc: 'CTI Code values'
       - id: text_memo
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Clearing Text Memo'
       - id: max_floor_qty
         type: u4
@@ -444,24 +415,16 @@ types:
         type: u4
         doc: 'Size of the order that is still open'
       - id: operator_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'This must contain a 2 to 18 character Operator'
       - id: operator_location
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The location associated with Operator ID'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: original_client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Target Client Order ID that is being modified'
       - id: instrument_id
         type: u4
@@ -479,15 +442,10 @@ types:
         type: epoch_date_u2_nullable
         doc: 'GTD Order Expiry date, set to zero for all other tifs. Days since Unix epoch. Nullable, Not Applicable = 0'
       - id: self_trade_protection_group
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Customer specified protection group, if empty string, group is not specified'
       - id: purge_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified purge group'
       - id: customer_order_handling_instruction
         type: u1
@@ -534,19 +492,13 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: operator_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'This must contain a 2 to 18 character Operator'
       - id: operator_location
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The location associated with Operator ID'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: instrument_id
         type: u4
@@ -611,22 +563,16 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: operator_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'This must contain a 2 to 18 character Operator'
       - id: operator_location
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The location associated with Operator ID'
       - id: instrument_id
         type: u4
         doc: 'Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: simple_trade_id
         type: u8
@@ -661,14 +607,10 @@ types:
         enum: cti_code
         doc: 'CTI Code values'
       - id: text_memo
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Clearing Text Memo'
       - id: liquidity_indicator
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Please refer to MIAX Onyx Futures Liquidity Indicator Codes document (available on the MIAX website) for the list of codes'
       - id: secondary_order_id
         type: u8
@@ -705,9 +647,7 @@ types:
         type: u4
         doc: 'Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: complex_trade_id
         type: u8
@@ -768,24 +708,16 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: operator_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'This must contain a 2 to 18 character Operator'
       - id: operator_location
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The location associated with Operator ID'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Customer ID defined by the firm'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: instrument_id
         type: u4
@@ -814,15 +746,10 @@ types:
         type: self_trade_protection
         doc: 'Self Trade Protection'
       - id: self_trade_protection_group
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Customer specified protection group, if empty string, group is not specified'
       - id: purge_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified purge group'
       - id: customer_order_handling_instruction
         type: u1
@@ -845,9 +772,7 @@ types:
         enum: cti_code
         doc: 'CTI Code values'
       - id: text_memo
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Clearing Text Memo'
       - id: max_floor_qty
         type: u4
@@ -870,24 +795,16 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: operator_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'This must contain a 2 to 18 character Operator'
       - id: operator_location
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The location associated with Operator ID'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: original_client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Target Client Order ID that is being modified'
       - id: instrument_id
         type: u4
@@ -905,15 +822,10 @@ types:
         type: epoch_date_u2_nullable
         doc: 'GTD Order Expiry date, set to zero for all other tifs. Days since Unix epoch. Nullable, Not Applicable = 0'
       - id: self_trade_protection_group
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Customer specified protection group, if empty string, group is not specified'
       - id: purge_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified purge group'
       - id: customer_order_handling_instruction
         type: u1
@@ -940,27 +852,19 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: operator_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'This must contain a 2 to 18 character Operator'
       - id: operator_location
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The location associated with Operator ID'
       - id: order_id
         type: u8
         doc: 'Exchange assigned unique order ID when order is accepted'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: original_client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Target Client Order ID that is being modified'
       - id: instrument_id
         type: u4
@@ -980,22 +884,16 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: operator_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'This must contain a 2 to 18 character Operator'
       - id: operator_location
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The location associated with Operator ID'
       - id: reserved_10
         size: 10
         doc: 'Reserved for future use'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: scope
         type: u1
@@ -1006,19 +904,14 @@ types:
         enum: action
         doc: 'Action to be taken for the specified Scope:'
       - id: product_group_code
-        type: str
-        size: 13
-        encoding: ASCII
+        type: str_13_nullable
         doc: 'Product Group Code: e.g. MWE for Hard Red Spring Wheat Standard Deliverable (5000 Bushels), or XXX-YYY for cross-product spreads'
       - id: product_type
         type: u1
         enum: product_type
         doc: 'Product Type:'
       - id: purge_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified purge group'
       - id: reserved_9
         size: 9
@@ -1035,19 +928,13 @@ types:
         pad-right: 0x20
         doc: 'Five character MPID of the Firm whose order is sent'
       - id: operator_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'This must contain a 2 to 18 character Operator'
       - id: operator_location
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The location associated with Operator ID'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Firm specified unique order ID'
       - id: reserved_16
         size: 16
@@ -1157,6 +1044,42 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_18_nullable:
+    seq:
+      - id: value
+        size: 18
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_9:
     seq:
       - id: mantissa
@@ -1164,6 +1087,24 @@ types:
     instances:
       real:
         value: mantissa / 1000000000.0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   epoch_date_u2:
     seq:
       - id: days
@@ -1178,6 +1119,24 @@ types:
     instances:
       is_null:
         value: value.days == 0
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_13_nullable:
+    seq:
+      - id: value
+        size: 13
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   sesm_packet_type:

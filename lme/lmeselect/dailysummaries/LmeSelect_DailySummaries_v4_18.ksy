@@ -222,10 +222,7 @@ types:
   long_prompt_dates:
     seq:
       - id: prompt_date_label
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Prompt date label'
       - id: expiry_date
         type: yyyymmdd_date_nullable
@@ -252,10 +249,7 @@ types:
   short_prompt_dates:
     seq:
       - id: prompt_date_label
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Prompt date label'
       - id: expiry_date
         type: yyyymmdd_date_nullable
@@ -381,6 +375,15 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   yyyymmdd_date_nullable:
     seq:
       - id: value

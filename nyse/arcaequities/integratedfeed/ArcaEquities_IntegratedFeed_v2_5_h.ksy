@@ -266,9 +266,7 @@ types:
         enum: market_state
         doc: 'The current Market State, which this msg updates if the Security Status field contains a Market State Code'
       - id: session_state
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Unused. Defaulted to 0x00'
   add_order_message:
     seq:
@@ -295,10 +293,7 @@ types:
         enum: side
         doc: 'The side of the order (Buy/Sell)'
       - id: firm_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'The market participant''s firm ID'
       - id: reserved_1
         size: 1
@@ -530,10 +525,7 @@ types:
         enum: side
         doc: 'The side of the order (Buy/Sell)'
       - id: firm_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'The market participant''s firm ID'
       - id: reserved_1
         size: 1
@@ -703,6 +695,24 @@ types:
     instances:
       is_null:
         value: value.time == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   delivery_flag:

@@ -155,10 +155,7 @@ types:
         pad-right: 0x20
         doc: 'Segment the instrument is assigned to'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: sub_book_flags
         type: sub_book_flags
@@ -234,10 +231,7 @@ types:
         pad-right: 0x20
         doc: 'Segment the instrument is assigned to'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: sub_book_flags
         type: sub_book_flags
@@ -273,10 +267,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: symbol_status
         type: u1
@@ -298,10 +289,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Date an instrument expires or matures. This field will contain only spaces if the instrument is not a derivative or fixed income instrument'
       - id: underlying
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Symbol of the underlying instrument. This field will contain only spaces if the instrument is not a derivative'
       - id: strike_price
         type: decimal_s4_4
@@ -353,10 +341,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: trading_status
         type: u1
@@ -407,10 +392,7 @@ types:
         type: u4
         doc: 'Displayed quantity of the order'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price
         type: decimal_s4_4
@@ -464,10 +446,7 @@ types:
         type: u4
         doc: 'Displayed quantity of the order'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price
         type: decimal_s4_4
@@ -549,10 +528,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: sub_book
         type: u1
@@ -651,10 +627,7 @@ types:
         type: u4
         doc: 'Quantity executed'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price
         type: decimal_s4_4
@@ -696,10 +669,7 @@ types:
         type: u4
         doc: 'Quantity executed'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price
         type: decimal_s4_4
@@ -729,10 +699,7 @@ types:
         type: u4
         doc: 'Quantity executed'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price
         type: decimal_s4_4
@@ -784,10 +751,7 @@ types:
         type: u8
         doc: 'Unique identifier of the trade'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price
         type: decimal_s4_4
@@ -820,10 +784,7 @@ types:
         type: u4
         doc: 'Quantity executed'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price
         type: decimal_s4_4
@@ -898,10 +859,7 @@ types:
         enum: imbalance_direction
         doc: 'Direction of the imbalance'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price
         type: decimal_s4_4
@@ -916,10 +874,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: statistic_type
         type: u1
@@ -942,10 +897,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: high_price
         type: decimal_s4_4
@@ -997,10 +949,7 @@ types:
         enum: statistics_type
         doc: 'Level the statistics relate to'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: volume
         type: u4
@@ -1026,10 +975,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: index_value
         type: decimal_s4_4
@@ -1047,10 +993,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price
         type: decimal_s4_4
@@ -1113,10 +1056,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price_point_sub_book_flags
         type: price_point_sub_book_flags
@@ -1194,10 +1134,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price_point_sub_book_flags
         type: price_point_sub_book_flags
@@ -1218,10 +1155,7 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds offset from the last Time message. Nanoseconds since Second epoch'
       - id: symbol
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Instrument''s symbol'
       - id: price_point_sub_book_flags
         type: price_point_sub_book_flags
@@ -1246,6 +1180,15 @@ types:
       - id: reserved_2
         size: 2
         doc: 'Reserved for future use'
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   second_timestamp:
     seq:
       - id: time
@@ -1281,6 +1224,15 @@ types:
         value: text.substring(4, 6).to_i
       day:
         value: text.substring(6, 8).to_i
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s4_4:
     seq:
       - id: mantissa

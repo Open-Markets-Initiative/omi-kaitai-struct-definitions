@@ -247,20 +247,14 @@ types:
         type: add_flags
         doc: 'Add Flags'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified the Executing Firm ID of firm attributed to this quote. Space filled otherwise'
       - id: customer_indicator
         type: u1
         enum: customer_indicator
         doc: 'Customer Indicator'
       - id: client_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optional user specified value attributed to this quote. Space filled otherwise'
       - id: reserved_5
         size: 5
@@ -666,19 +660,13 @@ types:
         enum: customer_indicator
         doc: 'Customer Indicator'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified the Executing Firm ID of firm attributed to this quote. Space filled otherwise'
       - id: auction_end_offset
         type: nanosecond_timestamp
         doc: 'Nanosecond offset from last timestamp. Nanoseconds since Field epoch'
       - id: client_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optional user specified value attributed to this quote. Space filled otherwise'
   ox_auction_cancel_message:
     seq:
@@ -799,6 +787,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_u4_1:
     seq:
       - id: mantissa

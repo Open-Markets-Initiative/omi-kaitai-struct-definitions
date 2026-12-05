@@ -295,10 +295,7 @@ types:
         type: add_flags
         doc: 'Add Flags bit field used in Add Order messages. Bit 0 is reserved and set to 1. Bit 3 (AON) is Options only'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified, the MPID (equities) of firm attributed to this quote. Alternatively "RTAL" for retail specified orders (equities). Space filled otherwise'
       - id: customer_indicator
         type: u1
@@ -636,6 +633,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

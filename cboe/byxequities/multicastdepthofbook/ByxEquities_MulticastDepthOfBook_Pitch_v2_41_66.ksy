@@ -211,10 +211,7 @@ types:
         type: add_flags
         doc: 'Bit field used in the Add Order Long, Add Order Short, and Add Order Expanded messages'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified, MPID (equities) or Executing Firm ID (options) of firm attributed to this quote. Alternatively "RTAL" for retail specified orders (equities). Space filled otherwise'
       - id: customer_indicator
         type: u1
@@ -466,8 +463,8 @@ types:
         enum: auction_type
         doc: 'O = Opening Auction, C = Closing Auction, H = Halt Auction, I = IPO Auction, M = Cboe Market Close, P = Periodic Auction (BYX Only)'
       - id: reference_price
-        type: u8
-        doc: 'BBO Collared auction price (BZX). Collared price at which the periodic auction would trade (BYX)'
+        type: decimal_u8_4
+        doc: 'BBO Collared auction price (BZX). Collared price at which the periodic auction would trade (BYX). Implied decimal with scale 1e-4'
       - id: buy_shares
         type: u4
         doc: 'Number of shares on buy side at the Reference Price. Shares matched for Cboe Market Close. For BYX, paired size of eligible periodic auction orders at the Reference Price'
@@ -475,11 +472,11 @@ types:
         type: u4
         doc: 'Number of shares on sell side at the Reference Price. Shares matched for Cboe Market Close. For BYX, paired size of eligible periodic auction orders at the Reference Price'
       - id: indicative_price
-        type: u8
-        doc: 'Price at which the auction book and the continuous book would match. For BYX, N/A. Populated with zero'
+        type: decimal_u8_4
+        doc: 'Price at which the auction book and the continuous book would match. For BYX, N/A. Populated with zero. Implied decimal with scale 1e-4'
       - id: auction_only_price
-        type: u8
-        doc: 'Price at which the auction book would match using only Eligible Auction Orders. For BYX, N/A. Populated with zero'
+        type: decimal_u8_4
+        doc: 'Price at which the auction book would match using only Eligible Auction Orders. For BYX, N/A. Populated with zero. Implied decimal with scale 1e-4'
   auction_summary_message:
     seq:
       - id: time_offset
@@ -552,6 +549,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

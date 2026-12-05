@@ -142,10 +142,7 @@ types:
         type: u4
         doc: 'Option id assigned by exchange daily'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Option root symbol'
       - id: expiration
         type: expiration
@@ -201,10 +198,7 @@ types:
         type: u4
         doc: 'Option id assigned by exchange daily'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Option root symbol'
       - id: expiration
         type: expiration
@@ -242,10 +236,7 @@ types:
         pad-right: 0x20
         doc: 'Underlying stock symbol (left justified, space filled)'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Option root symbol'
       - id: expiration
         type: expiration
@@ -427,10 +418,7 @@ types:
         type: order_date
         doc: 'Date when a FIX order is received, packed into 2 bytes: Bits 0-6 = Year (0-99), Bits 7-10 = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit. 0 if the order is not a FIX order'
       - id: order_id
-        type: str
-        size: 30
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_30_nullable
         doc: 'Right padded FIX/OTTO order id or spaces'
       - id: quote_id
         type: u8
@@ -445,10 +433,7 @@ types:
         pad-right: 0x20
         doc: 'Open/Close indicator from FIX/OTTO orders. Space for stock leg'
       - id: customer_strategy_leg
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Leg reference id of a complex order as sent by the customer or spaces'
       - id: short_sell
         type: u1
@@ -565,10 +550,7 @@ types:
         pad-right: 0x20
         doc: 'Underlying stock symbol (left justified, space filled)'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Option root symbol'
       - id: expiration
         type: expiration
@@ -593,6 +575,15 @@ types:
         type: u1
         enum: trade_side
         doc: 'B = Buy, S = Sell'
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_u4_4:
     seq:
       - id: mantissa
@@ -600,6 +591,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_30_nullable:
+    seq:
+      - id: value
+        size: 30
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   client_packet_type:

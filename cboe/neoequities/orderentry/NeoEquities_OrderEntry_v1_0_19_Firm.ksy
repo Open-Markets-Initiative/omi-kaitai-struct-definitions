@@ -80,19 +80,13 @@ types:
   login_request_message:
     seq:
       - id: session_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Id as supplied by CFE'
       - id: session_sub_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Sub Id as supplied by CFE'
       - id: password
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The password associated with the SessionId and SessionSubId'
       - id: replay_unspecified_unit
         type: u1
@@ -117,14 +111,10 @@ types:
   new_order_ca_equities_v_1:
     seq:
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on Execution Reports associated with this order'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
@@ -155,9 +145,7 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Symbol (upper case)'
       - id: time_in_force
         type: u1
@@ -196,9 +184,7 @@ types:
         enum: umir_account_type
         doc: 'The capacity for the order'
       - id: umir_user_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Identifies the trader responsible for the order, also known as Trader ID'
       - id: basket_trade
         type: u4
@@ -235,33 +221,23 @@ types:
         enum: no_trade_feat
         doc: 'Defines how to prevent a self-trade'
       - id: no_trade_key
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifier for self-trade prevention'
       - id: short_marking_exempt
         type: u1
         enum: short_marking_exempt
         doc: 'Used by regulators to identify directional neutral accounts. Nullable, Not Short Marking Exempt = 0'
       - id: lei_customer_account
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Account number for clients not eligible to obtain an LEI'
       - id: lei_algorithm_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique identifier for the end-client orders automatically generated on a predetermined basis'
       - id: customer_lei
-        type: str
-        size: 52
-        encoding: ASCII
+        type: str_52_nullable
         doc: 'LEI for clients eligible to obtain an LEI'
       - id: broker_lei
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Non-PO IIROC Dealer Member (Correspondent Broker)'
       - id: routing_inst
         type: u1
@@ -281,14 +257,10 @@ types:
   new_order_ca_equities_v_2:
     seq:
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on Execution Reports associated with this order'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
@@ -319,9 +291,7 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Symbol (upper case)'
       - id: time_in_force
         type: u1
@@ -360,9 +330,7 @@ types:
         enum: umir_account_type
         doc: 'The capacity for the order'
       - id: umir_user_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Identifies the trader responsible for the order, also known as Trader ID'
       - id: basket_trade
         type: u4
@@ -399,33 +367,23 @@ types:
         enum: no_trade_feat
         doc: 'Defines how to prevent a self-trade'
       - id: no_trade_key
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifier for self-trade prevention'
       - id: short_marking_exempt
         type: u1
         enum: short_marking_exempt
         doc: 'Used by regulators to identify directional neutral accounts. Nullable, Not Short Marking Exempt = 0'
       - id: lei_customer_account
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Account number for clients not eligible to obtain an LEI'
       - id: lei_algorithm_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique identifier for the end-client orders automatically generated on a predetermined basis'
       - id: customer_lei
-        type: str
-        size: 52
-        encoding: ASCII
+        type: str_52_nullable
         doc: 'LEI for clients eligible to obtain an LEI'
       - id: broker_lei
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Non-PO IIROC Dealer Member (Correspondent Broker)'
       - id: routing_inst
         type: u1
@@ -448,22 +406,16 @@ types:
   modify_order_ca_equities_v_1:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ClOrdID of the order being cancelled or replaced'
       - id: broker_id
         type: u2
         doc: 'Identifies the broker'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on Execution Reports associated with this order'
       - id: order_qty
         type: u4
@@ -497,24 +449,16 @@ types:
         enum: umir_account_type
         doc: 'The capacity for the order'
       - id: lei_customer_account
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Account number for clients not eligible to obtain an LEI'
       - id: lei_algorithm_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique identifier for the end-client orders automatically generated on a predetermined basis'
       - id: customer_lei
-        type: str
-        size: 52
-        encoding: ASCII
+        type: str_52_nullable
         doc: 'LEI for clients eligible to obtain an LEI'
       - id: broker_lei
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Non-PO IIROC Dealer Member (Correspondent Broker)'
       - id: cancel_orig_on_reject
         type: u1
@@ -532,9 +476,7 @@ types:
         type: u2
         doc: 'Identifies the broker'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ClOrdID of the order being cancelled or replaced'
   new_order_cross_ca_equities_v_1:
     seq:
@@ -542,9 +484,7 @@ types:
         type: u2
         doc: 'Identifies the broker'
       - id: cross_cl_ord_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Client order identifier for a New Order Cross'
       - id: cross_type
         type: u1
@@ -557,9 +497,7 @@ types:
         type: u4
         doc: 'Number of shares for order'
       - id: symbol
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Symbol (upper case)'
       - id: settlement_type
         type: u1
@@ -569,9 +507,7 @@ types:
         type: yyyymmdd_date
         doc: 'Specific date of trade settlement'
       - id: umir_user_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Identifies the trader responsible for the order, also known as Trader ID'
       - id: basket_trade
         type: u4
@@ -605,9 +541,7 @@ types:
         enum: buy_umir_account_type
         doc: 'UMIRAccountType for Buy side'
       - id: buy_account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Account for Buy side of New Order Cross'
       - id: buy_umir_regulation_id
         type: u1
@@ -617,24 +551,16 @@ types:
         type: u2
         doc: 'Jitney for Buy side'
       - id: buy_lei_customer_account
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'LEICustomerAccount for Buy side'
       - id: buy_lei_algorithm_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'LEIAlgorithmID for Buy side'
       - id: buy_customer_lei
-        type: str
-        size: 52
-        encoding: ASCII
+        type: str_52_nullable
         doc: 'CustomerLEI for Buy side'
       - id: buy_broker_lei
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'BrokerLEI for Buy side'
       - id: buy_lei_order_origin
         type: u1
@@ -649,9 +575,7 @@ types:
         enum: sell_umir_account_type
         doc: 'UMIRAccountType for Sell side'
       - id: sell_account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Account for Sell side of New Order Cross'
       - id: sell_umir_regulation_id
         type: u1
@@ -661,24 +585,16 @@ types:
         type: u2
         doc: 'Jitney for Sell side'
       - id: sell_lei_customer_account
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'LEICustomerAccount for Sell side'
       - id: sell_lei_algorithm_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'LEIAlgorithmID for Sell side'
       - id: sell_customer_lei
-        type: str
-        size: 52
-        encoding: ASCII
+        type: str_52_nullable
         doc: 'CustomerLEI for Sell side'
       - id: sell_broker_lei
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'BrokerLEI for Sell side'
       - id: sell_lei_order_origin
         type: u1
@@ -694,9 +610,7 @@ types:
         type: u2
         doc: 'Identifies the broker'
       - id: cross_cl_ord_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Client order identifier for a New Order Cross'
       - id: cross_type
         type: u1
@@ -709,9 +623,7 @@ types:
         type: u4
         doc: 'Number of shares for order'
       - id: symbol
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Symbol (upper case)'
       - id: settlement_type
         type: u1
@@ -721,9 +633,7 @@ types:
         type: yyyymmdd_date
         doc: 'Specific date of trade settlement'
       - id: umir_user_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Identifies the trader responsible for the order, also known as Trader ID'
       - id: basket_trade
         type: u4
@@ -757,9 +667,7 @@ types:
         enum: buy_umir_account_type
         doc: 'UMIRAccountType for Buy side'
       - id: buy_account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Account for Buy side of New Order Cross'
       - id: buy_umir_regulation_id
         type: u1
@@ -769,24 +677,16 @@ types:
         type: u2
         doc: 'Jitney for Buy side'
       - id: buy_lei_customer_account
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'LEICustomerAccount for Buy side'
       - id: buy_lei_algorithm_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'LEIAlgorithmID for Buy side'
       - id: buy_customer_lei
-        type: str
-        size: 52
-        encoding: ASCII
+        type: str_52_nullable
         doc: 'CustomerLEI for Buy side'
       - id: buy_broker_lei
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'BrokerLEI for Buy side'
       - id: buy_lei_order_origin
         type: u1
@@ -801,9 +701,7 @@ types:
         enum: sell_umir_account_type
         doc: 'UMIRAccountType for Sell side'
       - id: sell_account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Account for Sell side of New Order Cross'
       - id: sell_umir_regulation_id
         type: u1
@@ -813,24 +711,16 @@ types:
         type: u2
         doc: 'Jitney for Sell side'
       - id: sell_lei_customer_account
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'LEICustomerAccount for Sell side'
       - id: sell_lei_algorithm_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'LEIAlgorithmID for Sell side'
       - id: sell_customer_lei
-        type: str
-        size: 52
-        encoding: ASCII
+        type: str_52_nullable
         doc: 'CustomerLEI for Sell side'
       - id: sell_broker_lei
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'BrokerLEI for Sell side'
       - id: sell_lei_order_origin
         type: u1
@@ -847,6 +737,42 @@ types:
       - id: reserved
         size: 4
         doc: 'Reserved'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -854,6 +780,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_14_nullable:
+    seq:
+      - id: value
+        size: 14
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   yyyymmdd_date:
     seq:
       - id: packed
@@ -878,6 +813,42 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_52_nullable:
+    seq:
+      - id: value
+        size: 52
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_18_nullable:
+    seq:
+      - id: value
+        size: 18
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   firm_message_type:

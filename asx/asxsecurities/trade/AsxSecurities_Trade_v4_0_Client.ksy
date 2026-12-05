@@ -195,10 +195,7 @@ types:
         enum: directed_wholesale
         doc: 'Directed wholesale indicator for agency orders and transactions'
       - id: execution_venue
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Execution venue'
       - id: intermediary_id
         type: str
@@ -295,6 +292,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   client_packet_type:

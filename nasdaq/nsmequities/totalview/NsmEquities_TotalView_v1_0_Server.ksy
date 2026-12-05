@@ -184,10 +184,7 @@ types:
         pad-right: 0x20
         doc: 'Indicates the NASDAQ generated session-unique Match Number of this execution. The match number is also referenced in the Trade Break Message'
       - id: contra_broker_code
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'The four-letter symbol of the firm that executed this order if the executing order was not entered directly on NASDAQ. Blank filled if an NASDAQ subscriber entered the executing order directly on NASDAQ'
   order_cancel_message:
     seq:
@@ -240,10 +237,7 @@ types:
         pad-right: 0x20
         doc: 'Indicates the NASDAQ generated session-unique Match Number of this execution. The match number is also referenced in the Trade Break Message'
       - id: contra_broker_code
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'The four-letter symbol of the firm that executed this order if the executing order was not entered directly on NASDAQ. Blank filled if an NASDAQ subscriber entered the executing order directly on NASDAQ'
   broken_trade_message:
     seq:
@@ -253,6 +247,15 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Indicates the NASDAQ generated session-unique Match Number of this execution. The match number is also referenced in the Trade Break Message'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   client_packet_type:

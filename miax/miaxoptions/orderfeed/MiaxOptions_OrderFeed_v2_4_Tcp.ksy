@@ -303,10 +303,7 @@ types:
         enum: route_instruction
         doc: 'Route instruction that came with the order'
       - id: attributed_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it is space filled'
       - id: priority_customer_volume
         type: u4
@@ -564,6 +561,15 @@ types:
     instances:
       is_null:
         value: value.time == 0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s8_4:
     seq:
       - id: mantissa

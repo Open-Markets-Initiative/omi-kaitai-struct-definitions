@@ -79,10 +79,6 @@ types:
         doc: 'Request Status'
 
 enums:
-  trans_code:
-    10501:
-      id: 'order_book_snapshot'
-      doc: 'Transcode carried by every Mtbt order book snapshot buffer'
   message_type:
     0x4e:
       id: 'new_order_message'

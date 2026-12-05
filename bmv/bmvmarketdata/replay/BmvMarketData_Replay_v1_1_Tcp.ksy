@@ -1263,10 +1263,7 @@ types:
         type: millisecond_timestamp
         doc: 'End time of administrative recess. Used only in case of administrative recess notices and in the case of an automatic resource. Milliseconds since Unix epoch'
       - id: group
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Group identifier. If blank, it applies at system level'
   reference_price_message:
     seq:
@@ -1530,10 +1527,7 @@ types:
         type: s8
         doc: 'Numbering stamp per instrument'
       - id: sets_price
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'If the Value is 1, it will be construed as true, in any other case it will be false'
       - id: type_of_trading
         type: u1
@@ -1632,10 +1626,7 @@ types:
         enum: indicator
         doc: 'Denotes if the execution must be reflected for the volume calculations: "N" – No, "Y" – Yes In the case of the BMV this field does not apply and will be sent blank'
       - id: sets_price
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'If the Value is 1, it will be construed as true, in any other case it will be false'
       - id: participant
         type: str
@@ -1739,6 +1730,24 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   market_data_group:

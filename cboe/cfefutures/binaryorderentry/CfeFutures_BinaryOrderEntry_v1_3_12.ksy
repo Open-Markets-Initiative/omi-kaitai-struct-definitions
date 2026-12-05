@@ -100,19 +100,13 @@ types:
   login_request_message:
     seq:
       - id: session_sub_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Sub ID supplied by CFE'
       - id: username
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Username supplied by CFE'
       - id: password
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Password supplied by CFE'
       - id: num_param_group
         type: u1
@@ -183,9 +177,7 @@ types:
         enum: login_response_status
         doc: 'Accepted, or the reason for the rejection. A = Login Accepted N = Not authorized (invalid username/pwd) D = Session is disabled B = Session in use S = Invalid session Q = Sequence ahead in Login message I = Invalid unit given in Login message F = Invalid return bit field in login message M = Invalid Login Request message structure'
       - id: login_response_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary'
       - id: no_unspecified_unit_replay
         type: u1
@@ -216,9 +208,7 @@ types:
         enum: logout_reason
         doc: 'The reason why the Logout message was sent. U = User Requested E = End of Day A = Administrative ! = Protocol Violation'
       - id: logout_reason_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for logout. Particularly useful if LogoutReason = ! (Protocol Violation)'
       - id: last_received_sequence_number
         type: u4
@@ -234,9 +224,7 @@ types:
   new_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: side
         type: u1
@@ -285,14 +273,10 @@ types:
         if: number_of_new_order_bitfields >= 9
         doc: 'BitSet NewOrder byte 9'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 1 and new_order_bitfield_1.new_order_bitfield_1_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_new_order_bitfields >= 1 and new_order_bitfield_1.new_order_bitfield_1_clearing_account
       - id: price
         type: decimal_s8_4
@@ -310,23 +294,17 @@ types:
         type: u4
         if: number_of_new_order_bitfields >= 1 and new_order_bitfield_1.new_order_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_order_bitfields >= 2 and new_order_bitfield_2.new_order_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_new_order_bitfields >= 2 and new_order_bitfield_2.new_order_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_account
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_new_order_bitfields >= 3 and new_order_bitfield_3.new_order_bitfield_3_prevent_match
       - id: expire_time
         type: nanosecond_timestamp
@@ -336,9 +314,7 @@ types:
         type: yyyymmdd_date
         if: number_of_new_order_bitfields >= 4 and new_order_bitfield_4.new_order_bitfield_4_maturity_date
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_new_order_bitfields >= 4 and new_order_bitfield_4.new_order_bitfield_4_risk_reset
       - id: open_close
         type: u1
@@ -359,19 +335,13 @@ types:
         enum: cti_code
         if: number_of_new_order_bitfields >= 7 and new_order_bitfield_7.new_order_bitfield_7_cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_new_order_bitfields >= 7 and new_order_bitfield_7.new_order_bitfield_7_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_new_order_bitfields >= 7 and new_order_bitfield_7.new_order_bitfield_7_oeoid
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_new_order_bitfields >= 8 and new_order_bitfield_8.new_order_bitfield_8_frequent_trader_id
       - id: cust_order_handling_inst
         type: u1
@@ -560,9 +530,7 @@ types:
   cancel_order_message:
     seq:
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in CFE FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: number_of_cancel_order_bitfields
         type: u1
@@ -576,34 +544,22 @@ types:
         if: number_of_cancel_order_bitfields >= 2
         doc: 'BitSet CancelOrder byte 2'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_clearing_firm
       - id: product_name
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_product_name
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_mass_cancel_id
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_cancel_order_bitfields >= 1 and cancel_order_bitfield_1.cancel_order_bitfield_1_oeoid
       - id: mass_cancel_inst
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_cancel_order_bitfields >= 2 and cancel_order_bitfield_2.cancel_order_bitfield_2_mass_cancel_inst
   cancel_order_bitfield_1:
     meta:
@@ -648,14 +604,10 @@ types:
   modify_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in CFE FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: number_of_modify_order_bitfields
         type: u1
@@ -669,9 +621,7 @@ types:
         if: number_of_modify_order_bitfields >= 2
         doc: 'BitSet ModifyOrder byte 2'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_modify_order_bitfields >= 1 and modify_order_bitfield_1.modify_order_bitfield_1_clearing_firm
       - id: order_qty
         type: u4
@@ -694,19 +644,13 @@ types:
         if: number_of_modify_order_bitfields >= 2 and modify_order_bitfield_2.modify_order_bitfield_2_stop_px
         doc: 'Implied decimal with scale 1e-4'
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_modify_order_bitfields >= 2 and modify_order_bitfield_2.modify_order_bitfield_2_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_modify_order_bitfields >= 2 and modify_order_bitfield_2.modify_order_bitfield_2_oeoid
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_modify_order_bitfields >= 2 and modify_order_bitfield_2.modify_order_bitfield_2_frequent_trader_id
       - id: cust_order_handling_inst
         type: u1
@@ -755,24 +699,16 @@ types:
   quote_update_message:
     seq:
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. All quote response messages will include this identifier. Note: CFE only enforces uniqueness of QuoteUpdateID values among those not yet acknowledged by the ME. However, we strongly recommend that you keep your QuoteUpdateID values unique for a trading day'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: cmta_number
         type: u4
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
       - id: custom_group_id
         type: u2
       - id: capacity
@@ -782,17 +718,11 @@ types:
         type: u1
         enum: cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
       - id: size_modifier
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Controls the behavior of the OrderQty field. Using “R” allows for a TPH to ensure that in-flight fills or cancels do not result in unwanted additional size exposure. NULL (0x00) = New quote size will be set to value of OrderQty. R = Reduce outstanding size of quote by the OrderQty provided. When using “R”, if the resulting size is zero or negative, then the quote is cancelled. TPHs are expected to track the remaining quantity of each quote as resulting size is not included on the Quote Update Acknowledgement message'
       - id: reserved_6
         size: 6
@@ -808,9 +738,7 @@ types:
   quote:
     seq:
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier'
       - id: side
         type: u1
@@ -854,34 +782,22 @@ types:
         type: u2
         doc: 'Last CustomGroupID'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_clearing_firm
       - id: mass_cancel_inst
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_mass_cancel_inst
       - id: product_name
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_product_name
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_mass_cancel_id
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_oeoid
   purge_orders_bitfield_1:
     meta:
@@ -926,25 +842,17 @@ types:
   reset_risk_message:
     seq:
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique identifier for this Reset Risk request. Response message will have this corresponding identifier. Note: CFE only enforces uniqueness of RiskStatusID values among currently unacknowledged requests. However, we strongly recommend that you keep your RiskStatusID values day-unique'
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: reserved_4
         size: 4
         doc: 'Reserved for future expansion. To maintain forward compatibility, fill with 0'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: product_name
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
       - id: custom_group_id
         type: u2
   order_acknowledgment_message:
@@ -953,9 +861,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_id
         type: u8
@@ -1059,37 +965,27 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_acknowledgment_return_bitfield_1.order_acknowledgment_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_acknowledgment_return_bitfield_2.order_acknowledgment_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_acknowledgment_return_bitfield_2.order_acknowledgment_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_clearing_account
       - id: order_qty
         type: u4
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in CFE FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_acknowledgment_return_bitfield_3.order_acknowledgment_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -1125,14 +1021,10 @@ types:
         enum: cti_code
         if: number_of_return_bitfields >= 12 and order_acknowledgment_return_bitfield_12.order_acknowledgment_return_bitfield_12_cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 12 and order_acknowledgment_return_bitfield_12.order_acknowledgment_return_bitfield_12_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_return_bitfields >= 12 and order_acknowledgment_return_bitfield_12.order_acknowledgment_return_bitfield_12_oeoid
       - id: cum_qty
         type: u4
@@ -1152,9 +1044,7 @@ types:
         if: number_of_return_bitfields >= 13 and order_acknowledgment_return_bitfield_13.order_acknowledgment_return_bitfield_13_day_avg_px
         doc: 'Implied decimal with scale 1e-4'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_acknowledgment_return_bitfield_16.order_acknowledgment_return_bitfield_16_frequent_trader_id
       - id: cust_order_handling_inst
         type: u1
@@ -1526,9 +1416,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. All quote response messages will include this identifier. Note: CFE only enforces uniqueness of QuoteUpdateID values among those not yet acknowledged by the ME. However, we strongly recommend that you keep your QuoteUpdateID values unique for a trading day'
       - id: quote_reject_reason
         type: u1
@@ -1566,18 +1454,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_reject_reason
         type: u1
         enum: order_reject_reason
         doc: 'Reason for an order rejection. See ‘Section 8 – Reason Codes’ for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -1678,37 +1562,27 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_rejected_return_bitfield_1.order_rejected_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_rejected_return_bitfield_2.order_rejected_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_rejected_return_bitfield_2.order_rejected_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_clearing_account
       - id: order_qty
         type: u4
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in CFE FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_rejected_return_bitfield_3.order_rejected_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -1729,19 +1603,13 @@ types:
         enum: cti_code
         if: number_of_return_bitfields >= 12 and order_rejected_return_bitfield_12.order_rejected_return_bitfield_12_cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 12 and order_rejected_return_bitfield_12.order_rejected_return_bitfield_12_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_return_bitfields >= 12 and order_rejected_return_bitfield_12.order_rejected_return_bitfield_12_oeoid
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_rejected_return_bitfield_16.order_rejected_return_bitfield_16_frequent_trader_id
       - id: cust_order_handling_inst
         type: u1
@@ -2113,9 +1981,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. All quote response messages will include this identifier. Note: CFE only enforces uniqueness of QuoteUpdateID values among those not yet acknowledged by the ME. However, we strongly recommend that you keep your QuoteUpdateID values unique for a trading day'
       - id: quote_reject_reason
         type: u1
@@ -2130,9 +1996,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_id
         type: u8
@@ -2236,37 +2100,27 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_modified_return_bitfield_1.order_modified_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_modified_return_bitfield_2.order_modified_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_modified_return_bitfield_2.order_modified_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_clearing_account
       - id: order_qty
         type: u4
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in CFE FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_modified_return_bitfield_3.order_modified_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -2276,9 +2130,7 @@ types:
         enum: open_close
         if: number_of_return_bitfields >= 4 and order_modified_return_bitfield_4.order_modified_return_bitfield_4_open_close
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and order_modified_return_bitfield_5.order_modified_return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in CFE FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -2304,19 +2156,13 @@ types:
         enum: cti_code
         if: number_of_return_bitfields >= 12 and order_modified_return_bitfield_12.order_modified_return_bitfield_12_cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 12 and order_modified_return_bitfield_12.order_modified_return_bitfield_12_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_return_bitfields >= 12 and order_modified_return_bitfield_12.order_modified_return_bitfield_12_oeoid
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_modified_return_bitfield_16.order_modified_return_bitfield_16_frequent_trader_id
       - id: cust_order_handling_inst
         type: u1
@@ -2688,9 +2534,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. All quote response messages will include this identifier. Note: CFE only enforces uniqueness of QuoteUpdateID values among those not yet acknowledged by the ME. However, we strongly recommend that you keep your QuoteUpdateID values unique for a trading day'
       - id: order_id
         type: u8
@@ -2701,9 +2545,7 @@ types:
         type: u8
         doc: 'New working price'
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier'
       - id: side
         type: u1
@@ -2719,18 +2561,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: modify_reject_reason
         type: u1
         enum: modify_reject_reason
         doc: 'Reason for a modify rejection. See ‘Section 8 – Reason Codes’ for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -3176,9 +3014,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: cancel_reason
         type: u1
@@ -3283,37 +3119,27 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_cancelled_return_bitfield_1.order_cancelled_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_cancelled_return_bitfield_2.order_cancelled_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_cancelled_return_bitfield_2.order_cancelled_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_clearing_account
       - id: order_qty
         type: u4
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in CFE FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_cancelled_return_bitfield_3.order_cancelled_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -3323,9 +3149,7 @@ types:
         enum: open_close
         if: number_of_return_bitfields >= 4 and order_cancelled_return_bitfield_4.order_cancelled_return_bitfield_4_open_close
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 5 and order_cancelled_return_bitfield_5.order_cancelled_return_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in CFE FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: leaves_qty
@@ -3357,19 +3181,13 @@ types:
         enum: cti_code
         if: number_of_return_bitfields >= 12 and order_cancelled_return_bitfield_12.order_cancelled_return_bitfield_12_cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 12 and order_cancelled_return_bitfield_12.order_cancelled_return_bitfield_12_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_return_bitfields >= 12 and order_cancelled_return_bitfield_12.order_cancelled_return_bitfield_12_oeoid
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_cancelled_return_bitfield_16.order_cancelled_return_bitfield_16_frequent_trader_id
       - id: cust_order_handling_inst
         type: u1
@@ -3741,17 +3559,13 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. All quote response messages will include this identifier. Note: CFE only enforces uniqueness of QuoteUpdateID values among those not yet acknowledged by the ME. However, we strongly recommend that you keep your QuoteUpdateID values unique for a trading day'
       - id: order_id
         type: u8
         doc: 'Corresponds to OrderID (37) in CFE FIX. Order identifier supplied by CFE. This identifier corresponds to the identifiers used in CFE market data products. Sent to the OCC in the Exchange Data field'
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier'
       - id: side
         type: u1
@@ -3767,18 +3581,14 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: cancel_reject_reason
         type: u1
         enum: cancel_reject_reason
         doc: 'See ‘Section 8 – Reason Codes’ for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -3879,9 +3689,7 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and cancel_rejected_return_bitfield_1.cancel_rejected_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and cancel_rejected_return_bitfield_2.cancel_rejected_return_bitfield_2_symbol
       - id: capacity
         type: u1
@@ -3910,14 +3718,10 @@ types:
         enum: cti_code
         if: number_of_return_bitfields >= 12 and cancel_rejected_return_bitfield_12.cancel_rejected_return_bitfield_12_cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 12 and cancel_rejected_return_bitfield_12.cancel_rejected_return_bitfield_12_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_return_bitfields >= 12 and cancel_rejected_return_bitfield_12.cancel_rejected_return_bitfield_12_oeoid
       - id: cust_order_handling_inst
         type: u1
@@ -4289,9 +4093,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: exec_id
         type: u8
@@ -4310,9 +4112,7 @@ types:
         type: u1
         enum: sub_liquidity_indicator
       - id: contra_broker
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to ContraBroker (375) in CFE FIX. Value always set to “CFE”'
       - id: reserved_1
         size: 1
@@ -4413,37 +4213,27 @@ types:
         type: u4
         if: number_of_return_bitfields >= 1 and order_execution_return_bitfield_1.order_execution_return_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and order_execution_return_bitfield_2.order_execution_return_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_return_bitfields >= 2 and order_execution_return_bitfield_2.order_execution_return_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_clearing_account
       - id: order_qty
         type: u4
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_order_qty
         doc: 'Corresponds to OrderQty (38) in CFE FIX. Order quantity. System limit is 999,999 contracts'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_return_bitfields >= 3 and order_execution_return_bitfield_3.order_execution_return_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -4457,9 +4247,7 @@ types:
         if: number_of_return_bitfields >= 5 and order_execution_return_bitfield_5.order_execution_return_bitfield_5_expire_time
         doc: 'Nanoseconds since Unix epoch'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_return_bitfields >= 8 and order_execution_return_bitfield_8.order_execution_return_bitfield_8_fee_code
       - id: stop_px
         type: decimal_s8_4
@@ -4473,14 +4261,10 @@ types:
         enum: cti_code
         if: number_of_return_bitfields >= 12 and order_execution_return_bitfield_12.order_execution_return_bitfield_12_cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_return_bitfields >= 12 and order_execution_return_bitfield_12.order_execution_return_bitfield_12_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_return_bitfields >= 12 and order_execution_return_bitfield_12.order_execution_return_bitfield_12_oeoid
       - id: trade_date
         type: yyyymmdd_date
@@ -4517,9 +4301,7 @@ types:
         type: u8
         if: number_of_return_bitfields >= 14 and order_execution_return_bitfield_14.order_execution_return_bitfield_14_secondary_exec_id
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_return_bitfields >= 16 and order_execution_return_bitfield_16.order_execution_return_bitfield_16_frequent_trader_id
       - id: cust_order_handling_inst
         type: u1
@@ -4891,9 +4673,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. All quote response messages will include this identifier. Note: CFE only enforces uniqueness of QuoteUpdateID values among those not yet acknowledged by the ME. However, we strongly recommend that you keep your QuoteUpdateID values unique for a trading day'
       - id: order_id
         type: u8
@@ -4902,14 +4682,10 @@ types:
         type: u8
         doc: 'Corresponds to ExecID (17) in CFE FIX. Sent to the OCC in the Trade ID field. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as base 36 ASCII. Example conversion: Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: last_shares
         type: u4
       - id: last_px
@@ -4928,18 +4704,14 @@ types:
         type: u1
         enum: sub_liquidity_indicator
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
   trade_cancel_or_correct_message:
     seq:
       - id: transaction_time
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: order_id
         type: u8
@@ -4955,13 +4727,9 @@ types:
         type: u1
         enum: base_liquidity_indicator
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
       - id: last_shares
         type: u4
       - id: last_px
@@ -5052,9 +4820,7 @@ types:
         if: number_of_return_bitfields >= 18
         doc: 'BitSet TradeCancelorCorrect byte 18'
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_return_bitfields >= 2 and trade_cancelor_correct_return_bitfield_2.trade_cancelor_correct_return_bitfield_2_symbol
       - id: capacity
         type: u1
@@ -5443,9 +5209,7 @@ types:
         enum: purge_reject_reason
         doc: 'Reason for a purge rejection. See ‘Section 8 – Reason Codes’ for a list of possible reasons'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information about the reject reason'
       - id: reserved_1
         size: 1
@@ -5526,9 +5290,7 @@ types:
         if: number_of_return_bitfields >= 18
         doc: 'BitSet PurgeRejected byte 18'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_return_bitfields >= 15 and purge_rejected_return_bitfield_15.purge_rejected_return_bitfield_15_mass_cancel_id
   purge_rejected_return_bitfield_1:
     meta:
@@ -5893,9 +5655,7 @@ types:
   reset_risk_acknowledgment_message:
     seq:
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique identifier for this Reset Risk request. Response message will have this corresponding identifier. Note: CFE only enforces uniqueness of RiskStatusID values among currently unacknowledged requests. However, we strongly recommend that you keep your RiskStatusID values day-unique'
       - id: risk_reset_result
         type: u1
@@ -5907,9 +5667,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
       - id: cancelled_order_count
         type: u4
         doc: 'Number of orders cancelled. This field corresponds to CancelledOrderCount (7696) in CFE FIX'
@@ -5922,9 +5680,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: exec_id
         type: u8
@@ -6028,33 +5784,23 @@ types:
         type: u4
         if: number_of_tas_restatement_bitfields >= 1 and tas_restatement_bitfield_1.tas_restatement_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_tas_restatement_bitfields >= 2 and tas_restatement_bitfield_2.tas_restatement_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_tas_restatement_bitfields >= 2 and tas_restatement_bitfield_2.tas_restatement_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_tas_restatement_bitfields >= 3 and tas_restatement_bitfield_3.tas_restatement_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_tas_restatement_bitfields >= 3 and tas_restatement_bitfield_3.tas_restatement_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_tas_restatement_bitfields >= 3 and tas_restatement_bitfield_3.tas_restatement_bitfield_3_clearing_account
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_tas_restatement_bitfields >= 3 and tas_restatement_bitfield_3.tas_restatement_bitfield_3_prevent_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -6064,9 +5810,7 @@ types:
         enum: open_close
         if: number_of_tas_restatement_bitfields >= 4 and tas_restatement_bitfield_4.tas_restatement_bitfield_4_open_close
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_tas_restatement_bitfields >= 5 and tas_restatement_bitfield_5.tas_restatement_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in CFE FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: last_shares
@@ -6077,9 +5821,7 @@ types:
         if: number_of_tas_restatement_bitfields >= 5 and tas_restatement_bitfield_5.tas_restatement_bitfield_5_last_px
         doc: 'Implied decimal with scale 1e-4'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_tas_restatement_bitfields >= 8 and tas_restatement_bitfield_8.tas_restatement_bitfield_8_fee_code
       - id: stop_px
         type: decimal_s8_4
@@ -6093,14 +5835,10 @@ types:
         enum: cti_code
         if: number_of_tas_restatement_bitfields >= 12 and tas_restatement_bitfield_12.tas_restatement_bitfield_12_cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_tas_restatement_bitfields >= 12 and tas_restatement_bitfield_12.tas_restatement_bitfield_12_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_tas_restatement_bitfields >= 12 and tas_restatement_bitfield_12.tas_restatement_bitfield_12_oeoid
       - id: trade_date
         type: yyyymmdd_date
@@ -6110,9 +5848,7 @@ types:
         if: number_of_tas_restatement_bitfields >= 12 and tas_restatement_bitfield_12.tas_restatement_bitfield_12_clearing_price
         doc: 'Implied decimal with scale 1e-4'
       - id: clearing_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_tas_restatement_bitfields >= 12 and tas_restatement_bitfield_12.tas_restatement_bitfield_12_clearing_symbol
       - id: multileg_reporting_type
         type: u1
@@ -6122,9 +5858,7 @@ types:
         type: u8
         if: number_of_tas_restatement_bitfields >= 14 and tas_restatement_bitfield_14.tas_restatement_bitfield_14_secondary_exec_id
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_tas_restatement_bitfields >= 16 and tas_restatement_bitfield_16.tas_restatement_bitfield_16_frequent_trader_id
       - id: cust_order_handling_inst
         type: u1
@@ -6496,9 +6230,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~) cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by CFE and could be received as a result of a system-generated ClOrdId. If the ClOrdID matches a live order, the order will be rejected as duplicate. Sent to the OCC in the Order ID field. Note: CFE only enforces uniqueness of ClOrdID values among currently live orders, which includes long-lived GTC and GTD orders. However, we strongly recommend that you keep your ClOrdID values unique'
       - id: exec_id
         type: u8
@@ -6602,33 +6334,23 @@ types:
         type: u4
         if: number_of_variance_restatement_bitfields >= 1 and variance_restatement_bitfield_1.variance_restatement_bitfield_1_min_qty
       - id: symbol_long
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_variance_restatement_bitfields >= 2 and variance_restatement_bitfield_2.variance_restatement_bitfield_2_symbol
       - id: capacity
         type: u1
         enum: capacity
         if: number_of_variance_restatement_bitfields >= 2 and variance_restatement_bitfield_2.variance_restatement_bitfield_2_capacity
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: number_of_variance_restatement_bitfields >= 3 and variance_restatement_bitfield_3.variance_restatement_bitfield_3_account
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_variance_restatement_bitfields >= 3 and variance_restatement_bitfield_3.variance_restatement_bitfield_3_clearing_firm
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         if: number_of_variance_restatement_bitfields >= 3 and variance_restatement_bitfield_3.variance_restatement_bitfield_3_clearing_account
       - id: prevent_participant_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         if: number_of_variance_restatement_bitfields >= 3 and variance_restatement_bitfield_3.variance_restatement_bitfield_3_prevent_participant_match
       - id: maturity_date
         type: yyyymmdd_date
@@ -6638,9 +6360,7 @@ types:
         enum: open_close
         if: number_of_variance_restatement_bitfields >= 4 and variance_restatement_bitfield_4.variance_restatement_bitfield_4_open_close
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: number_of_variance_restatement_bitfields >= 5 and variance_restatement_bitfield_5.variance_restatement_bitfield_5_orig_cl_ord_id
         doc: 'Corresponds to OrigClOrdID (41) in CFE FIX. ClOrdID of the order to cancel. For mass cancel requests, must be empty (all zeroes)'
       - id: last_shares
@@ -6651,9 +6371,7 @@ types:
         if: number_of_variance_restatement_bitfields >= 5 and variance_restatement_bitfield_5.variance_restatement_bitfield_5_last_px
         doc: 'Implied decimal with scale 1e-4'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         if: number_of_variance_restatement_bitfields >= 8 and variance_restatement_bitfield_8.variance_restatement_bitfield_8_fee_code
       - id: stop_px
         type: decimal_s8_4
@@ -6667,14 +6385,10 @@ types:
         enum: cti_code
         if: number_of_variance_restatement_bitfields >= 12 and variance_restatement_bitfield_12.variance_restatement_bitfield_12_cti_code
       - id: manual_order_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         if: number_of_variance_restatement_bitfields >= 12 and variance_restatement_bitfield_12.variance_restatement_bitfield_12_manual_order_indicator
       - id: oeoid
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         if: number_of_variance_restatement_bitfields >= 12 and variance_restatement_bitfield_12.variance_restatement_bitfield_12_oeoid
       - id: trade_date
         type: yyyymmdd_date
@@ -6687,9 +6401,7 @@ types:
         type: u4
         if: number_of_variance_restatement_bitfields >= 12 and variance_restatement_bitfield_12.variance_restatement_bitfield_12_clearing_size
       - id: clearing_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         if: number_of_variance_restatement_bitfields >= 12 and variance_restatement_bitfield_12.variance_restatement_bitfield_12_clearing_symbol
       - id: multileg_reporting_type
         type: u1
@@ -6699,9 +6411,7 @@ types:
         type: u8
         if: number_of_variance_restatement_bitfields >= 14 and variance_restatement_bitfield_14.variance_restatement_bitfield_14_secondary_exec_id
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         if: number_of_variance_restatement_bitfields >= 16 and variance_restatement_bitfield_16.variance_restatement_bitfield_16_frequent_trader_id
       - id: cust_order_handling_inst
         type: u1
@@ -7073,22 +6783,16 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. All quote response messages will include this identifier. Note: CFE only enforces uniqueness of QuoteUpdateID values among those not yet acknowledged by the ME. However, we strongly recommend that you keep your QuoteUpdateID values unique for a trading day'
       - id: exec_id
         type: u8
         doc: 'Corresponds to ExecID (17) in CFE FIX. Sent to the OCC in the Trade ID field. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as base 36 ASCII. Example conversion: Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier'
       - id: clearing_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: clearing_price
         type: decimal_s8_4
         doc: 'Implied decimal with scale 1e-4'
@@ -7101,22 +6805,16 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the CFE Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. All quote response messages will include this identifier. Note: CFE only enforces uniqueness of QuoteUpdateID values among those not yet acknowledged by the ME. However, we strongly recommend that you keep your QuoteUpdateID values unique for a trading day'
       - id: exec_id
         type: u8
         doc: 'Corresponds to ExecID (17) in CFE FIX. Sent to the OCC in the Trade ID field. Execution ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP and FIXDROP ports as base 36 ASCII. Example conversion: Decimal Base 36 28294005440239 A1234B567 76335905726621 R248BC23H 728557228187 09AP05V2Z'
       - id: symbol_short
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier'
       - id: clearing_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
       - id: clearing_price
         type: decimal_s8_4
         doc: 'Implied decimal with scale 1e-4'
@@ -7125,6 +6823,42 @@ types:
       - id: reserved_16
         size: 16
         doc: 'Reserved for future expansion. To maintain forward compatibility, fill with 0'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -7132,6 +6866,33 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -7156,6 +6917,42 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_18_nullable:
+    seq:
+      - id: value
+        size: 18
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   message_type:

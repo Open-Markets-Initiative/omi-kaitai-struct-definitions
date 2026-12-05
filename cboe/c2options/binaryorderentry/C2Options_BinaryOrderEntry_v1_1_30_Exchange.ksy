@@ -103,9 +103,7 @@ types:
         enum: login_response_status
         doc: 'Accepted, or the reason for the rejection'
       - id: login_response_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary'
       - id: client_sequence
         type: u4
@@ -133,9 +131,7 @@ types:
         enum: logout_reason
         doc: 'reason for the logout'
       - id: logout_reason_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for logout'
   order_acknowledgement_message:
     seq:
@@ -146,9 +142,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: order_id
         type: u8
@@ -161,14 +155,10 @@ types:
         type: decimal_s8_4
         doc: 'Limit price. Implied decimal with scale 1e-4'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: leaves_qty
         type: u4
@@ -188,9 +178,7 @@ types:
         enum: sub_liquidity_indicator
         doc: 'Additional information about an execution. Nullable, No Additional Information = 0'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: request_received_time
         type: nanosecond_timestamp
@@ -204,9 +192,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the member'
       - id: request_received_time
         type: nanosecond_timestamp
@@ -232,9 +218,7 @@ types:
         enum: sub_liquidity_indicator
         doc: 'Additional information about an execution. Nullable, No Additional Information = 0'
       - id: quote_reject_sub_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character sub-reason code for the rejection of a quote'
   order_rejected_message:
     seq:
@@ -245,29 +229,19 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: order_reject_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the rejection of an order'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Printable ASCII text, null (0x00) terminated'
   quote_update_rejected_message:
     seq:
@@ -278,14 +252,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the member'
       - id: quote_reject_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the rejection of an order'
   order_modified_message:
     seq:
@@ -296,32 +266,22 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'OrigClOrdID'
       - id: order_id
         type: u8
         doc: 'Order identifier supplied by Cboe'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: order_qty
         type: u4
@@ -367,27 +327,19 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: order_id
         type: u8
         doc: 'Order identifier supplied by Cboe'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: order_restatement_reason
         type: u1
@@ -430,9 +382,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the member'
       - id: order_id
         type: u8
@@ -444,9 +394,7 @@ types:
         type: decimal_s8_4
         doc: 'If price had to be adjusted to a less aggressive value for some reason, the adjusted price will be reported here, otherwise equals price. Implied decimal with scale 1e-4'
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Entire Cboe format symbol for a quote update'
       - id: side
         type: u1
@@ -465,34 +413,22 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'OrigClOrdID'
       - id: modify_reject_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the rejection of a modify'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Printable ASCII text, null (0x00) terminated'
   order_cancelled_message:
     seq:
@@ -503,34 +439,22 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: cancel_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the cancellation reason'
       - id: cancel_sub_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the cancellation sub-reason'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: request_received_time
         type: nanosecond_timestamp
@@ -544,31 +468,23 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the member'
       - id: order_id
         type: u8
         doc: 'Order identifier supplied by Cboe'
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Entire Cboe format symbol for a quote update'
       - id: side
         type: u1
         enum: side
         doc: 'Side'
       - id: cancel_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the cancellation reason'
       - id: cancel_sub_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the cancellation sub-reason'
   cancel_rejected_message:
     seq:
@@ -579,29 +495,19 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: cancel_reject_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the cancel rejection reason'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Printable ASCII text, null (0x00) terminated'
   order_execution_message:
     seq:
@@ -612,9 +518,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: exec_id
         type: u8
@@ -637,53 +541,35 @@ types:
         enum: sub_liquidity_indicator
         doc: 'Additional information about an execution. Nullable, No Additional Information = 0'
       - id: contra_broker
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Internally matched simple executions will identify the OCC clearing number of the contra on the execution'
       - id: side
         type: u1
         enum: side
         doc: 'Side'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: contra_trader
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Only present on local book trades, not present on routed trades'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Capacity of the contra for this execution'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Indicates fee associated with an execution'
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'MarketingFeeCode'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: cross_exclusion_indicator
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'CrossExclusionIndicator'
       - id: trade_date
         type: yyyymmdd_date
@@ -696,23 +582,17 @@ types:
         type: u8
         doc: 'Indicates whether a fill or partial fill is a complex instrument fill or a single leg fill that comprises a complex execution'
       - id: price_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'PriceType'
       - id: trade_through_alert_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Indication of a type of trade through'
       - id: sender_location_id
         type: u1
         enum: sender_location_id
         doc: 'Sender Location Id'
       - id: floor_trader_acronym
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Floor Acronym of member submitting trade'
       - id: floor_trade_time
         type: nanosecond_timestamp
@@ -722,9 +602,7 @@ types:
         enum: ex_destination
         doc: 'Used to specify the designated away venue'
       - id: equity_ex_destination
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Valid when an equity symbol is present in the complex instrument'
   quote_execution_message:
     seq:
@@ -735,9 +613,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the member'
       - id: order_id
         type: u8
@@ -746,14 +622,10 @@ types:
         type: u8
         doc: 'Execution ID'
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Entire Cboe format symbol for a quote update'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: last_shares
         type: u4
@@ -765,14 +637,10 @@ types:
         type: u4
         doc: 'Quantity still open for further execution'
       - id: contra_trader
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Only present on local book trades, not present on routed trades'
       - id: contra_capacity
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Capacity of the contra for this execution'
       - id: side
         type: u1
@@ -787,14 +655,10 @@ types:
         enum: sub_liquidity_indicator
         doc: 'Additional information about an execution. Nullable, No Additional Information = 0'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Indicates fee associated with an execution'
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'MarketingFeeCode'
       - id: trade_date
         type: yyyymmdd_date
@@ -808,9 +672,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: order_id
         type: u8
@@ -831,14 +693,10 @@ types:
         enum: sub_liquidity_indicator
         doc: 'Additional information about an execution. Nullable, No Additional Information = 0'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in'
       - id: last_shares
         type: u4
@@ -856,9 +714,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the original transaction. Nanoseconds since Unix epoch'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: maturity_date
         type: yyyymmdd_date
@@ -879,14 +735,10 @@ types:
         enum: open_close
         doc: 'Indicates status of member position in the option'
       - id: marketing_fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'MarketingFeeCode'
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'A valid Parent ID of the Directed Market Maker'
       - id: cmta_number
         type: u4
@@ -900,19 +752,13 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'If the populated value ends in a space the message will be rejected'
       - id: purge_reject_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the rejection of a purge request'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Printable ASCII text, null (0x00) terminated'
   reset_risk_acknowledgement_message:
     seq:
@@ -920,9 +766,7 @@ types:
         type: u2
         doc: 'Total number of messages "in-flight" from the port'
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'User defined identifier of a Reset Risk message'
       - id: risk_reset_result
         type: u1
@@ -940,9 +784,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'If the populated value ends in a space the message will be rejected'
       - id: cancelled_order_count
         type: u4
@@ -959,19 +801,13 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'If the populated value ends in a space the message will be rejected'
       - id: mass_cancel_reject_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the rejection of a mass cancel reject request'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Printable ASCII text, null (0x00) terminated'
   purge_acknowledgement_message:
     seq:
@@ -982,9 +818,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'If the populated value ends in a space the message will be rejected'
       - id: cancelled_order_count
         type: u4
@@ -1004,9 +838,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'If the populated value ends in a space the message will be rejected'
       - id: cancelled_order_count
         type: u4
@@ -1015,14 +847,10 @@ types:
         type: u1
         doc: 'Matching unit originating the message'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: risk_root
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The underlying symbol'
       - id: mass_cancel_lockout
         type: u1
@@ -1037,14 +865,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: no_of_securities
         type: u4
@@ -1059,9 +883,7 @@ types:
   complex_leg:
     seq:
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: maturity_date
         type: yyyymmdd_date
@@ -1090,22 +912,16 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: no_of_securities
         type: u4
         doc: 'Indicates the number of securities created by the member in this trading session'
       - id: order_reject_reason
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Single character code for the rejection of an order'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Printable ASCII text, null (0x00) terminated'
   carried_restatement_message:
     seq:
@@ -1116,9 +932,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: order_id
         type: u8
@@ -1146,28 +960,20 @@ types:
         type: u4
         doc: 'Minimum fill quantity for IOC orders which only interact with liquidity'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'The capacity of the order'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on execution reports associated with this order'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in'
       - id: display_indicator
         type: u1
@@ -1215,14 +1021,10 @@ types:
         type: decimal_s8_4
         doc: 'Stop price. Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Routing Instruction'
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Routing Strategy'
       - id: route_delivery_method
         type: str
@@ -1234,9 +1036,7 @@ types:
         enum: ex_destination
         doc: 'Used to specify the designated away venue'
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'A valid Parent ID of the Directed Market Maker'
       - id: auction_id
         type: u8
@@ -1245,14 +1045,10 @@ types:
         type: u4
         doc: 'CMTA Number of the firm that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Clearing optional data'
       - id: cum_qty
         type: u4
@@ -1261,81 +1057,51 @@ types:
         type: decimal_s8_4
         doc: 'Amount sender is willing to trade through the SNBBO. Implied decimal with scale 1e-4'
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID used to clear the equity leg being cleared via the Exchange'
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'User defined identifier for quote attribution'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifies the frequent trader program in which the order is participating'
       - id: session_eligibility
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Session Eligibility'
       - id: combo_order
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Declare the order as a Combo'
       - id: compression
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Order is a compression trade'
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Specifies a default PAR workstation (ex'
       - id: floor_routing_inst
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'FloorRoutingInst'
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Floor acronym of Market Maker on whose behalf this order is being'
       - id: price_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'PriceType'
       - id: strategy_id
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Used to declare when a strategy is used'
       - id: held
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Indicates if order should be designated as ''Held'' upon order entry'
   prevent_match:
     seq:
       - id: mtp_modifier
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Instrument type filter'
       - id: unique_id_level
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Gtc Order Filter'
       - id: trading_group_id
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Trading Group Id'
   done_for_day_message:
     seq:
@@ -1346,25 +1112,26 @@ types:
         type: nanosecond_timestamp
         doc: 'The exchange timestamp of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -1378,6 +1145,15 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -1385,6 +1161,60 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   yyyymmdd_date:
     seq:
       - id: packed
@@ -1396,6 +1226,15 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   firm_message_type:

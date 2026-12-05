@@ -173,9 +173,7 @@ types:
         type: u1
         doc: 'Count of characters in Country Code'
       - id: country_code_characters
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Indicates the exchanges country code'
   previous_business_day:
     seq:
@@ -194,9 +192,7 @@ types:
         type: u1
         doc: 'Count of characters in Text P 50'
       - id: text_p_50_characters
-        type: str
-        size: 49
-        encoding: ASCII
+        type: str_49_nullable
         doc: 'Indicates further detail on logon failures and success'
   pair_member_codes_with_unique_number:
     seq:
@@ -212,9 +208,7 @@ types:
         type: u1
         doc: 'Count of characters in Member Code P 6'
       - id: member_code_p_6_characters
-        type: str
-        size: 5
-        encoding: ASCII
+        type: str_5_nullable
         doc: 'Member code of affiliated member'
   session_key_challenge_message:
     seq:
@@ -370,9 +364,7 @@ types:
         type: u1
         doc: 'Count of characters in Instrument Name P 5'
       - id: instrument_name_p_5_characters
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Defines the instrument which represents this contract'
   secondary_date:
     seq:
@@ -391,9 +383,7 @@ types:
         type: u1
         doc: 'Count of characters in Secondary Instrument Name P 5'
       - id: secondary_instrument_name_p_5_characters
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'For strategy type products such as Product spreads, represents the instrument name of the second leg of the contract'
   instruments_data:
     seq:
@@ -551,9 +541,7 @@ types:
         type: u1
         doc: 'Count of characters in Isin Code'
       - id: isin_code_characters
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'ISIN number of the instrument'
   description_p_62:
     seq:
@@ -561,9 +549,7 @@ types:
         type: u1
         doc: 'Count of characters in Description P 62'
       - id: description_p_62_characters
-        type: str
-        size: 61
-        encoding: ASCII
+        type: str_61_nullable
         doc: 'A Description of the instrument'
   maturity_date:
     seq:
@@ -593,9 +579,7 @@ types:
         type: u1
         doc: 'Count of characters in Group Description'
       - id: group_description_characters
-        type: str
-        size: 59
-        encoding: ASCII
+        type: str_59_nullable
         doc: 'Indicates the group make up for this instrument'
   first_trade_reference:
     seq:
@@ -603,9 +587,7 @@ types:
         type: u1
         doc: 'Count of characters in First Trade Reference'
       - id: first_trade_reference_characters
-        type: str
-        size: 9
-        encoding: ASCII
+        type: str_9_nullable
         doc: 'Indicates the reference number of the first trade on this instrument'
   display_name:
     seq:
@@ -613,9 +595,7 @@ types:
         type: u1
         doc: 'Count of characters in Display Name'
       - id: display_name_characters
-        type: str
-        size: 29
-        encoding: ASCII
+        type: str_29_nullable
         doc: 'This field allows the exchange to indicate how an instrument should be presented'
   classification:
     seq:
@@ -623,9 +603,7 @@ types:
         type: u1
         doc: 'Count of characters in Classification'
       - id: classification_characters
-        type: str
-        size: 29
-        encoding: ASCII
+        type: str_29_nullable
         doc: 'This field defines the instrument classification to which the bonds belongs to'
   vetting_agent_name:
     seq:
@@ -633,9 +611,7 @@ types:
         type: u1
         doc: 'Count of characters in Vetting Agent Name'
       - id: vetting_agent_name_characters
-        type: str
-        size: 29
-        encoding: ASCII
+        type: str_29_nullable
         doc: 'The name of any vetting agent for this instrument'
   vetting_agent_contact:
     seq:
@@ -643,9 +619,7 @@ types:
         type: u1
         doc: 'Count of characters in Vetting Agent Contact'
       - id: vetting_agent_contact_characters
-        type: str
-        size: 29
-        encoding: ASCII
+        type: str_29_nullable
         doc: 'Contact information for the vetting agent'
   sector:
     seq:
@@ -653,9 +627,7 @@ types:
         type: u1
         doc: 'Count of characters in Sector'
       - id: sector_characters
-        type: str
-        size: 29
-        encoding: ASCII
+        type: str_29_nullable
         doc: 'Describes a market sector for a security'
   security_type:
     seq:
@@ -663,9 +635,7 @@ types:
         type: u1
         doc: 'Count of characters in Security Type'
       - id: security_type_characters
-        type: str
-        size: 29
-        encoding: ASCII
+        type: str_29_nullable
         doc: 'Categorizes securities into their various types'
   contract_dates:
     seq:
@@ -926,9 +896,7 @@ types:
         type: u1
         doc: 'Count of characters in Member Code P 5'
       - id: member_code_p_5_characters
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Member code for this member'
   description_p_50:
     seq:
@@ -936,9 +904,7 @@ types:
         type: u1
         doc: 'Count of characters in Description P 50'
       - id: description_p_50_characters
-        type: str
-        size: 49
-        encoding: ASCII
+        type: str_49_nullable
         doc: 'Name or Description of this member'
   sor_account:
     seq:
@@ -946,9 +912,7 @@ types:
         type: u1
         doc: 'Count of characters in Sor Account'
       - id: sor_account_characters
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'SOR Account Number for the Member'
   mtm_data:
     seq:
@@ -1059,9 +1023,7 @@ types:
         type: u1
         doc: 'Count of characters in Instrument Type Code'
       - id: instrument_type_code_characters
-        type: str
-        size: 9
-        encoding: ASCII
+        type: str_9_nullable
         doc: 'Indicates the instrument type code'
   instrument_type_name:
     seq:
@@ -1069,9 +1031,7 @@ types:
         type: u1
         doc: 'Count of characters in Instrument Type Name'
       - id: instrument_type_name_characters
-        type: str
-        size: 24
-        encoding: ASCII
+        type: str_24_nullable
         doc: 'A description of the instrument type'
   clearing_member_data:
     seq:
@@ -1090,9 +1050,7 @@ types:
         type: u1
         doc: 'Count of characters in Clearing Member Code'
       - id: clearing_member_code_characters
-        type: str
-        size: 5
-        encoding: ASCII
+        type: str_5_nullable
         doc: 'This is the code used for the clearing member'
   clearing_member_description:
     seq:
@@ -1100,9 +1058,7 @@ types:
         type: u1
         doc: 'Count of characters in Clearing Member Description'
       - id: clearing_member_description_characters
-        type: str
-        size: 49
-        encoding: ASCII
+        type: str_49_nullable
         doc: 'This is the Description of the clearing member'
   exchange_announcements:
     seq:
@@ -1152,9 +1108,7 @@ types:
         type: u1
         doc: 'Count of characters in Announcement'
       - id: announcement_characters
-        type: str
-        size: 254
-        encoding: ASCII
+        type: str_254_nullable
         doc: 'Announcement as sent by the exchange'
   news_service:
     seq:
@@ -1189,9 +1143,7 @@ types:
         type: u1
         doc: 'Count of characters in Message Category Value'
       - id: message_category_value_characters
-        type: str
-        size: 49
-        encoding: ASCII
+        type: str_49_nullable
         doc: 'Indicates the value which is associated with the category type'
   message_p_255:
     seq:
@@ -1199,9 +1151,7 @@ types:
         type: u1
         doc: 'Count of characters in Message P 255'
       - id: message_p_255_characters
-        type: str
-        size: 254
-        encoding: ASCII
+        type: str_254_nullable
         doc: 'Indicates the text for this segment of the news message'
   coupon_information:
     seq:
@@ -1316,9 +1266,7 @@ types:
         type: u1
         doc: 'Count of characters in Trading Session Name'
       - id: trading_session_name_characters
-        type: str
-        size: 55
-        encoding: ASCII
+        type: str_55_nullable
         doc: 'Indicates the name of the trading session'
   opening_auction_start_time:
     seq:
@@ -1623,9 +1571,7 @@ types:
         type: u1
         doc: 'Count of characters in Indices Code'
       - id: indices_code_characters
-        type: str
-        size: 19
-        encoding: ASCII
+        type: str_19_nullable
         doc: 'Indicates the short code for this index'
   indices_description:
     seq:
@@ -1633,9 +1579,7 @@ types:
         type: u1
         doc: 'Count of characters in Indices Description'
       - id: indices_description_characters
-        type: str
-        size: 49
-        encoding: ASCII
+        type: str_49_nullable
         doc: 'Provides a description for the index'
   shares_in_issue_data:
     seq:
@@ -1951,9 +1895,7 @@ types:
         type: u1
         doc: 'Count of characters in Buy Who'
       - id: buy_who_characters
-        type: str
-        size: 5
-        encoding: ASCII
+        type: str_5_nullable
         doc: 'Member bidding'
   buy_who_unique_member:
     seq:
@@ -1972,9 +1914,7 @@ types:
         type: u1
         doc: 'Count of characters in Sell Who'
       - id: sell_who_characters
-        type: str
-        size: 5
-        encoding: ASCII
+        type: str_5_nullable
         doc: 'Member asking'
   sell_who_unique_member:
     seq:
@@ -2013,9 +1953,7 @@ types:
         type: u1
         doc: 'Count of characters in Index Sequence Number'
       - id: index_sequence_number_characters
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Indicates the sequence number of the index'
   daily_trend_reply_message:
     seq:
@@ -2206,9 +2144,7 @@ types:
         type: u1
         doc: 'Count of characters in Message P 250'
       - id: message_p_250_characters
-        type: str
-        size: 249
-        encoding: ASCII
+        type: str_249_nullable
         doc: 'A Description of the error'
   notification_of_failure_message:
     seq:
@@ -2239,9 +2175,7 @@ types:
         type: u1
         doc: 'Count of characters in Reference Message Type'
       - id: reference_message_type_characters
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Indicates the message type of the incoming message this reject is in response to'
   text_p_250:
     seq:
@@ -2249,10 +2183,152 @@ types:
         type: u1
         doc: 'Count of characters in Text P 250'
       - id: text_p_250_characters
-        type: str
-        size: 249
-        encoding: ASCII
+        type: str_249_nullable
         doc: 'The text of the rejection message'
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_49_nullable:
+    seq:
+      - id: value
+        size: 49
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_61_nullable:
+    seq:
+      - id: value
+        size: 61
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_59_nullable:
+    seq:
+      - id: value
+        size: 59
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_9_nullable:
+    seq:
+      - id: value
+        size: 9
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_29_nullable:
+    seq:
+      - id: value
+        size: 29
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_24_nullable:
+    seq:
+      - id: value
+        size: 24
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_254_nullable:
+    seq:
+      - id: value
+        size: 254
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_55_nullable:
+    seq:
+      - id: value
+        size: 55
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_19_nullable:
+    seq:
+      - id: value
+        size: 19
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_249_nullable:
+    seq:
+      - id: value
+        size: 249
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   client_message_type:

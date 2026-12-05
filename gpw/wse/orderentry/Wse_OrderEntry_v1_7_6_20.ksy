@@ -215,9 +215,7 @@ types:
         enum: capacity
         doc: 'Capacity of the party making the order (either principal or agency)'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Account number. Optional: Required for AccountType different than Missing, otherwise filled with 0x0'
       - id: account_type
         type: u1
@@ -582,9 +580,7 @@ types:
         enum: capacity
         doc: 'Capacity of the party making the order (either principal or agency)'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Account number. Optional: Required for AccountType different than Missing, otherwise filled with 0x0'
       - id: account_type
         type: u1
@@ -917,9 +913,7 @@ types:
         enum: clearing_member_clearing_identifier
         doc: 'Clearing member''s clearing identifier'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Account number. Optional: Required for AccountType different than Missing, otherwise filled with 0x0'
       - id: account_type
         type: u1
@@ -1016,9 +1010,7 @@ types:
         enum: clearing_member_clearing_identifier
         doc: 'Clearing member''s clearing identifier'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Account number. Optional: Required for AccountType different than Missing, otherwise filled with 0x0'
       - id: account_type
         type: u1
@@ -1059,9 +1051,7 @@ types:
         enum: clearing_member_clearing_identifier
         doc: 'Clearing member''s clearing identifier'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Account number. Optional: Required for AccountType different than Missing, otherwise filled with 0x0'
       - id: account_type
         type: u1
@@ -1144,6 +1134,15 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   message_type:

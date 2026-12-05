@@ -198,6 +198,13 @@ types:
       - id: reserved_4
         size: 4
         doc: 'Four reserved bytes'
+    instances:
+      scaled_strike_price:
+        value: 'strike_price_denominator_code == strike_price_denominator_code::ten ? strike_price / 10.0 : strike_price_denominator_code == strike_price_denominator_code::hundred ? strike_price / 100.0 : strike_price_denominator_code == strike_price_denominator_code::thousand ? strike_price / 1000.0 : strike_price_denominator_code == strike_price_denominator_code::ten_thousand ? strike_price / 10000.0 : strike_price_denominator_code == strike_price_denominator_code::hundred_thousand ? strike_price / 100000.0 : strike_price_denominator_code == strike_price_denominator_code::no_fraction ? strike_price * 1.0 : strike_price * 1.0'
+        doc: 'Strike Price scaled by the decimals Strike Price Denominator Code states'
+      scaled_premium_price:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? premium_price / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? premium_price / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? premium_price / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? premium_price / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? premium_price / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? premium_price / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? premium_price / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? premium_price * 1.0 : premium_price * 1.0'
+        doc: 'Premium Price scaled by the decimals Premium Price Denominator Code states'
   expiration_block:
     seq:
       - id: expiration_month
@@ -253,6 +260,10 @@ types:
       - id: open_interest_volume
         type: u4
         doc: 'Represents the total number of outstanding option contracts that have not been exercised and have not yet reached expiration'
+    instances:
+      scaled_strike_price:
+        value: 'strike_price_denominator_code == strike_price_denominator_code::ten ? strike_price / 10.0 : strike_price_denominator_code == strike_price_denominator_code::hundred ? strike_price / 100.0 : strike_price_denominator_code == strike_price_denominator_code::thousand ? strike_price / 1000.0 : strike_price_denominator_code == strike_price_denominator_code::ten_thousand ? strike_price / 10000.0 : strike_price_denominator_code == strike_price_denominator_code::hundred_thousand ? strike_price / 100000.0 : strike_price_denominator_code == strike_price_denominator_code::no_fraction ? strike_price * 1.0 : strike_price * 1.0'
+        doc: 'Strike Price scaled by the decimals Strike Price Denominator Code states'
   equity_and_index_end_of_day_summary_category:
     seq:
       - id: equity_and_index_end_of_day_summary_message_type
@@ -331,6 +342,34 @@ types:
       - id: offer_price
         type: s4
         doc: 'Represents the price at which a seller is offering to sell an option'
+    instances:
+      scaled_strike_price:
+        value: 'strike_price_denominator_code == strike_price_denominator_code::ten ? strike_price / 10.0 : strike_price_denominator_code == strike_price_denominator_code::hundred ? strike_price / 100.0 : strike_price_denominator_code == strike_price_denominator_code::thousand ? strike_price / 1000.0 : strike_price_denominator_code == strike_price_denominator_code::ten_thousand ? strike_price / 10000.0 : strike_price_denominator_code == strike_price_denominator_code::hundred_thousand ? strike_price / 100000.0 : strike_price_denominator_code == strike_price_denominator_code::no_fraction ? strike_price * 1.0 : strike_price * 1.0'
+        doc: 'Strike Price scaled by the decimals Strike Price Denominator Code states'
+      scaled_open_price:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? open_price / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? open_price / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? open_price / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? open_price / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? open_price / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? open_price / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? open_price / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? open_price * 1.0 : open_price * 1.0'
+        doc: 'Open Price scaled by the decimals Premium Price Denominator Code states'
+      scaled_high_price:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? high_price / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? high_price / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? high_price / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? high_price / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? high_price / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? high_price / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? high_price / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? high_price * 1.0 : high_price * 1.0'
+        doc: 'High Price scaled by the decimals Premium Price Denominator Code states'
+      scaled_low_price:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? low_price / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? low_price / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? low_price / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? low_price / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? low_price / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? low_price / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? low_price / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? low_price * 1.0 : low_price * 1.0'
+        doc: 'Low Price scaled by the decimals Premium Price Denominator Code states'
+      scaled_last_price:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? last_price / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? last_price / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? last_price / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? last_price / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? last_price / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? last_price / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? last_price / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? last_price * 1.0 : last_price * 1.0'
+        doc: 'Last Price scaled by the decimals Premium Price Denominator Code states'
+      scaled_net_change:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? net_change / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? net_change / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? net_change / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? net_change / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? net_change / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? net_change / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? net_change / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? net_change * 1.0 : net_change * 1.0'
+        doc: 'Net Change scaled by the decimals Premium Price Denominator Code states'
+      scaled_underlying_price:
+        value: 'underlying_price_denominator_code == underlying_price_denominator_code::ten ? underlying_price / 10.0 : underlying_price_denominator_code == underlying_price_denominator_code::hundred ? underlying_price / 100.0 : underlying_price_denominator_code == underlying_price_denominator_code::thousand ? underlying_price / 1000.0 : underlying_price_denominator_code == underlying_price_denominator_code::ten_thousand ? underlying_price / 10000.0 : underlying_price_denominator_code == underlying_price_denominator_code::hundred_thousand ? underlying_price / 100000.0 : underlying_price_denominator_code == underlying_price_denominator_code::million ? underlying_price / 1000000.0 : underlying_price_denominator_code == underlying_price_denominator_code::ten_million ? underlying_price / 10000000.0 : underlying_price_denominator_code == underlying_price_denominator_code::hundred_million ? underlying_price / 100000000.0 : underlying_price_denominator_code == underlying_price_denominator_code::no_fraction ? underlying_price * 1.0 : underlying_price * 1.0'
+        doc: 'Underlying Price scaled by the decimals Underlying Price Denominator Code states'
+      scaled_bid_price:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? bid_price / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? bid_price / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? bid_price / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? bid_price / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? bid_price / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? bid_price / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? bid_price / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? bid_price * 1.0 : bid_price * 1.0'
+        doc: 'Bid Price scaled by the decimals Premium Price Denominator Code states'
+      scaled_offer_price:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? offer_price / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? offer_price / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? offer_price / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? offer_price / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? offer_price / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? offer_price / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? offer_price / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? offer_price * 1.0 : offer_price * 1.0'
+        doc: 'Offer Price scaled by the decimals Premium Price Denominator Code states'
   long_equity_and_index_quote_category:
     seq:
       - id: long_equity_and_index_quote_message_type
@@ -408,6 +447,16 @@ types:
         type: best_bid_and_offer_appendage
         if: bbo_indicator == bbo_indicator::best_bid_appendage_best_offer_appendage
         doc: 'Best Bid and Offer Appendage'
+    instances:
+      scaled_strike_price:
+        value: 'strike_price_denominator_code == strike_price_denominator_code::ten ? strike_price / 10.0 : strike_price_denominator_code == strike_price_denominator_code::hundred ? strike_price / 100.0 : strike_price_denominator_code == strike_price_denominator_code::thousand ? strike_price / 1000.0 : strike_price_denominator_code == strike_price_denominator_code::ten_thousand ? strike_price / 10000.0 : strike_price_denominator_code == strike_price_denominator_code::hundred_thousand ? strike_price / 100000.0 : strike_price_denominator_code == strike_price_denominator_code::no_fraction ? strike_price * 1.0 : strike_price * 1.0'
+        doc: 'Strike Price scaled by the decimals Strike Price Denominator Code states'
+      scaled_bid_price:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? bid_price / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? bid_price / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? bid_price / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? bid_price / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? bid_price / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? bid_price / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? bid_price / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? bid_price * 1.0 : bid_price * 1.0'
+        doc: 'Bid Price scaled by the decimals Premium Price Denominator Code states'
+      scaled_offer_price:
+        value: 'premium_price_denominator_code == premium_price_denominator_code::ten ? offer_price / 10.0 : premium_price_denominator_code == premium_price_denominator_code::hundred ? offer_price / 100.0 : premium_price_denominator_code == premium_price_denominator_code::thousand ? offer_price / 1000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_thousand ? offer_price / 10000.0 : premium_price_denominator_code == premium_price_denominator_code::hundred_thousand ? offer_price / 100000.0 : premium_price_denominator_code == premium_price_denominator_code::million ? offer_price / 1000000.0 : premium_price_denominator_code == premium_price_denominator_code::ten_million ? offer_price / 10000000.0 : premium_price_denominator_code == premium_price_denominator_code::no_fraction ? offer_price * 1.0 : offer_price * 1.0'
+        doc: 'Offer Price scaled by the decimals Premium Price Denominator Code states'
   best_bid_appendage:
     seq:
       - id: participant_id
@@ -474,6 +523,13 @@ types:
       - id: best_offer_size
         type: u4
         doc: 'The Best Offer Size identifies the number of contracts being bought for an option at the Best Offer price'
+    instances:
+      scaled_best_bid_price:
+        value: 'best_bid_denominator_code == best_bid_denominator_code::ten ? best_bid_price / 10.0 : best_bid_denominator_code == best_bid_denominator_code::hundred ? best_bid_price / 100.0 : best_bid_denominator_code == best_bid_denominator_code::thousand ? best_bid_price / 1000.0 : best_bid_denominator_code == best_bid_denominator_code::ten_thousand ? best_bid_price / 10000.0 : best_bid_denominator_code == best_bid_denominator_code::hundred_thousand ? best_bid_price / 100000.0 : best_bid_denominator_code == best_bid_denominator_code::million ? best_bid_price / 1000000.0 : best_bid_denominator_code == best_bid_denominator_code::ten_million ? best_bid_price / 10000000.0 : best_bid_denominator_code == best_bid_denominator_code::hundred_million ? best_bid_price / 100000000.0 : best_bid_denominator_code == best_bid_denominator_code::no_fraction ? best_bid_price * 1.0 : best_bid_price * 1.0'
+        doc: 'Best Bid Price scaled by the decimals Best Bid Denominator Code states'
+      scaled_best_offer_price:
+        value: 'best_offer_denominator_code == best_offer_denominator_code::ten ? best_offer_price / 10.0 : best_offer_denominator_code == best_offer_denominator_code::hundred ? best_offer_price / 100.0 : best_offer_denominator_code == best_offer_denominator_code::thousand ? best_offer_price / 1000.0 : best_offer_denominator_code == best_offer_denominator_code::ten_thousand ? best_offer_price / 10000.0 : best_offer_denominator_code == best_offer_denominator_code::hundred_thousand ? best_offer_price / 100000.0 : best_offer_denominator_code == best_offer_denominator_code::million ? best_offer_price / 1000000.0 : best_offer_denominator_code == best_offer_denominator_code::ten_million ? best_offer_price / 10000000.0 : best_offer_denominator_code == best_offer_denominator_code::hundred_million ? best_offer_price / 100000000.0 : best_offer_denominator_code == best_offer_denominator_code::no_fraction ? best_offer_price * 1.0 : best_offer_price * 1.0'
+        doc: 'Best Offer Price scaled by the decimals Best Offer Denominator Code states'
   short_equity_and_index_quote_category:
     seq:
       - id: short_equity_and_index_quote_message_type
@@ -651,6 +707,10 @@ types:
       - id: reserved_4
         size: 4
         doc: 'Four reserved bytes'
+    instances:
+      scaled_index_value:
+        value: 'index_value_denominator_code == index_value_denominator_code::ten ? index_value / 10.0 : index_value_denominator_code == index_value_denominator_code::hundred ? index_value / 100.0 : index_value_denominator_code == index_value_denominator_code::thousand ? index_value / 1000.0 : index_value_denominator_code == index_value_denominator_code::ten_thousand ? index_value / 10000.0 : index_value_denominator_code == index_value_denominator_code::hundred_thousand ? index_value / 100000.0 : index_value_denominator_code == index_value_denominator_code::million ? index_value / 1000000.0 : index_value_denominator_code == index_value_denominator_code::ten_million ? index_value / 10000000.0 : index_value_denominator_code == index_value_denominator_code::no_fraction ? index_value * 1.0 : index_value * 1.0'
+        doc: 'Index Value scaled by the decimals Index Value Denominator Code states'
   underlying_value_bid_and_offer_message:
     seq:
       - id: message_indicator
@@ -680,6 +740,13 @@ types:
       - id: offer_index_value
         type: s4
         doc: 'The Offer Index Value represents the value of the index’s calculation formula using the current Offer values of the component securities'
+    instances:
+      scaled_bid_index_value:
+        value: 'index_value_denominator_code == index_value_denominator_code::ten ? bid_index_value / 10.0 : index_value_denominator_code == index_value_denominator_code::hundred ? bid_index_value / 100.0 : index_value_denominator_code == index_value_denominator_code::thousand ? bid_index_value / 1000.0 : index_value_denominator_code == index_value_denominator_code::ten_thousand ? bid_index_value / 10000.0 : index_value_denominator_code == index_value_denominator_code::hundred_thousand ? bid_index_value / 100000.0 : index_value_denominator_code == index_value_denominator_code::million ? bid_index_value / 1000000.0 : index_value_denominator_code == index_value_denominator_code::ten_million ? bid_index_value / 10000000.0 : index_value_denominator_code == index_value_denominator_code::no_fraction ? bid_index_value * 1.0 : bid_index_value * 1.0'
+        doc: 'Bid Index Value scaled by the decimals Index Value Denominator Code states'
+      scaled_offer_index_value:
+        value: 'index_value_denominator_code == index_value_denominator_code::ten ? offer_index_value / 10.0 : index_value_denominator_code == index_value_denominator_code::hundred ? offer_index_value / 100.0 : index_value_denominator_code == index_value_denominator_code::thousand ? offer_index_value / 1000.0 : index_value_denominator_code == index_value_denominator_code::ten_thousand ? offer_index_value / 10000.0 : index_value_denominator_code == index_value_denominator_code::hundred_thousand ? offer_index_value / 100000.0 : index_value_denominator_code == index_value_denominator_code::million ? offer_index_value / 1000000.0 : index_value_denominator_code == index_value_denominator_code::ten_million ? offer_index_value / 10000000.0 : index_value_denominator_code == index_value_denominator_code::no_fraction ? offer_index_value * 1.0 : offer_index_value * 1.0'
+        doc: 'Offer Index Value scaled by the decimals Index Value Denominator Code states'
   nanosecond_timestamp:
     seq:
       - id: time

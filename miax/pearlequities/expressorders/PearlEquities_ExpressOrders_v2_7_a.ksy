@@ -365,10 +365,7 @@ types:
         type: self_trade_protection
         doc: 'Self Trade Protection'
       - id: self_trade_protection_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified protection group'
       - id: routing
         type: routing
@@ -408,10 +405,7 @@ types:
         encoding: ASCII
         doc: 'Optional information provided by Firm for Sell'
       - id: purge_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified purge group'
       - id: original_order_capacity
         type: u1
@@ -825,10 +819,7 @@ types:
         type: self_trade_protection
         doc: 'Self Trade Protection'
       - id: self_trade_protection_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified protection group'
       - id: routing
         type: routing
@@ -868,10 +859,7 @@ types:
         encoding: ASCII
         doc: 'Optional information provided by Firm for Sell'
       - id: purge_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified purge group'
       - id: order_expiry_time
         type: millisecond_timestamp_nullable
@@ -1010,10 +998,7 @@ types:
         enum: action
         doc: '‘B’ – Block only The system will reject all new'
       - id: purge_group
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer specified purge group'
       - id: reserved_9
         size: 9
@@ -1258,6 +1243,15 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s8_6:
     seq:
       - id: mantissa

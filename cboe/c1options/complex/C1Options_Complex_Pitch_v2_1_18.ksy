@@ -193,10 +193,7 @@ types:
         enum: symbol_condition
         doc: 'N = Normal C = Closing Only'
       - id: underlying
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable'
   add_order_long_message:
     seq:
@@ -280,20 +277,14 @@ types:
         size: 1
         doc: 'Reserved'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified the Executing Broker of firm attributed to this quote'
       - id: customer_indicator
         type: u1
         enum: customer_indicator
         doc: 'Customer Indicator'
       - id: client_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optional user specified value attributed to this quote. Space filled otherwise'
   order_executed_message:
     seq:
@@ -496,19 +487,13 @@ types:
         enum: customer_indicator
         doc: 'Customer Indicator'
       - id: participant_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optionally specified. If specified the Executing Broker of firm attributed to this quote'
       - id: auction_end_offset
         type: nanosecond_timestamp
         doc: 'Nanosecond offset from last timestamp. Nanoseconds since Field epoch'
       - id: client_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Optional user specified value attributed to this quote. Space filled otherwise'
   auction_cancel_message:
     seq:
@@ -653,6 +638,15 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -667,6 +661,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   nanosecond_timestamp:
     seq:
       - id: time

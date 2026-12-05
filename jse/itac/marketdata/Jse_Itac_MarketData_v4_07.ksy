@@ -146,10 +146,7 @@ types:
         type: u4
         doc: 'Sequence number the snapshot should be synchronised with'
       - id: segment
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Segment the request relates to. Contains only spaces if it does not relate to a segment'
       - id: instrument_id
         type: u4
@@ -248,10 +245,7 @@ types:
         type: u4
         doc: 'Sequence number the snapshot should be synchronised with'
       - id: segment
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Segment the request relates to. Contains only spaces if it does not relate to a segment'
       - id: instrument_id
         type: u4
@@ -320,10 +314,7 @@ types:
         pad-right: 0x20
         doc: 'Tradable Instrument Display Mnemonic. The revision history records that this field is reclassified as reserved at release 7.8'
       - id: segment
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Segment the request relates to. Contains only spaces if it does not relate to a segment'
       - id: previous_close_price
         type: decimal_s8_8
@@ -332,10 +323,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Date the instrument expires or matures. Contains only spaces if the instrument is not a derivative or fixed income instrument'
       - id: underlying
-        type: str
-        size: 25
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_25_nullable
         doc: 'Symbol of the underlying instrument. Contains only spaces if the instrument is not a derivative'
       - id: strike_price
         type: decimal_s8_8
@@ -345,10 +333,7 @@ types:
         enum: option_type
         doc: 'Whether the instrument is a call or a put. Contains a space if the instrument is not an option'
       - id: issuer
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Issuer of the instrument. Contains all spaces if the instrument is not a fixed income instrument'
       - id: issue_date
         type: yyyymmdd_ascii_date
@@ -369,17 +354,11 @@ types:
         pad-right: 0x20
         doc: 'Ex marker and annotation information associated with the instrument, if any'
       - id: leg_1_symbol
-        type: str
-        size: 25
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_25_nullable
         if: _parent.message_header.message_length > 332
         doc: 'Symbol of the leg 1 instrument. Contains only spaces if the instrument is not multi legged. Derivative market data groups only'
       - id: leg_2_symbol
-        type: str
-        size: 25
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_25_nullable
         if: _parent.message_header.message_length > 332
         doc: 'Symbol of the leg 2 instrument. Contains only spaces if the instrument is not multi legged. Derivative market data groups only'
       - id: contract_multiplier
@@ -890,10 +869,7 @@ types:
         enum: auction_type
         doc: 'Type of auction that produced the trade'
       - id: off_book_rfq_trade_type
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Type of off book or request for quote trade. Contains only spaces for on book trades'
       - id: trade_time
         type: str
@@ -1172,6 +1148,15 @@ types:
       - id: indicative_offer_price
         type: decimal_s8_8
         doc: 'Indicative price of the quotes on the sell side for the request for quote. Implied decimal with scale 1e-8'
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   second_timestamp:
     seq:
       - id: time
@@ -1214,6 +1199,24 @@ types:
         value: text.substring(4, 6).to_i
       day:
         value: text.substring(6, 8).to_i
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s8_4:
     seq:
       - id: mantissa

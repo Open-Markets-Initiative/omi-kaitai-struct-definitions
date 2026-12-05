@@ -675,10 +675,7 @@ types:
         type: u4
         doc: 'Usage: When Event Type is ‘O’, ‘L’ or ‘R’: Must Fill Quantity. Number of contracts, on the provided Side, that must be matched at the provided Price. These contracts are crossing the provided Price and MIAX is seeking liquidity for these contracts. Other Event Types: 0 (zero) Please refer to Appendix D for details'
       - id: attributable_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it is space filled'
       - id: reserved_8
         size: 8
@@ -797,6 +794,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   sesm_packet_type:

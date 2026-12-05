@@ -90,9 +90,7 @@ types:
         enum: login_response_status
         doc: 'Accepted, or the reason for the rejection'
       - id: login_response_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary'
       - id: client_sequence
         type: u4
@@ -120,9 +118,7 @@ types:
         enum: logout_reason
         doc: 'reason for the logout'
       - id: logout_reason_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for logout'
   order_acknowledgement_ca_equities_v_1:
     seq:
@@ -130,14 +126,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on Execution Reports associated with this order'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
@@ -174,9 +166,7 @@ types:
         enum: short_marking_exempt
         doc: 'Used by regulators to identify directional neutral accounts. Nullable, Not Short Marking Exempt = 0'
       - id: symbol
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Symbol (upper case)'
       - id: time_in_force
         type: u1
@@ -197,9 +187,7 @@ types:
         enum: no_trade_feat
         doc: 'Defines how to prevent a self-trade'
       - id: no_trade_key
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifier for self-trade prevention'
       - id: base_liquidity_indicator
         type: u1
@@ -217,9 +205,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
@@ -229,9 +215,7 @@ types:
         enum: order_reject_reason
         doc: 'Reason code for the order rejection'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Free format text string'
   order_modified_ca_equities_v_1:
     seq:
@@ -239,9 +223,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
@@ -250,9 +232,7 @@ types:
         type: u8
         doc: 'OrderID supplied by Cboe Canada on the order acknowledgement'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on Execution Reports associated with this order'
       - id: time_in_force
         type: u1
@@ -277,32 +257,22 @@ types:
         enum: umir_account_type
         doc: 'The capacity for the order'
       - id: lei_customer_account
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Account number for clients not eligible to obtain an LEI'
       - id: lei_algorithm_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique identifier for the end-client orders automatically generated on a predetermined basis'
       - id: customer_lei
-        type: str
-        size: 52
-        encoding: ASCII
+        type: str_52_nullable
         doc: 'LEI for clients eligible to obtain an LEI'
       - id: broker_lei
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Non-PO IIROC Dealer Member (Correspondent Broker)'
       - id: order_qty
         type: u4
         doc: 'Number of shares for order'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ClOrdID of the order being cancelled or replaced'
       - id: leaves_qty
         type: u4
@@ -328,22 +298,16 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
         doc: 'Identifies the broker'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ClOrdID of the order being cancelled or replaced'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Free format text string'
       - id: modify_reject_reason
         type: u1
@@ -355,9 +319,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
@@ -400,9 +362,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: exec_id
         type: u8
@@ -421,9 +381,7 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Symbol (upper case)'
       - id: trade_date
         type: yyyymmdd_date
@@ -454,9 +412,7 @@ types:
         enum: no_trade_feat
         doc: 'Defines how to prevent a self-trade'
       - id: no_trade_key
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifier for self-trade prevention'
       - id: short_marking_exempt
         type: u1
@@ -471,9 +427,7 @@ types:
         enum: is_self_trade
         doc: 'Self-trade indicator'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Fee code of the transaction'
       - id: ex_destination
         type: u1
@@ -485,9 +439,7 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
@@ -502,17 +454,13 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
         doc: 'Identifies the broker'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Free format text string'
       - id: cancel_reject_reason
         type: u1
@@ -527,14 +475,10 @@ types:
         type: u8
         doc: 'OrderID supplied by Cboe Canada on the order acknowledgement'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on Execution Reports associated with this order'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
@@ -571,9 +515,7 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Symbol (upper case)'
       - id: time_in_force
         type: u1
@@ -609,9 +551,7 @@ types:
         enum: umir_account_type
         doc: 'The capacity for the order'
       - id: umir_user_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Identifies the trader responsible for the order, also known as Trader ID'
       - id: basket_trade
         type: u4
@@ -648,24 +588,16 @@ types:
         enum: short_marking_exempt
         doc: 'Used by regulators to identify directional neutral accounts. Nullable, Not Short Marking Exempt = 0'
       - id: lei_customer_account
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Account number for clients not eligible to obtain an LEI'
       - id: lei_algorithm_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique identifier for the end-client orders automatically generated on a predetermined basis'
       - id: customer_lei
-        type: str
-        size: 52
-        encoding: ASCII
+        type: str_52_nullable
         doc: 'LEI for clients eligible to obtain an LEI'
       - id: broker_lei
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Non-PO IIROC Dealer Member (Correspondent Broker)'
       - id: routing_inst
         type: u1
@@ -688,17 +620,13 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: broker_id
         type: u2
         doc: 'Identifies the broker'
       - id: symbol_short
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Symbol (upper case)'
   trade_cancel_correct_ca_equities_v_1:
     seq:
@@ -706,14 +634,10 @@ types:
         type: nanosecond_timestamp
         doc: 'Time of the transaction. Nanoseconds since Unix epoch'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on Execution Reports associated with this order'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client order identifier'
       - id: exec_id
         type: u8
@@ -732,9 +656,7 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Symbol (upper case)'
       - id: base_liquidity_indicator
         type: u1
@@ -744,17 +666,13 @@ types:
         type: u4
         doc: 'Corrected size of a trade'
       - id: umir_user_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Identifies the trader responsible for the order, also known as Trader ID'
       - id: corrected_price
         type: decimal_s8_4
         doc: 'Corrected price of a trade. Implied decimal with scale 1e-4'
       - id: fee_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Fee code of the transaction'
       - id: settlement_type
         type: u1
@@ -763,6 +681,15 @@ types:
       - id: fut_settl_date
         type: yyyymmdd_date
         doc: 'Specific date of trade settlement'
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -776,6 +703,24 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -783,6 +728,24 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_14_nullable:
+    seq:
+      - id: value
+        size: 14
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   yyyymmdd_date:
     seq:
       - id: packed
@@ -794,6 +757,42 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_52_nullable:
+    seq:
+      - id: value
+        size: 52
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   firm_message_type:

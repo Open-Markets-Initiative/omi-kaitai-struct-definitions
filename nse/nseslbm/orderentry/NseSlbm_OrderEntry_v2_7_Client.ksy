@@ -136,25 +136,16 @@ types:
         pad-right: 0x20
         doc: 'Password entered by the user'
       - id: new_password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'New password, entered only to change the password; otherwise blank'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'User''s name when received from the host; sent as blanks'
       - id: last_password_change_date_time
         type: dos_second_timestamp
         doc: 'Set to zero while logging on. Seconds since Dos epoch'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member ID'
       - id: reserved_1
         size: 1
@@ -289,16 +280,10 @@ types:
         type: s2
         doc: 'Auction number for an auction order, else zero'
       - id: op_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Counter party broker code of a negotiated trade order'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the security is suspended; C if the broker is in closeout'
       - id: order_number
         type: floating_point_integer
@@ -360,10 +345,7 @@ types:
         type: s4
         doc: 'User ID'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member ID'
       - id: oe_remarks
         type: str
@@ -502,16 +484,10 @@ types:
         type: s2
         doc: 'Auction number for an auction order, else zero'
       - id: op_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Counter party broker code of a negotiated trade order'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the security is suspended; C if the broker is in closeout'
       - id: order_number
         type: floating_point_integer
@@ -573,10 +549,7 @@ types:
         type: s4
         doc: 'User ID'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member ID'
       - id: oe_remarks
         type: str
@@ -651,16 +624,10 @@ types:
         type: s2
         doc: 'Auction number for an auction order, else zero'
       - id: op_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Counter party broker code of a negotiated trade order'
       - id: suspended
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the security is suspended; C if the broker is in closeout'
       - id: order_number
         type: floating_point_integer
@@ -722,10 +689,7 @@ types:
         type: s4
         doc: 'User ID'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member ID'
       - id: oe_remarks
         type: str
@@ -876,10 +840,7 @@ types:
         type: s2
         doc: 'Exchange provided Box ID to be used for this connection'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member ID'
       - id: filler
         size: 1
@@ -895,10 +856,7 @@ types:
         type: s2
         doc: 'Exchange provided Box ID to be used for this connection'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member ID'
       - id: reserved_5
         size: 5
@@ -980,6 +938,33 @@ types:
     instances:
       is_null:
         value: value == 0 or value == 3472328296227680304
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_26_nullable:
+    seq:
+      - id: value
+        size: 26
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   floating_point_integer:
     seq:
       - id: value
@@ -987,6 +972,15 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s4_2:
     seq:
       - id: mantissa

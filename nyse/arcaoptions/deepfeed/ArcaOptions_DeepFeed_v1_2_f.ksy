@@ -493,10 +493,7 @@ types:
         enum: side
         doc: 'The side of the order'
       - id: firm_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'The market participant’s firm ID'
       - id: reserved_1
         size: 1
@@ -711,10 +708,7 @@ types:
         enum: side
         doc: 'The side of the order'
       - id: firm_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'The market participant’s firm ID'
       - id: reserved_1
         size: 1
@@ -932,6 +926,15 @@ types:
         value: text.substring(2, 4).to_i
       day:
         value: text.substring(4, 6).to_i
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   delivery_flag:

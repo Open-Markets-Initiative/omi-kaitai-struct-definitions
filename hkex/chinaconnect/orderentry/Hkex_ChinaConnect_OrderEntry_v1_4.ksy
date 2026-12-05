@@ -97,9 +97,7 @@ types:
         type: u1
         doc: 'Indicates that message may contain information that has been'
       - id: comp_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Comp ID assigned to the sender of the message'
       - id: body_fields_presence_map
         type: body_fields_presence_map
@@ -324,9 +322,7 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_2
         doc: 'Textual description of the transaction that is being communicated'
       - id: primary_ip
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_3
         doc: 'The IP of the primary service in case of successful lookup, in x.x.x.x'
       - id: primary_port
@@ -334,9 +330,7 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_4
         doc: 'The port of the primary service in case of successful lookup'
       - id: secondary_ip
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_5
         doc: 'The IP of the mirror service in case of successful lookup'
       - id: secondary_port
@@ -356,15 +350,11 @@ types:
   logon_message:
     seq:
       - id: password
-        type: str
-        size: 450
-        encoding: ASCII
+        type: str_450_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_0
         doc: 'Password assigned to the Comp ID'
       - id: new_password
-        type: str
-        size: 450
-        encoding: ASCII
+        type: str_450_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_1
         doc: 'New password for Comp ID'
       - id: next_expected_message_sequence
@@ -454,9 +444,7 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_2
         doc: 'Type of message rejected'
       - id: reference_field_name
-        type: str
-        size: 50
-        encoding: ASCII
+        type: str_50_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_3
         doc: 'Name of the field (as per the data dictionary) which caused the'
       - id: reference_sequence_number
@@ -464,9 +452,7 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_4
         doc: 'Sequence number of the message which caused the rejection'
       - id: client_order_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_5
         doc: 'Client specified identifier of the order. Limited to maximum 8 digits'
   sequence_reset_message:
@@ -483,21 +469,15 @@ types:
   new_order_single_message:
     seq:
       - id: client_order_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_0
         doc: 'Client specified identifier of the order. Limited to maximum 8 digits'
       - id: submitting_broker_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_1
         doc: 'The Broker ID of the user that is submitting the new order'
       - id: security_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_2
         doc: 'Instrument identifier value of security ID source type'
       - id: security_id_source
@@ -512,15 +492,11 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_4
         doc: 'The market which is used to identify the security:'
       - id: broker_location_id
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_5
         doc: 'The location ID of the Submitting Broker Limited to maximum 8 digits'
       - id: transaction_time
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_6
         doc: 'The time at which the particular message was generated'
       - id: side
@@ -569,35 +545,25 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_2.body_field_bit_18
         doc: 'Disclosure Instructions to convey'
       - id: spsa_investor_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_2.body_field_bit_20
         doc: 'Investor ID as assigned by CCASS for a Special Segregated Account Limited to maximum 6 digits'
       - id: bcan
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_2.body_field_bit_21
         doc: 'Identifier of the client assigned by CCEP/TTEP for Northbound'
   cancel_order_message:
     seq:
       - id: client_order_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_0
         doc: 'Client specified identifier of the order. Limited to maximum 8 digits'
       - id: submitting_broker_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_1
         doc: 'The Broker ID of the user that is submitting the new order'
       - id: security_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_2
         doc: 'Instrument identifier value of security ID source type'
       - id: security_id_source
@@ -612,15 +578,11 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_4
         doc: 'The market which is used to identify the security:'
       - id: broker_location_id
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_5
         doc: 'The location ID of the Submitting Broker Limited to maximum 8 digits'
       - id: transaction_time
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_6
         doc: 'The time at which the particular message was generated'
       - id: side
@@ -629,15 +591,11 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_7
         doc: 'Side of the order:'
       - id: original_client_order_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_1.body_field_bit_8
         doc: 'Client Order ID of the order being amended or cancelled Limited to maximum 8 digits'
       - id: order_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_1.body_field_bit_9
         doc: 'Order ID of the order'
       - id: text
@@ -647,21 +605,15 @@ types:
   execution_report_message:
     seq:
       - id: client_order_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_0
         doc: 'Client specified identifier of the order. Limited to maximum 8 digits'
       - id: submitting_broker_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_1
         doc: 'The Broker ID of the user that is submitting the new order'
       - id: security_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_2
         doc: 'Instrument identifier value of security ID source type'
       - id: security_id_source
@@ -676,15 +628,11 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_4
         doc: 'The market which is used to identify the security:'
       - id: broker_location_id
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_5
         doc: 'The location ID of the Submitting Broker Limited to maximum 8 digits'
       - id: transaction_time
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_6
         doc: 'The time at which the particular message was generated'
       - id: side
@@ -693,21 +641,15 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_7
         doc: 'Side of the order:'
       - id: original_client_order_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_1.body_field_bit_8
         doc: 'Client Order ID of the order being amended or cancelled Limited to maximum 8 digits'
       - id: order_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_1.body_field_bit_9
         doc: 'Order ID of the order'
       - id: owning_broker_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_1.body_field_bit_10
         doc: 'Order owner’s Broker ID as defined within the CCCG'
       - id: order_type
@@ -751,9 +693,7 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_2.body_field_bit_20
         doc: 'Textual description of the transaction that is being communicated'
       - id: execution_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_2.body_field_bit_21
         doc: 'Unique Execution ID assigned by the system for each Execution'
       - id: order_status
@@ -800,9 +740,7 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_3.body_field_bit_30
         doc: 'The point in the matching process at which this trade was'
       - id: counterparty_broker_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_3.body_field_bit_31
         doc: 'The Broker ID of the user sitting on the opposite side of the trade'
       - id: execution_quantity
@@ -814,15 +752,11 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_4.body_field_bit_33
         doc: 'Execution price. Implied decimal with scale 1e-8'
       - id: trade_match_id
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_4.body_field_bit_38
         doc: 'Identifier assigned to a trade by a matching system'
       - id: spsa_investor_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_5.body_field_bit_40
         doc: 'Investor ID as assigned by CCASS for a Special Segregated Account Limited to maximum 6 digits'
       - id: trade_date
@@ -845,9 +779,7 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_2
         doc: 'Type of message rejected'
       - id: reference_field_name
-        type: str
-        size: 50
-        encoding: ASCII
+        type: str_50_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_3
         doc: 'Name of the field (as per the data dictionary) which caused the'
       - id: reference_sequence_number
@@ -855,31 +787,23 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_4
         doc: 'Sequence number of the message which caused the rejection'
       - id: business_reject_reference_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_5
         doc: 'The value of the business-level “ID” field in the message being'
   party_entitlement_request_message:
     seq:
       - id: entitlement_request_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_0
         doc: 'A unique identifier assigned to the Party Entitlement Request'
   party_entitlement_report_message:
     seq:
       - id: entitlement_report_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_0
         doc: 'A unique ID assigned to the Party Entitlement Report by the'
       - id: entitlement_request_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_1
         doc: 'A unique identifier assigned to the Party Entitlement Request'
       - id: request_result
@@ -897,9 +821,7 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_4
         doc: 'Indicates whether this message is that last in a sequence of'
       - id: broker_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_5
         doc: 'The Broker ID of the User As allocated by HKEX'
       - id: no_entitlements_block
@@ -936,9 +858,7 @@ types:
         if: no_entitlements_body_fields_presence_map.entitlement_presence_byte_0.entitlement_bit_2
         doc: 'No Market Segments and its entries: the count leads, so the entries can read it at a fixed distance'
       - id: entitlement_id
-        type: str
-        size: 21
-        encoding: ASCII
+        type: str_21_nullable
         if: no_entitlements_body_fields_presence_map.entitlement_presence_byte_0.entitlement_bit_3
         doc: 'Unique identifier for a specific Entitlement Group instance'
   no_entitlements_body_fields_presence_map:
@@ -1093,9 +1013,7 @@ types:
   throttle_entitlement_request_message:
     seq:
       - id: user_request_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_0
         doc: 'Unique identifier assigned for the User Request message'
       - id: user_request_type
@@ -1104,23 +1022,17 @@ types:
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_1
         doc: 'Indicates the action required:'
       - id: user_name
-        type: str
-        size: 50
-        encoding: ASCII
+        type: str_50_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_2
         doc: 'Any free format text for user identification'
   throttle_entitlement_response_message:
     seq:
       - id: user_request_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_0
         doc: 'Unique identifier assigned for the User Request message'
       - id: user_name
-        type: str
-        size: 50
-        encoding: ASCII
+        type: str_50_nullable
         if: _parent.message_header.body_fields_presence_map.body_field_presence_byte_0.body_field_bit_1
         doc: 'Any free format text for user identification'
       - id: no_throttles_block
@@ -1229,6 +1141,69 @@ types:
       - id: throttle_bit_15
         type: b1
         doc: 'Presence of the field at this position of the No Throttles Body Fields Presence Map'
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_450_nullable:
+    seq:
+      - id: value
+        size: 450
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_50_nullable:
+    seq:
+      - id: value
+        size: 50
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_21_nullable:
+    seq:
+      - id: value
+        size: 21
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_11_nullable:
+    seq:
+      - id: value
+        size: 11
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_8:
     seq:
       - id: mantissa
@@ -1247,6 +1222,15 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   message_type:

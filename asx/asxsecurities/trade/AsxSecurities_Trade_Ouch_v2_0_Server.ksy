@@ -117,10 +117,7 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX time (number of nanoseconds since 1970-01-01 00:00:00 UTC). Nanoseconds since Unix epoch'
       - id: order_token
-        type: str
-        size: 14
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_14_nullable
         doc: 'Client-generated order identifier'
       - id: order_book_id
         type: u4
@@ -185,10 +182,7 @@ types:
         enum: directed_wholesale
         doc: 'Directed wholesale indicator for agency orders and transactions'
       - id: execution_venue
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Execution venue'
       - id: intermediary_id
         type: str
@@ -224,10 +218,7 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX time (number of nanoseconds since 1970-01-01 00:00:00 UTC). Nanoseconds since Unix epoch'
       - id: order_token
-        type: str
-        size: 14
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_14_nullable
         doc: 'Client-generated order identifier'
       - id: reject_code
         type: u4
@@ -312,10 +303,7 @@ types:
         enum: directed_wholesale
         doc: 'Directed wholesale indicator for agency orders and transactions'
       - id: execution_venue
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Execution venue'
       - id: intermediary_id
         type: str
@@ -351,10 +339,7 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX time (number of nanoseconds since 1970-01-01 00:00:00 UTC). Nanoseconds since Unix epoch'
       - id: order_token
-        type: str
-        size: 14
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_14_nullable
         doc: 'Client-generated order identifier'
       - id: order_book_id
         type: u4
@@ -376,10 +361,7 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX time (number of nanoseconds since 1970-01-01 00:00:00 UTC). Nanoseconds since Unix epoch'
       - id: order_token
-        type: str
-        size: 14
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_14_nullable
         doc: 'Client-generated order identifier'
       - id: order_book_id
         type: u4
@@ -424,6 +406,15 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_14_nullable:
+    seq:
+      - id: value
+        size: 14
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s4_2:
     seq:
       - id: mantissa
@@ -431,6 +422,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   client_packet_type:

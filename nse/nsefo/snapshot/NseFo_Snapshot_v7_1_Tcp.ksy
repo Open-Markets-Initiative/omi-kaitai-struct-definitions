@@ -54,7 +54,6 @@ types:
     seq:
       - id: trans_code
         type: s2
-        enum: trans_code
         doc: 'Transcode of the message [2, Short]'
       - id: size
         type: s4
@@ -153,10 +152,6 @@ types:
         value: mantissa / 100.0
 
 enums:
-  trans_code:
-    10501:
-      id: 'order_book_snapshot'
-      doc: 'Transcode carried by every Mtbt order book snapshot buffer'
   message_type:
     0x4e:
       id: 'new_order_message'

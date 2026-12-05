@@ -123,10 +123,7 @@ types:
         type: u4
         doc: 'Sequence number from which client can build the order book, only required for instrument level requests'
       - id: segment
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Segment the request relates to. The field should contain only spaces if the Instrument ID field is populated'
       - id: instrument_id
         type: u4
@@ -149,10 +146,7 @@ types:
         type: u4
         doc: 'Sequence number from which client can build the order book, only required for instrument level requests'
       - id: segment
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Segment the request relates to. The field should contain only spaces if the Instrument ID field is populated'
       - id: instrument_id
         type: u4
@@ -338,6 +332,15 @@ types:
       - id: unused_2
         type: b2
         doc: 'Unused'
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   second_timestamp:
     seq:
       - id: time

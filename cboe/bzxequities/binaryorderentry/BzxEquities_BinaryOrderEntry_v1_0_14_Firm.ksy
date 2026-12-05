@@ -80,19 +80,13 @@ types:
   login_request_message:
     seq:
       - id: session_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Id as supplied by CFE'
       - id: session_sub_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Sub Id as supplied by CFE'
       - id: password
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The password associated with the SessionId and SessionSubId'
       - id: replay_instruction
         type: u1
@@ -117,9 +111,7 @@ types:
   new_order_us_equities_v_1:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: side
         type: u1
@@ -129,14 +121,10 @@ types:
         type: u4
         doc: 'Order quantity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: price
         type: decimal_s8_6
@@ -160,23 +148,17 @@ types:
         type: u4
         doc: 'Portion of OrderQty to display'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'Order capacity'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Routing instruction'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on execution reports associated with this order'
       - id: display_indicator
         type: u1
@@ -189,9 +171,7 @@ types:
         type: decimal_s8_6
         doc: 'Optional signed value added to the result of peg calculation. Implied decimal with scale 1e-6'
       - id: prevent_match
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Three characters: MTP Modifier, Unique ID Level and Trading Group ID'
       - id: locate_reqd
         type: u1
@@ -215,9 +195,7 @@ types:
         type: decimal_s8_6
         doc: 'Stop price. Implied decimal with scale 1e-6'
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Routing strategy'
       - id: route_delivery_method
         type: str
@@ -236,24 +214,18 @@ types:
         enum: cross_trade_flag
         doc: 'Used to set eligibility for Periodic Auctions'
       - id: locate_broker
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used for short sale orders to identify the broker that the short seller has identified as the source from which they will borrow the securities they are selling short'
       - id: step_up_amount
         type: decimal_s4_6
         doc: 'StepUpAmount is implicitly added to bid prices and subtracted from offer prices for Enhanced RPI (Retail Price Improvement) orders. Implied decimal with scale 1e-6'
       - id: cmc_sessions
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Specifies the range of CMC sessions the order is eligible to participate in'
   new_order_short_us_equities_v_1:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: side
         type: u1
@@ -263,14 +235,10 @@ types:
         type: u4
         doc: 'Order quantity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: price
         type: decimal_s8_6
@@ -288,23 +256,17 @@ types:
         enum: time_in_force
         doc: 'Time in force'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'Order capacity'
       - id: short_routing_inst
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'See RoutingInst, first character only'
       - id: short_account
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'See Account'
       - id: display_indicator
         type: u1
@@ -314,43 +276,29 @@ types:
         type: u2
         doc: 'Used to group orders for use in Purge Orders messages where multiple orders can be cancelled by specifying a list of RiskGroupIDs'
       - id: locate_broker
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used for short sale orders to identify the broker that the short seller has identified as the source from which they will borrow the securities they are selling short'
   cancel_order_us_equities_v_1:
     seq:
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
   modify_order_us_equities_v_1:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Corresponds to OrigClOrdID (41) in Cboe FIX'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: order_qty
         type: u4
@@ -377,31 +325,21 @@ types:
         enum: cancel_orig_on_reject
         doc: 'Indicates handling of original order on failure to modify'
       - id: locate_broker
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used for short sale orders to identify the broker that the short seller has identified as the source from which they will borrow the securities they are selling short'
   purge_orders_us_equities_v_1:
     seq:
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Copied from the MassCancelID passed on the original Purge Orders message'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: mass_cancel_inst
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Used for specification of Purge Orders message functionality'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: target_matching_unit
         type: u1
@@ -417,24 +355,16 @@ types:
   reset_risk_us_equities_v_1:
     seq:
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'User defined identifier of a Reset Risk message'
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'For use by customers to release MPID, symbol or RiskGroupID level lockout conditions resulting from self-imposed lockouts issued via Purge Orders messages'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format'
       - id: target_matching_unit
         type: u1
@@ -442,6 +372,33 @@ types:
       - id: risk_group_id
         type: u2
         doc: 'Used to group orders for use in Purge Orders messages where multiple orders can be cancelled by specifying a list of RiskGroupIDs'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_6:
     seq:
       - id: mantissa
@@ -449,6 +406,24 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s2_2:
     seq:
       - id: mantissa
@@ -456,6 +431,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -469,6 +453,15 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s4_6:
     seq:
       - id: mantissa
@@ -476,6 +469,24 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   firm_message_type:

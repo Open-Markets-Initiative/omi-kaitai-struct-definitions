@@ -84,19 +84,13 @@ types:
   login_request_message:
     seq:
       - id: session_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Id as supplied by CFE'
       - id: session_sub_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Sub Id as supplied by CFE'
       - id: password
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The password associated with the SessionId and SessionSubId'
       - id: replay_unspecified_unit
         type: u1
@@ -121,9 +115,7 @@ types:
   new_order:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: side
         type: u1
@@ -133,14 +125,10 @@ types:
         type: u4
         doc: 'Order quantity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: price
         type: decimal_s8_4
@@ -157,18 +145,14 @@ types:
         type: u4
         doc: 'Minimum fill quantity for IOC orders'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'Capacity'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique account identifier associated with an order'
       - id: prevent_match
         type: prevent_match
@@ -200,23 +184,17 @@ types:
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Supplemental customer identifier used for billing related programs'
       - id: cust_order_handling_inst
         type: u1
         enum: cust_order_handling_inst
         doc: 'Execution source code provided during order entry to describe broker service. Nullable, Apply Default = 0'
       - id: country_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Identifies the country code of the person or system submitting the order using the ISO 3166 two-character code'
   prevent_match:
     seq:
@@ -229,16 +207,12 @@ types:
         enum: unique_id_level
         doc: 'Gtc Order Filter'
       - id: trading_group_id
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Trading Group Id'
   new_order_option:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: side
         type: u1
@@ -248,14 +222,10 @@ types:
         type: u4
         doc: 'Order quantity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: price
         type: decimal_s8_4
@@ -269,23 +239,17 @@ types:
         enum: time_in_force
         doc: 'Time In Force'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
       - id: security_desc
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'The options on futures identifier name'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'Capacity'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique account identifier associated with an order'
       - id: prevent_match
         type: prevent_match
@@ -311,23 +275,17 @@ types:
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Supplemental customer identifier used for billing related programs'
       - id: cust_order_handling_inst
         type: u1
         enum: cust_order_handling_inst
         doc: 'Execution source code provided during order entry to describe broker service. Nullable, Apply Default = 0'
       - id: country_code
-        type: str
-        size: 2
-        encoding: ASCII
+        type: str_2_nullable
         doc: 'Identifies the country code of the person or system submitting the order using the ISO 3166 two-character code'
       - id: num_leg_position_effect
         type: u1
@@ -341,19 +299,13 @@ types:
   modify_order:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The ClOrdId of the original order'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: order_qty
         type: u4
@@ -377,14 +329,10 @@ types:
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Supplemental customer identifier used for billing related programs'
       - id: cust_order_handling_inst
         type: u1
@@ -393,40 +341,28 @@ types:
   cancel_order:
     seq:
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The ClOrdId of the original order'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: manual_order_indicator
         type: u1
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
   mass_cancel_order:
     seq:
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: product_name
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Used to specify product class (e'
       - id: mass_cancel_inst
         type: mass_cancel_inst
@@ -435,9 +371,7 @@ types:
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
   mass_cancel_inst:
     seq:
@@ -462,26 +396,18 @@ types:
         enum: gtc_order_filter
         doc: 'Gtc Order Filter'
       - id: instruction_details
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'Gtc Order Filter'
   purge_orders:
     seq:
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: product_name
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Used to specify product class (e'
       - id: mass_cancel_inst
         type: mass_cancel_inst
@@ -490,9 +416,7 @@ types:
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
       - id: custom_group_id_cnt
         type: u1
@@ -503,27 +427,19 @@ types:
   quote_update:
     seq:
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Id chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: cmta_number
         type: u4
         doc: 'CMTA Number of the firm that will clear the trade'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique account identifier associated with an order'
       - id: custom_group_id
         type: u2
@@ -541,9 +457,7 @@ types:
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
       - id: size_modifier
         type: u1
@@ -559,9 +473,7 @@ types:
   quote_update_group:
     seq:
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier of the instrument being quoted'
       - id: side
         type: u1
@@ -580,27 +492,19 @@ types:
   quote_update_option:
     seq:
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Id chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Supplemental identifier'
       - id: cmta_number
         type: u4
         doc: 'CMTA Number of the firm that will clear the trade'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique account identifier associated with an order'
       - id: custom_group_id
         type: u2
@@ -618,9 +522,7 @@ types:
         enum: manual_order_indicator
         doc: 'Y=Manual order entry N =Automated order entry'
       - id: oeo_id
-        type: str
-        size: 18
-        encoding: ASCII
+        type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
       - id: size_modifier
         type: u1
@@ -636,9 +538,7 @@ types:
   quote_update_option_group:
     seq:
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'CFE native identifier of the instrument being quoted'
       - id: side
         type: u1
@@ -657,9 +557,7 @@ types:
   reset_risk:
     seq:
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Unique identifier for this Reset Risk request'
       - id: risk_reset
         type: str
@@ -667,14 +565,10 @@ types:
         encoding: ASCII
         doc: 'Single Character Values (Values may be combined) S=Product-level risk/lockout reset (Futures only) F=Firm-level risk/lockout reset (Futures only) C=CustomGroupId lockout reset (Futures only) R=Product-level risk/lockout reset (Options only) I=Firm-level risk/lockout reset'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: product_name
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Used to specify product class (e'
       - id: custom_group_id
         type: u2
@@ -682,14 +576,10 @@ types:
   new_complex_instrument_option:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: num_option_accepted_leg
         type: u1
@@ -701,14 +591,10 @@ types:
   option_accepted_leg:
     seq:
       - id: leg_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'The symbol id for the Simple Options on Futures instrument'
       - id: security_desc
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'The options on futures identifier name'
       - id: leg_ratio_qty
         type: u4
@@ -717,6 +603,33 @@ types:
         type: u1
         enum: leg_side
         doc: 'Side'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -724,6 +637,42 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -748,6 +697,42 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_18_nullable:
+    seq:
+      - id: value
+        size: 18
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_11_nullable:
+    seq:
+      - id: value
+        size: 11
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   firm_message_type:

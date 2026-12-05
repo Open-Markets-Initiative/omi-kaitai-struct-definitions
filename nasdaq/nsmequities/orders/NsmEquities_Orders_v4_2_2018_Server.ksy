@@ -162,10 +162,7 @@ types:
         enum: time_in_force
         doc: 'The number of seconds that this order should live before being automatically canceled. Special values for Time in Force are listed in Data Types above'
       - id: firm
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'This field should contain all caps. Firm Identifier for the order entry firm. One logical OUCH Account can potentially enter orders for multiple firms in a Service Bureau configuration. If this field is blank-filled, the default firm for the OUCH Account will be used'
       - id: display
         type: u1
@@ -223,10 +220,7 @@ types:
         enum: time_in_force
         doc: 'The number of seconds that this order should live before being automatically canceled. Special values for Time in Force are listed in Data Types above'
       - id: firm
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'This field should contain all caps. Firm Identifier for the order entry firm. One logical OUCH Account can potentially enter orders for multiple firms in a Service Bureau configuration. If this field is blank-filled, the default firm for the OUCH Account will be used'
       - id: display
         type: u1
@@ -511,6 +505,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   client_packet_type:

@@ -88,19 +88,13 @@ types:
   logon_message:
     seq:
       - id: user_name
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         doc: 'User name'
       - id: password
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         doc: 'Password'
       - id: new_password
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         doc: 'New Password'
       - id: message_version
         type: u1
@@ -111,16 +105,12 @@ types:
         type: s4
         doc: 'Code specifying the reason for the reject'
       - id: password_expiry_day_count
-        type: str
-        size: 30
-        encoding: ASCII
+        type: str_30_nullable
         doc: 'The number of days before the password will expire'
   logout_message:
     seq:
       - id: reason
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Reason for the logout'
   missed_message_request_message:
     seq:
@@ -147,9 +137,7 @@ types:
         type: s4
         doc: 'Code specifying the reason for the reject'
       - id: reject_reason
-        type: str
-        size: 30
-        encoding: ASCII
+        type: str_30_nullable
         doc: 'Reject Reason'
       - id: rejected_message_type
         type: str
@@ -157,9 +145,7 @@ types:
         encoding: ASCII
         doc: 'Message type of the rejected message'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the rejected message if it is available'
   system_status_message:
     seq:
@@ -180,28 +166,20 @@ types:
         type: s4
         doc: 'Sequence number of the message'
       - id: execution_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique ID of the Execution Report'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the rejected message if it is available'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier of the order assigned by the matching system'
       - id: exec_type
         type: u1
         enum: exec_type
         doc: 'The reason the Execution Report is being sent'
       - id: execution_report_ref_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Reference to the trade being cancelled or corrected'
       - id: execution_report_order_status
         type: u1
@@ -247,9 +225,7 @@ types:
         size: 7
         doc: 'Reserved for future use'
       - id: counterparty
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'Counterparty Firm'
       - id: trade_liquidity_indicator
         type: u1
@@ -277,9 +253,7 @@ types:
         size: 1
         doc: 'Reserved for future use'
       - id: public_order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Maintained by matching engine, will be unique for each replenishment of a particular iceberg order'
       - id: minimum_quantity
         type: s4
@@ -327,9 +301,7 @@ types:
         type: s4
         doc: 'Sequence number of the message'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the rejected message if it is available'
       - id: mass_cancel_response
         type: u1
@@ -356,9 +328,7 @@ types:
         type: s4
         doc: 'The server will stamp the message sequence number of the matching partition'
       - id: quote_req_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Client specified identifier of the RFQ'
       - id: order_book
         type: u1
@@ -380,24 +350,16 @@ types:
         type: second_timestamp
         doc: 'Indicates the date or the time the RFQ expires, in Unix (Posix) time format (number of seconds after 1 January 1970). Seconds since Unix epoch'
       - id: market_makers
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Pipe separated list of Firm IDs, if it is required to target this quote request to specific Market Makers'
       - id: contra_trader
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'For Named Models only, the server will stamp the User ID of the Requester to send to the Market Maker'
       - id: contra_firm
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'For Named Models only, the server will stamp the Firm ID of the Requester to send to the Market Maker'
       - id: rfq_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The unique identifier of the initial RFQ automatically generated via the server'
       - id: client_id
         type: u4
@@ -496,14 +458,10 @@ types:
         type: s4
         doc: 'The server will stamp the message sequence number of the matching partition'
       - id: quote_msg_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Identifier specified by the client in the RFQ modification/cancellation/execution request'
       - id: quote_req_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Client specified identifier of the RFQ'
       - id: quote_status
         type: u1
@@ -515,27 +473,19 @@ types:
         type: u1
         enum: order_book
       - id: market_makers
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Pipe separated list of Firm IDs, if it is required to target this quote request to specific Market Makers'
       - id: rfq_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The unique identifier of the initial RFQ automatically generated via the server'
       - id: expire_time
         type: second_timestamp
         doc: 'Indicates the date or the time the RFQ expires, in Unix (Posix) time format (number of seconds after 1 January 1970). Seconds since Unix epoch'
       - id: bid_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier assigned to the bid side of the quote'
       - id: offer_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier assigned to the offer side of the quote'
       - id: expire_time_milliseconds
         type: u4
@@ -549,9 +499,7 @@ types:
         type: s4
         doc: 'The server will stamp the message sequence number of the matching partition'
       - id: quote_req_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Client specified identifier of the RFQ'
       - id: reject_code
         type: s4
@@ -570,19 +518,13 @@ types:
         type: s4
         doc: 'Quantity that the Requester is expecting to trade'
       - id: market_makers
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Pipe separated list of Firm IDs, if it is required to target this quote request to specific Market Makers'
       - id: contra_trader
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'For Named Models only, the server will stamp the User ID of the Requester to send to the Market Maker'
       - id: rfq_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The unique identifier of the initial RFQ automatically generated via the server'
   rfq_quote_message:
     seq:
@@ -593,14 +535,10 @@ types:
         type: s4
         doc: 'The server will stamp the message sequence number of the matching partition'
       - id: quote_msg_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Identifier specified by the client in the RFQ modification/cancellation/execution request'
       - id: rfq_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The unique identifier of the initial RFQ automatically generated via the server'
       - id: instrument_id
         type: s4
@@ -622,24 +560,16 @@ types:
         enum: auto_cancel
         doc: 'Value is specified by MM in RFQ Quote'
       - id: market_maker
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'The Market Maker ID who is the owner of the quote'
       - id: market_maker_firm
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'The Market Makers’ Firm ID'
       - id: bid_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier assigned to the bid side of the quote'
       - id: offer_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier assigned to the offer side of the quote'
       - id: capacity
         type: u1
@@ -676,24 +606,16 @@ types:
         type: s4
         doc: 'The server will stamp the message sequence number of the matching partition'
       - id: quote_msg_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Identifier specified by the client in the RFQ modification/cancellation/execution request'
       - id: rfq_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The unique identifier of the initial RFQ automatically generated via the server'
       - id: bid_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier assigned to the bid side of the quote'
       - id: offer_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier assigned to the offer side of the quote'
       - id: quote_ack_status
         type: u1
@@ -713,14 +635,10 @@ types:
         type: s4
         doc: 'The server will stamp the message sequence number of the matching partition'
       - id: quote_msg_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Identifier specified by the client in the RFQ modification/cancellation/execution request'
       - id: rfq_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The unique identifier of the initial RFQ automatically generated via the server'
       - id: quote_resp_type
         type: u1
@@ -742,14 +660,10 @@ types:
         type: u1
         enum: order_book
       - id: bid_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier assigned to the bid side of the quote'
       - id: offer_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier assigned to the offer side of the quote'
       - id: capacity
         type: u1
@@ -771,19 +685,13 @@ types:
         type: s4
         doc: 'The server will stamp the message sequence number of the matching partition'
       - id: execution_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique ID of the Execution Report'
       - id: rfq_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The unique identifier of the initial RFQ automatically generated via the server'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier of the order assigned by the matching system'
       - id: execution_type
         type: u1
@@ -826,9 +734,7 @@ types:
         size: 8
         doc: 'Reserved for Future use'
       - id: contra_firm
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'For Named Models only, the server will stamp the Firm ID of the Requester to send to the Market Maker'
       - id: capacity
         type: u1
@@ -842,9 +748,7 @@ types:
         type: waiver_flags
         doc: 'Pre-trade waiver flags'
       - id: execution_report_ref_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Reference to the trade being cancelled or corrected'
       - id: contra_order_book
         type: u1
@@ -873,6 +777,42 @@ types:
       - id: reserved_47
         type: b4
         doc: 'Reserved for future use'
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_30_nullable:
+    seq:
+      - id: value
+        size: 30
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_8:
     seq:
       - id: mantissa
@@ -880,6 +820,15 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
+  str_11_nullable:
+    seq:
+      - id: value
+        size: 11
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -915,6 +864,24 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   message_type:

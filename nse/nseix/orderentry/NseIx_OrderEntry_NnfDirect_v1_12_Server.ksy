@@ -97,11 +97,14 @@ types:
             'transaction_code::order_modification_confirmation_message': order_modification_confirmation_message
             'transaction_code::order_modification_confirmation_message_2085': order_modification_confirmation_message
             'transaction_code::order_response_message': order_response_message
+            'transaction_code::order_response_message_2008': order_response_message
+            'transaction_code::order_response_message_2009': order_response_message
             'transaction_code::order_response_message_2012': order_response_message
             'transaction_code::order_response_message_2041': order_response_message
             'transaction_code::order_response_message_2042': order_response_message
             'transaction_code::order_response_message_2071': order_response_message
             'transaction_code::order_response_message_2072': order_response_message
+            'transaction_code::order_response_message_2076': order_response_message
             'transaction_code::order_response_message_2087': order_response_message
             'transaction_code::order_response_message_2088': order_response_message
             'transaction_code::order_response_message_2089': order_response_message
@@ -221,25 +224,16 @@ types:
         pad-right: 0x20
         doc: 'Password of the user'
       - id: new_password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'New password when the user is changing it'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'Name of the trader, blank on the request'
       - id: last_password_change_date
         type: dos_second_timestamp
         doc: 'Date the password was last changed. Seconds since Dos epoch'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_1
         size: 1
@@ -257,10 +251,7 @@ types:
         size: 1
         doc: 'Reserved'
       - id: colour
-        type: str
-        size: 50
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_50_nullable
         doc: 'Colour, blank on the request'
       - id: third_reserved_1
         size: 1
@@ -297,10 +288,7 @@ types:
         enum: clearing_status
         doc: 'Clearing status of the trading member'
       - id: broker_name
-        type: str
-        size: 25
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_25_nullable
         doc: 'Name of the trading member'
   st_broker_eligibility_per_mkt:
     seq:
@@ -604,10 +592,7 @@ types:
         type: contract_desc
         doc: 'CONTRACT_DESC'
       - id: counter_party_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Counter party trading member Id of a negotiated order'
       - id: third_reserved_1
         size: 1
@@ -616,10 +601,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the order closes out a position of a broker in closeout'
       - id: fourth_reserved_1
         size: 1
@@ -631,10 +613,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the order to be modified'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number or client code'
       - id: book_type
         type: s2
@@ -687,10 +666,7 @@ types:
         type: s4
         doc: 'Connected user''s trader Id, which the order must belong to'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: c_ord_filler
         type: str
@@ -703,10 +679,7 @@ types:
         enum: open_close
         doc: 'Whether the trade opens or closes a position'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades'
       - id: pro_client_indicator
         type: s2
@@ -737,10 +710,7 @@ types:
         type: floating_point_integer
         doc: 'Market replay, zero when sending to the host'
       - id: echo_back
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Echo back field, carrying the algo Id in bytes 11 to 14'
       - id: last_activity_reference
         type: s8
@@ -936,10 +906,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the first leg'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: book_type_1
         type: s2
@@ -1009,10 +976,7 @@ types:
         pad-right: 0x20
         doc: 'Whether the first leg opens or closes a position'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Participant responsible for settling the trades'
       - id: pro_client_1
         type: s2
@@ -1045,10 +1009,7 @@ types:
         type: floating_point_integer
         doc: 'Market replay, zero when sending to the host'
       - id: echo_back
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Echo back field, carrying the algo Id in bytes 11 to 14'
       - id: last_activity_reference
         type: s8
@@ -1236,10 +1197,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the trader''s order taking part in the trade'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_1
         size: 1
@@ -1248,10 +1206,7 @@ types:
         type: s4
         doc: 'Trader or user Id'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number or client code'
       - id: buy_sell_indicator
         type: s2
@@ -1372,10 +1327,7 @@ types:
         size: 10
         doc: 'Reserved'
       - id: echo_back
-        type: str
-        size: 16
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_16_nullable
         doc: 'Echo back field, carrying the algo Id in bytes 11 to 14'
       - id: last_activity_reference
         type: s8
@@ -1400,10 +1352,7 @@ types:
   user_order_limit_body:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: branch_id
         type: s2
@@ -1455,10 +1404,7 @@ types:
   user_order_value_limit_body:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_1
         size: 1
@@ -1497,10 +1443,7 @@ types:
   dealer_limit_update_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_1
         size: 1
@@ -1517,10 +1460,7 @@ types:
   spread_order_limit_update_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_1
         size: 1
@@ -1621,10 +1561,7 @@ types:
         enum: user_type
         doc: 'Type of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: firm_name
         type: str
@@ -1636,10 +1573,7 @@ types:
         type: s4
         doc: 'Trader or user Id'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'Name of the trader, blank on the request'
   report_statistics_body:
     seq:
@@ -1733,25 +1667,16 @@ types:
         enum: user_type
         doc: 'Type of the user'
       - id: broker_number
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id, blank'
       - id: broker_name
-        type: str
-        size: 25
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_25_nullable
         doc: 'Name of the trading member'
       - id: trader_number
         type: s4
         doc: 'Trader or user Id'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'Name of the trader, blank on the request'
   spread_report_statistics_body:
     seq:
@@ -1890,10 +1815,7 @@ types:
         type: s4
         doc: 'Price at which the order traded'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: filler
         size: 1
@@ -1947,10 +1869,7 @@ types:
         type: s2
         doc: 'Exchange provided box Id to be used for this connection'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: filler
         size: 1
@@ -2018,10 +1937,7 @@ types:
   branch_order_value_limit_body:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_25
         size: 25
@@ -2166,11 +2082,14 @@ types:
             'transaction_code::order_modification_confirmation_message': order_modification_confirmation_message
             'transaction_code::order_modification_confirmation_message_2085': order_modification_confirmation_message
             'transaction_code::order_response_message': order_response_message
+            'transaction_code::order_response_message_2008': order_response_message
+            'transaction_code::order_response_message_2009': order_response_message
             'transaction_code::order_response_message_2012': order_response_message
             'transaction_code::order_response_message_2041': order_response_message
             'transaction_code::order_response_message_2042': order_response_message
             'transaction_code::order_response_message_2071': order_response_message
             'transaction_code::order_response_message_2072': order_response_message
+            'transaction_code::order_response_message_2076': order_response_message
             'transaction_code::order_response_message_2087': order_response_message
             'transaction_code::order_response_message_2088': order_response_message
             'transaction_code::order_response_message_2089': order_response_message
@@ -2331,6 +2250,42 @@ types:
     instances:
       is_null:
         value: value == 0 or value == 3472328296227680304
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_26_nullable:
+    seq:
+      - id: value
+        size: 26
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_50_nullable:
+    seq:
+      - id: value
+        size: 50
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   floating_point_integer:
     seq:
       - id: value
@@ -2338,6 +2293,33 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   s4_nullable:
     seq:
       - id: value
@@ -2345,6 +2327,24 @@ types:
     instances:
       is_null:
         value: value == 0
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   transaction_code:
@@ -2435,6 +2435,12 @@ enums:
     2001:
       id: 'order_response_message'
       doc: 'Order requested, price confirmation, modification and cancellation responses and rejections, negotiated large trade cancellation confirmation and rejections, freeze, order error and batch cancellation, all carried in the shared order entry structure. Transaction Code in the header names the response'
+    2008:
+      id: 'order_response_message_2008'
+      doc: 'Order requested, price confirmation, modification and cancellation responses and rejections, negotiated large trade cancellation confirmation and rejections, freeze, order error and batch cancellation, all carried in the shared order entry structure. Transaction Code in the header names the response'
+    2009:
+      id: 'order_response_message_2009'
+      doc: 'Order requested, price confirmation, modification and cancellation responses and rejections, negotiated large trade cancellation confirmation and rejections, freeze, order error and batch cancellation, all carried in the shared order entry structure. Transaction Code in the header names the response'
     2012:
       id: 'order_response_message_2012'
       doc: 'Order requested, price confirmation, modification and cancellation responses and rejections, negotiated large trade cancellation confirmation and rejections, freeze, order error and batch cancellation, all carried in the shared order entry structure. Transaction Code in the header names the response'
@@ -2449,6 +2455,9 @@ enums:
       doc: 'Order requested, price confirmation, modification and cancellation responses and rejections, negotiated large trade cancellation confirmation and rejections, freeze, order error and batch cancellation, all carried in the shared order entry structure. Transaction Code in the header names the response'
     2072:
       id: 'order_response_message_2072'
+      doc: 'Order requested, price confirmation, modification and cancellation responses and rejections, negotiated large trade cancellation confirmation and rejections, freeze, order error and batch cancellation, all carried in the shared order entry structure. Transaction Code in the header names the response'
+    2076:
+      id: 'order_response_message_2076'
       doc: 'Order requested, price confirmation, modification and cancellation responses and rejections, negotiated large trade cancellation confirmation and rejections, freeze, order error and batch cancellation, all carried in the shared order entry structure. Transaction Code in the header names the response'
     2087:
       id: 'order_response_message_2087'

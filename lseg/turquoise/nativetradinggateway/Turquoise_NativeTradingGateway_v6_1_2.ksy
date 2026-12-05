@@ -84,19 +84,13 @@ types:
   logon_message:
     seq:
       - id: comp_id
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         doc: 'Participant name'
       - id: password
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         doc: 'Password'
       - id: new_password
-        type: str
-        size: 25
-        encoding: ASCII
+        type: str_25_nullable
         doc: 'New Password'
       - id: message_version
         type: s1
@@ -107,16 +101,12 @@ types:
         type: s4
         doc: 'Code specifying the reason for the reject'
       - id: password_expiry_day_count
-        type: str
-        size: 30
-        encoding: ASCII
+        type: str_30_nullable
         doc: 'The number of days before the password will expire'
   logout_message:
     seq:
       - id: logout_reason
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Reason for the logout'
   reject_message:
     seq:
@@ -124,9 +114,7 @@ types:
         type: s4
         doc: 'Code specifying the reason for the reject'
       - id: reject_reason
-        type: str
-        size: 30
-        encoding: ASCII
+        type: str_30_nullable
         doc: 'Reject Reason'
       - id: rejected_message_type
         type: str
@@ -134,35 +122,25 @@ types:
         encoding: ASCII
         doc: 'Message type of the rejected message'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
   new_order_message:
     seq:
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
       - id: trader_id
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'Optional Trader ID that Participants may submit'
       - id: account
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Optional reference of the desk the order is submitted for'
       - id: clearing_account
         type: u1
         enum: clearing_account
         doc: 'Clearing Account Type'
       - id: mtf_common_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'MTF Common Symbol of the instrument'
       - id: order_type
         type: u1
@@ -233,9 +211,7 @@ types:
         enum: passive_only_order
         doc: 'Whether an order will rest prior to execution, and for a BI whether it matches with CBIs'
       - id: cl_ord_link_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Identifier linking the Order to the OSR. Must be populated with the Order ID of the OSR'
       - id: client_id
         type: u4
@@ -290,24 +266,16 @@ types:
   order_cancel_replace_request_message:
     seq:
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
       - id: original_client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant Order ID of the order being amended'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier of the order assigned by the matching system'
       - id: common_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'MTF Common Symbol of the instrument'
       - id: expire_date_time
         type: second_timestamp
@@ -322,9 +290,7 @@ types:
         type: decimal_s8_8
         doc: 'Limit Price. Required if OrderType is Limit. Else this field will be ignored. Implied decimal with scale 1e-8'
       - id: account
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Optional reference of the desk the order is submitted for'
       - id: reserved_1
         size: 1
@@ -357,24 +323,16 @@ types:
   order_cancel_request_message:
     seq:
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
       - id: original_client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant Order ID of the order being amended'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier of the order assigned by the matching system'
       - id: common_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'MTF Common Symbol of the instrument'
       - id: side
         type: s1
@@ -390,23 +348,17 @@ types:
   order_mass_cancel_request_message:
     seq:
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
       - id: mass_cancel_type
         type: s1
         enum: mass_cancel_type
         doc: 'Type of Mass Cancellation'
       - id: common_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'MTF Common Symbol of the instrument'
       - id: segment
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'The segment for which the orders will be cancelled. Required if MassCancelType = 4 or 15'
       - id: reserved_1
         size: 1
@@ -428,28 +380,20 @@ types:
         type: s4
         doc: 'Sequence number of the message'
       - id: execution_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique ID of the Execution Report. Unique across all partitions'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier of the order assigned by the matching system'
       - id: exec_type
         type: u1
         enum: exec_type
         doc: 'The reason the Execution Report is being sent'
       - id: execution_report_ref_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Execution ID of the trade being cancelled or corrected. Populated if ExecType is Trade Cancel'
       - id: order_status
         type: s1
@@ -474,9 +418,7 @@ types:
         type: s4
         doc: 'Maximum quantity that may be displayed'
       - id: common_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'MTF Common Symbol of the instrument'
       - id: side
         type: s1
@@ -486,9 +428,7 @@ types:
         type: u8
         doc: 'GTP Order ID'
       - id: counterparty
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'Own Firm ID if internalised, Contra Party Firm ID if not cleared, else the CCP (ECCP, LCH, X-Clear)'
       - id: trade_liquidity_indicator
         type: u1
@@ -516,9 +456,7 @@ types:
         size: 1
         doc: 'Reserved for future use'
       - id: public_order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique for each replenishment of a particular iceberg order. Base 62 in ASCII'
       - id: minimum_quantity
         type: s4
@@ -562,14 +500,10 @@ types:
         type: s4
         doc: 'Sequence number of the message'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier of the order assigned by the matching system'
       - id: cancel_reject_reason
         type: s4
@@ -590,9 +524,7 @@ types:
         type: s4
         doc: 'Sequence number of the message'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
       - id: mass_cancel_response
         type: s1
@@ -613,18 +545,14 @@ types:
   new_cross_btf_message:
     seq:
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'An identifier of the BTF pre-arranged Trade'
       - id: cross_type
         type: u1
         enum: cross_type
         doc: 'The type of the BTF pre-arranged Trade'
       - id: buy_side_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the buy side'
       - id: buy_side_order_capacity
         type: u1
@@ -641,9 +569,7 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: buy_side_firm_id
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'Identifier of the Buy Side Firm'
       - id: buy_side_party_role
         type: u1
@@ -668,9 +594,7 @@ types:
         type: buy_party_role_qualifiers
         doc: 'Further qualification for the buy side Client ID, Investment Decision Maker and Executing Trader identifiers'
       - id: sell_side_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Client specified identifier of the sell side'
       - id: sell_side_order_capacity
         type: u1
@@ -687,9 +611,7 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: sell_side_firm_id
-        type: str
-        size: 11
-        encoding: ASCII
+        type: str_11_nullable
         doc: 'Identifier of the Sell Side Firm'
       - id: sell_side_party_role
         type: u1
@@ -714,9 +636,7 @@ types:
         type: sell_party_role_qualifiers
         doc: 'Further qualification for the sell side Client ID, Investment Decision Maker and Executing Trader identifiers'
       - id: mtf_common_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'MTF Common Symbol of the instrument'
       - id: price
         type: decimal_s8_8
@@ -796,23 +716,17 @@ types:
   cross_btf_cancel_request_message:
     seq:
       - id: cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'An identifier of the BTF pre-arranged Trade'
       - id: original_cross_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Cross ID of the BTF being cancelled'
       - id: cross_type
         type: u1
         enum: cross_type
         doc: 'The type of the BTF pre-arranged Trade'
       - id: buy_side_original_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The Buy Side ClOrdID of the BTF pre-arranged Trade to be cancelled'
       - id: buy_side_order_quantity
         type: s4
@@ -821,9 +735,7 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: sell_side_original_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The Sell Side ClOrdID of the BTF pre-arranged Trade to be cancelled'
       - id: sell_side_order_quantity
         type: s4
@@ -832,14 +744,10 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: mtf_common_symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'MTF Common Symbol of the instrument'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
   business_reject_message:
     seq:
@@ -854,14 +762,10 @@ types:
         type: s4
         doc: 'Code specifying the reason for the reject'
       - id: client_order_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Participant specified identifier of the rejected message if it is available'
       - id: order_id
-        type: str
-        size: 12
-        encoding: ASCII
+        type: str_12_nullable
         doc: 'Unique identifier of the order assigned by the matching system'
       - id: transact_time
         type: transact_time
@@ -869,6 +773,60 @@ types:
       - id: reserved_10
         size: 10
         doc: 'Reserved for future use'
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_30_nullable:
+    seq:
+      - id: value
+        size: 30
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_11_nullable:
+    seq:
+      - id: value
+        size: 11
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   second_timestamp:
     seq:
       - id: time
@@ -887,6 +845,24 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time

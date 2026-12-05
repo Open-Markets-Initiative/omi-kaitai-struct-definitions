@@ -1536,10 +1536,7 @@ types:
         pad-right: 0x20
         doc: 'ISIN Code'
       - id: isin_code_of_a_common_stock
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'ISIN code of a Common Stock'
       - id: product_id
         type: str
@@ -1869,10 +1866,7 @@ types:
         pad-right: 0x20
         doc: 'Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options etc.)'
       - id: unit_trading
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Y/N to Unit Trading. (Possibility of Unit trading during the regular session in order)'
       - id: rights_type_code
         type: str
@@ -2057,16 +2051,10 @@ types:
         pad-right: 0x20
         doc: 'Maturity date of Mutual Fund, REITs, Shipbuilding Company'
       - id: exercising_period
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Exercising Period'
       - id: expiration_date_for_right
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Expiration Date for Right'
       - id: exercise_price_of_elw_or_bw
         type: str
@@ -2126,10 +2114,7 @@ types:
         pad-right: 0x20
         doc: '00:N/A 01: Paid In Capital Increase 02: Free Capital Increase 03: Paid In Capital & Free Capital Increase 99: Others'
       - id: other_stock_type_code
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: '0: N/A(Common Stock) 1: Old Preferred Stock 2: New Preferred Stock 9: Other types of Stocks'
       - id: national_stock
         type: str
@@ -2193,34 +2178,19 @@ types:
         pad-right: 0x20
         doc: 'Market Making Possibility'
       - id: closing_price_trading_possibility_in_the_after_hours
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Closing Price Trading Possibility in the After Hours'
       - id: closing_price_trading_in_the_pre_opening_market
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Y/N to a Closing Price Trading in the Pre-opening Market'
       - id: block_trading_in_the_pre_opening_market
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Block Trading in the Pre-opening Market'
       - id: basket_trading_in_the_pre_opening_market
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Basket Trading in the Pre-opening Market'
       - id: announcement_of_estimated_trading_price
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Announcement of Estimated Trading Price'
       - id: short_selling
         type: str
@@ -2263,10 +2233,7 @@ types:
         pad-right: 0x20
         doc: 'Y/N to whether an issue to be an administrative issue or delisted (only for KOSDAQ)'
       - id: delisting_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Delisting date for Issues (Spot: the next of a last trading date, Derv: the last payment date)'
       - id: short_term_overheat_issue_type_code
         type: str
@@ -2406,10 +2373,7 @@ types:
         pad-right: 0x20
         doc: 'Segment type code'
       - id: after_market_possibility
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Y/N to after-market possibility'
       - id: choice_on_competitive_trading
         type: str
@@ -2796,4 +2760,31 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 

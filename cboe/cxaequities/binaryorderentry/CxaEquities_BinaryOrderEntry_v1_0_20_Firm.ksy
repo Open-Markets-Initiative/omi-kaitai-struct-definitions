@@ -80,19 +80,13 @@ types:
   login_request_message:
     seq:
       - id: session_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Id as supplied by CFE'
       - id: session_sub_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Sub Id as supplied by CFE'
       - id: password
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The password associated with the SessionId and SessionSubId'
       - id: replay_unspecified_unit
         type: u1
@@ -117,17 +111,13 @@ types:
   new_order_au_equities_v_1:
     seq:
       - id: account
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Used by a trading participant to provide a broker cross reference'
       - id: trading_participant_id
         type: u2
         doc: 'The (4 digit) trading participant identifier'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: exec_inst
         type: u1
@@ -152,9 +142,7 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Instrument symbol (upper case alphanumeric)'
       - id: time_in_force
         type: u1
@@ -173,18 +161,14 @@ types:
         type: u4
         doc: 'The CHESS clearing participant identifier. Must be a valid 5-digit CHESS PID'
       - id: clearing_account
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Supplemental identifier'
       - id: undisclosed
         type: u1
         enum: undisclosed
         doc: 'If true, indicates an undisclosed order'
       - id: client_cross_ref
-        type: str
-        size: 15
-        encoding: ASCII
+        type: str_15_nullable
         doc: 'Can be used to provide additional participant-side cross reference information'
       - id: short_sell_naked_qty
         type: u4
@@ -203,23 +187,17 @@ types:
         enum: no_trade_feat
         doc: 'Ignored if NoTradeKey is not set. Declares the handling of self-trading. Nullable, Apply The Port Default = 0'
       - id: no_trade_key
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Interactions of orders from the same participant with the same NoTradeKey value will be managed by the newer order''s NoTradeFeat instruction'
       - id: meqse
         type: u1
         enum: meqse
         doc: 'If true, then any single fill will be for at least MinQty shares'
       - id: origin_of_trans
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Market Integrity Rule defined field for Origin of Order (ex. ACN, ABN, CHESS HIN)'
       - id: intermediary_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Market Integrity Rule defined field for Intermediary Identifier'
       - id: directed_wholesale_indicator
         type: u1
@@ -236,17 +214,13 @@ types:
   new_order_au_equities_v_2:
     seq:
       - id: account
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Used by a trading participant to provide a broker cross reference'
       - id: trading_participant_id
         type: u2
         doc: 'The (4 digit) trading participant identifier'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: exec_inst
         type: u1
@@ -271,9 +245,7 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Instrument symbol (upper case alphanumeric)'
       - id: time_in_force
         type: u1
@@ -292,18 +264,14 @@ types:
         type: u4
         doc: 'The CHESS clearing participant identifier. Must be a valid 5-digit CHESS PID'
       - id: clearing_account
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Supplemental identifier'
       - id: undisclosed
         type: u1
         enum: undisclosed
         doc: 'If true, indicates an undisclosed order'
       - id: client_cross_ref
-        type: str
-        size: 15
-        encoding: ASCII
+        type: str_15_nullable
         doc: 'Can be used to provide additional participant-side cross reference information'
       - id: short_sell_naked_qty
         type: u4
@@ -322,23 +290,17 @@ types:
         enum: no_trade_feat
         doc: 'Ignored if NoTradeKey is not set. Declares the handling of self-trading. Nullable, Apply The Port Default = 0'
       - id: no_trade_key
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Interactions of orders from the same participant with the same NoTradeKey value will be managed by the newer order''s NoTradeFeat instruction'
       - id: meqse
         type: u1
         enum: meqse
         doc: 'If true, then any single fill will be for at least MinQty shares'
       - id: origin_of_trans
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Market Integrity Rule defined field for Origin of Order (ex. ACN, ABN, CHESS HIN)'
       - id: intermediary_id
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Market Integrity Rule defined field for Intermediary Identifier'
       - id: directed_wholesale_indicator
         type: u1
@@ -369,9 +331,7 @@ types:
         type: u2
         doc: 'The (4 digit) trading participant identifier'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: exec_inst
         type: u1
@@ -381,9 +341,7 @@ types:
         type: u4
         doc: 'Order quantity. System limit is 999,999,999'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The ClOrdID of the original order'
       - id: price
         type: decimal_s8_4
@@ -413,9 +371,7 @@ types:
         type: u2
         doc: 'The (4 digit) trading participant identifier'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: exec_inst
         type: u1
@@ -425,9 +381,7 @@ types:
         type: u4
         doc: 'Order quantity. System limit is 999,999,999'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The ClOrdID of the original order'
       - id: price
         type: decimal_s8_4
@@ -460,9 +414,7 @@ types:
         type: u2
         doc: 'The (4 digit) trading participant identifier'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The ClOrdID of the original order'
   purge_orders_au_equities_v_1:
     seq:
@@ -470,19 +422,13 @@ types:
         type: u2
         doc: 'The (4 digit) trading participant identifier'
       - id: mass_cancel_inst
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'At least one character must be provided (PID Filter)'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
       - id: symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Instrument symbol (upper case alphanumeric)'
       - id: target_matching_unit
         type: u1
@@ -495,6 +441,33 @@ types:
         repeat: expr
         repeat-expr: num_risk_group_id
         doc: 'Used to group orders for use in order purges where multiple orders can be cancelled by specifying a list of RiskGroupIDs'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -502,6 +475,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -515,6 +497,15 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_15_nullable:
+    seq:
+      - id: value
+        size: 15
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   yyyymmdd_date:
     seq:
       - id: packed
@@ -526,6 +517,15 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   firm_message_type:

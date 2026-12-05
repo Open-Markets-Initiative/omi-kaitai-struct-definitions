@@ -118,10 +118,7 @@ types:
         pad-right: 0x20
         doc: 'The unique instrument series name (ins_id_s in ASX Trade)'
       - id: long_name
-        type: str
-        size: 32
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_32_nullable
         doc: 'Additional instrument series information. May be blank and may not necessarily be unique across all series (long_ins_id_s in ASX Trade)'
       - id: isin
         type: str
@@ -172,10 +169,7 @@ types:
         pad-right: 0x20
         doc: 'The unique instrument series name (ins_id_s in ASX Trade)'
       - id: long_name
-        type: str
-        size: 32
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_32_nullable
         doc: 'Additional instrument series information. May be blank and may not necessarily be unique across all series (long_ins_id_s in ASX Trade)'
       - id: isin
         type: str
@@ -439,16 +433,10 @@ types:
         size: 12
         doc: 'Assigned by the system to each match executed'
       - id: participant_id_owner
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Participant identifier of the owner of the order. Blank for anonymous instruments'
       - id: participant_id_counterparty
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Participant identifier of the counterparty to the execution. Blank for anonymous instruments'
   order_executed_with_price_message:
     seq:
@@ -472,16 +460,10 @@ types:
         size: 12
         doc: 'Assigned by the system to each match executed'
       - id: participant_id_owner
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Participant identifier of the owner of the order. Blank for anonymous instruments'
       - id: participant_id_counterparty
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Participant identifier of the counterparty to the execution. Blank for anonymous instruments'
       - id: trade_price
         type: decimal_s4_2
@@ -558,16 +540,10 @@ types:
         type: decimal_s4_2
         doc: 'The traded price. Implied decimal with scale 1e-2'
       - id: participant_id_owner
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Participant identifier of the owner of the order. Blank for anonymous instruments'
       - id: participant_id_counterparty
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Participant identifier of the counterparty to the execution. Blank for anonymous instruments'
       - id: printable
         type: u1
@@ -628,6 +604,15 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  str_32_nullable:
+    seq:
+      - id: value
+        size: 32
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s4_2:
     seq:
       - id: mantissa
@@ -635,6 +620,15 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  str_7_nullable:
+    seq:
+      - id: value
+        size: 7
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

@@ -1879,10 +1879,7 @@ types:
         encoding: ASCII
         doc: 'Substitute price of securities as a consignment guarantee money'
       - id: isin
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'ISIN'
       - id: date_to_start_exercising
         type: str
@@ -2684,10 +2681,7 @@ types:
         pad-right: 0x20
         doc: '10: Convertible 11: Coverting debt to stock (Conditional) 21: Newly Issued Underwriting (Separable) 22: Newly Issued Underwriting (Non-separable) 31: Exchangeable (Separable) 32: Exchangeable(Non-s'
       - id: isin
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'ISIN'
       - id: issue_name_short
         type: str
@@ -5138,6 +5132,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: text == "  "
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   str_3_nullable:
     seq:
       - id: value

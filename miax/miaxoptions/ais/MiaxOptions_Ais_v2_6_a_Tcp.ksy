@@ -316,10 +316,7 @@ types:
         type: u4
         doc: 'When Event Type is ''O'', ''L'' or ''R'': Must Fill Quantity. Number of contracts, on the provided Side, that must be matched at the provided Price. These contracts are crossing the provided Price and MIAX is seeking liquidity for these contracts. Other Event Types: 0 (zero). Please refer to Appendix C for details'
       - id: attributable_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it is space filled'
       - id: origin
         type: u1
@@ -357,10 +354,7 @@ types:
         type: s4
         doc: 'When Event Type is ''C'': Number of strategies on the Imbalance Side that cannot be matched. Other Even Types: 0 (zero)'
       - id: attributable_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it is space filled'
       - id: origin
         type: u1
@@ -642,6 +636,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s8_4:
     seq:
       - id: mantissa

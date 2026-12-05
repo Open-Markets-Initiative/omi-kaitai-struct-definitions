@@ -286,10 +286,7 @@ types:
         type: u8
         doc: 'The required minimum trade value for initial trade reports'
       - id: cfi_code
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Currently it is set to blank. 6 Letter Code in line with the ISO Standard for Classification of Financial Instruments'
       - id: upper_level_series
         type: str
@@ -969,6 +966,15 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   hhmmss_time:
     seq:
       - id: time

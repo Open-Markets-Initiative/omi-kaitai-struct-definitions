@@ -254,10 +254,7 @@ types:
         type: yyyymmdd_date_nullable
         doc: 'For Trades due to Orders: Format: YYYYMMDD. For Trades due to Quotes, eQuotes: zero. Nullable, Not Applicable = 0'
       - id: fix_order_id
-        type: str
-        size: 30
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_30_nullable
         doc: 'For Trades due to Orders: Firm assigned Order ID sent via the CLOrderID FIX field. For Trades due to Quotes, eQuotes: Spaces'
       - id: client_message_id
         type: u4
@@ -478,6 +475,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_30_nullable:
+    seq:
+      - id: value
+        size: 30
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   sesm_packet_type:

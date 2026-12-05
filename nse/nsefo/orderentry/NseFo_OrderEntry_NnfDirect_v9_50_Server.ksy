@@ -149,6 +149,7 @@ types:
             2322: server_registration_packet_invalid_message_length_response_message
             5441: trade_inquiry_message
             2223: trade_inquiry_message
+            20322: box_sign_off_message
   message_header:
     seq:
       - id: transaction_code
@@ -188,34 +189,22 @@ types:
         size: 8
         doc: 'Reserved'
       - id: password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Password of the user'
       - id: second_reserved_8
         size: 8
         doc: 'Reserved'
       - id: new_password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'New password when the user is changing it'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'Name of the trader'
       - id: last_password_change_date
         type: dos_second_timestamp
         doc: 'Date the password was last changed. Seconds since Dos epoch'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_1
         size: 1
@@ -233,10 +222,7 @@ types:
         size: 1
         doc: 'Reserved'
       - id: colour
-        type: str
-        size: 50
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_50_nullable
         doc: 'Colour'
       - id: third_reserved_1
         size: 1
@@ -251,16 +237,10 @@ types:
         size: 14
         doc: 'Reserved'
       - id: broker_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Status of the trading member'
       - id: show_index
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the index is shown'
       - id: st_broker_eligibility_per_mkt
         type: st_broker_eligibility_per_mkt
@@ -269,16 +249,10 @@ types:
         type: s2
         doc: 'Type of the trading member'
       - id: clearing_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Clearing status of the trading member'
       - id: broker_name
-        type: str
-        size: 25
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_25_nullable
         doc: 'Name of the trading member'
       - id: reserved_16
         size: 16
@@ -459,10 +433,7 @@ types:
         type: s2
         doc: 'Exchange provided box Id used for this connection'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: filler
         size: 1
@@ -1049,10 +1020,7 @@ types:
         type: s2
         doc: 'Branch number of the trader''s branch'
       - id: broker_number
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: action_code
         type: str
@@ -1225,10 +1193,7 @@ types:
         type: contract_desc
         doc: 'CONTRACT_DESC'
       - id: counter_party_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id of the counter party'
       - id: third_reserved_1
         size: 1
@@ -1237,10 +1202,7 @@ types:
         size: 2
         doc: 'Reserved'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the broker is in closeout status'
       - id: fourth_reserved_1
         size: 1
@@ -1252,10 +1214,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the order being modified'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: book_type
         type: s2
@@ -1308,10 +1267,7 @@ types:
         type: s4
         doc: 'Trader Id of the connected user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: c_ord_filler
         type: str
@@ -1326,10 +1282,7 @@ types:
         pad-right: 0x20
         doc: 'Whether the trade opens or closes a position'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Settlor of the order'
       - id: pro_client_indicator
         type: s2
@@ -1555,10 +1508,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the first leg'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: book_type_1
         type: s2
@@ -1628,10 +1578,7 @@ types:
         pad-right: 0x20
         doc: 'Whether the first leg opens or closes a position'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Settlor of the order'
       - id: pro_client_1
         type: s2
@@ -1757,10 +1704,7 @@ types:
         type: floating_point_integer
         doc: 'Order number the confirmation relates to'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_1
         size: 1
@@ -1769,10 +1713,7 @@ types:
         type: s4
         doc: 'User Id that entered the order'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: buy_sell_indicator
         type: s2
@@ -1899,10 +1840,7 @@ types:
         pad-right: 0x20
         doc: 'Permanent account number'
       - id: old_pan
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Previous permanent account number'
       - id: algo_id
         type: s4
@@ -1919,10 +1857,7 @@ types:
   user_order_limit_update_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: branch_id
         type: s2
@@ -1973,10 +1908,7 @@ types:
   dealer_limit_update_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: user_id
         type: s4
@@ -1990,10 +1922,7 @@ types:
   spread_order_limit_update_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: user_id
         type: s4
@@ -2063,10 +1992,7 @@ types:
         type: s2
         doc: 'Type of the user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: firm_name
         type: str
@@ -2078,10 +2004,7 @@ types:
         type: s4
         doc: 'User Id that entered the order'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'Name of the trader'
   report_statistics_body:
     seq:
@@ -2352,25 +2275,16 @@ types:
         type: s2
         doc: 'Type of the user'
       - id: broker_number
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: broker_name
-        type: str
-        size: 25
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_25_nullable
         doc: 'Name of the trading member'
       - id: trader_number
         type: s4
         doc: 'User Id that entered the order'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'Name of the trader'
   spread_report_statistics_body:
     seq:
@@ -2714,10 +2628,7 @@ types:
         type: decimal_s4_2
         doc: 'Price the trade occurred at. Implied decimal with scale 1e-2'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: filler
         size: 1
@@ -2828,10 +2739,7 @@ types:
   branch_order_value_limit_update_response_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_25
         size: 25
@@ -2967,6 +2875,11 @@ types:
       - id: reserved_60
         size: 60
         doc: 'Reserved'
+  box_sign_off_message:
+    seq:
+      - id: box_id
+        type: s2
+        doc: 'Exchange provided box Id used for this connection'
   server_session_packet:
     seq:
       - id: checksum
@@ -3001,6 +2914,7 @@ types:
         type: message_header
         doc: 'MESSAGE_HEADER'
       - id: server_message_payload
+        size: message_header.message_length - 40
         type:
           switch-on: message_header.transaction_code.to_i.as<s4>
           cases:
@@ -3070,16 +2984,14 @@ types:
             2322: server_full_message_invalid_message_length_response_message
             5441: trade_inquiry_message
             2223: trade_inquiry_message
+            20322: box_sign_off_message
   server_full_message_gateway_router_response_message:
     seq:
       - id: box_id
         type: s2
         doc: 'Exchange provided box Id used for this connection'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: filler
         size: 1
@@ -3223,10 +3135,7 @@ types:
         type: contract_desc_tr
         doc: 'CONTRACT_DESC_TR'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: book_type
         type: s2
@@ -3258,10 +3167,7 @@ types:
         type: s4
         doc: 'Trader Id of the connected user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: open_close
         type: str
@@ -3270,10 +3176,7 @@ types:
         pad-right: 0x20
         doc: 'Whether the trade opens or closes a position'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Settlor of the order'
       - id: pro_client_indicator
         type: s2
@@ -3353,10 +3256,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the order being modified'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: book_type
         type: s2
@@ -3403,10 +3303,7 @@ types:
         type: s4
         doc: 'Trader Id of the connected user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: open_close
         type: str
@@ -3415,10 +3312,7 @@ types:
         pad-right: 0x20
         doc: 'Whether the trade opens or closes a position'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Settlor of the order'
       - id: pro_client_indicator
         type: s2
@@ -3487,10 +3381,7 @@ types:
         type: contract_desc_tr
         doc: 'CONTRACT_DESC_TR'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Whether the broker is in closeout status'
       - id: reserved_1
         size: 1
@@ -3499,10 +3390,7 @@ types:
         type: floating_point_integer
         doc: 'Order number of the order being modified'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: book_type
         type: s2
@@ -3549,10 +3437,7 @@ types:
         type: s4
         doc: 'Trader Id of the connected user'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: open_close
         type: str
@@ -3561,10 +3446,7 @@ types:
         pad-right: 0x20
         doc: 'Whether the trade opens or closes a position'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Settlor of the order'
       - id: pro_client_indicator
         type: s2
@@ -3623,19 +3505,13 @@ types:
         type: floating_point_integer
         doc: 'Order number the confirmation relates to'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Trading member Id'
       - id: reserved_1
         size: 1
         doc: 'Reserved'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'Account number the order is for'
       - id: buy_sell_indicator
         type: s2
@@ -3791,6 +3667,42 @@ types:
     instances:
       is_null:
         value: value == 0 or value == 3472328296227680304
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_26_nullable:
+    seq:
+      - id: value
+        size: 26
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_50_nullable:
+    seq:
+      - id: value
+        size: 50
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   floating_point_integer:
     seq:
       - id: value
@@ -3798,6 +3710,24 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s4_2:
     seq:
       - id: mantissa
@@ -3812,6 +3742,24 @@ types:
     instances:
       is_null:
         value: value.mantissa == -1
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   transaction_code:

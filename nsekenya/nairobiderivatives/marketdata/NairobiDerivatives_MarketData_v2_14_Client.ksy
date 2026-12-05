@@ -237,9 +237,7 @@ types:
         type: u1
         doc: 'Count of characters in Instrument Name P 5'
       - id: instrument_name_p_5_characters
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Defines the instrument which represents this contract'
   secondary_date:
     seq:
@@ -258,9 +256,7 @@ types:
         type: u1
         doc: 'Count of characters in Secondary Instrument Name P 5'
       - id: secondary_instrument_name_p_5_characters
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'For strategy type products such as Product spreads, represents the instrument name of the second leg of the contract'
   request_daily_trend_message:
     seq:
@@ -325,6 +321,15 @@ types:
       - id: contract_name
         type: contract_name
         doc: 'Contract Name'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   client_message_type:

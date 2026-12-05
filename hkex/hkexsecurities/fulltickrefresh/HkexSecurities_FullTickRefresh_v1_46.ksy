@@ -279,10 +279,7 @@ types:
         type: yyyymmdd_date_nullable
         doc: 'Date of security delisting. YYYYMMDD. Value is 0 if no date exists. Nullable, No Date = 0'
       - id: free_text
-        type: str
-        size: 38
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_38_nullable
         doc: 'Free text associated to the security. When there is no free text, spaces are present instead'
       - id: filler_62
         size: 62
@@ -573,6 +570,15 @@ types:
     instances:
       is_null:
         value: value.packed == 19000101
+  str_38_nullable:
+    seq:
+      - id: value
+        size: 38
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_u4_3:
     seq:
       - id: mantissa

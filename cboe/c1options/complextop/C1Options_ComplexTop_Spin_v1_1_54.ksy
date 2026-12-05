@@ -203,10 +203,7 @@ types:
         enum: symbol_condition
         doc: 'N = Normal, C = Closing Only'
       - id: underlying
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable'
   complex_instrument_definition_expanded_message:
     seq:
@@ -496,6 +493,15 @@ types:
         value: time / 60 % 60
       second:
         value: time % 60
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   nanosecond_offset:
     seq:
       - id: time

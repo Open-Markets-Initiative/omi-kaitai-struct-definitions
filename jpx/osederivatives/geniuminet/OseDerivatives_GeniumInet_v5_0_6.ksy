@@ -177,6 +177,13 @@ types:
         type: u1
         enum: put_or_call
         doc: '1=Call, 2=Put'
+    instances:
+      scaled_nominal_value:
+        value: 'decimals_in_nominal_value == decimals_in_nominal_value::zero_decimals ? nominal_value * 1.0 : decimals_in_nominal_value == decimals_in_nominal_value::one_decimals ? nominal_value / 10.0 : decimals_in_nominal_value == decimals_in_nominal_value::two_decimals ? nominal_value / 100.0 : decimals_in_nominal_value == decimals_in_nominal_value::three_decimals ? nominal_value / 1000.0 : decimals_in_nominal_value == decimals_in_nominal_value::four_decimals ? nominal_value / 10000.0 : decimals_in_nominal_value == decimals_in_nominal_value::five_decimals ? nominal_value / 100000.0 : decimals_in_nominal_value == decimals_in_nominal_value::six_decimals ? nominal_value / 1000000.0 : decimals_in_nominal_value == decimals_in_nominal_value::seven_decimals ? nominal_value / 10000000.0 : decimals_in_nominal_value == decimals_in_nominal_value::eight_decimals ? nominal_value / 100000000.0 : decimals_in_nominal_value == decimals_in_nominal_value::nine_decimals ? nominal_value / 1000000000.0 : nominal_value * 1.0'
+        doc: 'Nominal Value scaled by the decimals Decimals In Nominal Value states'
+      scaled_strike_price:
+        value: 'decimals_in_strike_price == decimals_in_strike_price::zero_decimals ? strike_price.value * 1.0 : decimals_in_strike_price == decimals_in_strike_price::one_decimals ? strike_price.value / 10.0 : decimals_in_strike_price == decimals_in_strike_price::two_decimals ? strike_price.value / 100.0 : decimals_in_strike_price == decimals_in_strike_price::three_decimals ? strike_price.value / 1000.0 : decimals_in_strike_price == decimals_in_strike_price::four_decimals ? strike_price.value / 10000.0 : decimals_in_strike_price == decimals_in_strike_price::five_decimals ? strike_price.value / 100000.0 : decimals_in_strike_price == decimals_in_strike_price::six_decimals ? strike_price.value / 1000000.0 : decimals_in_strike_price == decimals_in_strike_price::seven_decimals ? strike_price.value / 10000000.0 : decimals_in_strike_price == decimals_in_strike_price::eight_decimals ? strike_price.value / 100000000.0 : decimals_in_strike_price == decimals_in_strike_price::nine_decimals ? strike_price.value / 1000000000.0 : strike_price.value * 1.0'
+        doc: 'Strike Price scaled by the decimals Decimals In Strike Price states'
   combination_orderbook_leg:
     seq:
       - id: nanoseconds
@@ -351,16 +358,10 @@ types:
         type: u4
         doc: 'Used to group combination executions'
       - id: participant_id_owner
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Owner ID (blank for anonymous markets)'
       - id: participant_id_counterparty
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Counterparty ID (blank for anonymous markets)'
   order_executed_with_price_message:
     seq:
@@ -387,16 +388,10 @@ types:
         type: u4
         doc: 'Used to group combination executions'
       - id: owner_participant_id
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Owner ID (blank for anonymous markets)'
       - id: counterparty_participant_id
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Counterparty ID (blank for anonymous markets)'
       - id: trade_price
         type: s4_nullable
@@ -476,16 +471,10 @@ types:
         type: s4_nullable
         doc: 'Execution price. Nullable, No Value = -2147483648'
       - id: owner_participant_id
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Owner ID (blank for anonymous markets)'
       - id: counterparty_participant_id
-        type: str
-        size: 7
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_7_nullable
         doc: 'Counterparty ID (blank for anonymous markets)'
       - id: printable
         type: u1
@@ -555,6 +544,15 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_7_nullable:
+    seq:
+      - id: value
+        size: 7
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

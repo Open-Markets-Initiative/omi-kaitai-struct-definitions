@@ -133,10 +133,7 @@ types:
         type: u4
         doc: 'Total number of shares. Must be greater than zero and less than 1,000,000'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Stock Symbol'
       - id: price
         type: decimal_u8_4
@@ -378,16 +375,10 @@ types:
         type: u4
         doc: 'UserRefNum must be day-unique and strictly increasing for each OUCH account'
       - id: firm
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'This field should contain all caps. Firm identifier for the order entry firm. One logical OUCH account can potentially enter orders for multiple firms in a Service Bureau configuration'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Stock Symbol'
       - id: num_mass_cancel_request_appendage
         type: u2
@@ -419,10 +410,7 @@ types:
         type: u4
         doc: 'UserRefNum must be day-unique and strictly increasing for each OUCH account'
       - id: firm
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'This field should contain all caps. Firm identifier for the order entry firm. One logical OUCH account can potentially enter orders for multiple firms in a Service Bureau configuration'
       - id: num_disable_order_entry_request_appendage
         type: u2
@@ -452,10 +440,7 @@ types:
         type: u4
         doc: 'UserRefNum must be day-unique and strictly increasing for each OUCH account'
       - id: firm
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'This field should contain all caps. Firm identifier for the order entry firm. One logical OUCH account can potentially enter orders for multiple firms in a Service Bureau configuration'
       - id: num_enable_order_entry_request_appendage
         type: u2
@@ -482,10 +467,7 @@ types:
   firm_value:
     seq:
       - id: firm
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'This field should contain all caps. Firm identifier for the order entry firm. One logical OUCH account can potentially enter orders for multiple firms in a Service Bureau configuration'
   min_qty_value:
     seq:
@@ -601,6 +583,15 @@ types:
         type: u1
         enum: side
         doc: 'Side'
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_u8_4:
     seq:
       - id: mantissa
@@ -608,6 +599,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s4_4:
     seq:
       - id: mantissa

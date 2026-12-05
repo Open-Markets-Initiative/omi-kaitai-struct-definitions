@@ -148,10 +148,7 @@ types:
         type: u4
         doc: 'PHLX Option ID assigned daily, valid for the trading day'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Denotes the option symbol (security symbol) post-symbology rollout. Denotes the root portion of the OPRA symbol pre-symbology rollout'
       - id: expiration
         type: expiration
@@ -226,10 +223,7 @@ types:
         type: u4
         doc: 'PHLX Option ID assigned daily, valid for the trading day'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Denotes the option symbol (security symbol) post-symbology rollout. Denotes the root portion of the OPRA symbol pre-symbology rollout'
       - id: expiration
         type: expiration
@@ -257,10 +251,7 @@ types:
         type: u4
         doc: 'PHLX Option ID assigned daily, valid for the trading day'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Denotes the option symbol (security symbol) post-symbology rollout. Denotes the root portion of the OPRA symbol pre-symbology rollout'
       - id: expiration
         type: expiration
@@ -297,10 +288,7 @@ types:
         type: u4
         doc: 'PHLX Option ID assigned daily, valid for the trading day'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Denotes the option symbol (security symbol) post-symbology rollout. Denotes the root portion of the OPRA symbol pre-symbology rollout'
       - id: expiration
         type: expiration
@@ -337,10 +325,7 @@ types:
         type: u4
         doc: 'PHLX Option ID assigned daily, valid for the trading day'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Denotes the option symbol (security symbol) post-symbology rollout. Denotes the root portion of the OPRA symbol pre-symbology rollout'
       - id: expiration
         type: expiration
@@ -468,10 +453,7 @@ types:
         type: u4
         doc: 'PHLX Option ID assigned daily, valid for the trading day'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Denotes the option symbol (security symbol) post-symbology rollout. Denotes the root portion of the OPRA symbol pre-symbology rollout'
       - id: expiration
         type: expiration
@@ -499,10 +481,7 @@ types:
         type: u4
         doc: 'PHLX Option ID assigned daily, valid for the trading day'
       - id: security_symbol
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'Denotes the option symbol (security symbol) post-symbology rollout. Denotes the root portion of the OPRA symbol pre-symbology rollout'
       - id: expiration
         type: expiration
@@ -613,6 +592,15 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s4_4:
     seq:
       - id: mantissa

@@ -148,15 +148,17 @@ types:
         encoding: ASCII
         doc: 'A Nyse Arca specific identity for this bond'
       - id: cusip_isin
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Cusip or Isin for the bond. Null unless the client requested the data and holds a licence'
       - id: padding_ascii_3
         type: str
         size: 3
         encoding: ASCII
         doc: 'Not used'
+    instances:
+      scaled_price:
+        value: 'price_scale_code == price_scale_code::no_division ? price * 1.0 : price_scale_code == price_scale_code::ten ? price / 10.0 : price_scale_code == price_scale_code::one_hundred ? price / 100.0 : price_scale_code == price_scale_code::one_thousand ? price / 1000.0 : price_scale_code == price_scale_code::ten_thousand ? price / 10000.0 : price_scale_code == price_scale_code::one_hundred_thousand ? price / 100000.0 : price_scale_code == price_scale_code::one_million ? price / 1000000.0 : price * 1.0'
+        doc: 'Price scaled by the decimals Price Scale Code states'
   trade_bust_or_correction_message:
     seq:
       - id: last_sale_time
@@ -203,15 +205,17 @@ types:
         encoding: ASCII
         doc: 'A Nyse Arca specific identity for this bond'
       - id: cusip_isin
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Cusip or Isin for the bond. Null unless the client requested the data and holds a licence'
       - id: padding_ascii_2
         type: str
         size: 2
         encoding: ASCII
         doc: 'Not used'
+    instances:
+      scaled_price:
+        value: 'price_scale_code == price_scale_code::no_division ? price * 1.0 : price_scale_code == price_scale_code::ten ? price / 10.0 : price_scale_code == price_scale_code::one_hundred ? price / 100.0 : price_scale_code == price_scale_code::one_thousand ? price / 1000.0 : price_scale_code == price_scale_code::ten_thousand ? price / 10000.0 : price_scale_code == price_scale_code::one_hundred_thousand ? price / 100000.0 : price_scale_code == price_scale_code::one_million ? price / 1000000.0 : price * 1.0'
+        doc: 'Price scaled by the decimals Price Scale Code states'
   nyse_bond_closing_price_message:
     seq:
       - id: closing_time
@@ -254,15 +258,17 @@ types:
         encoding: ASCII
         doc: 'A Nyse Arca specific identity for this bond'
       - id: cusip_isin
-        type: str
-        size: 14
-        encoding: ASCII
+        type: str_14_nullable
         doc: 'Cusip or Isin for the bond. Null unless the client requested the data and holds a licence'
       - id: padding_ascii_3
         type: str
         size: 3
         encoding: ASCII
         doc: 'Not used'
+    instances:
+      scaled_closing_price:
+        value: 'price_scale_code == price_scale_code::no_division ? closing_price * 1.0 : price_scale_code == price_scale_code::ten ? closing_price / 10.0 : price_scale_code == price_scale_code::one_hundred ? closing_price / 100.0 : price_scale_code == price_scale_code::one_thousand ? closing_price / 1000.0 : price_scale_code == price_scale_code::ten_thousand ? closing_price / 10000.0 : price_scale_code == price_scale_code::one_hundred_thousand ? closing_price / 100000.0 : price_scale_code == price_scale_code::one_million ? closing_price / 1000000.0 : closing_price * 1.0'
+        doc: 'Closing Price scaled by the decimals Price Scale Code states'
   millisecond_timestamp:
     seq:
       - id: time
@@ -276,6 +282,15 @@ types:
         value: time / 1000 % 60
       millisecond:
         value: time % 1000
+  str_14_nullable:
+    seq:
+      - id: value
+        size: 14
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   message_type:

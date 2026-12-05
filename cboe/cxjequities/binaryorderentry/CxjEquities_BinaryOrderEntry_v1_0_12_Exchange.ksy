@@ -89,9 +89,7 @@ types:
         enum: login_response_status
         doc: 'Accepted, or the reason for the rejection'
       - id: login_response_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary'
       - id: client_sequence
         type: u4
@@ -119,9 +117,7 @@ types:
         enum: logout_reason
         doc: 'reason for the logout'
       - id: logout_reason_text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human-readable text with additional information about the reason for logout'
   order_acknowledgement_jp_equities_v_1:
     seq:
@@ -129,19 +125,13 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: account
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Used by a trading participant to provide a broker cross reference'
       - id: trading_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'The four-character identifier of the trading firm'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: order_id
         type: u8
@@ -165,9 +155,7 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Instrument symbol (QUICK symbology)'
       - id: time_in_force
         type: u1
@@ -188,9 +176,7 @@ types:
         enum: no_trade_feat
         doc: 'Ignored if NoTradeKey is not set. Declares the handling of self-trading. Nullable, Apply The Port Default = 0'
       - id: no_trade_key
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'Interactions of orders from the same participant with the same NoTradeKey value will be managed by the newer order''s NoTradeFeat instruction'
       - id: posting_instruction
         type: u1
@@ -209,9 +195,7 @@ types:
         enum: base_liquidity_indicator
         doc: 'Indicates whether the trade added or removed liquidity. Nullable, N/A = 0'
       - id: company_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Up to 4 alphanumeric characters to identify the order entry firm. This field is not validated'
   order_rejected_jp_equities_v_1:
     seq:
@@ -219,23 +203,17 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trading_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'The four-character identifier of the trading firm'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: order_reject_reason
         type: u1
         enum: order_reject_reason
         doc: 'See Section 4.5 - Order Reason Codes'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
   order_modified_jp_equities_v_1:
     seq:
@@ -243,22 +221,16 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trading_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'The four-character identifier of the trading firm'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: order_qty
         type: u4
         doc: 'Order quantity. System limit is 999,999,999'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The ClOrdID of the original order'
       - id: order_id
         type: u8
@@ -274,9 +246,7 @@ types:
         enum: base_liquidity_indicator
         doc: 'Indicates whether the trade added or removed liquidity. Nullable, N/A = 0'
       - id: company_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Up to 4 alphanumeric characters to identify the order entry firm. This field is not validated'
   modify_rejected_jp_equities_v_1:
     seq:
@@ -284,28 +254,20 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trading_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'The four-character identifier of the trading firm'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'The ClOrdID of the original order'
       - id: modify_reject_reason
         type: u1
         enum: modify_reject_reason
         doc: 'See Section 4.5 - Order Reason Codes'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
   order_restated_jp_equities_v_1:
     seq:
@@ -313,14 +275,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trading_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'The four-character identifier of the trading firm'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: order_id
         type: u8
@@ -357,14 +315,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trading_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'The four-character identifier of the trading firm'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: exec_id
         type: u8
@@ -384,9 +338,7 @@ types:
         enum: side
         doc: 'Side of the order'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Instrument symbol (QUICK symbology)'
       - id: leaves_qty
         type: u4
@@ -401,14 +353,10 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trading_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'The four-character identifier of the trading firm'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: cancel_reason
         type: u1
@@ -420,23 +368,17 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: trading_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'The four-character identifier of the trading firm'
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'Unique Id chosen by the participant'
       - id: cancel_reject_reason
         type: u1
         enum: cancel_reject_reason
         doc: 'See Section 4.5 - Order Reason Codes'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
   purge_acknowledgement_jp_equities_v_1:
     seq:
@@ -444,9 +386,7 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
       - id: cancelled_order_count
         type: u4
@@ -457,19 +397,24 @@ types:
         type: nanosecond_timestamp
         doc: 'The time the event occurred in the Matching Engine (not the time the message was sent). Nanoseconds since Unix epoch'
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
       - id: purge_reject_reason
         type: u1
         enum: purge_reject_reason
         doc: 'Reason for the purge rejection. See Section 4.5 - Order Reason Codes'
       - id: text
-        type: str
-        size: 60
-        encoding: ASCII
+        type: str_60_nullable
         doc: 'Human readable text with more information'
+  str_60_nullable:
+    seq:
+      - id: value
+        size: 60
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -483,6 +428,33 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -490,6 +462,15 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
 
 enums:
   firm_message_type:

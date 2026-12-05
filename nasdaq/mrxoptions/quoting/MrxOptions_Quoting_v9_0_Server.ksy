@@ -1053,10 +1053,7 @@ types:
         enum: order_capacity
         doc: 'Capacity Indicator. Not displayed for NOM and NTX Options'
       - id: firm_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Spaces when auction not flagged Attributable'
       - id: occ_account
         type: u4
@@ -1214,6 +1211,15 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   client_packet_type:

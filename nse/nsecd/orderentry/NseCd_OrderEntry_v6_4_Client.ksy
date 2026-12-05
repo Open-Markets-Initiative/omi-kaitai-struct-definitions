@@ -60,6 +60,7 @@ types:
             'transaction_code::board_lot_in_message': board_lot_in_message
             'transaction_code::order_mod_in_message': order_mod_in_message
             'transaction_code::order_cancel_in_message': order_cancel_in_message
+            'transaction_code::kill_switch_in_message': kill_switch_in_message
             'transaction_code::price_mod_in_message': price_mod_in_message
             'transaction_code::sp_board_lot_in_message': sp_board_lot_in_message
             'transaction_code::twol_board_lot_in_message': twol_board_lot_in_message
@@ -78,6 +79,10 @@ types:
             'transaction_code::spread_ord_limit_update_in_message': spread_ord_limit_update_in_message
             'transaction_code::reset_user_password_in_message': reset_user_password_in_message
             'transaction_code::col_user_status_change_in_message': col_user_status_change_in_message
+            'transaction_code::user_trd_mod_cxl_status_chg_in_message': user_trd_mod_cxl_status_chg_in_message
+            'transaction_code::cust_mba_qty_inq_in_message': cust_mba_qty_inq_in_message
+            'transaction_code::cust_mba_value_inq_in_message': cust_mba_value_inq_in_message
+            'transaction_code::cust_mba_wap_inq_in_message': cust_mba_wap_inq_in_message
             'transaction_code::download_request_message': download_request_message
             'transaction_code::update_localdb_in_message': update_localdb_in_message
             'transaction_code::box_sign_on_request_in_message': box_sign_on_request_in_message
@@ -134,10 +139,7 @@ types:
         type: s2
         doc: 'This field contains the default solicitor period for auction'
       - id: modified_cancelled_by
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Modified/CancelledBy'
       - id: second_reserved_1
         size: 1
@@ -155,10 +157,7 @@ types:
         type: contract_desc
         doc: 'CONTRACT_DESC'
       - id: counter_party_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'CounterPartyBrokerId'
       - id: third_reserved_1
         size: 1
@@ -167,10 +166,7 @@ types:
         size: 2
         doc: 'Reserved field'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -182,10 +178,7 @@ types:
         type: floating_point_integer
         doc: 'This field must be sent as blank for the order entry request'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'If the order is entered on behalf of a trader, the Trader Account Number should be specified in this field'
       - id: book_type
         type: s2
@@ -236,10 +229,7 @@ types:
         type: s4
         doc: 'This field should contain the trader ID'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: c_ord_filler
         type: str
@@ -254,10 +244,7 @@ types:
         pad-right: 0x20
         doc: 'Open/Close'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'This field should specify the ID of the participants who are responsible for settling the trades through the custodians'
       - id: pro_client_indicator
         type: s2
@@ -414,10 +401,7 @@ types:
         type: s2
         doc: 'This field contains the default solicitor period for auction'
       - id: modified_cancelled_by
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Modified/CancelledBy'
       - id: second_reserved_1
         size: 1
@@ -435,10 +419,7 @@ types:
         type: contract_desc
         doc: 'CONTRACT_DESC'
       - id: counter_party_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'CounterPartyBrokerId'
       - id: third_reserved_1
         size: 1
@@ -447,10 +428,7 @@ types:
         size: 2
         doc: 'Reserved field'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -462,10 +440,7 @@ types:
         type: floating_point_integer
         doc: 'This field must be sent as blank for the order entry request'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'If the order is entered on behalf of a trader, the Trader Account Number should be specified in this field'
       - id: book_type
         type: s2
@@ -516,10 +491,7 @@ types:
         type: s4
         doc: 'This field should contain the trader ID'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: c_ord_filler
         type: str
@@ -534,10 +506,7 @@ types:
         pad-right: 0x20
         doc: 'Open/Close'
       - id: settlor
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'This field should specify the ID of the participants who are responsible for settling the trades through the custodians'
       - id: pro_client_indicator
         type: s2
@@ -599,10 +568,7 @@ types:
         type: s2
         doc: 'This field contains the default solicitor period for auction'
       - id: modified_cancelled_by
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Modified/CancelledBy'
       - id: second_reserved_1
         size: 1
@@ -620,10 +586,7 @@ types:
         type: contract_desc
         doc: 'CONTRACT_DESC'
       - id: counter_party_broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'CounterPartyBrokerId'
       - id: third_reserved_1
         size: 1
@@ -632,10 +595,7 @@ types:
         size: 2
         doc: 'Reserved field'
       - id: closeout_flag
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: fourth_reserved_1
         size: 1
@@ -647,10 +607,7 @@ types:
         type: floating_point_integer
         doc: 'This field must be sent as blank for the order entry request'
       - id: account_number
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'If the order is entered on behalf of a trader, the Trader Account Number should be specified in this field'
       - id: book_type
         type: s2
@@ -701,10 +658,7 @@ types:
         type: s4
         doc: 'This field should contain the trader ID'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: c_ord_filler
         type: str
@@ -719,10 +673,174 @@ types:
         pad-right: 0x20
         doc: 'Open/Close'
       - id: settlor
+        type: str_12_nullable
+        doc: 'This field should specify the ID of the participants who are responsible for settling the trades through the custodians'
+      - id: pro_client_indicator
+        type: s2
+        doc: 'Pro / ClientIndicator'
+      - id: settlement_period
+        type: s2
+        doc: 'This field should contain the number of days in a settlement cycle'
+      - id: additional_order_flags
+        type: additional_order_flags
+        doc: 'Refer to Additional_Order_Flags and Order Terms Attributes tables in Chapter 4 for the relevant description'
+      - id: fifth_reserved_1
+        size: 1
+        doc: 'Padding to the declared packet length'
+      - id: reference
         type: str
-        size: 12
+        size: 4
         encoding: ASCII
         pad-right: 0x20
+        doc: 'The front-end may use this field at their discretion'
+      - id: nnf_field
+        type: floating_point_integer
+        doc: 'NnfField'
+      - id: mkt_replay
+        type: s8
+        doc: 'This field should be set to zero while sending message to the host'
+      - id: pan
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'This field shall contain the PAN (Permanent Account Number/PAN_EXEMPT)'
+      - id: algo_id
+        type: s4
+        doc: 'For Algo order this field shall contain the Algo ID issued by the exchange'
+      - id: second_reserved_2
+        size: 2
+        doc: 'Reserved field'
+      - id: last_activity_reference
+        type: s8
+        doc: 'In case of order entry response, this field will contain a unique value'
+      - id: reserved_52
+        size: 52
+        doc: 'Reserved field'
+  kill_switch_in_message:
+    seq:
+      - id: participant_type
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Not Applicable for Regular Lot Orders'
+      - id: reserved_1
+        size: 1
+        doc: 'Padding to the declared packet length'
+      - id: competitor_period
+        type: s2
+        doc: 'This field contains the default competitor period for auction'
+      - id: solicitor_period
+        type: s2
+        doc: 'This field contains the default solicitor period for auction'
+      - id: modified_cancelled_by
+        type: str_1_nullable
+        doc: 'Modified/CancelledBy'
+      - id: second_reserved_1
+        size: 1
+        doc: 'Padding to the declared packet length'
+      - id: reason_code
+        type: s2
+        doc: 'This field contains the reason code for a particular order request rejection or order freeze'
+      - id: reserved_4
+        size: 4
+        doc: 'Reserved field'
+      - id: token_no
+        type: s4
+        doc: 'This is the Token Number of the contract for which this order was originally placed'
+      - id: contract_desc
+        type: contract_desc
+        doc: 'CONTRACT_DESC'
+      - id: counter_party_broker_id
+        type: str_5_nullable
+        doc: 'CounterPartyBrokerId'
+      - id: third_reserved_1
+        size: 1
+        doc: 'Padding to the declared packet length'
+      - id: reserved_2
+        size: 2
+        doc: 'Reserved field'
+      - id: closeout_flag
+        type: str_1_nullable
+        doc: 'This field should be set to blank'
+      - id: fourth_reserved_1
+        size: 1
+        doc: 'Padding to the declared packet length'
+      - id: order_type
+        type: s2
+        doc: 'This field should be set to blank'
+      - id: order_number
+        type: floating_point_integer
+        doc: 'This field must be sent as blank for the order entry request'
+      - id: account_number
+        type: str_10_nullable
+        doc: 'If the order is entered on behalf of a trader, the Trader Account Number should be specified in this field'
+      - id: book_type
+        type: s2
+        doc: 'This field should contain the type of order'
+      - id: buy_sell_indicator
+        type: s2
+        doc: 'Buy/SellIndicator'
+      - id: disclosed_volume
+        type: s4
+        doc: 'This field should contain the quantity that has to be disclosed to the market'
+      - id: disclosed_volume_remaining
+        type: s4
+        doc: 'DisclosedVolumeRemaining'
+      - id: total_volume_remaining
+        type: s4
+        doc: 'TotalVolumeRemaining'
+      - id: volume
+        type: s4
+        doc: 'This field should contain the order quantity'
+      - id: volume_filled_today
+        type: s4
+        doc: 'VolumeFilledToday'
+      - id: price
+        type: decimal_s4_7
+        doc: 'This field should contain the price at which the order is placed. Implied decimal with scale 1e-7'
+      - id: trigger_price
+        type: decimal_s4_7
+        doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-7'
+      - id: good_till_date
+        type: s4
+        doc: 'This field should contain the number of days for a GTD order'
+      - id: entry_date_time
+        type: dos_second_timestamp
+        doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
+      - id: minimum_fill_aon_volume
+        type: s4
+        doc: 'MinimumFill / AONVolume'
+      - id: last_modified
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
+      - id: st_order_flags
+        type: st_order_flags
+        doc: 'St Order Flags'
+      - id: branch_id
+        type: s2
+        doc: 'This field should contain the Branch ID to which the broker belongs'
+      - id: trader_id
+        type: s4
+        doc: 'This field should contain the trader ID'
+      - id: broker_id
+        type: str_5_nullable
+        doc: 'This field should contain the trading member ID'
+      - id: c_ord_filler
+        type: str
+        size: 24
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'cOrdFiller'
+      - id: open_close
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Open/Close'
+      - id: settlor
+        type: str_12_nullable
         doc: 'This field should specify the ID of the participants who are responsible for settling the trades through the custodians'
       - id: pro_client_indicator
         type: s2
@@ -870,10 +988,7 @@ types:
         type: floating_point_integer
         doc: 'This field should be set to blank for the order entry request'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'If the order is entered on behalf of a trader, the Trader Account Number is specified in this field'
       - id: book_type_1
         type: s2
@@ -942,10 +1057,7 @@ types:
         pad-right: 0x20
         doc: 'OpenClose1'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'This field should contain the ID of the participants who are responsible for settling the trades through the custodians'
       - id: pro_client_1
         type: s2
@@ -1200,10 +1312,7 @@ types:
         type: floating_point_integer
         doc: 'This field should be set to blank for the order entry request'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'If the order is entered on behalf of a trader, the Trader Account Number is specified in this field'
       - id: book_type_1
         type: s2
@@ -1272,10 +1381,7 @@ types:
         pad-right: 0x20
         doc: 'OpenClose1'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'This field should contain the ID of the participants who are responsible for settling the trades through the custodians'
       - id: pro_client_1
         type: s2
@@ -1400,10 +1506,7 @@ types:
         type: floating_point_integer
         doc: 'This field should be set to blank for the order entry request'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'If the order is entered on behalf of a trader, the Trader Account Number is specified in this field'
       - id: book_type_1
         type: s2
@@ -1472,10 +1575,7 @@ types:
         pad-right: 0x20
         doc: 'OpenClose1'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'This field should contain the ID of the participants who are responsible for settling the trades through the custodians'
       - id: pro_client_1
         type: s2
@@ -1600,10 +1700,7 @@ types:
         type: floating_point_integer
         doc: 'This field should be set to blank for the order entry request'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'If the order is entered on behalf of a trader, the Trader Account Number is specified in this field'
       - id: book_type_1
         type: s2
@@ -1672,10 +1769,7 @@ types:
         pad-right: 0x20
         doc: 'OpenClose1'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'This field should contain the ID of the participants who are responsible for settling the trades through the custodians'
       - id: pro_client_1
         type: s2
@@ -1800,10 +1894,7 @@ types:
         type: floating_point_integer
         doc: 'This field should be set to blank for the order entry request'
       - id: account_number_1
-        type: str
-        size: 10
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_10_nullable
         doc: 'If the order is entered on behalf of a trader, the Trader Account Number is specified in this field'
       - id: book_type_1
         type: s2
@@ -1872,10 +1963,7 @@ types:
         pad-right: 0x20
         doc: 'OpenClose1'
       - id: settlor_1
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'This field should contain the ID of the participants who are responsible for settling the trades through the custodians'
       - id: pro_client_1
         type: s2
@@ -2130,34 +2218,22 @@ types:
         size: 8
         doc: 'Reserved field'
       - id: password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'The password should be of exact eight characters in length.The password should be alphanumeric i.e password should contain 1 upper case letter,1 lower case letter,1 numeral and 1 special character from the list @#$%&* /\. Note: The trader sh'
       - id: second_reserved_8
         size: 8
         doc: 'Reserved field'
       - id: new_password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'This field should be entered only when the trader wishes to change the password or the password has expired'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'This field should be set to blank while sending to the host'
       - id: last_password_change_date
         type: dos_second_timestamp
         doc: 'LastPasswordChangeDate. Seconds since Dos epoch'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -2172,16 +2248,10 @@ types:
         type: dos_second_timestamp
         doc: 'This field should be set to numerical zero. Seconds since Dos epoch'
       - id: host_switch_context
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: colour
-        type: str
-        size: 50
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_50_nullable
         doc: 'This field should be set to blank'
       - id: second_reserved_1
         size: 1
@@ -2199,16 +2269,10 @@ types:
         pad-right: 0x20
         doc: 'WsClassName'
       - id: broker_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: show_index
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: st_broker_eligibility_per_mkt
         type: st_broker_eligibility_per_mkt
@@ -2217,16 +2281,10 @@ types:
         type: s2
         doc: 'This field should be set to numerical zero'
       - id: clearing_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: broker_name
-        type: str
-        size: 25
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_25_nullable
         doc: 'This field should contain the broker’s name'
       - id: reserved_16
         size: 16
@@ -2263,34 +2321,22 @@ types:
         size: 8
         doc: 'Reserved field'
       - id: password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'The password should be of exact eight characters in length.The password should be alphanumeric i.e password should contain 1 upper case letter,1 lower case letter,1 numeral and 1 special character from the list @#$%&* /\. Note: The trader sh'
       - id: second_reserved_8
         size: 8
         doc: 'Reserved field'
       - id: new_password
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'This field should be entered only when the trader wishes to change the password or the password has expired'
       - id: trader_name
-        type: str
-        size: 26
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_26_nullable
         doc: 'This field should be set to blank while sending to the host'
       - id: last_password_change_date
         type: dos_second_timestamp
         doc: 'LastPasswordChangeDate. Seconds since Dos epoch'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -2305,16 +2351,10 @@ types:
         type: dos_second_timestamp
         doc: 'This field should be set to numerical zero. Seconds since Dos epoch'
       - id: host_switch_context
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: colour
-        type: str
-        size: 50
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_50_nullable
         doc: 'This field should be set to blank'
       - id: second_reserved_1
         size: 1
@@ -2332,16 +2372,10 @@ types:
         pad-right: 0x20
         doc: 'WsClassName'
       - id: broker_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: show_index
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: st_broker_eligibility_per_mkt
         type: st_broker_eligibility_per_mkt
@@ -2350,16 +2384,10 @@ types:
         type: s2
         doc: 'This field should be set to numerical zero'
       - id: clearing_status
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'This field should be set to blank'
       - id: broker_name
-        type: str
-        size: 25
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_25_nullable
         doc: 'This field should contain the broker’s name'
       - id: reserved_16
         size: 16
@@ -2376,10 +2404,7 @@ types:
         type: s2
         doc: 'Exchange provided Box ID to be used for this connection'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: filler
         size: 1
@@ -2395,10 +2420,7 @@ types:
   branch_ord_val_limit_update_in_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_25
         size: 25
@@ -2437,10 +2459,7 @@ types:
   user_ord_val_limit_update_in_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -2494,10 +2513,7 @@ types:
   normal_ord_limit_update_in_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -2514,10 +2530,7 @@ types:
   spread_ord_limit_update_in_message:
     seq:
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_1
         size: 1
@@ -2553,6 +2566,73 @@ types:
       - id: reserved_7
         size: 7
         doc: 'Reserved field'
+  user_trd_mod_cxl_status_chg_in_message:
+    seq:
+      - id: user_id
+        type: s4
+        doc: 'UserID'
+      - id: trd_mod_cxl_bit
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'This field should contain user’s Trade Modification Status to be set'
+      - id: reserved_7
+        size: 7
+        doc: 'Reserved field'
+  cust_mba_qty_inq_in_message:
+    seq:
+      - id: token
+        type: s4
+        doc: 'This field contains the token number of the Asset'
+      - id: book
+        type: s2
+        doc: 'Type of book for which MBA Inquiry is being done'
+      - id: buy_sell
+        type: s2
+        doc: 'This field should contain one of the following values to specify whether the order is a buy or sell order. ‘1’ denotes Buy order ‘2’ denotes Sell order Note: - Must follow same rules as mentioned in Order Modification section in Currency NN'
+      - id: user_definition_in
+        type: user_definition_in
+        doc: 'USER_DEFINITION In'
+  user_definition_in:
+    seq:
+      - id: cumulative_quantity
+        type: s4
+        doc: 'Cumulative quantity'
+      - id: total_value
+        type: floating_point_integer
+        doc: 'Total value for the quantity'
+      - id: wap
+        type: decimal_s4_7
+        doc: 'Weighted average price calculated cumulative quantity or total value. Implied decimal with scale 1e-7'
+  cust_mba_value_inq_in_message:
+    seq:
+      - id: token
+        type: s4
+        doc: 'This field contains the token number of the Asset'
+      - id: book
+        type: s2
+        doc: 'Type of book for which MBA Inquiry is being done'
+      - id: buy_sell
+        type: s2
+        doc: 'This field should contain one of the following values to specify whether the order is a buy or sell order. ‘1’ denotes Buy order ‘2’ denotes Sell order Note: - Must follow same rules as mentioned in Order Modification section in Currency NN'
+      - id: user_definition_in
+        type: user_definition_in
+        doc: 'USER_DEFINITION In'
+  cust_mba_wap_inq_in_message:
+    seq:
+      - id: token
+        type: s4
+        doc: 'This field contains the token number of the Asset'
+      - id: book
+        type: s2
+        doc: 'Type of book for which MBA Inquiry is being done'
+      - id: buy_sell
+        type: s2
+        doc: 'This field should contain one of the following values to specify whether the order is a buy or sell order. ‘1’ denotes Buy order ‘2’ denotes Sell order Note: - Must follow same rules as mentioned in Order Modification section in Currency NN'
+      - id: user_definition_in
+        type: user_definition_in
+        doc: 'USER_DEFINITION In'
   download_request_message:
     seq:
       - id: sequence_number
@@ -2638,10 +2718,7 @@ types:
         type: s2
         doc: 'Exchange provided Box ID to be used for this connection'
       - id: broker_id
-        type: str
-        size: 5
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_5_nullable
         doc: 'This field should contain the trading member ID'
       - id: reserved_5
         size: 5
@@ -2695,6 +2772,15 @@ types:
     instances:
       is_null:
         value: value == 0 or value == 3472328296227680304
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s4_7:
     seq:
       - id: mantissa
@@ -2702,6 +2788,15 @@ types:
     instances:
       real:
         value: mantissa / 10000000.0
+  str_5_nullable:
+    seq:
+      - id: value
+        size: 5
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   floating_point_integer:
     seq:
       - id: value
@@ -2709,6 +2804,60 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_26_nullable:
+    seq:
+      - id: value
+        size: 26
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_50_nullable:
+    seq:
+      - id: value
+        size: 50
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   transaction_code:
@@ -2739,6 +2888,9 @@ enums:
     2008:
       id: 'neg_order_to_bl_message'
       doc: '2008 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure'
+    2009:
+      id: 'neg_order_by_cpid_message'
+      doc: '2009 MS_OE_REQUEST 316 B, carried in the MS_OE_REQUEST structure'
     2040:
       id: 'order_mod_in_message'
       doc: '2040 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure'
@@ -2778,6 +2930,12 @@ enums:
     9002:
       id: 'batch_order_cancel_message'
       doc: '9002 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure'
+    2012:
+      id: 'price_confirmation_message'
+      doc: 'MS_OE_REQUEST 316 bytes, carried in the MS_OE_REQUEST structure'
+    2062:
+      id: 'kill_switch_in_message'
+      doc: 'MS_OE_REQUEST 316 bytes, carried in the MS_OE_REQUEST structure'
     2013:
       id: 'price_mod_in_message'
       doc: '2013 PRICE_MOD 106 I, carried in the PRICE_MOD structure'
@@ -2838,12 +2996,18 @@ enums:
     2136:
       id: 'sp_order_mod_con_out_message'
       doc: '2136 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST structure'
+    2154:
+      id: 'sp_order_error_message'
+      doc: 'MS_SPD_OE_REQUEST 480 bytes, carried in the MS_SPD_OE_REQUEST structure'
     2155:
       id: 'twol_order_error_message'
       doc: '2155 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST structure'
     2156:
       id: 'thrl_order_error_message'
       doc: '2156 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST structure'
+    9004:
+      id: 'batch_spread_cxl_out_message'
+      doc: 'MS_SPD_OE_REQUEST 480 bytes, carried in the MS_SPD_OE_REQUEST structure'
     2212:
       id: 'on_stop_notification_message'
       doc: '2212 MS_TRADE_CONFIRM 296 I, carried in the MS_TRADE_CONFIRM structure'
@@ -2886,6 +3050,12 @@ enums:
     5585:
       id: 'sign_off_trader_out_message'
       doc: '5585 MS_SIGNON 278 I, carried in the MS_SIGNON structure'
+    2320:
+      id: 'sign_off_request_in_message'
+      doc: 'MS_SIGNOFF 40 bytes, carried in the MS_SIGNOFF structure'
+    2321:
+      id: 'sign_off_request_out_message'
+      doc: '2321 SIGNOFF_OUT 190 I, carried in the SIGNOFF_OUT structure'
     2302:
       id: 'error_response_out_message'
       doc: '2302 MS_ERROR_RESPONSE 182 I, carried in the MS_ERROR_RESPONSE structure'
@@ -2949,6 +3119,36 @@ enums:
     5772:
       id: 'spd_ord_limit_update_out_message'
       doc: 'Spd Ord Limit Update Out, carried in the SPD_ORD_LMT structure'
+    5294:
+      id: 'bcast_cont_msg_message'
+      doc: '5294 MS_BCAST_CONT_MESSAGE 244 B, carried in the MS_BCAST_CONT_MESSAGE structure'
+    5295:
+      id: 'ctrl_msg_to_trader_message'
+      doc: '5295 MS_TRADER_INT_MSG 290 B, carried in the MS_TRADER_INT_MSG structure'
+    5738:
+      id: 'user_trd_mod_cxl_status_chg_in_message'
+      doc: '5738 USER_TRD_MOD/CXL_STATUS_CHG_REQ 52 I, carried in the USER_TRD_MOD/CXL_STATUS_CHG_REQ structure'
+    5739:
+      id: 'user_trd_mod_cxl_status_chg_out_message'
+      doc: '5739 USER_TRD_MOD/CXL_STATUS_CHG_RESP 46 I, carried in the USER_TRD_MOD/CXL_STATUS_CHG_RESP structure'
+    1684:
+      id: 'cust_mba_qty_inq_in_message'
+      doc: 'MBA_USER_DEF_INQ_IN 64 bytes, carried in the MBA_USER_DEF_INQ_IN structure'
+    1686:
+      id: 'cust_mba_value_inq_in_message'
+      doc: 'MBA_USER_DEF_INQ_IN 64 bytes, carried in the MBA_USER_DEF_INQ_IN structure'
+    1688:
+      id: 'cust_mba_wap_inq_in_message'
+      doc: 'MBA_USER_DEF_INQ_IN 64 bytes, carried in the MBA_USER_DEF_INQ_IN structure'
+    1685:
+      id: 'cust_mba_qty_inq_out_message'
+      doc: 'MBA_USER_DEF_INQ_OUT 72 bytes, carried in the MBA_USER_DEF_INQ_OUT structure'
+    1687:
+      id: 'cust_mba_value_inq_out_message'
+      doc: 'MBA_USER_DEF_INQ_OUT 72 bytes, carried in the MBA_USER_DEF_INQ_OUT structure'
+    1689:
+      id: 'cust_mba_wap_inq_out_message'
+      doc: 'MBA_USER_DEF_INQ_OUT 72 bytes, carried in the MBA_USER_DEF_INQ_OUT structure'
     7000:
       id: 'download_request_message'
       doc: '7000 MS_MESSAGE_DOWNLOAD 48 I, carried in the MS_MESSAGE_DOWNLOAD structure'
@@ -2986,6 +3186,12 @@ enums:
       id: 'secure_box_registration_re_message'
       doc: '23008 MS_SECURE_BOX_REGISTRATI 42 I, carried in the MS_SECURE_BOX_REGISTRATION_REQUEST_IN structure'
     23009:
-      id: 'secure_box_registration_re_message_23009'
-      doc: '23008 MS_SECURE_BOX_REGISTRATI 42 I, carried in the MS_SECURE_BOX_REGISTRATION_REQUEST_IN structure'
+      id: 'secure_box_registration_response_out_message'
+      doc: 'Secure Box Registration Response Out, carried in the MS_SECURE_BOX_REGISTRATION_RESPONSE_OUT structure'
+    29024:
+      id: 'bcast_failover_cont_msg_message'
+      doc: '29024 MS_BCAST_CONT_MESSAGE 244 B/I, carried in the MS_BCAST_CONT_MESSAGE structure'
+    23506:
+      id: 'heartbeat_message'
+      doc: 'Keeps the interactive connection alive, carrying only the message header'
 

@@ -184,6 +184,7 @@ types:
         doc: 'Month of expiry for Contract Types, zero otherwise'
       - id: price_decimal_position
         type: u1
+        enum: price_decimal_position
         doc: 'Position of the decimal point in the price'
       - id: price_fractional_denominator
         type: u4
@@ -195,8 +196,8 @@ types:
         type: u4
         doc: 'Last Trading Date and Time. Applicable to Contract Types “F” only, zero otherwise. Note where the time is defined, it is local time AEST or ADST depending if the expiry date is during AEST or ADST. Seconds since Unix epoch'
       - id: prior_day_settlement
-        type: decimal_s4_2
-        doc: 'Prior Day Settlement price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Prior Day Settlement price'
       - id: financial_type
         type: u1
         enum: financial_type
@@ -219,6 +220,10 @@ types:
       - id: payments_per_year
         type: u1
         doc: 'Number payments per year for bonds, Financial Type is “X” only'
+    instances:
+      scaled_prior_day_settlement:
+        value: 'price_decimal_position == price_decimal_position::zero_decimals ? prior_day_settlement * 1.0 : price_decimal_position == price_decimal_position::one_decimals ? prior_day_settlement / 10.0 : price_decimal_position == price_decimal_position::two_decimals ? prior_day_settlement / 100.0 : price_decimal_position == price_decimal_position::three_decimals ? prior_day_settlement / 1000.0 : price_decimal_position == price_decimal_position::four_decimals ? prior_day_settlement / 10000.0 : price_decimal_position == price_decimal_position::five_decimals ? prior_day_settlement / 100000.0 : price_decimal_position == price_decimal_position::six_decimals ? prior_day_settlement / 1000000.0 : price_decimal_position == price_decimal_position::seven_decimals ? prior_day_settlement / 10000000.0 : prior_day_settlement * 1.0'
+        doc: 'Prior Day Settlement scaled by the decimals Price Decimal Position states'
   spread_symbol_directory_message:
     seq:
       - id: nanoseconds
@@ -254,6 +259,7 @@ types:
         doc: 'Ratio of the second contract leg'
       - id: price_decimal_position
         type: u1
+        enum: price_decimal_position
         doc: 'Position of the decimal point in the price'
       - id: price_fractional_denominator
         type: u4
@@ -306,6 +312,7 @@ types:
         doc: 'Underlying Future Contract Number (zero if Contract Type “E”)'
       - id: price_decimal_position
         type: u1
+        enum: price_decimal_position
         doc: 'Position of the decimal point in the price'
       - id: price_fractional_denominator
         type: u4
@@ -315,6 +322,7 @@ types:
         doc: 'Minimum tick size'
       - id: strike_price_decimal_position
         type: u1
+        enum: strike_price_decimal_position
         doc: 'Position of the decimal point in the price'
       - id: strike_price_fractional_denominator
         type: u4
@@ -326,8 +334,8 @@ types:
         type: u4
         doc: 'Last Trading Date and Time. Applicable to Contract Types “F” only, zero otherwise. Note where the time is defined, it is local time AEST or ADST depending if the expiry date is during AEST or ADST. Seconds since Unix epoch'
       - id: prior_day_settlement
-        type: decimal_s4_2
-        doc: 'Prior Day Settlement price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Prior Day Settlement price'
       - id: volatility
         type: decimal_u4_3
         doc: 'Implied 3 decimal volatility for an option, i.e. 12345 is 12.345%. Implied decimal with scale 1e-3'
@@ -357,6 +365,13 @@ types:
         type: u1
         enum: activated
         doc: 'For single session options only, “Y” indicates strike is active or is activated, “N” indicates strike is inactive or is deactivated'
+    instances:
+      scaled_strike:
+        value: 'strike_price_decimal_position == strike_price_decimal_position::zero_decimals ? strike * 1.0 : strike_price_decimal_position == strike_price_decimal_position::one_decimals ? strike / 10.0 : strike_price_decimal_position == strike_price_decimal_position::two_decimals ? strike / 100.0 : strike_price_decimal_position == strike_price_decimal_position::three_decimals ? strike / 1000.0 : strike_price_decimal_position == strike_price_decimal_position::four_decimals ? strike / 10000.0 : strike_price_decimal_position == strike_price_decimal_position::five_decimals ? strike / 100000.0 : strike_price_decimal_position == strike_price_decimal_position::six_decimals ? strike / 1000000.0 : strike_price_decimal_position == strike_price_decimal_position::seven_decimals ? strike / 10000000.0 : strike * 1.0'
+        doc: 'Strike scaled by the decimals Strike Price Decimal Position states'
+      scaled_prior_day_settlement:
+        value: 'price_decimal_position == price_decimal_position::zero_decimals ? prior_day_settlement * 1.0 : price_decimal_position == price_decimal_position::one_decimals ? prior_day_settlement / 10.0 : price_decimal_position == price_decimal_position::two_decimals ? prior_day_settlement / 100.0 : price_decimal_position == price_decimal_position::three_decimals ? prior_day_settlement / 1000.0 : price_decimal_position == price_decimal_position::four_decimals ? prior_day_settlement / 10000.0 : price_decimal_position == price_decimal_position::five_decimals ? prior_day_settlement / 100000.0 : price_decimal_position == price_decimal_position::six_decimals ? prior_day_settlement / 1000000.0 : price_decimal_position == price_decimal_position::seven_decimals ? prior_day_settlement / 10000000.0 : prior_day_settlement * 1.0'
+        doc: 'Prior Day Settlement scaled by the decimals Price Decimal Position states'
   order_book_state_message:
     seq:
       - id: nanoseconds
@@ -397,8 +412,8 @@ types:
         type: u4
         doc: 'Number of lots added to the book (all volume is visible)'
       - id: price
-        type: decimal_s4_2
-        doc: 'Price of the order. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of the order'
   order_replaced_message:
     seq:
       - id: nanoseconds
@@ -424,8 +439,8 @@ types:
         type: u4
         doc: 'Number of lots added to the book (all volume is visible)'
       - id: price
-        type: decimal_s4_2
-        doc: 'Price of the order. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of the order'
   order_volume_cancelled_message:
     seq:
       - id: nanoseconds
@@ -490,8 +505,8 @@ types:
         type: u4
         doc: 'Number of lots added to the book (all volume is visible)'
       - id: price
-        type: decimal_s4_2
-        doc: 'Price of the order. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of the order'
   implied_order_replaced_message:
     seq:
       - id: nanoseconds
@@ -517,8 +532,8 @@ types:
         type: u4
         doc: 'Number of lots added to the book (all volume is visible)'
       - id: price
-        type: decimal_s4_2
-        doc: 'Price of the order. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of the order'
   implied_order_deleted_message:
     seq:
       - id: nanoseconds
@@ -575,8 +590,8 @@ types:
         type: u2
         doc: 'Volume Ratio of this leg'
       - id: price
-        type: decimal_s4_2
-        doc: 'Price of the order. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of the order'
   custom_market_order_replaced_message:
     seq:
       - id: nanoseconds
@@ -637,8 +652,8 @@ types:
         type: u4
         doc: 'Volume traded'
       - id: trade_price
-        type: decimal_s4_2
-        doc: 'Price of Trade. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of Trade'
   order_executed_with_price_message:
     seq:
       - id: nanoseconds
@@ -673,8 +688,8 @@ types:
         type: u4
         doc: 'Volume traded'
       - id: trade_price
-        type: decimal_s4_2
-        doc: 'Price of Trade. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of Trade'
   spread_executed_message:
     seq:
       - id: nanoseconds
@@ -707,14 +722,14 @@ types:
         type: u4
         doc: 'Volume traded'
       - id: trade_price
-        type: decimal_s4_2
-        doc: 'Price of Trade. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of Trade'
       - id: traded_contract_number
         type: u4
         doc: 'Contract Number Field Element Identifier of the underlying Order Book Traded'
       - id: spread_trade_price
-        type: decimal_s4_2
-        doc: 'If a spread-to-spread trade, this will be set to the spread price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'If a spread-to-spread trade, this will be set to the spread price'
       - id: trade_side_of_leg
         type: str
         size: 1
@@ -774,14 +789,14 @@ types:
         type: u4
         doc: 'Volume traded'
       - id: trade_price
-        type: decimal_s4_2
-        doc: 'Price of Trade. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of Trade'
       - id: traded_contract_number
         type: u4
         doc: 'Contract Number Field Element Identifier of the underlying Order Book Traded'
       - id: spread_trade_price
-        type: decimal_s4_2
-        doc: 'If a spread-to-spread trade, this will be set to the spread price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'If a spread-to-spread trade, this will be set to the spread price'
       - id: printable
         type: u1
         enum: printable
@@ -811,8 +826,8 @@ types:
         type: u4
         doc: 'Volume traded'
       - id: trade_price
-        type: decimal_s4_2
-        doc: 'Price of Trade. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of Trade'
       - id: traded_contract_number
         type: u4
         doc: 'Contract Number Field Element Identifier of the underlying Order Book Traded'
@@ -864,8 +879,8 @@ types:
         type: u4
         doc: 'Volume traded'
       - id: trade_price
-        type: decimal_s4_2
-        doc: 'Price of Trade. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of Trade'
       - id: traded_contract_number
         type: u4
         doc: 'Contract Number Field Element Identifier of the underlying Order Book Traded'
@@ -902,14 +917,14 @@ types:
         type: u4
         doc: 'Contract Number Field Element Identifier'
       - id: equilibrium_price
-        type: decimal_s4_2
-        doc: 'Price at which matching will occur. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price at which matching will occur'
       - id: best_bid_price
-        type: decimal_s4_2
-        doc: 'Best Bid Price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Best Bid Price'
       - id: best_ask_price
-        type: decimal_s4_2
-        doc: 'Best Ask Price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Best Ask Price'
       - id: best_bid_quantity
         type: u4
         doc: 'Best Bid Volume'
@@ -928,17 +943,17 @@ types:
         type: u4
         doc: 'Contract Number Field Element Identifier'
       - id: opening_trade
-        type: decimal_s4_2
-        doc: 'Opening Traded Price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Opening Traded Price'
       - id: highest_trade
-        type: decimal_s4_2
-        doc: 'Highest Traded Price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Highest Traded Price'
       - id: lowest_trade
-        type: decimal_s4_2
-        doc: 'Lowest Traded Price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Lowest Traded Price'
       - id: last_trade
-        type: decimal_s4_2
-        doc: 'Last Traded Price. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Last Traded Price'
       - id: last_volume
         type: u4
         doc: 'Last Traded Volume'
@@ -986,8 +1001,8 @@ types:
         type: u4
         doc: 'Contract Number Field Element Identifier'
       - id: settlement_price
-        type: decimal_s4_2
-        doc: 'Settlement Price as indicated by Settlement Type. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Settlement Price as indicated by Settlement Type'
       - id: volatility
         type: decimal_u4_3
         doc: 'Implied 3 decimal volatility for an option, i.e. 12345 is 12.345%. Implied decimal with scale 1e-3'
@@ -1029,8 +1044,8 @@ types:
         type: u4
         doc: 'Contract Number Field Element Identifier'
       - id: price
-        type: decimal_s4_2
-        doc: 'Price of the order. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Price of the order'
       - id: quantity
         type: u4
         doc: 'Number of lots added to the book (all volume is visible)'
@@ -1046,23 +1061,23 @@ types:
         type: u4
         doc: 'Contract Number Field Element Identifier'
       - id: aot_price
-        type: decimal_s4_2
-        doc: 'Anomalous Order Threshold price (AOT). Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Anomalous Order Threshold price (AOT)'
       - id: aot_upper_price
-        type: decimal_s4_2
-        doc: 'Upper range of the AOT. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Upper range of the AOT'
       - id: aot_lower_price
-        type: decimal_s4_2
-        doc: 'Lower range of the AOT. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Lower range of the AOT'
       - id: etr_price
-        type: decimal_s4_2
-        doc: 'Extreme Trade Range price (ETR); if zero, MIR is not enforced. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Extreme Trade Range price (ETR); if zero, MIR is not enforced'
       - id: etr_upper_price
-        type: decimal_s4_2
-        doc: 'Upper range of the ETR. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Upper range of the ETR'
       - id: etr_lower_price
-        type: decimal_s4_2
-        doc: 'Lower range of the ETR. Implied decimal with scale 1e-2'
+        type: s4
+        doc: 'Lower range of the ETR'
   volume_and_open_interest_message:
     seq:
       - id: nanoseconds
@@ -1112,13 +1127,6 @@ types:
     instances:
       unix_seconds:
         value: days * 86400
-  decimal_s4_2:
-    seq:
-      - id: mantissa
-        type: s4
-    instances:
-      real:
-        value: mantissa / 100.0
   decimal_u2_2:
     seq:
       - id: mantissa
@@ -1264,6 +1272,15 @@ enums:
     0x44:
       id: 'sfut'
       doc: 'Equity CFD or Share Future (SFUT)'
+  price_decimal_position:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
   financial_type:
     0x43:
       id: 'commodity'
@@ -1287,6 +1304,15 @@ enums:
     0x43:
       id: 'call'
       doc: 'Call Option'
+  strike_price_decimal_position:
+    0: 'zero_decimals'
+    1: 'one_decimals'
+    2: 'two_decimals'
+    3: 'three_decimals'
+    4: 'four_decimals'
+    5: 'five_decimals'
+    6: 'six_decimals'
+    7: 'seven_decimals'
   activated:
     0x59:
       id: 'yes_field'

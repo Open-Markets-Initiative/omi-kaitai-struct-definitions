@@ -176,10 +176,7 @@ types:
         enum: symbol_condition
         doc: 'Symbol condition indicator'
       - id: underlying
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable'
       - id: exercise_style
         type: u1
@@ -229,10 +226,7 @@ types:
         pad-right: 0x20
         doc: 'Complex Instrument ID right padded with spaces'
       - id: underlying
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable'
       - id: complex_instrument_type
         type: str
@@ -548,10 +542,7 @@ types:
         enum: symbol_condition
         doc: 'Symbol condition indicator'
       - id: underlying
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_8_nullable
         doc: 'Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable'
   trading_status_message:
     seq:
@@ -619,6 +610,15 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_s8_4:
     seq:
       - id: mantissa

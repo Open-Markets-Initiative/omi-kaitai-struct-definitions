@@ -201,10 +201,7 @@ types:
         type: decimal_u8_7
         doc: 'The display price of the order. Implied decimal with scale 1e-7'
       - id: pid
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Participant ID (right padded with spaces). Blank (spaces) if not attributed'
       - id: reserved_1
         type: u1
@@ -277,6 +274,15 @@ types:
     instances:
       real:
         value: mantissa / 10000000.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

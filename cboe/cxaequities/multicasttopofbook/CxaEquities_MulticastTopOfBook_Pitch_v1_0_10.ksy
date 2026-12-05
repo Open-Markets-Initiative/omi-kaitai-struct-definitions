@@ -198,16 +198,10 @@ types:
         type: u4
         doc: 'Total number of shares executed on the CXA book, or off-exchange reported trades, for the symbol on the current business day (may decrease if the Flags field indicates a trade break)'
       - id: pid
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Participant ID (right padded with spaces). Blank (spaces) if not attributed'
       - id: contra_pid
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Contra Participant ID (right padded with spaces). Blank (spaces) if not attributed'
       - id: trade_type
         type: u1
@@ -337,6 +331,15 @@ types:
     instances:
       real:
         value: mantissa / 10000000.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   message_type:

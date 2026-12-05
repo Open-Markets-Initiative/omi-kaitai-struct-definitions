@@ -128,10 +128,7 @@ types:
         pad-right: 0x20
         doc: 'Large Classification of the Issue Classification Code'
       - id: issue_classification_medium_classification
-        type: str
-        size: 2
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_2_nullable
         doc: 'Medium Classification of the Issue Classification Code. Its meaning depends on the Large Classification: under 01 Stock-Related, 11 Prime Market (Domestic Stock) through 23 TOKYO PRO Market (Foreign Stock); under 02 CB-Related, 11 CB / 13 SW / 14 Exchangeable Bond'
   stock_issue_code:
     seq:
@@ -385,6 +382,15 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7) sets to spaces. The twelve bytes are on the wire either way, so they are read rather than skipped'
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   hhmm_ascii_time:
     seq:
       - id: text

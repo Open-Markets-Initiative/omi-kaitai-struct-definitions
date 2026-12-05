@@ -609,10 +609,7 @@ types:
         type: u2
         doc: 'Shares at Odd Lot Price'
       - id: adf_market_participant_identifier
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'ADF Market Participant Identifier'
   combined_quote_message_long_form_message:
     seq:
@@ -1488,6 +1485,15 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   market_center_originator:

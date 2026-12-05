@@ -175,10 +175,7 @@ types:
         enum: underlying_type
         doc: 'Underlying Type'
       - id: security_symbol
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_6_nullable
         doc: 'Option leg: Option Security Symbol. Stock leg: Filled with spaces = N/A (Not Applicable)'
       - id: expiration_date
         type: yyyymmdd_date_nullable
@@ -274,10 +271,7 @@ types:
         type: yyyymmdd_date_nullable
         doc: 'For Trades due to Orders: Format: YYYYMMDD. For Trades due to Quotes, eQuotes: zero. Nullable, Not Applicable = 0'
       - id: fix_order_id
-        type: str
-        size: 30
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_30_nullable
         doc: 'For Trades due to Orders: Firm assigned Order ID sent via the CLOrderID FIX field. For Trades due to Quotes, eQuotes: Spaces'
       - id: client_message_id
         type: u4
@@ -371,10 +365,7 @@ types:
         pad-right: 0x20
         doc: 'Supplementary ID supplied in the Text field of the FIX order'
       - id: allocation_id
-        type: str
-        size: 4
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_4_nullable
         doc: 'Individual Allocation ID (Tag 467) for each Emerald PRIME/cPRIME Order participant supplied in the FIX New Order Cross. If not applicable, filled with spaces'
       - id: billing_clearing_number
         type: u4
@@ -605,6 +596,15 @@ types:
     instances:
       is_null:
         value: value.packed == 0
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   decimal_u4_4:
     seq:
       - id: mantissa
@@ -612,6 +612,24 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_30_nullable:
+    seq:
+      - id: value
+        size: 30
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   sesm_packet_type:

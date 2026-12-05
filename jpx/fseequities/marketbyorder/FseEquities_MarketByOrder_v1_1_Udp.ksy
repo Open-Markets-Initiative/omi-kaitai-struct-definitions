@@ -61,10 +61,7 @@ types:
         type: u4
         doc: 'For retransmission set to the first sequence number for the request; for snapshot set to 0'
       - id: issue_code
-        type: str
-        size: 12
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_12_nullable
         doc: 'Securities Identification Code left aligned with trailing spaces'
       - id: update_number
         type: u4
@@ -268,6 +265,15 @@ types:
         type: u1
         enum: communication_start_end_flag
         doc: 'Indicates the start or end of communication'
+  str_12_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   second_timestamp:
     seq:
       - id: time

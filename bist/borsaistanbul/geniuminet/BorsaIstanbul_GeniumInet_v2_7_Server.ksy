@@ -200,6 +200,13 @@ types:
         type: u1
         enum: ranking_type
         doc: 'Specifies what ranking type should be used. 1 = Price Time'
+    instances:
+      scaled_nominal_value:
+        value: 'decimals_in_nominal_value == decimals_in_nominal_value::zero_decimals ? nominal_value * 1.0 : decimals_in_nominal_value == decimals_in_nominal_value::one_decimals ? nominal_value / 10.0 : decimals_in_nominal_value == decimals_in_nominal_value::two_decimals ? nominal_value / 100.0 : decimals_in_nominal_value == decimals_in_nominal_value::three_decimals ? nominal_value / 1000.0 : decimals_in_nominal_value == decimals_in_nominal_value::four_decimals ? nominal_value / 10000.0 : decimals_in_nominal_value == decimals_in_nominal_value::five_decimals ? nominal_value / 100000.0 : decimals_in_nominal_value == decimals_in_nominal_value::six_decimals ? nominal_value / 1000000.0 : decimals_in_nominal_value == decimals_in_nominal_value::seven_decimals ? nominal_value / 10000000.0 : decimals_in_nominal_value == decimals_in_nominal_value::eight_decimals ? nominal_value / 100000000.0 : decimals_in_nominal_value == decimals_in_nominal_value::nine_decimals ? nominal_value / 1000000000.0 : nominal_value * 1.0'
+        doc: 'Nominal Value scaled by the decimals Decimals In Nominal Value states'
+      scaled_strike_price:
+        value: 'decimals_in_strike_price == decimals_in_strike_price::zero_decimals ? strike_price.value * 1.0 : decimals_in_strike_price == decimals_in_strike_price::one_decimals ? strike_price.value / 10.0 : decimals_in_strike_price == decimals_in_strike_price::two_decimals ? strike_price.value / 100.0 : decimals_in_strike_price == decimals_in_strike_price::three_decimals ? strike_price.value / 1000.0 : decimals_in_strike_price == decimals_in_strike_price::four_decimals ? strike_price.value / 10000.0 : decimals_in_strike_price == decimals_in_strike_price::five_decimals ? strike_price.value / 100000.0 : decimals_in_strike_price == decimals_in_strike_price::six_decimals ? strike_price.value / 1000000.0 : decimals_in_strike_price == decimals_in_strike_price::seven_decimals ? strike_price.value / 10000000.0 : decimals_in_strike_price == decimals_in_strike_price::eight_decimals ? strike_price.value / 100000000.0 : decimals_in_strike_price == decimals_in_strike_price::nine_decimals ? strike_price.value / 1000000000.0 : strike_price.value * 1.0'
+        doc: 'Strike Price scaled by the decimals Decimals In Strike Price states'
   combination_order_book_leg:
     seq:
       - id: nanoseconds

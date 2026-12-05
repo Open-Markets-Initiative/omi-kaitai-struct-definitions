@@ -87,19 +87,13 @@ types:
   login_request_message:
     seq:
       - id: session_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Id as supplied by CFE'
       - id: session_sub_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Session Sub Id as supplied by CFE'
       - id: password
-        type: str
-        size: 10
-        encoding: ASCII
+        type: str_10_nullable
         doc: 'The password associated with the SessionId and SessionSubId'
       - id: replay_instruction
         type: u1
@@ -124,9 +118,7 @@ types:
   new_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: side
         type: u1
@@ -136,14 +128,10 @@ types:
         type: u4
         doc: 'Order quantity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in'
       - id: price
         type: decimal_s8_4
@@ -167,23 +155,17 @@ types:
         type: u4
         doc: 'Portion of OrderQty to display'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'The capacity of the order'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Routing Instruction'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on execution reports associated with this order'
       - id: display_indicator
         type: u1
@@ -212,14 +194,10 @@ types:
         type: u4
         doc: 'CMTA Number of the firm that will clear the trade'
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'A valid Parent ID of the Directed Market Maker'
       - id: session_eligibility
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Session Eligibility'
       - id: attributed_quote
         type: u1
@@ -232,9 +210,7 @@ types:
         type: decimal_s8_4
         doc: 'Stop price. Implied decimal with scale 1e-4'
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Routing Strategy'
       - id: route_delivery_method
         type: str
@@ -249,62 +225,40 @@ types:
         type: u8
         doc: 'Auction order identifier supplied by Cboe'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: custom_group_id
         type: u2
         doc: 'Used to group orders for use inPurge Ordersmessages where multiple orders can be cancelled by specifying a list of CustomGroupIds'
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Clearing optional data'
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'User defined identifier for quote attribution'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifies the frequent trader program in which the order is participating'
       - id: compression
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Order is a compression trade'
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Specifies a default PAR workstation (ex'
       - id: floor_routing_inst
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'FloorRoutingInst'
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Floor acronym of Market Maker on whose behalf this order is being'
       - id: order_router_subsidy
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Order router subsidy eligibility'
       - id: price_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'PriceType'
       - id: held
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Indicates if order should be designated as ''Held'' upon order entry'
       - id: scratch_pad
         type: u2
@@ -312,26 +266,18 @@ types:
   prevent_match:
     seq:
       - id: mtp_modifier
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Instrument type filter'
       - id: unique_id_level
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Gtc Order Filter'
       - id: trading_group_id
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Trading Group Id'
   new_order_short_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: side
         type: u1
@@ -341,14 +287,10 @@ types:
         type: u4
         doc: 'Order quantity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in'
       - id: price
         type: decimal_s8_4
@@ -372,23 +314,17 @@ types:
         type: u4
         doc: 'Portion of OrderQty to display'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'The capacity of the order'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Routing Instruction'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on execution reports associated with this order'
       - id: display_indicator
         type: u1
@@ -404,18 +340,14 @@ types:
         type: u4
         doc: 'CMTA Number of the firm that will clear the trade'
       - id: session_eligibility
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Session Eligibility'
       - id: attributed_quote
         type: u1
         enum: attributed_quote
         doc: 'Allows for an order to be attributed to a firm''s Executing Broker ID in Cboe market data feeds'
       - id: rout_strategy
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Routing Strategy'
       - id: ex_destination
         type: u1
@@ -428,9 +360,7 @@ types:
         type: u2
         doc: 'Used to group orders for use inPurge Ordersmessages where multiple orders can be cancelled by specifying a list of CustomGroupIds'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifies the frequent trader program in which the order is participating'
       - id: scratch_pad
         type: u2
@@ -438,14 +368,10 @@ types:
   new_complex_instrument_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: scratch_pad
         type: u2
@@ -460,9 +386,7 @@ types:
   complex_leg:
     seq:
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: maturity_date
         type: yyyymmdd_date
@@ -485,9 +409,7 @@ types:
   new_complex_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: side
         type: u1
@@ -497,14 +419,10 @@ types:
         type: u4
         doc: 'Order quantity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in'
       - id: price
         type: decimal_s8_4
@@ -522,23 +440,17 @@ types:
         enum: time_in_force
         doc: 'TimeInForce'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'The capacity of the order'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Routing Instruction'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on execution reports associated with this order'
       - id: prevent_match
         type: prevent_match
@@ -549,9 +461,7 @@ types:
         type: u4
         doc: 'CMTA Number of the firm that will clear the trade'
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'A valid Parent ID of the Directed Market Maker'
       - id: attributed_quote
         type: u1
@@ -561,9 +471,7 @@ types:
         type: u8
         doc: 'Auction order identifier supplied by Cboe'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: drill_thru_protection
         type: decimal_s8_4
@@ -576,29 +484,19 @@ types:
         type: u2
         doc: 'Used to group orders for use inPurge Ordersmessages where multiple orders can be cancelled by specifying a list of CustomGroupIds'
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID used to clear the equity leg being cleared via the Exchange'
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Clearing optional data'
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'User defined identifier for quote attribution'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifies the frequent trader program in which the order is participating'
       - id: session_eligibility
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Session Eligibility'
       - id: max_floor
         type: u4
@@ -607,74 +505,46 @@ types:
         type: u4
         doc: 'Used for random replenishment of reserve orders'
       - id: combo_order
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Declare the order as a Combo'
       - id: compression
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Order is a compression trade'
       - id: equity_ex_destination
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Valid when an equity symbol is present in the complex instrument'
       - id: equity_leg_short_sell
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'EquityLegShortSell'
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Specifies a default PAR workstation (ex'
       - id: floor_routing_inst
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'FloorRoutingInst'
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Floor acronym of Market Maker on whose behalf this order is being'
       - id: order_router_subsidy
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Order router subsidy eligibility'
       - id: price_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'PriceType'
       - id: strategy_id
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Used to declare when a strategy is used'
       - id: tied_hedge
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Order is a tied hedge'
       - id: held
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Indicates if order should be designated as ''Held'' upon order entry'
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID field required on cross orders routed to destinations via NYSE'
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Optional identifier of the initiating customer on orders routed to destinations via NYSE Chicago using EquityExDestination'
       - id: scratch_pad
         type: u2
@@ -691,9 +561,7 @@ types:
   new_complex_order_v_2_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: side
         type: u1
@@ -703,14 +571,10 @@ types:
         type: u4
         doc: 'Order quantity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in'
       - id: price
         type: decimal_s8_4
@@ -728,23 +592,17 @@ types:
         enum: time_in_force
         doc: 'TimeInForce'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'The capacity of the order'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Routing Instruction'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on execution reports associated with this order'
       - id: prevent_match
         type: prevent_match
@@ -755,9 +613,7 @@ types:
         type: u4
         doc: 'CMTA Number of the firm that will clear the trade'
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'A valid Parent ID of the Directed Market Maker'
       - id: attributed_quote
         type: u1
@@ -767,9 +623,7 @@ types:
         type: u8
         doc: 'Auction order identifier supplied by Cboe'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: drill_thru_protection
         type: decimal_s8_4
@@ -782,29 +636,19 @@ types:
         type: u2
         doc: 'Used to group orders for use inPurge Ordersmessages where multiple orders can be cancelled by specifying a list of CustomGroupIds'
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID used to clear the equity leg being cleared via the Exchange'
       - id: clearing_optional_data
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Clearing optional data'
       - id: client_id_attr
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'User defined identifier for quote attribution'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifies the frequent trader program in which the order is participating'
       - id: session_eligibility
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Session Eligibility'
       - id: max_floor
         type: u4
@@ -813,74 +657,46 @@ types:
         type: u4
         doc: 'Used for random replenishment of reserve orders'
       - id: combo_order
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Declare the order as a Combo'
       - id: compression
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Order is a compression trade'
       - id: equity_ex_destination
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Valid when an equity symbol is present in the complex instrument'
       - id: equity_leg_short_sell
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'EquityLegShortSell'
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Specifies a default PAR workstation (ex'
       - id: floor_routing_inst
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'FloorRoutingInst'
       - id: order_origin
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Floor acronym of Market Maker on whose behalf this order is being'
       - id: order_router_subsidy
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Order router subsidy eligibility'
       - id: price_type
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'PriceType'
       - id: strategy_id
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Used to declare when a strategy is used'
       - id: tied_hedge
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Order is a tied hedge'
       - id: held
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Indicates if order should be designated as ''Held'' upon order entry'
       - id: cross_initiator
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID field required on cross orders routed to destinations via NYSE'
       - id: cross_on_behalf_of_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Optional identifier of the initiating customer on orders routed to destinations via NYSE Chicago using EquityExDestination'
       - id: stop_px
         type: decimal_s8_4
@@ -904,9 +720,7 @@ types:
   new_complex_order_short_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: side
         type: u1
@@ -916,14 +730,10 @@ types:
         type: u4
         doc: 'Order quantity'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in'
       - id: price
         type: decimal_s8_4
@@ -941,23 +751,17 @@ types:
         enum: time_in_force
         doc: 'TimeInForce'
       - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'Entire Cboe format symbol'
       - id: capacity
         type: u1
         enum: capacity
         doc: 'The capacity of the order'
       - id: routing_inst
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Routing Instruction'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on execution reports associated with this order'
       - id: prevent_match
         type: prevent_match
@@ -965,48 +769,34 @@ types:
         type: u4
         doc: 'CMTA Number of the firm that will clear the trade'
       - id: target_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'A valid Parent ID of the Directed Market Maker'
       - id: auction_id
         type: u8
         doc: 'Auction order identifier supplied by Cboe'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: custom_group_id
         type: u2
         doc: 'Used to group orders for use inPurge Ordersmessages where multiple orders can be cancelled by specifying a list of CustomGroupIds'
       - id: equity_party_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'MPID used to clear the equity leg being cleared via the Exchange'
       - id: frequent_trader_id
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Identifies the frequent trader program in which the order is participating'
       - id: session_eligibility
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Session Eligibility'
       - id: max_floor
         type: u4
         doc: 'Portion of OrderQty to display'
       - id: floor_destination
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Specifies a default PAR workstation (ex'
       - id: floor_routing_inst
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'FloorRoutingInst'
       - id: scratch_pad
         type: u2
@@ -1023,19 +813,13 @@ types:
   cancel_order_message:
     seq:
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'OrigClOrdID'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: scratch_pad
         type: u2
@@ -1043,24 +827,16 @@ types:
   mass_cancel_order_message:
     seq:
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'If the populated value ends in a space the message will be rejected'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: risk_root
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The underlying symbol'
       - id: mass_cancel_inst
         type: mass_cancel_inst
@@ -1073,56 +849,36 @@ types:
   mass_cancel_inst:
     seq:
       - id: clearing_firm_filter
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Clearing firm filter'
       - id: acknowledgement_style
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Acknowledgement Style'
       - id: lockout_instruction
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Lockout Instruction'
       - id: instrument_type_filter
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Instrument type filter'
       - id: gtc_order_filter
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Gtc Order Filter'
       - id: instruction_details
-        type: str
-        size: 3
-        encoding: ASCII
+        type: str_3_nullable
         doc: 'Instruction Details'
   modify_order_message:
     seq:
       - id: cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'ID chosen by the client'
       - id: orig_cl_ord_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'OrigClOrdID'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: order_qty
         type: u4
@@ -1153,27 +909,19 @@ types:
   quote_update_message:
     seq:
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the member'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in'
       - id: cmta_number
         type: u4
         doc: 'CMTA Number of the firm that will clear the trade'
       - id: account
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'Reflected back on execution reports associated with this order'
       - id: custom_group_id
         type: u2
@@ -1186,9 +934,7 @@ types:
         enum: posting_instruction
         doc: 'PostingInstruction'
       - id: session_eligibility
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Session Eligibility'
       - id: size_modifier
         type: u1
@@ -1207,9 +953,7 @@ types:
   quote:
     seq:
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Entire Cboe format symbol for a quote update'
       - id: side
         type: u1
@@ -1231,19 +975,13 @@ types:
   quote_update_short_message:
     seq:
       - id: quote_update_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'ID chosen by the member'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: clearing_account
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in'
       - id: custom_group_id
         type: u2
@@ -1256,9 +994,7 @@ types:
         enum: posting_instruction
         doc: 'PostingInstruction'
       - id: session_eligibility
-        type: str
-        size: 1
-        encoding: ASCII
+        type: str_1_nullable
         doc: 'Session Eligibility'
       - id: size_modifier
         type: u1
@@ -1277,9 +1013,7 @@ types:
   quote_short:
     seq:
       - id: quote_symbol
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'Entire Cboe format symbol for a quote update'
       - id: side
         type: u1
@@ -1301,24 +1035,16 @@ types:
   purge_orders_v_2_message:
     seq:
       - id: mass_cancel_id
-        type: str
-        size: 20
-        encoding: ASCII
+        type: str_20_nullable
         doc: 'If the populated value ends in a space the message will be rejected'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: routing_firm_id
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'Used to optionally convey the routing firm of the order'
       - id: risk_root
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The underlying symbol'
       - id: mass_cancel_inst
         type: mass_cancel_inst
@@ -1342,24 +1068,16 @@ types:
   reset_risk_message:
     seq:
       - id: risk_status_id
-        type: str
-        size: 16
-        encoding: ASCII
+        type: str_16_nullable
         doc: 'User defined identifier of a Reset Risk message'
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
+        type: str_8_nullable
         doc: 'For use by customers using Cboe''s Risk Management tools to reset or release EFID Group, EFID, Risk Root, or Custom Group ID level lockout conditions resulting from risk profile trips or self-imposed lockouts issued via Cancel Orderor Purge Orders messages'
       - id: clearing_firm
-        type: str
-        size: 4
-        encoding: ASCII
+        type: str_4_nullable
         doc: 'EFID that will clear the trade'
       - id: risk_root
-        type: str
-        size: 6
-        encoding: ASCII
+        type: str_6_nullable
         doc: 'The underlying symbol'
       - id: target_matching_unit
         type: u1
@@ -1370,6 +1088,33 @@ types:
       - id: scratch_pad
         type: u2
         doc: 'Field ignored by Cboe (any value is accepted)'
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_10_nullable:
+    seq:
+      - id: value
+        size: 10
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -1377,6 +1122,33 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_16_nullable:
+    seq:
+      - id: value
+        size: 16
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   nanosecond_timestamp:
     seq:
       - id: time
@@ -1401,6 +1173,24 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  str_6_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_3_nullable:
+    seq:
+      - id: value
+        size: 3
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   decimal_s4_4:
     seq:
       - id: mantissa
