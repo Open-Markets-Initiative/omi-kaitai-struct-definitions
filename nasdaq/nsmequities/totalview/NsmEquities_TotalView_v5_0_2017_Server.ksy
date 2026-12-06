@@ -1150,7 +1150,7 @@ enums:
   message_type:
     0x53:
       id: 'system_event_message'
-      doc: 'Reflects the number of seconds past midnight that the Timestamp message was generated.'
+      doc: 'The system event message type is used to signal a market or data feed handler event.'
     0x52:
       id: 'stock_directory_message'
       doc: 'Market data redistributors should process this message to populate the Financial Status Indicator (required display field) and the Market Category (recommended display field) for NASDAQ-listed issues.'
