@@ -986,6 +986,9 @@ types:
             2301: download_logon_record
             2321: download_logon_record
             _: download_record_bytes
+      - id: download_filler
+        size-eos: true
+        doc: 'Padding past the downloaded record to the end of the fixed size message record'
   broadcast_journal_vct_message:
     seq:
       - id: branch_number

@@ -50,10 +50,10 @@ types:
     seq:
       - id: packet_header
         type: packet_header
-        doc: 'Packet Length and Sequence number, the first six bytes of the direct interface''s twenty two byte packet header; its last sixteen open each packet body branch'
+        doc: 'Packet Length and Sequence number, the basic direct interface''s whole packet header, with no checksum after it'
       - id: client_packet_body
         type: client_packet_body
-        doc: 'Every packet the firm sends: its checksum, then its message data'
+        doc: 'Every packet the firm sends: its message data'
   packet_header:
     seq:
       - id: packet_length
@@ -64,18 +64,16 @@ types:
         doc: 'Echoed back on responses to order related requests, zero on a non encrypting connection'
   client_packet_body:
     seq:
-      - id: checksum
-        size: 16
-        doc: 'Md5 digest of the plain message data, or the Gcm authentication tag under the new encryption'
       - id: client_message_data
         type: client_message_data
-        doc: 'The message data the firm sends, a Message Header first, as every interactive message has; on an encrypting connection, what is encrypted'
+        doc: 'The message data the firm sends, a Message Header first, as every interactive message has'
   client_message_data:
     seq:
       - id: message_header
         type: message_header
         doc: 'MESSAGE_HEADER'
       - id: client_message_payload
+        size: message_header.message_length - 40
         type:
           switch-on: message_header.transaction_code
           cases:
