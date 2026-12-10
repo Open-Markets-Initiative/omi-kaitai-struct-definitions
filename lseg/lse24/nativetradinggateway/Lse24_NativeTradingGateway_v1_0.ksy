@@ -731,6 +731,9 @@ types:
       - id: market_maker_rank
         type: u1
         doc: 'The rank of the market makers the request should be routed to'
+      - id: reserved_23
+        size: 23
+        doc: 'Reserved For Future Use'
   quote_status_report_message:
     seq:
       - id: partition_id
@@ -879,6 +882,9 @@ types:
       - id: party_role_qualifiers
         type: party_role_qualifiers
         doc: 'Further qualification for the Client Id, Investment Decision Maker and Executing Trader identifiers'
+      - id: reserved_16
+        size: 16
+        doc: 'Reserved For Future Use'
   quote_ack_message:
     seq:
       - id: partition_id

@@ -240,7 +240,7 @@ types:
       - id: buy_sell_indicator
         type: u1
         enum: buy_sell_indicator
-        doc: 'Side of the order Ignore if reference price update'
+        doc: 'Side of the order Ignore if reference price update. Nullable, Reference Price ='
       - id: quantity
         type: u4
         doc: 'Total number of shares added to the book Ignore if reference price update'
@@ -270,7 +270,7 @@ types:
       - id: buy_sell_indicator
         type: u1
         enum: buy_sell_indicator
-        doc: 'Side of the order Ignore if reference price update'
+        doc: 'Side of the order Ignore if reference price update. Nullable, Reference Price ='
       - id: quantity
         type: u4
         doc: 'Total number of shares added to the book Ignore if reference price update'

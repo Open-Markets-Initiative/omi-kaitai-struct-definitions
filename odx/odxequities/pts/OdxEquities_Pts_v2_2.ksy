@@ -218,7 +218,7 @@ types:
       - id: buy_sell_indicator
         type: u1
         enum: buy_sell_indicator
-        doc: 'Side of the order Ignore if reference price message'
+        doc: 'Side of the order Ignore if reference price message. Nullable, Reference Price ='
       - id: quantity
         type: u4
         doc: 'Total number of shares added to the book Ignore if reference price message'

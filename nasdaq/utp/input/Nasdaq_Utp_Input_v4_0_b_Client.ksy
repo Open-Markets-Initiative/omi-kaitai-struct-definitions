@@ -1266,12 +1266,12 @@ types:
       - id: part_token
         type: u8
         doc: 'Participant Token, pass-through value'
-      - id: text_len
+      - id: len_text
         type: u2
         doc: 'Text Length'
       - id: text
         type: str
-        size-eos: true
+        size: len_text
         encoding: ASCII
         pad-right: 0x20
         doc: 'Text body (length contained in textLen, max 300)'
@@ -1633,12 +1633,12 @@ types:
       - id: sip_time
         type: nanosecond_timestamp
         doc: 'SIP Timestamp. Nanoseconds since Unix epoch'
-      - id: text_len
+      - id: len_text
         type: u2
         doc: 'Text Length'
       - id: text
         type: str
-        size-eos: true
+        size: len_text
         encoding: ASCII
         pad-right: 0x20
         doc: 'Text body (length contained in textLen, max 300)'
