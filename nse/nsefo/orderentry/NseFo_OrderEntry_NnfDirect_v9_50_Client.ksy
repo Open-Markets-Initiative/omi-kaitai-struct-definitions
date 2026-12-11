@@ -464,8 +464,8 @@ types:
         type: s4
         doc: 'Minimum quantity that must be filled'
       - id: last_modified
-        type: s4
-        doc: 'Time the order was last modified'
+        type: dos_second_timestamp
+        doc: 'Time the order was last modified. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'Terms attached to the order'
@@ -670,8 +670,8 @@ types:
         type: s4
         doc: 'Quantity of the order'
       - id: last_modified
-        type: s4
-        doc: 'Time the order was last modified'
+        type: dos_second_timestamp
+        doc: 'Time the order was last modified. Seconds since Dos epoch'
       - id: reference
         type: str
         size: 4
@@ -891,8 +891,8 @@ types:
         type: s4
         doc: 'Minimum quantity that must be filled'
       - id: last_modified_1
-        type: s4
-        doc: 'Time the order was last modified'
+        type: dos_second_timestamp
+        doc: 'Time the order was last modified. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'Terms attached to the order'
@@ -1469,8 +1469,8 @@ types:
         type: dos_second_timestamp
         doc: 'Time the order entered the system. Seconds since Dos epoch'
       - id: last_modified
-        type: s4
-        doc: 'Time the order was last modified'
+        type: dos_second_timestamp
+        doc: 'Time the order was last modified. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'Terms attached to the order'
@@ -1603,8 +1603,8 @@ types:
         type: dos_second_timestamp
         doc: 'Time the order entered the system. Seconds since Dos epoch'
       - id: last_modified
-        type: s4
-        doc: 'Time the order was last modified'
+        type: dos_second_timestamp
+        doc: 'Time the order was last modified. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'Terms attached to the order'

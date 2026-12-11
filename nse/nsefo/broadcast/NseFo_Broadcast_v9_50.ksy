@@ -269,14 +269,14 @@ types:
         type: s2
         doc: 'Issue rate'
       - id: issue_start_date
-        type: s4
-        doc: 'Date the issue starts'
+        type: dos_second_timestamp
+        doc: 'Date the issue starts. Seconds since Dos epoch'
       - id: interest_payment_date
-        type: s4
-        doc: 'Date interest is paid'
+        type: dos_second_timestamp
+        doc: 'Date interest is paid. Seconds since Dos epoch'
       - id: issue_maturity_date
-        type: s4
-        doc: 'Date the issue matures'
+        type: dos_second_timestamp
+        doc: 'Date the issue matures. Seconds since Dos epoch'
       - id: margin_percentage
         type: s4
         doc: 'Margin percentage'
@@ -299,17 +299,17 @@ types:
         size: 1
         doc: 'Reserved'
       - id: listing_date
-        type: s4
-        doc: 'Date the security was listed'
+        type: dos_second_timestamp
+        doc: 'Date the security was listed. Seconds since Dos epoch'
       - id: expulsion_date
-        type: s4
-        doc: 'Date the security was expelled'
+        type: dos_second_timestamp
+        doc: 'Date the security was expelled. Seconds since Dos epoch'
       - id: re_admission_date
-        type: s4
-        doc: 'Date the security was re admitted'
+        type: dos_second_timestamp
+        doc: 'Date the security was re admitted. Seconds since Dos epoch'
       - id: record_date
-        type: s4
-        doc: 'Record date'
+        type: dos_second_timestamp
+        doc: 'Record date. Seconds since Dos epoch'
       - id: low_price_range
         type: decimal_s4_2
         doc: 'Lowest price allowed. Implied decimal with scale 1e-2'
@@ -320,26 +320,26 @@ types:
         type: dos_second_timestamp
         doc: 'Date the contract expires. Seconds since Dos epoch'
       - id: no_delivery_start_date
-        type: s4
-        doc: 'Start of the no delivery period'
+        type: dos_second_timestamp
+        doc: 'Start of the no delivery period. Seconds since Dos epoch'
       - id: no_delivery_end_date
-        type: s4
-        doc: 'End of the no delivery period'
+        type: dos_second_timestamp
+        doc: 'End of the no delivery period. Seconds since Dos epoch'
       - id: st_eligibility_indicators
         type: st_eligibility_indicators
         doc: 'Order attributes the security is eligible for'
       - id: book_closure_start_date
-        type: s4
-        doc: 'Start of book closure'
+        type: dos_second_timestamp
+        doc: 'Start of book closure. Seconds since Dos epoch'
       - id: book_closure_end_date
-        type: s4
-        doc: 'End of book closure'
+        type: dos_second_timestamp
+        doc: 'End of book closure. Seconds since Dos epoch'
       - id: exercise_start_date
-        type: s4
-        doc: 'Start of the exercise period'
+        type: dos_second_timestamp
+        doc: 'Start of the exercise period. Seconds since Dos epoch'
       - id: exercise_end_date
-        type: s4
-        doc: 'End of the exercise period'
+        type: dos_second_timestamp
+        doc: 'End of the exercise period. Seconds since Dos epoch'
       - id: old_token
         type: s4
         doc: 'Previous token number'
@@ -368,8 +368,8 @@ types:
         type: st_purpose
         doc: 'Purpose flags of the security'
       - id: local_update_date_time
-        type: s4
-        doc: 'Time the record was last updated'
+        type: dos_second_timestamp
+        doc: 'Time the record was last updated. Seconds since Dos epoch'
       - id: delete_flag
         type: u1
         enum: delete_flag
@@ -541,8 +541,8 @@ types:
         enum: participant_status
         doc: 'Status of the participant'
       - id: participant_update_date_time
-        type: s4
-        doc: 'Time the record was last updated'
+        type: dos_second_timestamp
+        doc: 'Time the record was last updated. Seconds since Dos epoch'
       - id: delete_flag
         type: u1
         enum: delete_flag
@@ -634,8 +634,8 @@ types:
         type: s4
         doc: 'Quantity of the last trade'
       - id: last_trade_time
-        type: s4
-        doc: 'Time of the last trade'
+        type: dos_second_timestamp
+        doc: 'Time of the last trade. Seconds since Dos epoch'
       - id: average_trade_price
         type: decimal_s4_2
         doc: 'Average trade price. Implied decimal with scale 1e-2'
@@ -768,8 +768,8 @@ types:
         type: s4
         doc: 'Quantity of the last trade'
       - id: last_trade_time
-        type: s4
-        doc: 'Time of the last trade'
+        type: dos_second_timestamp
+        doc: 'Time of the last trade. Seconds since Dos epoch'
       - id: average_trade_price
         type: decimal_s4_2
         doc: 'Average trade price. Implied decimal with scale 1e-2'
@@ -884,8 +884,8 @@ types:
         type: s4
         doc: 'Quantity of the last trade'
       - id: last_trade_time
-        type: s4
-        doc: 'Time of the last trade'
+        type: dos_second_timestamp
+        doc: 'Time of the last trade. Seconds since Dos epoch'
       - id: average_trade_price
         type: decimal_s4_2
         doc: 'Average trade price. Implied decimal with scale 1e-2'
@@ -1053,8 +1053,8 @@ types:
         type: decimal_s4_2
         doc: 'Price of the last trade. Implied decimal with scale 1e-2'
       - id: last_trade_time
-        type: s4
-        doc: 'Time of the last trade'
+        type: dos_second_timestamp
+        doc: 'Time of the last trade. Seconds since Dos epoch'
   enhanced_market_watch_round_robin_message:
     seq:
       - id: no_of_records
@@ -1099,8 +1099,8 @@ types:
         type: decimal_s4_2
         doc: 'Price of the last trade. Implied decimal with scale 1e-2'
       - id: last_trade_time
-        type: s4
-        doc: 'Time of the last trade'
+        type: dos_second_timestamp
+        doc: 'Time of the last trade. Seconds since Dos epoch'
   indices_message:
     seq:
       - id: number_of_records

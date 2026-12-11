@@ -308,8 +308,8 @@ types:
         type: dos_second_timestamp
         doc: 'Time the order entered the system. Seconds since Dos epoch'
       - id: last_modified
-        type: s4
-        doc: 'Time the order was last modified'
+        type: dos_second_timestamp
+        doc: 'Time the order was last modified. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'Terms attached to the order'
@@ -439,8 +439,8 @@ types:
         type: dos_second_timestamp
         doc: 'Time the order entered the system. Seconds since Dos epoch'
       - id: last_modified
-        type: s4
-        doc: 'Time the order was last modified'
+        type: dos_second_timestamp
+        doc: 'Time the order was last modified. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'Terms attached to the order'

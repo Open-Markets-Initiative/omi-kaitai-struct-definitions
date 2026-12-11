@@ -115,8 +115,8 @@ types:
   system_information_in_message:
     seq:
       - id: last_update_portfolio_time
-        type: s4
-        doc: 'LastUpdatePortfolioTime'
+        type: dos_second_timestamp
+        doc: 'LastUpdatePortfolioTime. Seconds since Dos epoch'
   board_lot_in_message:
     seq:
       - id: participant_type
@@ -213,8 +213,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -478,8 +478,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -648,8 +648,8 @@ types:
         type: s4
         doc: 'MinimumFill / AONVolume'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -743,8 +743,8 @@ types:
         type: s4
         doc: 'This field should contain the order quantity'
       - id: last_modified
-        type: s4
-        doc: 'Value of the Last modified time stamp as received on last transaction response'
+        type: dos_second_timestamp
+        doc: 'Value of the Last modified time stamp as received on last transaction response. Seconds since Dos epoch'
       - id: reference
         type: str
         size: 4
@@ -865,8 +865,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1198,8 +1198,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1395,8 +1395,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1592,8 +1592,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
@@ -1789,8 +1789,8 @@ types:
         type: s4
         doc: 'MinFillAon1'
       - id: last_modified_1
-        type: s4
-        doc: 'LastModified1'
+        type: dos_second_timestamp
+        doc: 'LastModified1. Seconds since Dos epoch'
       - id: st_order_flags
         type: st_order_flags
         doc: 'St Order Flags'
