@@ -287,7 +287,7 @@ types:
         enum: settlement_terms
         doc: 'Settlement Terms Associated With The Order'
       - id: settlement_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Settlement Date Associated With The Order. Nullable, No Value = 0'
       - id: priority_time_stamp
         type: microsecond_timestamp_nullable
@@ -465,7 +465,7 @@ types:
         enum: settlement_terms
         doc: 'Settlement Terms Associated With The Order'
       - id: settlement_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Settlement Date Associated With The Order. Nullable, No Value = 0'
       - id: priority_time_stamp
         type: microsecond_timestamp_nullable
@@ -694,7 +694,7 @@ types:
         enum: settlement_terms
         doc: 'Settlement Terms Associated With The Order'
       - id: settlement_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Settlement Date Associated With The Order. Nullable, No Value = 0'
       - id: cross_type
         type: u1
@@ -817,7 +817,7 @@ types:
         enum: settlement_terms
         doc: 'Settlement Terms Associated With The Order'
       - id: settlement_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Settlement Date Associated With The Order. Nullable, No Value = 0'
       - id: cross_type
         type: u1
@@ -890,6 +890,24 @@ types:
     instances:
       is_null:
         value: value.time == 0
+  yyyymmdd_date:
+    seq:
+      - id: packed
+        type: s4
+    instances:
+      year:
+        value: packed / 10000
+      month:
+        value: packed / 100 % 100
+      day:
+        value: packed % 100
+  yyyymmdd_date_nullable:
+    seq:
+      - id: value
+        type: yyyymmdd_date
+    instances:
+      is_null:
+        value: value.packed == 0
   hhmmss_time:
     seq:
       - id: time

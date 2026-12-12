@@ -683,7 +683,7 @@ enums:
       id: 'nasdaq_omx_bx'
       doc: 'Nasdaq Omx Bx'
     0x43:
-      id: 'nse'
+      id: 'nse_india'
       doc: 'National Stock Exchange'
     0x44:
       id: 'finra_adf'

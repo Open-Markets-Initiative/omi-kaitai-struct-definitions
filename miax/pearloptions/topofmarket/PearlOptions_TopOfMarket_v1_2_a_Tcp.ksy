@@ -822,7 +822,7 @@ enums:
       id: 'nasdaq_texas'
       doc: 'Nasdaq Texas'
     0x43:
-      id: 'nse'
+      id: 'nse_india'
       doc: 'National Stock Exchange'
     0x44:
       id: 'finra_adf'
