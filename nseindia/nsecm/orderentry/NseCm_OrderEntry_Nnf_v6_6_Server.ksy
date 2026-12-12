@@ -1562,6 +1562,13 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
   str_1_nullable:
     seq:
       - id: value

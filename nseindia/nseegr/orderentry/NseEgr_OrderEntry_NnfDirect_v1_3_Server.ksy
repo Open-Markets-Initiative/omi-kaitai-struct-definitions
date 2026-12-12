@@ -224,14 +224,14 @@ types:
   branch_limit:
     seq:
       - id: branch_buy_value_limit
-        type: decimal_u8_7
-        doc: 'Buy value limit set for the branch. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'Buy value limit set for the branch'
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use'
       - id: branch_sell_value_limit
-        type: decimal_u8_7
-        doc: 'Sell value limit set for the branch. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'Sell value limit set for the branch'
       - id: second_reserved_8
         size: 8
         doc: 'Reserved for future use'
@@ -830,8 +830,8 @@ types:
         type: floating_point_integer
         doc: 'Order Qty Limit'
       - id: order_val_limit
-        type: decimal_u8_7
-        doc: 'This field should contain Order Limit to be Set in lakhs Valid values: 0 to 9999999.99 This is to be multiplied by (100000*100) before sending to the trading system host. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'This field should contain Order Limit to be Set in lakhs Valid values: 0 to 9999999.99 This is to be multiplied by (100000*100) before sending to the trading system host'
       - id: reserved_2
         size: 2
         doc: 'This field is reserved for future use'
@@ -1527,14 +1527,14 @@ types:
         size: 16
         doc: 'Reserved for future use'
       - id: user_order_buy_value_limit
-        type: decimal_u8_7
-        doc: 'Buy value limit set for the user. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'Buy value limit set for the user'
       - id: reserved_24
         size: 24
         doc: 'Reserved for future use'
       - id: user_order_sell_value_limit
-        type: decimal_u8_7
-        doc: 'Sell value limit set for the user. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'Sell value limit set for the user'
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use'
@@ -1579,8 +1579,8 @@ types:
         type: s2
         doc: 'Type of error'
       - id: inner_timestamp
-        type: s8
-        doc: 'Time stamped at the trading system'
+        type: dos_nanosecond_timestamp
+        doc: 'Time stamped at the trading system. Nanoseconds since Dos epoch'
       - id: inner_time_stamp_1
         type: u8_nullable
         doc: 'Time the message arrives at the trading system host. Jiffies since Dos epoch. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
@@ -1739,13 +1739,6 @@ types:
     instances:
       real:
         value: mantissa / 100.0
-  decimal_u8_7:
-    seq:
-      - id: mantissa
-        type: u8
-    instances:
-      real:
-        value: mantissa / 10000000.0
   floating_point_integer:
     seq:
       - id: value
@@ -1753,6 +1746,28 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
+  dos_nanosecond_timestamp:
+    seq:
+      - id: time
+        type: s8
+    instances:
+      unix_seconds:
+        value: time / 1000000000 + 315532800
+      hour:
+        value: time / 3600000000000 % 24
+      minute:
+        value: time / 60000000000 % 60
+      second:
+        value: time / 1000000000 % 60
+      millisecond:
+        value: time / 1000000 % 1000
 
 enums:
   transaction_code:

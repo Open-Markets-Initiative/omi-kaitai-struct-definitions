@@ -525,8 +525,8 @@ types:
         type: s2
         doc: 'Zero when the record is valid'
       - id: inner_timestamp
-        type: s8
-        doc: 'Time the record was generated'
+        type: dos_nanosecond_timestamp
+        doc: 'Time the record was generated. Nanoseconds since Dos epoch'
       - id: inner_time_stamp_1
         type: u8_nullable
         doc: 'Reserved for the host. Jiffies since Dos epoch. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
@@ -980,8 +980,8 @@ types:
         type: s2
         doc: 'Zero when the record is valid'
       - id: inner_timestamp
-        type: s8
-        doc: 'Time the record was generated'
+        type: dos_nanosecond_timestamp
+        doc: 'Time the record was generated. Nanoseconds since Dos epoch'
       - id: inner_time_stamp_1
         type: u8_nullable
         doc: 'Reserved for the host. Jiffies since Dos epoch. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
@@ -2975,6 +2975,21 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  dos_nanosecond_timestamp:
+    seq:
+      - id: time
+        type: s8
+    instances:
+      unix_seconds:
+        value: time / 1000000000 + 315532800
+      hour:
+        value: time / 3600000000000 % 24
+      minute:
+        value: time / 60000000000 % 60
+      second:
+        value: time / 1000000000 % 60
+      millisecond:
+        value: time / 1000000 % 1000
   decimal_s4_2:
     seq:
       - id: mantissa
@@ -2998,6 +3013,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
   str_12_nullable:
     seq:
       - id: value

@@ -655,13 +655,6 @@ types:
     instances:
       real:
         value: mantissa / 100.0
-  floating_point_integer:
-    seq:
-      - id: value
-        type: f8
-    instances:
-      integer:
-        value: value.as<s8>
   dos_second_timestamp:
     seq:
       - id: time
@@ -675,6 +668,20 @@ types:
         value: time / 60 % 60
       second:
         value: time % 60
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
+  floating_point_integer:
+    seq:
+      - id: value
+        type: f8
+    instances:
+      integer:
+        value: value.as<s8>
   dos_nanosecond_timestamp:
     seq:
       - id: time

@@ -1353,6 +1353,13 @@ types:
     instances:
       real:
         value: mantissa / 10000000.0
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
   decimal_s4_7_nullable:
     seq:
       - id: value

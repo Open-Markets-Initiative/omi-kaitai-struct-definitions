@@ -7748,6 +7748,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
   str_12_nullable:
     seq:
       - id: value

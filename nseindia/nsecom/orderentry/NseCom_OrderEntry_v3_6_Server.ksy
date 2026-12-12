@@ -540,8 +540,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -805,8 +805,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -975,8 +975,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -1145,8 +1145,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -1315,8 +1315,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -1485,8 +1485,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -1655,8 +1655,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -1825,8 +1825,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -1995,8 +1995,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -2165,8 +2165,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -2335,8 +2335,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -2505,8 +2505,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -2675,8 +2675,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -2845,8 +2845,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -3015,8 +3015,8 @@ types:
         type: decimal_s4_4
         doc: 'This field is applicable only for a Stop Loss order and should be a multiple of the tick size. Implied decimal with scale 1e-4'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: entry_date_time
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -3197,8 +3197,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -3530,8 +3530,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -3727,8 +3727,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -3924,8 +3924,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -4121,8 +4121,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -4318,8 +4318,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -4515,8 +4515,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -4712,8 +4712,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -4909,8 +4909,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -5106,8 +5106,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -5303,8 +5303,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -5500,8 +5500,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -5697,8 +5697,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -5894,8 +5894,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -6091,8 +6091,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -6288,8 +6288,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -6485,8 +6485,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -6682,8 +6682,8 @@ types:
         type: decimal_s4_4
         doc: 'This is not used. Implied decimal with scale 1e-4'
       - id: good_till_date_1
-        type: dos_second_timestamp
-        doc: 'This is not used. Seconds since Dos epoch'
+        type: s4
+        doc: 'This is not used'
       - id: entry_date_time_1
         type: dos_second_timestamp
         doc: 'This field contains the time when the order first entered the trading system. Seconds since Dos epoch'
@@ -6819,8 +6819,8 @@ types:
         type: st_order_flags
         doc: 'St Order Flags'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: fill_number
         type: s4
         doc: 'This field should contain the trade number of the trade to be modified'
@@ -6980,8 +6980,8 @@ types:
         type: st_order_flags
         doc: 'St Order Flags'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: fill_number
         type: s4
         doc: 'This field should contain the trade number of the trade to be modified'
@@ -7141,8 +7141,8 @@ types:
         type: st_order_flags
         doc: 'St Order Flags'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: fill_number
         type: s4
         doc: 'This field should contain the trade number of the trade to be modified'
@@ -7302,8 +7302,8 @@ types:
         type: st_order_flags
         doc: 'St Order Flags'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: fill_number
         type: s4
         doc: 'This field should contain the trade number of the trade to be modified'
@@ -7463,8 +7463,8 @@ types:
         type: st_order_flags
         doc: 'St Order Flags'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: fill_number
         type: s4
         doc: 'This field should contain the trade number of the trade to be modified'
@@ -7850,8 +7850,8 @@ types:
         type: st_order_flags
         doc: 'St Order Flags'
       - id: good_till_date
-        type: dos_second_timestamp
-        doc: 'This field should contain the date till when the GTD order should be retained in the system. Seconds since Dos epoch'
+        type: s4
+        doc: 'This field should contain the date till when the GTD order should be retained in the system'
       - id: fill_number
         type: s4
         doc: 'This field should contain the trade number of the trade to be modified'
@@ -8752,6 +8752,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
   str_12_nullable:
     seq:
       - id: value

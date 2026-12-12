@@ -154,14 +154,14 @@ types:
   branch_limit:
     seq:
       - id: branch_buy_value_limit
-        type: decimal_u8_7
-        doc: 'Buy value limit set for the branch. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'Buy value limit set for the branch'
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use'
       - id: branch_sell_value_limit
-        type: decimal_u8_7
-        doc: 'Sell value limit set for the branch. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'Sell value limit set for the branch'
       - id: second_reserved_8
         size: 8
         doc: 'Reserved for future use'
@@ -478,8 +478,8 @@ types:
         type: floating_point_integer
         doc: 'Order Qty Limit'
       - id: order_val_limit
-        type: decimal_u8_7
-        doc: 'This field should contain Order Limit to be Set in lakhs Valid values: 0 to 9999999.99 This is to be multiplied by (100000*100) before sending to the trading system host. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'This field should contain Order Limit to be Set in lakhs Valid values: 0 to 9999999.99 This is to be multiplied by (100000*100) before sending to the trading system host'
       - id: reserved_2
         size: 2
         doc: 'This field is reserved for future use'
@@ -767,14 +767,14 @@ types:
         size: 16
         doc: 'Reserved for future use'
       - id: user_order_buy_value_limit
-        type: decimal_u8_7
-        doc: 'Buy value limit set for the user. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'Buy value limit set for the user'
       - id: reserved_24
         size: 24
         doc: 'Reserved for future use'
       - id: user_order_sell_value_limit
-        type: decimal_u8_7
-        doc: 'Sell value limit set for the user. Implied decimal with scale 1e-7'
+        type: floating_point_integer
+        doc: 'Sell value limit set for the user'
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use'
@@ -859,13 +859,6 @@ types:
     instances:
       is_null:
         value: value == 0 or value == 3472328296227680304
-  decimal_u8_7:
-    seq:
-      - id: mantissa
-        type: u8
-    instances:
-      real:
-        value: mantissa / 10000000.0
   floating_point_integer:
     seq:
       - id: value
@@ -880,6 +873,13 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
 
 enums:
   transaction_code:

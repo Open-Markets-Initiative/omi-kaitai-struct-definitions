@@ -205,8 +205,8 @@ types:
         type: st_order_flags
         doc: 'Terms attached to the order'
       - id: gtd
-        type: dos_second_timestamp
-        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date. Seconds since Dos epoch'
+        type: s4
+        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date'
       - id: fill_number
         type: s4
         doc: 'Trade number'
@@ -460,8 +460,8 @@ types:
         type: st_order_flags
         doc: 'Terms attached to the order'
       - id: gtd
-        type: dos_second_timestamp
-        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date. Seconds since Dos epoch'
+        type: s4
+        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date'
       - id: fill_number
         type: s4
         doc: 'Trade number'
@@ -629,8 +629,8 @@ types:
         type: st_order_flags
         doc: 'Terms attached to the order'
       - id: gtd
-        type: dos_second_timestamp
-        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date. Seconds since Dos epoch'
+        type: s4
+        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date'
       - id: fill_number
         type: s4
         doc: 'Trade number'
@@ -798,8 +798,8 @@ types:
         type: st_order_flags
         doc: 'Terms attached to the order'
       - id: gtd
-        type: dos_second_timestamp
-        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date. Seconds since Dos epoch'
+        type: s4
+        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date'
       - id: fill_number
         type: s4
         doc: 'Trade number'
@@ -967,8 +967,8 @@ types:
         type: st_order_flags
         doc: 'Terms attached to the order'
       - id: gtd
-        type: dos_second_timestamp
-        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date. Seconds since Dos epoch'
+        type: s4
+        doc: 'Date until when the GTD order is retained in the system, as an absolute date in seconds from midnight 1 January 1980, and no later than the contract''s expiry date'
       - id: fill_number
         type: s4
         doc: 'Trade number'
@@ -1368,6 +1368,13 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
   decimal_s4_2_nullable:
     seq:
       - id: value

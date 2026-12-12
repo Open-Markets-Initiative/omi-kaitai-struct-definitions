@@ -1510,8 +1510,8 @@ types:
         type: s2
         doc: 'Type of error'
       - id: inner_timestamp
-        type: s8
-        doc: 'Time stamped at the trading system'
+        type: dos_nanosecond_timestamp
+        doc: 'Time stamped at the trading system. Nanoseconds since Dos epoch'
       - id: inner_time_stamp_1
         type: u8_nullable
         doc: 'Time the message arrives at the trading system host. Jiffies since Dos epoch. Nullable, No Value = 0. Nullable, Zero Digits = 3472328296227680304'
@@ -2394,6 +2394,13 @@ types:
     instances:
       integer:
         value: value.as<s8>
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
   str_1_nullable:
     seq:
       - id: value
@@ -2428,15 +2435,6 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  str_25_nullable:
-    seq:
-      - id: value
-        size: 25
-    instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: value[0] == 32
   dos_nanosecond_timestamp:
     seq:
       - id: time
@@ -2452,6 +2450,15 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  str_25_nullable:
+    seq:
+      - id: value
+        size: 25
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
 
 enums:
   transaction_code:

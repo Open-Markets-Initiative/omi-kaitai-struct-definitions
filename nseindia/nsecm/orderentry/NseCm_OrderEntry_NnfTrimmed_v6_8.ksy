@@ -611,6 +611,26 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  dos_second_timestamp:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      unix_seconds:
+        value: time + 315532800
+      hour:
+        value: time / 3600 % 24
+      minute:
+        value: time / 60 % 60
+      second:
+        value: time % 60
+  s4_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == 0
   str_5_nullable:
     seq:
       - id: value
@@ -636,19 +656,6 @@ types:
     instances:
       integer:
         value: value.as<s8>
-  dos_second_timestamp:
-    seq:
-      - id: time
-        type: s4
-    instances:
-      unix_seconds:
-        value: time + 315532800
-      hour:
-        value: time / 3600 % 24
-      minute:
-        value: time / 60 % 60
-      second:
-        value: time % 60
   dos_nanosecond_timestamp:
     seq:
       - id: time
