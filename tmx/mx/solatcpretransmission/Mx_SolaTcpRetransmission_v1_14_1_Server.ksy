@@ -43,6 +43,7 @@ seq:
   - id: server_sola_frame
     type: server_sola_frame_struct
     terminator: 3
+    include: true
     repeat: eos
     doc: 'One Hsvf record, from STX through ETX'
 
@@ -56,7 +57,7 @@ types:
         type: message_header
         doc: 'Standard Hsvf message header'
       - id: server_message
-        size-eos: true
+        size: _io.size - _io.pos - 1
         type:
           switch-on: message_header.message_type
           cases:

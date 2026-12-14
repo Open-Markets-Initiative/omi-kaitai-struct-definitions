@@ -1117,10 +1117,10 @@ types:
   branch_limits:
     seq:
       - id: branch_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'Total buy order limit of the user''s branch'
       - id: branch_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'Total sell order limit of the user''s branch'
       - id: reserved_16
         size: 16
@@ -1161,10 +1161,10 @@ types:
         size: 32
         doc: 'Reserved'
       - id: user_order_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'Total buy order limit of the user'
       - id: user_order_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'Total sell order limit of the user'
       - id: reserved_16
         size: 16
@@ -1184,7 +1184,7 @@ types:
         type: floating_point_integer
         doc: 'Order quantity limit'
       - id: order_val_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'Order value limit, in lakhs multiplied by 100000 times 10000000'
   reset_user_password_message:
     seq:
@@ -1426,6 +1426,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  floating_point_integer_12:
+    seq:
+      - id: value
+        type: f8
+    instances:
+      integer:
+        value: value.as<s8>
+      real:
+        value: value / 1000000000000.0
 
 enums:
   transaction_code:

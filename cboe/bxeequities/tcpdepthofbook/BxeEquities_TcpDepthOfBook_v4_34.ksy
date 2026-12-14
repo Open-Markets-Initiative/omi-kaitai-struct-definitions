@@ -599,8 +599,14 @@ types:
   unsequenced_data_packet:
     seq:
       - id: unsequenced_message
-        size-eos: true
+        size: scan_unsequenced_message.size - 1
         doc: 'Raw unsequenced message bytes'
+    instances:
+      scan_unsequenced_message:
+        pos: _io.pos
+        type: u1
+        repeat: until
+        repeat-until: _ == 10
   microsecond_ascii_timestamp:
     seq:
       - id: text

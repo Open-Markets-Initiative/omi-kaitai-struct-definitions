@@ -1860,10 +1860,10 @@ types:
   instrument_user:
     seq:
       - id: branch_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'Branch buy value limit'
       - id: branch_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'Branch sell value limit'
       - id: branch_used_buy_value_limit
         type: floating_point_integer
@@ -1872,10 +1872,10 @@ types:
         type: floating_point_integer
         doc: 'Branch sell value limit used'
       - id: user_order_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'User order buy value limit'
       - id: user_order_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'User order sell value limit'
       - id: user_order_used_buy_value_limit
         type: floating_point_integer
@@ -2733,10 +2733,10 @@ types:
   branch_limits:
     seq:
       - id: branch_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'Branch buy value limit'
       - id: branch_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'Branch sell value limit'
       - id: reserved_16
         size: 16
@@ -3011,6 +3011,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  floating_point_integer_7:
+    seq:
+      - id: value
+        type: f8
+    instances:
+      integer:
+        value: value.as<s8>
+      real:
+        value: value / 10000000.0
 
 enums:
   transaction_code:

@@ -3,7 +3,7 @@
 #
 # Protocol:
 #   Organization: Moscow Exchange
-#   Protocol: TWIME ASTS Order Entry
+#   Protocol: ASTS Order Entry
 #   Encoding: TWIME
 #   Version: 1.2
 #   Date: 01/22/2024
@@ -36,7 +36,7 @@ meta:
   license: MIT-0
   endian: le
 
-doc: 'Moscow Exchange ASTS TWIME ASTS Order Entry Twime v1.2'
+doc: 'Moscow Exchange ASTS ASTS Order Entry Twime v1.2'
 doc-ref: https://ftp.moex.com/pub/TWIME/ASTS/
 
 seq:

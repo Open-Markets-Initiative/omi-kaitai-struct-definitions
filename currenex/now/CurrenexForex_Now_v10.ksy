@@ -173,9 +173,8 @@ types:
         doc: 'Subscribe to price updates with full depth of the book'
       - id: subscribe_to_now_paid_given_with_bucketed_size
         type: str
-        size-eos: true
+        size: 1
         encoding: ASCII
-        pad-right: 0x20
         doc: 'Subscribe to now paid/given with bucketed size'
       - id: subscribe_to_now_wamr_with_confidence_factor
         type: str
@@ -202,9 +201,8 @@ types:
         doc: 'Subscribe to price updates with full depth of the book'
       - id: subscribe_to_now_paid_given_with_bucketed_size
         type: str
-        size-eos: true
+        size: 1
         encoding: ASCII
-        pad-right: 0x20
         doc: 'Subscribe to now paid/given with bucketed size'
       - id: subscribe_to_now_wamr_with_confidence_factor
         type: str

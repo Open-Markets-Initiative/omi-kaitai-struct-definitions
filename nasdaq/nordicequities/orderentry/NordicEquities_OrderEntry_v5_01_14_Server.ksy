@@ -181,12 +181,12 @@ types:
         type: u1
         enum: algo_indicator
         doc: 'Whether the order resulted from algorithmic trading'
-      - id: num_tagvalue
+      - id: len_tagvalue
         type: u2
         doc: 'Remaining length of the TagValue element'
       - id: tagvalue
-        type: tagvalue
-        repeat: eos
+        type: tagvalue_entries
+        size: len_tagvalue
         doc: 'Additional appendage tag value'
   party_role_qualifier:
     seq:
@@ -448,12 +448,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Name of responsible trader'
-      - id: num_tagvalue
+      - id: len_tagvalue
         type: u2
         doc: 'Remaining length of the TagValue element'
       - id: tagvalue
-        type: tagvalue
-        repeat: eos
+        type: tagvalue_entries
+        size: len_tagvalue
         doc: 'Additional appendage tag value'
   cancelled_order_message:
     seq:
@@ -619,12 +619,12 @@ types:
         type: u1
         enum: restate_reason
         doc: 'The reason for this order being restated'
-      - id: num_tagvalue
+      - id: len_tagvalue
         type: u2
         doc: 'Remaining length of the TagValue element'
       - id: tagvalue
-        type: tagvalue
-        repeat: eos
+        type: tagvalue_entries
+        size: len_tagvalue
         doc: 'Additional appendage tag value'
   mmo_refresh_request_message:
     seq:
@@ -703,6 +703,11 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Whether the instruction was accepted or rejected'
+  tagvalue_entries:
+    seq:
+      - id: entries
+        type: tagvalue
+        repeat: eos
   nanosecond_timestamp:
     seq:
       - id: time

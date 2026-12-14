@@ -186,7 +186,7 @@ types:
         doc: 'Firm Quote Book'
       - id: reserved_bit_2
         type: b1
-        doc: 'Off-book'
+        doc: 'Reserved for future use'
       - id: electronic_order_book
         type: b1
         doc: 'Electronic Order Book'
@@ -354,7 +354,7 @@ types:
         doc: 'Trade Cancellation'
       - id: reserved_bit_1
         type: b1
-        doc: 'Trade Correction'
+        doc: 'Reserved for future use'
       - id: unused_6
         type: b6
         doc: 'Reserved'

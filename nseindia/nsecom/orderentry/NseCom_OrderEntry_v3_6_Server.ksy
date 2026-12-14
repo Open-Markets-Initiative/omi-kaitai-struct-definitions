@@ -8376,10 +8376,10 @@ types:
   branch_limits_1:
     seq:
       - id: branch_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field contains the total Buy order limit for the branch to which the user belongs'
       - id: branch_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field contains the total Sell order limit for the branch to which the user belongs'
       - id: reserved_16
         size: 16
@@ -8387,10 +8387,10 @@ types:
   branch_limits_2:
     seq:
       - id: branch_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field contains the total Buy order limit for the branch to which the user belongs'
       - id: branch_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field contains the total Sell order limit for the branch to which the user belongs'
       - id: reserved_16
         size: 16
@@ -8424,10 +8424,10 @@ types:
   instrument_user:
     seq:
       - id: branch_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field contains the total Buy order limit for the branch to which the user belongs'
       - id: branch_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field contains the total Sell order limit for the branch to which the user belongs'
       - id: branch_used_buy_value_limit
         type: floating_point_integer
@@ -8436,10 +8436,10 @@ types:
         type: floating_point_integer
         doc: 'BranchUsedSellValueLimit'
       - id: user_order_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain user buy limit to be set (in lakhs) Valid values: 0 to 999999999.99 This should be multiplied by (100000*100) before sending to the trading system'
       - id: user_order_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain user sell limit to be set (in lakhs) Valid values: 0 to 999999999.99 This should be multiplied by (100000*100) before sending to the trading system'
       - id: user_order_used_buy_value_limit
         type: floating_point_integer
@@ -8795,6 +8795,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  floating_point_integer_12:
+    seq:
+      - id: value
+        type: f8
+    instances:
+      integer:
+        value: value.as<s8>
+      real:
+        value: value / 1000000000000.0
 
 enums:
   transaction_code:

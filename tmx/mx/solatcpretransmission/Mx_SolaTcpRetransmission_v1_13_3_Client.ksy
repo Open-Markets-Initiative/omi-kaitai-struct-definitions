@@ -43,6 +43,7 @@ seq:
   - id: client_sola_frame
     type: client_sola_frame_struct
     terminator: 3
+    include: true
     repeat: eos
     doc: 'One Hsvf record, from STX through ETX'
 
@@ -56,7 +57,7 @@ types:
         type: client_message_header
         doc: 'Standard Hsvf message header'
       - id: client_message_body
-        size-eos: true
+        size: _io.size - _io.pos - 1
         type:
           switch-on: client_message_header.client_message_type
           cases:

@@ -2437,10 +2437,10 @@ types:
   branch_limits_1:
     seq:
       - id: branch_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain branch buy limit to be set (in lakhs) Valid values: 0 to 99999999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
       - id: branch_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain branch sell limit to be set (in lakhs) Valid values: 0 to 99999999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
       - id: reserved_16
         size: 16
@@ -2448,10 +2448,10 @@ types:
   branch_limits_2:
     seq:
       - id: branch_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain branch buy limit to be set (in lakhs) Valid values: 0 to 99999999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
       - id: branch_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain branch sell limit to be set (in lakhs) Valid values: 0 to 99999999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
       - id: reserved_16
         size: 16
@@ -2488,10 +2488,10 @@ types:
         size: 32
         doc: 'Reserved field'
       - id: user_order_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain user buy limit to be set (in lakhs) Valid values: 0 to 99999999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
       - id: user_order_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain user sell limit to be set (in lakhs) Valid values: 0 to 99999999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
       - id: reserved_16
         size: 16
@@ -2502,10 +2502,10 @@ types:
         size: 32
         doc: 'Reserved field'
       - id: user_order_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain user buy limit to be set (in lakhs) Valid values: 0 to 99999999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
       - id: user_order_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain user sell limit to be set (in lakhs) Valid values: 0 to 99999999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
       - id: reserved_16
         size: 16
@@ -2525,7 +2525,7 @@ types:
         type: floating_point_integer
         doc: 'This field should contain Order Quantity limit to be Set Valid values : 1 to 9999999999'
       - id: order_val_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain Order Value Limit to be Set (in lakhs) Valid values: 0 to 9999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
   spread_ord_limit_update_in_message:
     seq:
@@ -2542,7 +2542,7 @@ types:
         type: floating_point_integer
         doc: 'This field should contain Order Quantity limit to be Set Valid values : 1 to 9999999999'
       - id: order_val_limit
-        type: floating_point_integer
+        type: floating_point_integer_12
         doc: 'This field should contain Order Value Limit to be Set (in lakhs) Valid values: 0 to 9999999.99 This should be multiplied by (100000*10000000) before sending to the trading system'
   reset_user_password_in_message:
     seq:
@@ -2865,6 +2865,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  floating_point_integer_12:
+    seq:
+      - id: value
+        type: f8
+    instances:
+      integer:
+        value: value.as<s8>
+      real:
+        value: value / 1000000000000.0
 
 enums:
   transaction_code:

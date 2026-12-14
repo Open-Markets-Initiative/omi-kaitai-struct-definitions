@@ -194,9 +194,9 @@ types:
       - id: recovery_msg
         type: b1
         doc: 'RecoveryMsg'
-      - id: unused
+      - id: reserved_7
         type: b1
-        doc: 'Unused'
+        doc: '1 reserved bit'
       - id: end_of_event
         type: b1
         doc: 'EndOfEvent'

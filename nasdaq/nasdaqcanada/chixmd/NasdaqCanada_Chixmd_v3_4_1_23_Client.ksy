@@ -70,9 +70,15 @@ types:
     seq:
       - id: text
         type: str
-        size-eos: true
+        size: scan_text.size - 1
         encoding: ASCII
         doc: 'Free form human readable text'
+    instances:
+      scan_text:
+        pos: _io.pos
+        type: u1
+        repeat: until
+        repeat-until: _ == 10
   login_request_packet:
     seq:
       - id: username

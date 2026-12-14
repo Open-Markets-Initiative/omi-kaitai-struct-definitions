@@ -187,12 +187,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Customer order identifier. ClOrdID will not be checked for day-uniqueness for each OUCH account'
-      - id: num_order_accepted_appendage
+      - id: len_order_accepted_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: order_accepted_appendage
-        type: order_accepted_appendage
-        repeat: eos
+        type: order_accepted_appendage_entries
+        size: len_order_accepted_appendage
         doc: 'Order Accepted Appendage'
   order_accepted_appendage:
     seq:
@@ -286,12 +286,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Customer order identifier. ClOrdID will not be checked for day-uniqueness for each OUCH account'
-      - id: num_replaced_message_appendage
+      - id: len_replaced_message_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: replaced_message_appendage
-        type: replaced_message_appendage
-        repeat: eos
+        type: replaced_message_appendage_entries
+        size: len_replaced_message_appendage
         doc: 'Replaced Message Appendage'
   replaced_message_appendage:
     seq:
@@ -334,13 +334,14 @@ types:
         type: u1
         enum: cancel_order_reason
         doc: 'Reason the order was reduced or canceled'
-      - id: num_canceled_message_appendage
+      - id: len_canceled_message_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: canceled_message_appendage
-        type: canceled_message_appendage
-        repeat: eos
+        type: canceled_message_appendage_entries
+        size: (len_canceled_message_appendage).as<u2>
+        if: not _io.eof
         doc: 'Canceled Message Appendage'
   canceled_message_appendage:
     seq:
@@ -388,13 +389,14 @@ types:
         type: u1
         enum: aiq_strategy
         doc: 'AIQ strategy used on the cancelled order'
-      - id: num_aiq_canceled_appendage
+      - id: len_aiq_canceled_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: aiq_canceled_appendage
-        type: aiq_canceled_appendage
-        repeat: eos
+        type: aiq_canceled_appendage_entries
+        size: (len_aiq_canceled_appendage).as<u2>
+        if: not _io.eof
         doc: 'AIQ Canceled Appendage'
   aiq_canceled_appendage:
     seq:
@@ -432,12 +434,12 @@ types:
       - id: match_number
         type: u8
         doc: 'Assigned by the exchange to identify the trade. Both the buy and the sell executions participating in the trade will share the same match number'
-      - id: num_order_executed_appendage
+      - id: len_order_executed_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: order_executed_appendage
-        type: order_executed_appendage
-        repeat: eos
+        type: order_executed_appendage_entries
+        size: len_order_executed_appendage
         doc: 'Order Executed Appendage'
   order_executed_appendage:
     seq:
@@ -475,13 +477,14 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Customer order identifier. ClOrdID will not be checked for day-uniqueness for each OUCH account'
-      - id: num_broken_trade_appendage
+      - id: len_broken_trade_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: broken_trade_appendage
-        type: broken_trade_appendage
-        repeat: eos
+        type: broken_trade_appendage_entries
+        size: (len_broken_trade_appendage).as<u2>
+        if: not _io.eof
         doc: 'Broken Trade Appendage'
   broken_trade_appendage:
     seq:
@@ -516,13 +519,14 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Customer order identifier. ClOrdID will not be checked for day-uniqueness for each OUCH account'
-      - id: num_rejected_order_appendage
+      - id: len_rejected_order_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: rejected_order_appendage
-        type: rejected_order_appendage
-        repeat: eos
+        type: rejected_order_appendage_entries
+        size: (len_rejected_order_appendage).as<u2>
+        if: not _io.eof
         doc: 'Rejected Order Appendage'
   rejected_order_appendage:
     seq:
@@ -547,13 +551,14 @@ types:
       - id: user_ref_num
         type: u4
         doc: 'UserRefNum must be day-unique and strictly increasing for each OUCH account'
-      - id: num_cancel_pending_appendage
+      - id: len_cancel_pending_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: cancel_pending_appendage
-        type: cancel_pending_appendage
-        repeat: eos
+        type: cancel_pending_appendage_entries
+        size: (len_cancel_pending_appendage).as<u2>
+        if: not _io.eof
         doc: 'Cancel Pending Appendage'
   cancel_pending_appendage:
     seq:
@@ -578,13 +583,14 @@ types:
       - id: user_ref_num
         type: u4
         doc: 'UserRefNum must be day-unique and strictly increasing for each OUCH account'
-      - id: num_cancel_reject_appendage
+      - id: len_cancel_reject_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: cancel_reject_appendage
-        type: cancel_reject_appendage
-        repeat: eos
+        type: cancel_reject_appendage_entries
+        size: (len_cancel_reject_appendage).as<u2>
+        if: not _io.eof
         doc: 'Cancel Reject Appendage'
   cancel_reject_appendage:
     seq:
@@ -619,13 +625,14 @@ types:
       - id: order_reference_number
         type: u8
         doc: 'The day-unique Order Reference Number assigned by NASDAQ to this order'
-      - id: num_order_priority_update_appendage
+      - id: len_order_priority_update_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: order_priority_update_appendage
-        type: order_priority_update_appendage
-        repeat: eos
+        type: order_priority_update_appendage_entries
+        size: (len_order_priority_update_appendage).as<u2>
+        if: not _io.eof
         doc: 'Order Priority Update Appendage'
   order_priority_update_appendage:
     seq:
@@ -657,13 +664,14 @@ types:
       - id: quantity
         type: u4
         doc: 'Total number of shares. Must be greater than zero and less than 1,000,000'
-      - id: num_order_modified_appendage
+      - id: len_order_modified_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: order_modified_appendage
-        type: order_modified_appendage
-        repeat: eos
+        type: order_modified_appendage_entries
+        size: (len_order_modified_appendage).as<u2>
+        if: not _io.eof
         doc: 'Order Modified Appendage'
   order_modified_appendage:
     seq:
@@ -694,12 +702,12 @@ types:
         type: u1
         enum: order_restated_reason
         doc: 'The reason for this order being restated'
-      - id: num_order_restated_appendage
+      - id: len_order_restated_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: order_restated_appendage
-        type: order_restated_appendage
-        repeat: eos
+        type: order_restated_appendage_entries
+        size: len_order_restated_appendage
         doc: 'Order Restated Appendage'
   order_restated_appendage:
     seq:
@@ -727,13 +735,14 @@ types:
       - id: next_user_ref_num
         type: u4
         doc: 'The next available UserRefNum'
-      - id: num_account_query_response_appendage
+      - id: len_account_query_response_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: account_query_response_appendage
-        type: account_query_response_appendage
-        repeat: eos
+        type: account_query_response_appendage_entries
+        size: (len_account_query_response_appendage).as<u2>
+        if: not _io.eof
         doc: 'Account Query Response Appendage'
   account_query_response_appendage:
     seq:
@@ -764,12 +773,12 @@ types:
       - id: symbol
         type: str_8_nullable
         doc: 'Stock Symbol'
-      - id: num_mass_cancel_response_appendage
+      - id: len_mass_cancel_response_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: mass_cancel_response_appendage
-        type: mass_cancel_response_appendage
-        repeat: eos
+        type: mass_cancel_response_appendage_entries
+        size: len_mass_cancel_response_appendage
         doc: 'Mass Cancel Response Appendage'
   mass_cancel_response_appendage:
     seq:
@@ -799,12 +808,12 @@ types:
       - id: firm
         type: str_4_nullable
         doc: 'This field should contain all caps. Firm identifier for the order entry firm. One logical OUCH account can potentially enter orders for multiple firms in a Service Bureau configuration'
-      - id: num_disable_order_entry_response_appendage
+      - id: len_disable_order_entry_response_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: disable_order_entry_response_appendage
-        type: disable_order_entry_response_appendage
-        repeat: eos
+        type: disable_order_entry_response_appendage_entries
+        size: len_disable_order_entry_response_appendage
         doc: 'Disable Order Entry Response Appendage'
   disable_order_entry_response_appendage:
     seq:
@@ -832,12 +841,12 @@ types:
       - id: firm
         type: str_4_nullable
         doc: 'This field should contain all caps. Firm identifier for the order entry firm. One logical OUCH account can potentially enter orders for multiple firms in a Service Bureau configuration'
-      - id: num_enable_order_entry_response_appendage
+      - id: len_enable_order_entry_response_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: enable_order_entry_response_appendage
-        type: enable_order_entry_response_appendage
-        repeat: eos
+        type: enable_order_entry_response_appendage_entries
+        size: len_enable_order_entry_response_appendage
         doc: 'Enable Order Entry Response Appendage'
   enable_order_entry_response_appendage:
     seq:
@@ -854,6 +863,86 @@ types:
           switch-on: enable_order_entry_response_optional_field
           cases:
             'enable_order_entry_response_optional_field::userrefidx': user_ref_idx_value
+  order_accepted_appendage_entries:
+    seq:
+      - id: entries
+        type: order_accepted_appendage
+        repeat: eos
+  replaced_message_appendage_entries:
+    seq:
+      - id: entries
+        type: replaced_message_appendage
+        repeat: eos
+  canceled_message_appendage_entries:
+    seq:
+      - id: entries
+        type: canceled_message_appendage
+        repeat: eos
+  aiq_canceled_appendage_entries:
+    seq:
+      - id: entries
+        type: aiq_canceled_appendage
+        repeat: eos
+  order_executed_appendage_entries:
+    seq:
+      - id: entries
+        type: order_executed_appendage
+        repeat: eos
+  broken_trade_appendage_entries:
+    seq:
+      - id: entries
+        type: broken_trade_appendage
+        repeat: eos
+  rejected_order_appendage_entries:
+    seq:
+      - id: entries
+        type: rejected_order_appendage
+        repeat: eos
+  cancel_pending_appendage_entries:
+    seq:
+      - id: entries
+        type: cancel_pending_appendage
+        repeat: eos
+  cancel_reject_appendage_entries:
+    seq:
+      - id: entries
+        type: cancel_reject_appendage
+        repeat: eos
+  order_priority_update_appendage_entries:
+    seq:
+      - id: entries
+        type: order_priority_update_appendage
+        repeat: eos
+  order_modified_appendage_entries:
+    seq:
+      - id: entries
+        type: order_modified_appendage
+        repeat: eos
+  order_restated_appendage_entries:
+    seq:
+      - id: entries
+        type: order_restated_appendage
+        repeat: eos
+  account_query_response_appendage_entries:
+    seq:
+      - id: entries
+        type: account_query_response_appendage
+        repeat: eos
+  mass_cancel_response_appendage_entries:
+    seq:
+      - id: entries
+        type: mass_cancel_response_appendage
+        repeat: eos
+  disable_order_entry_response_appendage_entries:
+    seq:
+      - id: entries
+        type: disable_order_entry_response_appendage
+        repeat: eos
+  enable_order_entry_response_appendage_entries:
+    seq:
+      - id: entries
+        type: enable_order_entry_response_appendage
+        repeat: eos
   firm_value:
     seq:
       - id: firm

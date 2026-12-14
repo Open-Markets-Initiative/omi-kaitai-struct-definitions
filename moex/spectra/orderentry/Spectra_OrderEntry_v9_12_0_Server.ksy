@@ -3,7 +3,7 @@
 #
 # Protocol:
 #   Organization: Moscow Exchange
-#   Protocol: TWIME Spectra Order Entry
+#   Protocol: Spectra Order Entry
 #   Encoding: TWIME
 #   Version: 9.12.0
 #   Date: 10/19/2026
@@ -36,7 +36,7 @@ meta:
   license: MIT-0
   endian: le
 
-doc: 'Moscow Exchange MOEX Derivatives Market TWIME Spectra Order Entry Twime v9.12.0'
+doc: 'Moscow Exchange MOEX Derivatives Market Spectra Order Entry Twime v9.12.0'
 doc-ref: https://ftp.moex.com/pub/TWIME/Spectra/
 
 seq:

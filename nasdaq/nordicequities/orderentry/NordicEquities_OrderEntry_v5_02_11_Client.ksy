@@ -160,12 +160,12 @@ types:
         type: u1
         enum: algo_indicator
         doc: 'Whether the order resulted from algorithmic trading'
-      - id: num_tagvalue
+      - id: len_tagvalue
         type: u2
         doc: 'Remaining length of the TagValue element'
       - id: tagvalue
-        type: tagvalue
-        repeat: eos
+        type: tagvalue_entries
+        size: len_tagvalue
         doc: 'Additional appendage tag value'
   party_role_qualifier:
     seq:
@@ -446,12 +446,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Name of responsible trader'
-      - id: num_tagvalue
+      - id: len_tagvalue
         type: u2
         doc: 'Remaining length of the TagValue element'
       - id: tagvalue
-        type: tagvalue
-        repeat: eos
+        type: tagvalue_entries
+        size: len_tagvalue
         doc: 'Additional appendage tag value'
   cancel_order_message:
     seq:
@@ -496,6 +496,11 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Name of responsible trader'
+  tagvalue_entries:
+    seq:
+      - id: entries
+        type: tagvalue
+        repeat: eos
   decimal_u4_4:
     seq:
       - id: mantissa

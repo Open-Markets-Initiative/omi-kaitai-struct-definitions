@@ -157,12 +157,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Required for Canadian regulatory reporting, and represents the trading system''s user ID for the trader'
-      - id: num_enter_order_appendage
+      - id: len_enter_order_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: enter_order_appendage
-        type: enter_order_appendage
-        repeat: eos
+        type: enter_order_appendage_entries
+        size: len_enter_order_appendage
         doc: 'Enter Order Appendage'
   enter_order_appendage:
     seq:
@@ -237,12 +237,12 @@ types:
         type: u1
         enum: time_in_force
         doc: '0 = Day; 3 = Immediate or Cancel; 6 = Good Till Date (GTD), must be used with ExpireTime; 8 = Stream Or Kill (SOK), CXD PureStream only; P = Post-Only Order'
-      - id: num_replace_order_request_appendage
+      - id: len_replace_order_request_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: replace_order_request_appendage
-        type: replace_order_request_appendage
-        repeat: eos
+        type: replace_order_request_appendage_entries
+        size: len_replace_order_request_appendage
         doc: 'Replace Order Request Appendage'
   replace_order_request_appendage:
     seq:
@@ -289,12 +289,12 @@ types:
       - id: order_qty
         type: u4
         doc: 'Total number of shares'
-      - id: num_cancel_order_request_appendage
+      - id: len_cancel_order_request_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: cancel_order_request_appendage
-        type: cancel_order_request_appendage
-        repeat: eos
+        type: cancel_order_request_appendage_entries
+        size: len_cancel_order_request_appendage
         doc: 'Cancel Order Request Appendage'
   cancel_order_request_appendage:
     seq:
@@ -313,12 +313,12 @@ types:
             'cancel_order_request_optional_field::userrefidx': user_ref_idx_value
   account_query_request_message:
     seq:
-      - id: num_account_query_request_appendage
+      - id: len_account_query_request_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: account_query_request_appendage
-        type: account_query_request_appendage
-        repeat: eos
+        type: account_query_request_appendage_entries
+        size: len_account_query_request_appendage
         doc: 'Account Query Request Appendage'
   account_query_request_appendage:
     seq:
@@ -335,6 +335,26 @@ types:
           switch-on: account_query_request_optional_field
           cases:
             'account_query_request_optional_field::userrefidx': user_ref_idx_value
+  enter_order_appendage_entries:
+    seq:
+      - id: entries
+        type: enter_order_appendage
+        repeat: eos
+  replace_order_request_appendage_entries:
+    seq:
+      - id: entries
+        type: replace_order_request_appendage
+        repeat: eos
+  cancel_order_request_appendage_entries:
+    seq:
+      - id: entries
+        type: cancel_order_request_appendage
+        repeat: eos
+  account_query_request_appendage_entries:
+    seq:
+      - id: entries
+        type: account_query_request_appendage
+        repeat: eos
   user_ref_idx_value:
     seq:
       - id: user_ref_idx

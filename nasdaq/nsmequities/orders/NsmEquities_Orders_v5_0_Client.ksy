@@ -164,12 +164,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Customer order identifier. ClOrdID will not be checked for day-uniqueness for each OUCH account'
-      - id: num_enter_order_appendage
+      - id: len_enter_order_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: enter_order_appendage
-        type: enter_order_appendage
-        repeat: eos
+        type: enter_order_appendage_entries
+        size: len_enter_order_appendage
         doc: 'Enter Order Appendage'
   enter_order_appendage:
     seq:
@@ -237,12 +237,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Customer order identifier. ClOrdID will not be checked for day-uniqueness for each OUCH account'
-      - id: num_replace_order_appendage
+      - id: len_replace_order_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: replace_order_appendage
-        type: replace_order_appendage
-        repeat: eos
+        type: replace_order_appendage_entries
+        size: len_replace_order_appendage
         doc: 'Replace Order Appendage'
   replace_order_appendage:
     seq:
@@ -284,13 +284,14 @@ types:
       - id: quantity
         type: u4
         doc: 'Total number of shares. Must be greater than zero and less than 1,000,000'
-      - id: num_cancel_order_appendage
+      - id: len_cancel_order_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: cancel_order_appendage
-        type: cancel_order_appendage
-        repeat: eos
+        type: cancel_order_appendage_entries
+        size: (len_cancel_order_appendage).as<u2>
+        if: not _io.eof
         doc: 'Cancel Order Appendage'
   cancel_order_appendage:
     seq:
@@ -319,13 +320,14 @@ types:
       - id: quantity
         type: u4
         doc: 'Total number of shares. Must be greater than zero and less than 1,000,000'
-      - id: num_modify_order_appendage
+      - id: len_modify_order_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: modify_order_appendage
-        type: modify_order_appendage
-        repeat: eos
+        type: modify_order_appendage_entries
+        size: (len_modify_order_appendage).as<u2>
+        if: not _io.eof
         doc: 'Modify Order Appendage'
   modify_order_appendage:
     seq:
@@ -346,13 +348,14 @@ types:
             'modify_order_optional_field::locate_broker': locate_broker_value
   account_query_message:
     seq:
-      - id: num_account_query_appendage
+      - id: len_account_query_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage field'
       - id: account_query_appendage
-        type: account_query_appendage
-        repeat: eos
+        type: account_query_appendage_entries
+        size: (len_account_query_appendage).as<u2>
+        if: not _io.eof
         doc: 'Account Query Appendage'
   account_query_appendage:
     seq:
@@ -380,12 +383,12 @@ types:
       - id: symbol
         type: str_8_nullable
         doc: 'Stock Symbol'
-      - id: num_mass_cancel_request_appendage
+      - id: len_mass_cancel_request_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: mass_cancel_request_appendage
-        type: mass_cancel_request_appendage
-        repeat: eos
+        type: mass_cancel_request_appendage_entries
+        size: len_mass_cancel_request_appendage
         doc: 'Mass Cancel Request Appendage'
   mass_cancel_request_appendage:
     seq:
@@ -412,12 +415,12 @@ types:
       - id: firm
         type: str_4_nullable
         doc: 'This field should contain all caps. Firm identifier for the order entry firm. One logical OUCH account can potentially enter orders for multiple firms in a Service Bureau configuration'
-      - id: num_disable_order_entry_request_appendage
+      - id: len_disable_order_entry_request_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: disable_order_entry_request_appendage
-        type: disable_order_entry_request_appendage
-        repeat: eos
+        type: disable_order_entry_request_appendage_entries
+        size: len_disable_order_entry_request_appendage
         doc: 'Disable Order Entry Request Appendage'
   disable_order_entry_request_appendage:
     seq:
@@ -442,12 +445,12 @@ types:
       - id: firm
         type: str_4_nullable
         doc: 'This field should contain all caps. Firm identifier for the order entry firm. One logical OUCH account can potentially enter orders for multiple firms in a Service Bureau configuration'
-      - id: num_enable_order_entry_request_appendage
+      - id: len_enable_order_entry_request_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage field'
       - id: enable_order_entry_request_appendage
-        type: enable_order_entry_request_appendage
-        repeat: eos
+        type: enable_order_entry_request_appendage_entries
+        size: len_enable_order_entry_request_appendage
         doc: 'Enable Order Entry Request Appendage'
   enable_order_entry_request_appendage:
     seq:
@@ -464,6 +467,46 @@ types:
           switch-on: enable_order_entry_request_optional_field
           cases:
             'enable_order_entry_request_optional_field::userrefidx': user_ref_idx_value
+  enter_order_appendage_entries:
+    seq:
+      - id: entries
+        type: enter_order_appendage
+        repeat: eos
+  replace_order_appendage_entries:
+    seq:
+      - id: entries
+        type: replace_order_appendage
+        repeat: eos
+  cancel_order_appendage_entries:
+    seq:
+      - id: entries
+        type: cancel_order_appendage
+        repeat: eos
+  modify_order_appendage_entries:
+    seq:
+      - id: entries
+        type: modify_order_appendage
+        repeat: eos
+  account_query_appendage_entries:
+    seq:
+      - id: entries
+        type: account_query_appendage
+        repeat: eos
+  mass_cancel_request_appendage_entries:
+    seq:
+      - id: entries
+        type: mass_cancel_request_appendage
+        repeat: eos
+  disable_order_entry_request_appendage_entries:
+    seq:
+      - id: entries
+        type: disable_order_entry_request_appendage
+        repeat: eos
+  enable_order_entry_request_appendage_entries:
+    seq:
+      - id: entries
+        type: enable_order_entry_request_appendage
+        repeat: eos
   firm_value:
     seq:
       - id: firm

@@ -179,19 +179,19 @@ types:
       - id: product_id
         type: u8
         doc: 'Product ID'
-      - id: num_bid_levels
+      - id: len_bid_levels
         type: u4
         doc: 'Number of bytes for bid levels'
       - id: bid_levels
-        type: bid_levels
-        repeat: eos
+        type: bid_levels_entries
+        size: len_bid_levels
         doc: 'See Book Level: One price level of a book snapshot side'
-      - id: num_ask_levels
+      - id: len_ask_levels
         type: u4
         doc: 'Number of bytes for ask levels'
       - id: ask_levels
-        type: ask_levels
-        repeat: eos
+        type: ask_levels_entries
+        size: len_ask_levels
         doc: 'See Book Level: One price level of a book snapshot side'
   bid_levels:
     seq:
@@ -284,6 +284,16 @@ types:
       - id: actual_sequence_id
         type: u4_nullable
         doc: 'Sequence ID actually received, `NULL` if not a sequence ID fault. Nullable, No Value = 0'
+  bid_levels_entries:
+    seq:
+      - id: entries
+        type: bid_levels
+        repeat: eos
+  ask_levels_entries:
+    seq:
+      - id: entries
+        type: ask_levels
+        repeat: eos
   u4_nullable:
     seq:
       - id: value

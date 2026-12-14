@@ -178,12 +178,12 @@ types:
         type: u1
         enum: order_state
         doc: 'L = Order Live; D = Order Dead'
-      - id: num_order_accepted_appendage
+      - id: len_order_accepted_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: order_accepted_appendage
-        type: order_accepted_appendage
-        repeat: eos
+        type: order_accepted_appendage_entries
+        size: len_order_accepted_appendage
         doc: 'Order Accepted Appendage'
   order_accepted_appendage:
     seq:
@@ -270,12 +270,12 @@ types:
         type: u1
         enum: order_state
         doc: 'L = Order Live; D = Order Dead'
-      - id: num_order_replaced_appendage
+      - id: len_order_replaced_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: order_replaced_appendage
-        type: order_replaced_appendage
-        repeat: eos
+        type: order_replaced_appendage_entries
+        size: len_order_replaced_appendage
         doc: 'Order Replaced Appendage'
   order_replaced_appendage:
     seq:
@@ -333,12 +333,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Reasons the order was reduced or canceled. See Appendix C for the available reasons (printed as Reason)'
-      - id: num_order_canceled_appendage
+      - id: len_order_canceled_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: order_canceled_appendage
-        type: order_canceled_appendage
-        repeat: eos
+        type: order_canceled_appendage_entries
+        size: len_order_canceled_appendage
         doc: 'Order Canceled Appendage'
   order_canceled_appendage:
     seq:
@@ -382,12 +382,12 @@ types:
         type: u1
         enum: liquidity_flag
         doc: 'Liquidity flag the order received. See Appendix E'
-      - id: num_stp_canceled_appendage
+      - id: len_stp_canceled_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: stp_canceled_appendage
-        type: stp_canceled_appendage
-        repeat: eos
+        type: stp_canceled_appendage_entries
+        size: len_stp_canceled_appendage
         doc: 'STP Canceled Appendage'
   stp_canceled_appendage:
     seq:
@@ -432,12 +432,12 @@ types:
       - id: contra_broker
         type: u4
         doc: 'TSX Broker Number on the opposite side of the trade. Will be set to 0 if the contra order is anonymous'
-      - id: num_order_executed_appendage
+      - id: len_order_executed_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: order_executed_appendage
-        type: order_executed_appendage
-        repeat: eos
+        type: order_executed_appendage_entries
+        size: len_order_executed_appendage
         doc: 'Order Executed Appendage'
   order_executed_appendage:
     seq:
@@ -477,12 +477,12 @@ types:
       - id: price
         type: decimal_u8_8
         doc: 'Maximum 999,999. A price of 0 will be treated as a market order. Implied 8 decimal places. Implied decimal with scale 1e-8'
-      - id: num_corrected_trade_appendage
+      - id: len_corrected_trade_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: corrected_trade_appendage
-        type: corrected_trade_appendage
-        repeat: eos
+        type: corrected_trade_appendage_entries
+        size: len_corrected_trade_appendage
         doc: 'Corrected Trade Appendage'
   corrected_trade_appendage:
     seq:
@@ -513,12 +513,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'The reason the order was rejected. See Appendix D (printed as Reason)'
-      - id: num_rejected_order_appendage
+      - id: len_rejected_order_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: rejected_order_appendage
-        type: rejected_order_appendage
-        repeat: eos
+        type: rejected_order_appendage_entries
+        size: len_rejected_order_appendage
         doc: 'Rejected Order Appendage'
   rejected_order_appendage:
     seq:
@@ -549,12 +549,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'The reason the order was rejected. See Appendix D (printed as Reason)'
-      - id: num_cancel_reject_appendage
+      - id: len_cancel_reject_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: cancel_reject_appendage
-        type: cancel_reject_appendage
-        repeat: eos
+        type: cancel_reject_appendage_entries
+        size: len_cancel_reject_appendage
         doc: 'Cancel Reject Appendage'
   cancel_reject_appendage:
     seq:
@@ -583,12 +583,12 @@ types:
         type: u1
         enum: restate_reason
         doc: 'The reason for this order being restated (printed as Reason)'
-      - id: num_order_restated_appendage
+      - id: len_order_restated_appendage
         type: u2
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: order_restated_appendage
-        type: order_restated_appendage
-        repeat: eos
+        type: order_restated_appendage_entries
+        size: len_order_restated_appendage
         doc: 'Order Restated Appendage'
   order_restated_appendage:
     seq:
@@ -614,13 +614,14 @@ types:
       - id: next_user_ref_num
         type: u4
         doc: 'The next available UserRefNum'
-      - id: num_account_query_response_appendage
+      - id: len_account_query_response_appendage
         type: u2
         if: not _io.eof
         doc: 'The length of the remaining Optional Appendage Field. Required. If no optional appendage, length=0'
       - id: account_query_response_appendage
-        type: account_query_response_appendage
-        repeat: eos
+        type: account_query_response_appendage_entries
+        size: (len_account_query_response_appendage).as<u2>
+        if: not _io.eof
         doc: 'Account Query Response Appendage'
   account_query_response_appendage:
     seq:
@@ -637,6 +638,56 @@ types:
           switch-on: account_query_response_optional_field
           cases:
             'account_query_response_optional_field::userrefidx': user_ref_idx_value
+  order_accepted_appendage_entries:
+    seq:
+      - id: entries
+        type: order_accepted_appendage
+        repeat: eos
+  order_replaced_appendage_entries:
+    seq:
+      - id: entries
+        type: order_replaced_appendage
+        repeat: eos
+  order_canceled_appendage_entries:
+    seq:
+      - id: entries
+        type: order_canceled_appendage
+        repeat: eos
+  stp_canceled_appendage_entries:
+    seq:
+      - id: entries
+        type: stp_canceled_appendage
+        repeat: eos
+  order_executed_appendage_entries:
+    seq:
+      - id: entries
+        type: order_executed_appendage
+        repeat: eos
+  corrected_trade_appendage_entries:
+    seq:
+      - id: entries
+        type: corrected_trade_appendage
+        repeat: eos
+  rejected_order_appendage_entries:
+    seq:
+      - id: entries
+        type: rejected_order_appendage
+        repeat: eos
+  cancel_reject_appendage_entries:
+    seq:
+      - id: entries
+        type: cancel_reject_appendage
+        repeat: eos
+  order_restated_appendage_entries:
+    seq:
+      - id: entries
+        type: order_restated_appendage
+        repeat: eos
+  account_query_response_appendage_entries:
+    seq:
+      - id: entries
+        type: account_query_response_appendage
+        repeat: eos
   user_ref_idx_value:
     seq:
       - id: user_ref_idx

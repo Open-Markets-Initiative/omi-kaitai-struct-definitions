@@ -195,13 +195,13 @@ types:
   branch_limit:
     seq:
       - id: branch_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'Buy value limit set for the branch'
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use 172 173'
       - id: branch_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'Sell value limit set for the branch'
       - id: second_reserved_8
         size: 8
@@ -796,7 +796,7 @@ types:
         type: floating_point_integer
         doc: 'Order Qty Limit'
       - id: order_val_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'This field should contain Order Limit to be Set in lakhs Valid values: 0 to 9999999.99 This is to be multiplied by (100000*100) before sending to the trading system host 178'
       - id: reserved_2
         size: 2
@@ -1431,13 +1431,13 @@ types:
         size: 16
         doc: 'Reserved for future use 172 173'
       - id: user_order_buy_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'Buy value limit set for the user'
       - id: reserved_24
         size: 24
         doc: 'Reserved for future use 172 173'
       - id: user_order_sell_value_limit
-        type: floating_point_integer
+        type: floating_point_integer_7
         doc: 'Sell value limit set for the user'
       - id: reserved_8
         size: 8
@@ -1728,6 +1728,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  floating_point_integer_7:
+    seq:
+      - id: value
+        type: f8
+    instances:
+      integer:
+        value: value.as<s8>
+      real:
+        value: value / 10000000.0
   floating_point_integer:
     seq:
       - id: value
