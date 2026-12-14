@@ -118,7 +118,7 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC. Nanoseconds since Unix epoch'
       - id: order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated unique order identifier'
       - id: order_book_id
         type: s4
@@ -145,17 +145,17 @@ types:
         enum: open_close
         doc: 'Position update indicator'
       - id: client_account
-        type: str_16_nullable
+        type: str_iso_8859_1_16_nullable
         doc: 'Pass-through client/account field'
       - id: order_state
         type: u1
         enum: order_state
         doc: 'Order state'
       - id: customer_info
-        type: str_15_nullable
+        type: str_iso_8859_1_15_nullable
         doc: 'Pass-through customer information'
       - id: exchange_info
-        type: str_32_nullable
+        type: str_iso_8859_1_32_nullable
         doc: 'The Exchange info field is formatted and validated'
   mass_cancel_accepted:
     seq:
@@ -163,7 +163,7 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC. Nanoseconds since Unix epoch'
       - id: order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated unique order identifier'
       - id: status
         type: u4
@@ -174,7 +174,7 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC. Nanoseconds since Unix epoch'
       - id: order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated unique order identifier'
       - id: reject_code
         type: s4
@@ -185,12 +185,12 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC. Nanoseconds since Unix epoch'
       - id: replacement_order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated replacement order identifier'
       - id: previous_order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Order token of the order that was replaced'
       - id: order_book_id
@@ -218,17 +218,17 @@ types:
         enum: open_close
         doc: 'Position update indicator'
       - id: client_account
-        type: str_16_nullable
+        type: str_iso_8859_1_16_nullable
         doc: 'Pass-through client/account field'
       - id: order_state
         type: u1
         enum: order_state
         doc: 'Order state'
       - id: customer_info
-        type: str_15_nullable
+        type: str_iso_8859_1_15_nullable
         doc: 'Pass-through customer information'
       - id: exchange_info
-        type: str_32_nullable
+        type: str_iso_8859_1_32_nullable
         doc: 'The Exchange info field is formatted and validated'
   order_canceled:
     seq:
@@ -236,7 +236,7 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC. Nanoseconds since Unix epoch'
       - id: order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated unique order identifier'
       - id: order_book_id
         type: s4
@@ -258,7 +258,7 @@ types:
         type: nanosecond_timestamp
         doc: 'UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC. Nanoseconds since Unix epoch'
       - id: order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated unique order identifier'
       - id: order_book_id
         type: s4
@@ -292,40 +292,40 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  str_14_nullable:
+  str_iso_8859_1_14_nullable:
     seq:
       - id: value
         size: 14
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
-  str_16_nullable:
+  str_iso_8859_1_16_nullable:
     seq:
       - id: value
         size: 16
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 0
-  str_15_nullable:
+  str_iso_8859_1_15_nullable:
     seq:
       - id: value
         size: 15
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 0
-  str_32_nullable:
+  str_iso_8859_1_32_nullable:
     seq:
       - id: value
         size: 32
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 0
 

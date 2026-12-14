@@ -134,13 +134,13 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'A series name is set'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'A 9-digit code is set'
       - id: reserved_12
@@ -153,7 +153,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'A trading currency is set, fixed at JPY'
       - id: number_of_decimals_in_price
@@ -257,7 +257,7 @@ types:
       - id: state_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Status data is set'
   new_order_message:
@@ -360,7 +360,7 @@ types:
       - id: printable
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Item not used'
   deleted_order_message:
@@ -412,7 +412,7 @@ types:
       - id: sequence
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The sequence number of the multicast data to be received just after snapshot data is received'
   second_timestamp:

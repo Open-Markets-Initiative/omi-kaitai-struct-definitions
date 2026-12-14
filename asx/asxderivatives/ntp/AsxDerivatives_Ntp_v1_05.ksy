@@ -141,34 +141,34 @@ types:
       - id: symbol_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique tradable instrument name'
       - id: long_name
         type: str
         size: 60
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Additional instrument series information'
       - id: isin
-        type: str_12_nullable
+        type: str_iso_8859_1_12_nullable
         doc: 'Reserved for future use. Nullable, No Value ='
       - id: exchange
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Denotes the exchange identifier of the contract'
       - id: instrument
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Denotes the instrument identifier of the contract'
       - id: cfi_code
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Indicates the type of security using ISO 10962 standard, CFI code values'
       - id: expiry_year
@@ -196,7 +196,7 @@ types:
       - id: currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Currency of contract'
       - id: lot_size_or_face_value
@@ -231,34 +231,34 @@ types:
       - id: symbol_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique tradable instrument name'
       - id: long_name
         type: str
         size: 60
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Additional instrument series information'
       - id: isin
-        type: str_12_nullable
+        type: str_iso_8859_1_12_nullable
         doc: 'Reserved for future use. Nullable, No Value ='
       - id: exchange
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Denotes the exchange identifier of the contract'
       - id: instrument
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Denotes the instrument identifier of the contract'
       - id: cfi_code
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Indicates the type of security using ISO 10962 standard, CFI code values'
       - id: expiry_year
@@ -308,7 +308,7 @@ types:
       - id: currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Currency of contract'
       - id: lot_size_or_face_value
@@ -330,7 +330,7 @@ types:
         type: u4
         doc: 'The Settlement Date as specified in the ASX 24 Contract Specifications. Reported in Unix Time (number of seconds since 00:00 1 January 1970 GMT). Convert to AEST/ADST as appropriate to determine the date. Seconds since Unix epoch'
       - id: basis_of_quotation
-        type: str_10_nullable
+        type: str_iso_8859_1_10_nullable
         doc: 'Blank filled. Not available for ASX 24 products. Nullable, No Value ='
   combination_symbol_directory_message:
     seq:
@@ -346,19 +346,19 @@ types:
       - id: symbol_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique tradable instrument name'
       - id: long_name
         type: str
         size: 60
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Additional instrument series information'
       - id: cfi_code
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Indicates the type of security using ISO 10962 standard, CFI code values'
       - id: price_method
@@ -411,19 +411,19 @@ types:
       - id: symbol_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique tradable instrument name'
       - id: long_name
         type: str
         size: 60
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Additional instrument series information'
       - id: cfi_code
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Indicates the type of security using ISO 10962 standard, CFI code values'
       - id: price_method
@@ -583,7 +583,7 @@ types:
       - id: counter_party_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Participant identifier of the aggressive party to the execution in non-anonymous markets. Space filled for anonymous instruments'
   auction_order_executed_message:
@@ -772,13 +772,13 @@ types:
       - id: participant_id_buyer
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Participant identifier of the owner of the buying order. Blank for anonymous instruments'
       - id: participant_id_seller
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Participant identifier of the owner of the selling order. Blank for anonymous instruments'
   combination_trade_executed_message:
@@ -821,7 +821,7 @@ types:
       - id: buyer_participant_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Buying participant identifier of the owner of the aggressive order'
       - id: seller_tradeable_instrument_id
@@ -840,7 +840,7 @@ types:
       - id: seller_participant_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Selling participant identifier of the owner of the aggressive order'
   trade_cancellation_message:
@@ -949,13 +949,13 @@ types:
       - id: source_id
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Indicates source of message'
       - id: text
         type: str
         size: 100
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Message being communicated'
   request_for_quote_message:
@@ -1054,13 +1054,13 @@ types:
     instances:
       unix_seconds:
         value: days * 86400
-  str_12_nullable:
+  str_iso_8859_1_12_nullable:
     seq:
       - id: value
         size: 12
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: text == "            "
   decimal_s8_2:
@@ -1070,13 +1070,13 @@ types:
     instances:
       real:
         value: mantissa / 100.0
-  str_10_nullable:
+  str_iso_8859_1_10_nullable:
     seq:
       - id: value
         size: 10
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: text == "          "
 

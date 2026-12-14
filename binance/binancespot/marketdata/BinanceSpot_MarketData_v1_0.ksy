@@ -139,7 +139,7 @@ types:
       - id: symbol_data
         type: str
         size: len_symbol_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_symbol_data > 0
   best_bid_ask_stream_event_message:
     seq:

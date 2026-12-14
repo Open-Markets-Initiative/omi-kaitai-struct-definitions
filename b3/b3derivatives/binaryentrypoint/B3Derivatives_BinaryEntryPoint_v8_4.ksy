@@ -220,16 +220,16 @@ types:
   semantic_version:
     seq:
       - id: major_number
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'majorNumber. Nullable, No Value = 255'
       - id: minor_number
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'minorNumber. Nullable, No Value = 255'
       - id: patch_number
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'patchNumber. Nullable, No Value = 255'
       - id: build_number
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'buildNumber. Nullable, No Value = 255'
   negotiate_reject_message:
     seq:
@@ -430,7 +430,7 @@ types:
         type: inbound_business_header
         doc: 'InboundBusinessHeader'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: mm_protection_reset
         type: u1
@@ -472,7 +472,7 @@ types:
         enum: time_in_force_simple
         doc: 'timeInForce'
       - id: routing_instruction
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'routingInstruction. Nullable, No Value = 0'
       - id: order_qty
         type: u8
@@ -511,7 +511,7 @@ types:
   investor_id:
     seq:
       - id: prefix
-        type: u2_nullable
+        type: u2_x0_nullable
         doc: 'prefix. Nullable, No Value = 0'
       - id: offset_2_padding_2
         size: 2
@@ -536,7 +536,7 @@ types:
         type: inbound_business_header
         doc: 'InboundBusinessHeader'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: mm_protection_reset
         type: u1
@@ -578,7 +578,7 @@ types:
         enum: time_in_force_simple
         doc: 'timeInForce'
       - id: routing_instruction
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'routingInstruction. Nullable, No Value = 0'
       - id: order_qty
         type: u8
@@ -607,7 +607,7 @@ types:
         type: inbound_business_header
         doc: 'InboundBusinessHeader'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: mm_protection_reset
         type: u1
@@ -649,7 +649,7 @@ types:
         enum: time_in_force
         doc: 'timeInForce'
       - id: routing_instruction
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'routingInstruction. Nullable, No Value = 0'
       - id: order_qty
         type: u8
@@ -721,7 +721,7 @@ types:
         type: inbound_business_header
         doc: 'InboundBusinessHeader'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: mm_protection_reset
         type: u1
@@ -763,7 +763,7 @@ types:
         enum: time_in_force_optional
         doc: 'timeInForce. Nullable, No Value = 0'
       - id: routing_instruction
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'routingInstruction. Nullable, No Value = 0'
       - id: order_qty
         type: u8
@@ -790,7 +790,7 @@ types:
         type: str_5_nullable
         doc: 'executingTrader. Nullable, No Value = 0'
       - id: account_type
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'accountType. Nullable, No Value = 0'
       - id: expire_date
         type: epoch_date_u2_nullable
@@ -841,7 +841,7 @@ types:
         enum: side
         doc: 'side'
       - id: single_cancel_restatement_reason
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'execRestatementReason. Nullable, No Value = 0'
       - id: offset_54_padding_2
         size: 2
@@ -906,13 +906,13 @@ types:
         type: decimal_s8_4_nullable
         doc: 'price. Implied decimal with scale 1e-4. Nullable, No Value = -9223372036854775808'
       - id: crossed_indicator
-        type: u2_nullable
+        type: u2_x0_nullable
         doc: 'crossedIndicator. Nullable, No Value = 0'
       - id: cross_type
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'crossType. Nullable, No Value = 0'
       - id: cross_prioritization
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'crossPrioritization. Nullable, No Value = 255'
       - id: max_sweep_qty
         type: u8_nullable
@@ -1058,19 +1058,19 @@ types:
         size: 3
         doc: '3 bytes padding'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: investor_id
         type: investor_id
         doc: 'SimpleNewOrderMessage'
       - id: cross_type
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'crossType. Nullable, No Value = 0'
       - id: cross_prioritization
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'crossPrioritization. Nullable, No Value = 255'
       - id: mm_protection_reset_optional
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'mmProtectionReset. Nullable, No Value = 255'
       - id: offset_167_padding_1
         size: 1
@@ -1105,7 +1105,7 @@ types:
         type: event_indicator
         doc: 'EventIndicator bit set'
       - id: market_segment_id_optional
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'marketSegmentID. Nullable, No Value = 0'
   event_indicator:
     meta:
@@ -1213,16 +1213,16 @@ types:
         size: 3
         doc: '3 bytes padding'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: investor_id
         type: investor_id
         doc: 'SimpleNewOrderMessage'
       - id: mm_protection_reset_optional
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'mmProtectionReset. Nullable, No Value = 255'
       - id: exec_restatement_reason
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'execRestatementReason. Nullable, No Value = 0'
       - id: strategy_id
         type: s4_nullable
@@ -1290,7 +1290,7 @@ types:
         enum: working_indicator
         doc: 'workingIndicator'
       - id: exec_restatement_reason
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'execRestatementReason. Nullable, No Value = 0'
       - id: offset_100_padding_4
         size: 4
@@ -1331,7 +1331,7 @@ types:
         size: 3
         doc: '3 bytes padding'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: investor_id
         type: investor_id
@@ -1423,7 +1423,7 @@ types:
         type: epoch_date_u2
         doc: 'tradeDate. Days since Unix epoch'
       - id: tot_no_related_sym
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'totNoRelatedSym. Nullable, No Value = 0'
       - id: offset_119_padding_1
         size: 1
@@ -1438,25 +1438,25 @@ types:
         type: u8_nullable
         doc: 'crossID. Nullable, No Value = 0'
       - id: crossed_indicator
-        type: u2_nullable
+        type: u2_x0_nullable
         doc: 'crossedIndicator. Nullable, No Value = 0'
       - id: order_qty
         type: u8
         doc: 'orderQty'
       - id: trading_session_id
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'tradingSessionID. Nullable, No Value = 0'
       - id: trading_session_sub_id
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'tradingSessionSubID. Nullable, No Value = 0'
       - id: security_trading_status
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'securityTradingStatus. Nullable, No Value = 0'
       - id: cross_type
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'crossType. Nullable, No Value = 0'
       - id: cross_prioritization
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'crossPrioritization. Nullable, No Value = 255'
       - id: offset_159_padding_1
         size: 1
@@ -1485,7 +1485,7 @@ types:
         type: u4_nullable
         doc: 'eventID. Nullable, No Value = 0'
       - id: no_related_trades
-        type: u2_nullable
+        type: u2_x0_nullable
         doc: 'noRelatedTrades. Nullable, No Value = 0'
   execution_report_reject_message:
     seq:
@@ -1558,7 +1558,7 @@ types:
         type: u8_nullable
         doc: 'crossID. Nullable, No Value = 0'
       - id: crossed_indicator
-        type: u2_nullable
+        type: u2_x0_nullable
         doc: 'crossedIndicator. Nullable, No Value = 0'
       - id: received_time
         type: nanosecond_timestamp_nullable
@@ -1567,7 +1567,7 @@ types:
         size: 3
         doc: '3 bytes padding'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: investor_id
         type: investor_id
@@ -1665,7 +1665,7 @@ types:
         type: epoch_date_u2
         doc: 'tradeDate. Days since Unix epoch'
       - id: days_to_settlement_optional
-        type: u2_nullable
+        type: u2_xffff_nullable
         doc: 'daysToSettlement. Nullable, No Value = 65535'
       - id: offset_118_padding_2
         size: 2
@@ -1683,13 +1683,13 @@ types:
         type: u8
         doc: 'orderQty'
       - id: trading_session_id
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'tradingSessionID. Nullable, No Value = 0'
       - id: trading_session_sub_id
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'tradingSessionSubID. Nullable, No Value = 0'
       - id: security_trading_status
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'securityTradingStatus. Nullable, No Value = 0'
       - id: trading_sub_account
         type: u4_nullable
@@ -1914,7 +1914,7 @@ types:
         type: event_indicator
         doc: 'EventIndicator bit set'
       - id: market_segment_id_optional
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'marketSegmentID. Nullable, No Value = 0'
       - id: padding_char_2
         type: str
@@ -2020,7 +2020,7 @@ types:
         enum: execute_underlying_trade
         doc: 'executeUnderlyingTrade. Nullable, No Value = 0'
       - id: days_to_settlement_optional
-        type: u2_nullable
+        type: u2_xffff_nullable
         doc: 'daysToSettlement. Nullable, No Value = 65535'
       - id: trading_sub_account
         type: u4_nullable
@@ -2204,7 +2204,7 @@ types:
         type: decimal_s8_8_nullable
         doc: 'fixedRate. Implied decimal with scale 1e-8. Nullable, No Value = -9223372036854775808'
       - id: days_to_settlement_optional
-        type: u2_nullable
+        type: u2_xffff_nullable
         doc: 'daysToSettlement. Nullable, No Value = 65535'
       - id: block_extension
         size: _parent.message_header.block_length - 111
@@ -2334,7 +2334,7 @@ types:
         type: u8_nullable
         doc: 'origPosReqRefID. Nullable, No Value = 0'
       - id: account_type
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'accountType. Nullable, No Value = 0'
       - id: clearing_business_date
         type: epoch_date_u2
@@ -2529,16 +2529,16 @@ types:
         enum: mass_action_type
         doc: 'massActionType'
       - id: mass_action_scope
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'massActionScope. Nullable, No Value = 0'
       - id: cl_ord_id
         type: u8
         doc: 'clOrdID'
       - id: mass_cancel_restatement_reason
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'execRestatementReason. Nullable, No Value = 0'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: side_optional
         type: u1
@@ -2569,7 +2569,7 @@ types:
         enum: mass_action_type
         doc: 'massActionType'
       - id: mass_action_scope
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'massActionScope. Nullable, No Value = 0'
       - id: cl_ord_id
         type: u8
@@ -2585,13 +2585,13 @@ types:
         enum: mass_action_response
         doc: 'massActionResponse'
       - id: mass_action_reject_reason
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'massActionRejectReason. Nullable, No Value = 255'
       - id: mass_cancel_restatement_reason
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'execRestatementReason. Nullable, No Value = 0'
       - id: ordtagid
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'ordTagID. Nullable, No Value = 0'
       - id: side_optional
         type: u1
@@ -2635,7 +2635,7 @@ types:
     instances:
       is_null:
         value: value == 0
-  u1_nullable:
+  u1_xff_nullable:
     seq:
       - id: value
         type: u1
@@ -2656,6 +2656,13 @@ types:
     instances:
       is_null:
         value: value.time == 0
+  u1_x0_nullable:
+    seq:
+      - id: value
+        type: u1
+    instances:
+      is_null:
+        value: value == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -2670,7 +2677,7 @@ types:
     instances:
       is_null:
         value: value.mantissa == -9223372036854775808
-  u2_nullable:
+  u2_x0_nullable:
     seq:
       - id: value
         type: u2
@@ -2707,6 +2714,13 @@ types:
     instances:
       is_null:
         value: value == 0
+  u2_xffff_nullable:
+    seq:
+      - id: value
+        type: u2
+    instances:
+      is_null:
+        value: value == 65535
   decimal_s8_8:
     seq:
       - id: mantissa

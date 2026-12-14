@@ -111,7 +111,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: isin
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'ISIN Code of an instrument'
       - id: allowed_book_types
         type: allowed_book_types
@@ -121,10 +121,10 @@ types:
         enum: source_venue
         doc: 'Venue from which market data is received for the instrument'
       - id: venue_instrument_id
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'MTF symbol used by the source venue. It will contain the suffixes as specified in the table below:'
       - id: tick_id
-        type: str_2_nullable
+        type: str_windows_1252_2_nullable
         doc: 'The tick structure applicable for the instrument'
       - id: reserved_8
         size: 8
@@ -136,21 +136,21 @@ types:
         type: decimal_sm8_8
         doc: 'Static Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: segment
-        type: str_6_nullable
+        type: str_windows_1252_6_nullable
         doc: 'Segment the instrument is assigned to'
       - id: reserved_12
         size: 12
         doc: 'Reserved for future use'
       - id: security_exchange
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'Market Identifier Code'
       - id: currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Currency Code as per ISO 4217'
       - id: partition_id
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Trading System''s partition in which the instrument is traded'
       - id: reserved_4
         size: 4
@@ -192,10 +192,10 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: isin
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'ISIN Code of an instrument'
       - id: sedol
-        type: str_8_nullable
+        type: str_windows_1252_8_nullable
         doc: 'Not Applicable to Turquoise'
       - id: allowed_book_types
         type: allowed_book_types
@@ -205,16 +205,16 @@ types:
         enum: source_venue
         doc: 'Venue from which market data is received for the instrument'
       - id: venue_instrument_id
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'MTF symbol used by the source venue. It will contain the suffixes as specified in the table below:'
       - id: segment
-        type: str_6_nullable
+        type: str_windows_1252_6_nullable
         doc: 'Segment the instrument is assigned to'
       - id: currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Currency Code as per ISO 4217'
       - id: tick_id
-        type: str_2_nullable
+        type: str_windows_1252_2_nullable
         doc: 'The tick structure applicable for the instrument'
       - id: previous_days_closing_price
         type: decimal_sm8_8
@@ -262,13 +262,13 @@ types:
         size: 8
         doc: 'Reserved for future use'
       - id: ex_marker_code
-        type: str_2_nullable
+        type: str_windows_1252_2_nullable
         doc: 'Not Applicable to Turquoise'
       - id: security_type
         type: u1
         doc: 'Type of security'
       - id: country_of_register
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Not Applicable to Turquoise'
       - id: exchange_market_size
         type: u8
@@ -287,7 +287,7 @@ types:
         type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: security_exchange
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'Market Identifier Code'
       - id: reserved_12
         size: 12
@@ -304,7 +304,7 @@ types:
       - id: partition_id
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Trading System''s partition in which the instrument is traded'
       - id: sixth_reserved_8
         size: 8
@@ -319,10 +319,10 @@ types:
         size: 2
         doc: 'Reserved for future use'
       - id: symbol
-        type: str_8_nullable
+        type: str_windows_1252_8_nullable
         doc: 'MTF Common Symbol of the instrument'
       - id: description
-        type: str_40_nullable
+        type: str_windows_1252_40_nullable
         doc: 'Description of the instrument'
   instrument_status_message:
     seq:
@@ -386,24 +386,24 @@ types:
         type: str_30_nullable
         doc: 'For continuous trading, the date and time when the aggregated bid or offer price or volume was calculated following the receipt of an order for execution, cancellation, or modification into the trading system. For periodic auction, the date and time at which the price would best satisfy the trading algorithm'
       - id: instrument_identification_code
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'Code used to identify the financial instrument (ISIN code)'
       - id: order_book_side
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'For continuous trading, the side corresponding to the price level in the order book. For periodic auction trading system, this will be set to the default value'
       - id: price
         type: str_20_nullable
         doc: 'For continuous trading, a price of orders aggregated at a given price level. For periodic auctions, the price at which the auction trading system would best satisfy its trading algorithm. Will be set to 0 (zero) when the order book is cleared or the indicative auction price is reset'
       - id: price_currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Major currency unit in which the price is expressed'
       - id: price_notation
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Indicates the notation in which the price is expressed'
       - id: quantity
@@ -413,18 +413,18 @@ types:
         type: str_20_nullable
         doc: 'For continuous trading, the number of orders aggregated at a given price level. For periodic auction and empty side during continuous trading, this will be set to 0 (zero)'
       - id: venue
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Identification of the trading venue through the system of which orders are advertised. In accordance with ISO 10383 segment MIC or, where the segment MIC does not exist, the operating MIC'
       - id: trading_system
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Type of trading system where the order is advertised'
       - id: trading_system_phase
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Type of trading system phase where the order is advertised'
       - id: publication_date_and_time
@@ -456,31 +456,31 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  str_12_nullable:
+  str_windows_1252_12_nullable:
     seq:
       - id: value
         size: 12
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_11_nullable:
+  str_windows_1252_11_nullable:
     seq:
       - id: value
         size: 11
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_2_nullable:
+  str_windows_1252_2_nullable:
     seq:
       - id: value
         size: 2
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_sm8_8:
@@ -496,22 +496,22 @@ types:
         value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
-  str_6_nullable:
+  str_windows_1252_6_nullable:
     seq:
       - id: value
         size: 6
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_3_nullable:
+  str_windows_1252_3_nullable:
     seq:
       - id: value
         size: 3
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_sm8_4:
@@ -527,13 +527,13 @@ types:
         value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 10000.0
-  str_8_nullable:
+  str_windows_1252_8_nullable:
     seq:
       - id: value
         size: 8
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   yyyymmdd_ascii_date:
@@ -556,13 +556,13 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
-  str_40_nullable:
+  str_windows_1252_40_nullable:
     seq:
       - id: value
         size: 40
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   hhmmss_ascii_time:
@@ -596,13 +596,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  str_4_nullable:
+  str_windows_1252_4_nullable:
     seq:
       - id: value
         size: 4
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
 

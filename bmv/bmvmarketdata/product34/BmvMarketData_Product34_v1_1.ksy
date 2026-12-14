@@ -128,7 +128,7 @@ types:
       - id: indices
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Samples Catalog on the Connections and Appendix document'
   benchmark_trade_message:
@@ -156,7 +156,7 @@ types:
       - id: indices
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Samples Catalog on the Connections and Appendix document'
   hour_tracker_message:
@@ -199,7 +199,7 @@ types:
       - id: indices
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Samples Catalog on the Connections and Appendix document'
   message_ratio_message:
@@ -242,7 +242,7 @@ types:
       - id: indices
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Samples Catalog on the Connections and Appendix document'
   millisecond_timestamp:

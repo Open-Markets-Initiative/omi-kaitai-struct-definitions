@@ -128,46 +128,46 @@ types:
   rts_1_pre_trade_transparency_message:
     seq:
       - id: update_date_and_time
-        type: str_28_nullable
+        type: str_utf_8_28_nullable
         doc: 'updateDateAndTime. Nullable, No Value = 0'
       - id: instrument_identification_code
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'instrumentIdentificationCode. Nullable, No Value = 0'
       - id: side
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'side. Nullable, No Value = 0'
       - id: market_maker
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'marketMaker. Nullable, No Value = 0'
       - id: price
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'price. Nullable, No Value = 0'
       - id: price_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'priceCurrency. Nullable, No Value = 0'
       - id: price_notation
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'priceNotation. Nullable, No Value = 0'
       - id: quantity
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'quantity. Nullable, No Value = 0'
       - id: quantity_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'quantityCurrency. Nullable, No Value = 0'
       - id: aggregated_number_of_orders_and_quotes
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'aggregatedNumberOfOrdersAndQuotes. Nullable, No Value = 0'
       - id: venue
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'venue. Nullable, No Value = 0'
       - id: trading_system_type
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'tradingSystemType. Nullable, No Value = 0'
       - id: trading_phase
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'tradingPhase. Nullable, No Value = 0'
       - id: publication_date_and_time
-        type: str_28_nullable
+        type: str_utf_8_28_nullable
         doc: 'publicationDateAndTime. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 172
@@ -175,46 +175,46 @@ types:
   rts_1_post_trade_transparency_message:
     seq:
       - id: trading_date_and_time
-        type: str_28_nullable
+        type: str_utf_8_28_nullable
         doc: 'tradingDateAndTime. Nullable, No Value = 0'
       - id: instrument_identification_code
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'instrumentIdentificationCode. Nullable, No Value = 0'
       - id: price
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'price. Nullable, No Value = 0'
       - id: missing_price
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'missingPrice. Nullable, No Value = 0'
       - id: price_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'priceCurrency. Nullable, No Value = 0'
       - id: price_notation
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'priceNotation. Nullable, No Value = 0'
       - id: quantity
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'quantity. Nullable, No Value = 0'
       - id: venue_of_execution
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'venueOfExecution. Nullable, No Value = 0'
       - id: third_country_trading_venue_execution
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'thirdCountryTradingVenueExecution. Nullable, No Value = 0'
       - id: trading_system_type
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'tradingSystemType. Nullable, No Value = 0'
       - id: publication_date_and_time
-        type: str_28_nullable
+        type: str_utf_8_28_nullable
         doc: 'publicationDateAndTime. Nullable, No Value = 0'
       - id: venue_of_publication
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'venueOfPublication. Nullable, No Value = 0'
       - id: transaction_identification_code
-        type: str_52_nullable
+        type: str_utf_8_52_nullable
         doc: 'transactionIdentificationCode. Nullable, No Value = 0'
       - id: flags
-        type: str_100_nullable
+        type: str_utf_8_100_nullable
         doc: 'flags. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 287
@@ -222,64 +222,64 @@ types:
   rts_2_post_trade_transparency_message:
     seq:
       - id: trading_date_and_time
-        type: str_28_nullable
+        type: str_utf_8_28_nullable
         doc: 'tradingDateAndTime. Nullable, No Value = 0'
       - id: instrument_identification_code
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'instrumentIdentificationCode. Nullable, No Value = 0'
       - id: price
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'price. Nullable, No Value = 0'
       - id: missing_price
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'missingPrice. Nullable, No Value = 0'
       - id: price_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'priceCurrency. Nullable, No Value = 0'
       - id: price_notation
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'priceNotation. Nullable, No Value = 0'
       - id: quantity
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'quantity. Nullable, No Value = 0'
       - id: quantity_in_measurement_unit
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'quantityInMeasurementUnit. Nullable, No Value = 0'
       - id: notation_of_the_quantity_in_measurement_unit
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'notationOfTheQuantityInMeasurementUnit. Nullable, No Value = 0'
       - id: notional_amount
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'notionalAmount. Nullable, No Value = 0'
       - id: notional_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'notionalCurrency. Nullable, No Value = 0'
       - id: venue_of_execution
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'venueOfExecution. Nullable, No Value = 0'
       - id: third_country_trading_venue_execution
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'thirdCountryTradingVenueExecution. Nullable, No Value = 0'
       - id: publication_date_and_time
-        type: str_28_nullable
+        type: str_utf_8_28_nullable
         doc: 'publicationDateAndTime. Nullable, No Value = 0'
       - id: venue_of_publication
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'venueOfPublication. Nullable, No Value = 0'
       - id: transaction_identification_code
-        type: str_52_nullable
+        type: str_utf_8_52_nullable
         doc: 'transactionIdentificationCode. Nullable, No Value = 0'
       - id: transaction_to_be_cleared
-        type: str_5_nullable
+        type: str_utf_8_5_nullable
         doc: 'transactionToBeCleared. Nullable, No Value = 0'
       - id: flags
-        type: str_100_nullable
+        type: str_utf_8_100_nullable
         doc: 'flags. Nullable, No Value = 0'
       - id: trading_system
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'tradingSystem. Nullable, No Value = 0'
       - id: number_of_transactions
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'numberOfTransactions. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 359
@@ -289,7 +289,7 @@ types:
       - id: message_name
         type: str
         size: 255
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'messageName'
       - id: session_trading_day
         type: epoch_date_u2
@@ -297,17 +297,17 @@ types:
       - id: kafka_topic_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'kafkaTopicName'
       - id: kafka_topic_content_label
         type: str
         size: 255
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'kafkaTopicContentLabel'
       - id: data_set_family
         type: str
         size: 255
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'dataSetFamily'
       - id: environment
         type: u1_nullable
@@ -343,85 +343,85 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  str_28_nullable:
+  str_utf_8_28_nullable:
     seq:
       - id: value
         size: 28
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_12_nullable:
+  str_utf_8_12_nullable:
     seq:
       - id: value
         size: 12
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_4_nullable:
+  str_utf_8_4_nullable:
     seq:
       - id: value
         size: 4
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_20_nullable:
+  str_utf_8_20_nullable:
     seq:
       - id: value
         size: 20
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_3_nullable:
+  str_utf_8_3_nullable:
     seq:
       - id: value
         size: 3
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_18_nullable:
+  str_utf_8_18_nullable:
     seq:
       - id: value
         size: 18
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_52_nullable:
+  str_utf_8_52_nullable:
     seq:
       - id: value
         size: 52
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_100_nullable:
+  str_utf_8_100_nullable:
     seq:
       - id: value
         size: 100
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_5_nullable:
+  str_utf_8_5_nullable:
     seq:
       - id: value
         size: 5
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
   epoch_date_u2:

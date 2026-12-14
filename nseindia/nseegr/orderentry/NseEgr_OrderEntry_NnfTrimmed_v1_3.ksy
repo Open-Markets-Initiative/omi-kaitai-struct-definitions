@@ -51,7 +51,7 @@ types:
       - id: transaction_code
         type: s2
         enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040) or ORDER_CANCEL_IN_TR (20070)'
+        doc: 'Type of message, which also fixes its length'
       - id: message_payload
         type:
           switch-on: transaction_code
@@ -69,9 +69,6 @@ types:
             'transaction_code::trade_confirmation_trimmed_message': trade_confirmation_trimmed_message
   order_entry_request_trimmed_message:
     seq:
-      - id: transcode
-        type: s2
-        doc: 'The transaction code is BOARD_LOT_IN_TR (20000)'
       - id: trader_id
         type: s4
         doc: 'User ID of the user entering the order'
@@ -219,10 +216,6 @@ types:
         doc: 'Reserved'
   order_modify_cancel_request_trimmed_message:
     seq:
-      - id: transaction_code
-        type: s2
-        enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040) or ORDER_CANCEL_IN_TR (20070)'
       - id: log_time
         type: dos_second_timestamp
         doc: 'Time the message was logged, seconds from midnight January 1 1980. Seconds since Dos epoch'
@@ -401,10 +394,6 @@ types:
         doc: 'Reserved'
   order_modify_cancel_response_trimmed_message:
     seq:
-      - id: transaction_code
-        type: s2
-        enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040) or ORDER_CANCEL_IN_TR (20070)'
       - id: log_time
         type: dos_second_timestamp
         doc: 'Time the message was logged, seconds from midnight January 1 1980. Seconds since Dos epoch'
@@ -536,10 +525,6 @@ types:
         doc: 'Reserved'
   trade_confirmation_trimmed_message:
     seq:
-      - id: transaction_code
-        type: s2
-        enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040) or ORDER_CANCEL_IN_TR (20070)'
       - id: log_time
         type: dos_second_timestamp
         doc: 'Time the message was logged, seconds from midnight January 1 1980. Seconds since Dos epoch'

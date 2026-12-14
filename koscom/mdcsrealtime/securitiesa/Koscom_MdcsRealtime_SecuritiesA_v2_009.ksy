@@ -37,7 +37,9 @@ meta:
   endian: be
 
 doc: 'Koscom Co., Ltd. MDCS Realtime Market Data MDCS Realtime Securities A Exture v2.009'
-doc-ref: https://data.koscom.co.kr
+doc-ref:
+  - https://data.koscom.co.kr
+  - https://www.koscom.co.kr/eng
 
 seq:
   - id: packet

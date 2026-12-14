@@ -135,7 +135,7 @@ types:
         type: message_flags
         doc: 'Uint16 bit set carrying transaction boundary indicators'
       - id: transact_time
-        type: nanosecond_timestamp_nullable
+        type: nanosecond_timestamp_x0_nullable
         doc: 'UTC timestamp of when the transaction occurred, nanoseconds since Unix epoch (January 1st, 1970, 00:00:00 GMT). Nanoseconds since Unix epoch. Nullable, No Value = 0'
   message_flags:
     meta:
@@ -179,7 +179,7 @@ types:
         encoding: ASCII
         doc: 'priceAsset'
       - id: expiry_time
-        type: nanosecond_timestamp_nullable
+        type: nanosecond_timestamp_x8000000000000000_nullable
         doc: 'expiryTime. Nanoseconds since Unix epoch. Nullable, No Value = -9223372036854775808'
       - id: strike_price
         type: decimal_s8_9_nullable
@@ -530,7 +530,7 @@ types:
         if: not _io.eof
         doc: 'padding2'
       - id: execution_timestamp
-        type: nanosecond_timestamp_nullable
+        type: nanosecond_timestamp_x8000000000000000_nullable
         if: not _io.eof
         doc: 'executionTimestamp. Nanoseconds since Unix epoch. Nullable, No Value = -9223372036854775808'
   snapshot_header_message:
@@ -595,13 +595,20 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  nanosecond_timestamp_nullable:
+  nanosecond_timestamp_x0_nullable:
     seq:
       - id: value
         type: nanosecond_timestamp
     instances:
       is_null:
         value: value.time == 0
+  nanosecond_timestamp_x8000000000000000_nullable:
+    seq:
+      - id: value
+        type: nanosecond_timestamp
+    instances:
+      is_null:
+        value: value.time == -9223372036854775808
   decimal_s8_9:
     seq:
       - id: mantissa

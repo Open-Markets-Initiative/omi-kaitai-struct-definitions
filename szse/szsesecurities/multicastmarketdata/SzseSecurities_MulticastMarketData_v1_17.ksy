@@ -215,7 +215,7 @@ types:
       - id: news_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Unique mark of the announcement. Empty strings indicate announcement summary, which will be sent repeatedly'
       - id: resend_status
@@ -225,7 +225,7 @@ types:
       - id: reject_text
         type: str
         size: 16
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Only effective when the Market Data GateWay front-end processor returns to the Vendor Supplied System server. If the request is rejected the failure code is returned in this field'
   client_user_information_reporting_message:
@@ -236,7 +236,7 @@ types:
       - id: version_code
         type: str
         size: 16
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Code of version'
       - id: user_num
@@ -263,7 +263,7 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: stock_num
@@ -272,7 +272,7 @@ types:
       - id: trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension'
   business_reject_message:
@@ -286,7 +286,7 @@ types:
       - id: business_reject_ref_id
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Business Layer ID of the rejected message'
       - id: business_reject_reason
@@ -295,7 +295,7 @@ types:
       - id: business_reject_text
         type: str
         size: 50
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Explanation of rejection reasons, may include Chinese characters'
   real_time_market_status_message:
@@ -309,25 +309,25 @@ types:
       - id: market_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Market code'
       - id: market_segment_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Market segment ID, reserved'
       - id: trading_session_id
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading session ID'
       - id: trading_session_sub_id
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading session sub-ID'
       - id: trad_ses_status
@@ -360,19 +360,19 @@ types:
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: financial_status
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security status. Each byte displays one status, at most 8 concurrently'
       - id: num_switch_field
@@ -403,19 +403,19 @@ types:
       - id: news_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Unique mark of the announcement. Empty strings indicate announcement summary, which will be sent repeatedly'
       - id: headline
         type: str
         size: 128
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Announcement title, may include Chinese characters'
       - id: raw_data_format
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Format of binary data, such as TXT, PDF or DOC'
       - id: len_raw_data
@@ -435,25 +435,25 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension'
       - id: prev_close_px
@@ -481,7 +481,7 @@ types:
       - id: md_entry_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Type of market data entries'
       - id: md_entry_px
@@ -520,25 +520,25 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension'
       - id: prev_close_px
@@ -580,7 +580,7 @@ types:
       - id: sub_trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code corresponding to the trading type'
       - id: trading_type
@@ -598,25 +598,25 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension'
       - id: prev_close_px
@@ -644,7 +644,7 @@ types:
       - id: md_entry_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Type of market data entries'
       - id: md_entry_px
@@ -664,25 +664,25 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension'
       - id: prev_close_px
@@ -716,25 +716,25 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension'
       - id: prev_close_px
@@ -770,7 +770,7 @@ types:
       - id: md_entry_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Type of market data entries'
       - id: md_entry_px
@@ -801,25 +801,25 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension'
       - id: prev_close_px
@@ -847,7 +847,7 @@ types:
       - id: md_entry_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Type of market data entries'
       - id: md_entry_px
@@ -864,25 +864,25 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension'
       - id: prev_close_px
@@ -911,25 +911,25 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: trading_phase_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension'
       - id: prev_close_px
@@ -963,19 +963,19 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: price
@@ -1006,19 +1006,19 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: price
@@ -1037,19 +1037,19 @@ types:
       - id: confirm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Confirmed ID of a quote. When ConfirmID is null this is an indication of interest, otherwise a quote'
       - id: contactor
         type: str
         size: 12
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Contact person, may include Chinese characters'
       - id: contact_info
         type: str
         size: 30
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Contact information, may include Chinese characters'
   order_tick_data_of_security_lending_message:
@@ -1063,19 +1063,19 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: price
@@ -1109,19 +1109,19 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: price
@@ -1152,19 +1152,19 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: price
@@ -1183,37 +1183,37 @@ types:
       - id: quote_id
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Quote message ID, applicable to click deal market data only'
       - id: member_id
         type: str
         size: 6
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Transaction member''s ID'
       - id: investor_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Investor type'
       - id: investor_id
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Investor ID'
       - id: investor_name
         type: str
         size: 120
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Investor name'
       - id: trader_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trader code'
       - id: settl_period
@@ -1226,7 +1226,7 @@ types:
       - id: memo
         type: str
         size: 160
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Memo'
       - id: min_qty
@@ -1243,19 +1243,19 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: price
@@ -1274,31 +1274,31 @@ types:
       - id: member_id
         type: str
         size: 6
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Transaction member''s ID'
       - id: investor_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Investor type'
       - id: investor_id
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Investor ID'
       - id: investor_name
         type: str
         size: 120
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Investor name'
       - id: trader_code
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Trader code'
       - id: settl_period
@@ -1311,13 +1311,13 @@ types:
       - id: memo
         type: str
         size: 160
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Memo'
       - id: secondary_order_id
         type: str
         size: 16
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Bid session ID'
       - id: bid_trans_type
@@ -1351,7 +1351,7 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: bid_appl_seq_num
@@ -1363,13 +1363,13 @@ types:
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: last_px
@@ -1396,7 +1396,7 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: bid_appl_seq_num
@@ -1408,13 +1408,13 @@ types:
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: last_px
@@ -1441,7 +1441,7 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: bid_appl_seq_num
@@ -1453,13 +1453,13 @@ types:
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: last_px
@@ -1486,7 +1486,7 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: bid_appl_seq_num
@@ -1498,13 +1498,13 @@ types:
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: last_px
@@ -1531,7 +1531,7 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: bid_appl_seq_num
@@ -1543,13 +1543,13 @@ types:
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: last_px
@@ -1583,7 +1583,7 @@ types:
       - id: md_stream_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Category of market data'
       - id: bid_appl_seq_num
@@ -1595,13 +1595,13 @@ types:
       - id: security_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Security code'
       - id: security_id_source
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Source of security code'
       - id: last_px
@@ -1627,7 +1627,7 @@ types:
       - id: secondary_order_id
         type: str
         size: 16
-        encoding: ASCII
+        encoding: UTF-8
         pad-right: 0x20
         doc: 'Bid session ID'
       - id: bid_exec_inst_type

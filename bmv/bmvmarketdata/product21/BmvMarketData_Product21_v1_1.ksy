@@ -122,13 +122,13 @@ types:
       - id: currency
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Currency'
       - id: dollar_side
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Side (Document label: Side)'
       - id: buy
@@ -172,7 +172,7 @@ types:
       - id: registry_number
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Registries sent number'
       - id: sector
@@ -237,7 +237,7 @@ types:
       - id: benchmark_name
         type: str
         size: 40
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Benchmark Name'
       - id: benchmark_date

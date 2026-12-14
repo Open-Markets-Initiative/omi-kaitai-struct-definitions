@@ -131,19 +131,19 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Security short name'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human-readable long name of security'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code identifying security'
       - id: financial_product
@@ -153,7 +153,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: number_of_decimals_in_price
@@ -185,19 +185,19 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Security short name'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human-readable long name of security'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code identifying security'
       - id: financial_product
@@ -207,7 +207,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: number_of_decimals_in_price
@@ -231,7 +231,7 @@ types:
       - id: leg_1_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_1_side
@@ -244,7 +244,7 @@ types:
       - id: leg_2_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_2_side
@@ -257,7 +257,7 @@ types:
       - id: leg_3_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_3_side
@@ -270,7 +270,7 @@ types:
       - id: leg_4_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_4_side
@@ -308,7 +308,7 @@ types:
       - id: state_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Name of Order Book State'
   add_order_no_mpid_attribution:
@@ -411,7 +411,7 @@ types:
       - id: participant_id
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Market participant identifier associated with the entered order'
   end_of_snapshot_message:
@@ -419,7 +419,7 @@ types:
       - id: sequence_number
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Genium INET ITCH SoupBinTCP sequence number when the snapshot was taken. To be used when logging in to the SoupBinTCP ITCH feed. NOTE: While GLIMPSE is a binary feed, the SoupBinTCP uses ASCII characters to represent the sequence number'
   second_timestamp:

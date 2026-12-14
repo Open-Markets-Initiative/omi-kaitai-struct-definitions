@@ -212,7 +212,9 @@ types:
         enum: source
         doc: 'Source ID for this alert message'
       - id: header
+        type: str
         size: 320
+        encoding: UTF-16LE
         doc: 'Header. In the case of multiple fragments, this field is only populated in the first fragment'
       - id: last_fragment
         type: u1
@@ -230,7 +232,9 @@ types:
         type: u1
         doc: 'Maximum 3 lines'
       - id: content
+        type: str
         size: 320
+        encoding: UTF-16LE
         repeat: expr
         repeat-expr: num_content
         doc: 'Market Alert Content'

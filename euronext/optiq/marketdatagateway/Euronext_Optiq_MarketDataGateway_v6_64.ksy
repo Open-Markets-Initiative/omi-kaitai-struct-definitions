@@ -409,54 +409,54 @@ types:
       - id: trading_date_time
         type: str
         size: 27
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'tradingDateTime'
       - id: publication_date_time
-        type: str_27_nullable
+        type: str_utf_8_27_nullable
         doc: 'publicationDateTime. Nullable, No Value = 0'
       - id: trade_type
         type: u1
         enum: trade_type
         doc: 'tradeType'
       - id: mifid_instrument_id_type_optional
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mifidInstrumentIdType. Nullable, No Value = 0'
       - id: mifid_instrument_id_optional
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'mifidInstrumentID. Nullable, No Value = 0'
       - id: mifid_execution_id
         type: str
         size: 52
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidExecutionID'
       - id: mifid_price_optional
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'mifidPrice. Nullable, No Value = 0'
       - id: mifid_quantity
         type: str
         size: 20
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidQuantity'
       - id: mifid_price_notation
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mifidPriceNotation. Nullable, No Value = 0'
       - id: mifid_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'mifidCurrency. Nullable, No Value = 0'
       - id: mifid_qty_in_msrmt_unit_notation
-        type: str_25_nullable
+        type: str_utf_8_25_nullable
         doc: 'miFIDQtyinMsrmtUnitNotation. Nullable, No Value = 0'
       - id: mifid_quantity_measurement_unit
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'mifidQuantityMeasurementUnit. Nullable, No Value = 0'
       - id: mifid_notional_amount
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'miFIDNotionalAmount. Nullable, No Value = 0'
       - id: notional_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'notionalCurrency. Nullable, No Value = 0'
       - id: mifid_clearing_flag
-        type: str_5_nullable
+        type: str_utf_8_5_nullable
         doc: 'miFIDClearingFlag. Nullable, No Value = 0'
       - id: mmt_market_mechanism
         type: u1_nullable
@@ -466,41 +466,41 @@ types:
         enum: mmt_trading_mode
         doc: 'mMTTradingMode. Nullable, No Value = 0'
       - id: mmt_transaction_category
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTTransactionCategory. Nullable, No Value = 0'
       - id: mmt_negotiation_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTNegotiationIndicator. Nullable, No Value = 0'
       - id: mmt_agency_cross_trade_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTAgencyCrossTradeIndicator. Nullable, No Value = 0'
       - id: mmt_modification_indicator_optional
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTModificationIndicator. Nullable, No Value = 0'
       - id: mmt_benchmark_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTBenchmarkIndicator. Nullable, No Value = 0'
       - id: mmt_special_dividend_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTSpecialDividendIndicator. Nullable, No Value = 0'
       - id: mmt_off_book_automated_indicator
         type: u1
         enum: mmt_off_book_automated_indicator
         doc: 'mMTOffBookAutomatedIndicator. Nullable, No Value = 0'
       - id: mmt_contributionto_price
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTContributiontoPrice. Nullable, No Value = 0'
       - id: mmt_algorithmic_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTAlgorithmicIndicator. Nullable, No Value = 0'
       - id: mmt_publication_mode
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTPublicationMode. Nullable, No Value = 0'
       - id: mmt_post_trade_deferral
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTPostTradeDeferral. Nullable, No Value = 0'
       - id: mmt_duplicative_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTDuplicativeIndicator. Nullable, No Value = 0'
       - id: trade_qualifier
         type: trade_qualifier
@@ -516,7 +516,7 @@ types:
         enum: block_trade_code
         doc: 'blockTradeCode. Nullable, No Value = 0'
       - id: trade_reference
-        type: str_30_nullable
+        type: str_utf_8_30_nullable
         doc: 'tradeReference. Nullable, No Value = 0'
       - id: original_report_timestamp
         type: nanosecond_timestamp_nullable
@@ -536,7 +536,7 @@ types:
       - id: venue
         type: str
         size: 11
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'venue'
       - id: start_time_vwap
         type: u4_nullable
@@ -545,10 +545,10 @@ types:
         type: u4_nullable
         doc: 'endTimeVwap. Nullable, No Value = 4294967295'
       - id: mifid_emission_allowance_type
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'miFIDEmissionAllowanceType. Nullable, No Value = 0'
       - id: market_of_reference_mic
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'marketOfReferenceMIC. Nullable, No Value = 0'
       - id: evaluated_price
         type: s8_nullable
@@ -563,31 +563,31 @@ types:
         type: epoch_date_u2_nullable
         doc: 'repoSettlementDate. Days since Unix epoch. Nullable, No Value = 65535'
       - id: trade_unique_identifier
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'tradeUniqueIdentifier. Nullable, No Value = 0'
       - id: missing_price
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'missingPrice. Nullable, No Value = 0'
       - id: mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTPreTradeTransparencyWaiverRelatedtoSizeandScale. Nullable, No Value = 0'
       - id: mmt_portfolio_transaction_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTPortfolioTransactionIndicator. Nullable, No Value = 0'
       - id: mmt_contingent_transaction_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTContingentTransactionIndicator. Nullable, No Value = 0'
       - id: mmt_publication_mode_illiquid
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTPublicationModeIlliquid. Nullable, No Value = 0'
       - id: mmt_publication_mode_size_specific
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTPublicationModeSizeSpecific. Nullable, No Value = 0'
       - id: venueof_publication
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'venueofPublication. Nullable, No Value = 0'
       - id: post_trade_deferral_flags
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'postTradeDeferralFlags. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 452
@@ -831,25 +831,25 @@ types:
         type: u2
         doc: 'partitionID'
       - id: full_instrument_name
-        type: str_102_nullable
+        type: str_utf_8_102_nullable
         doc: 'fullInstrumentName. Nullable, No Value = 0'
       - id: instrument_name
         type: str
         size: 18
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'instrumentName'
       - id: instrument_trading_code
-        type: str_15_nullable
+        type: str_utf_8_15_nullable
         doc: 'instrumentTradingCode. Nullable, No Value = 0'
       - id: instrument_group_code
         type: str
         size: 2
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'instrumentGroupCode'
       - id: isin_code
         type: str
         size: 12
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'iSINCode'
       - id: price_decimals
         type: u1
@@ -866,7 +866,7 @@ types:
       - id: cfi
         type: str
         size: 6
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'cFI'
       - id: instrument_event_date
         type: epoch_date_u2
@@ -887,10 +887,10 @@ types:
         type: epoch_date_u2_nullable
         doc: 'dateOfLastTrade. Days since Unix epoch. Nullable, No Value = 65535'
       - id: depositary_list
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'depositaryList. Nullable, No Value = 0'
       - id: main_depositary
-        type: str_5_nullable
+        type: str_utf_8_5_nullable
         doc: 'mainDepositary. Nullable, No Value = 0'
       - id: first_settlement_date
         type: epoch_date_u2_nullable
@@ -899,10 +899,10 @@ types:
         type: u1_nullable
         doc: 'guaranteeIndicator. Nullable, No Value = 255'
       - id: icb
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'iCB. Nullable, No Value = 0'
       - id: issuing_country
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'issuingCountry. Nullable, No Value = 0'
       - id: last_adjusted_closing_price
         type: s8_nullable
@@ -919,25 +919,25 @@ types:
       - id: mic
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mIC'
       - id: mic_list
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'mICList. Nullable, No Value = 0'
       - id: country_of_exchange_optional
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'countryOfExchange. Nullable, No Value = 0'
       - id: mnemonic
-        type: str_5_nullable
+        type: str_utf_8_5_nullable
         doc: 'mnemonic. Nullable, No Value = 0'
       - id: underlying_mic
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'underlyingMIC. Nullable, No Value = 0'
       - id: underlying_isin_code
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'underlyingISINCode. Nullable, No Value = 0'
       - id: trading_currency_optional
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'tradingCurrency. Nullable, No Value = 0'
       - id: currency_coefficient
         type: u4_nullable
@@ -955,22 +955,22 @@ types:
         type: u8_nullable
         doc: 'parValue. Nullable, No Value = 18446744073709551615'
       - id: quantity_notation
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'quantityNotation. Nullable, No Value = 0'
       - id: inst_unit_exp
         type: u1_nullable
         doc: 'instUnitExp. Nullable, No Value = 255'
       - id: settlement_delay
-        type: str_2_nullable
+        type: str_utf_8_2_nullable
         doc: 'settlementDelay. Nullable, No Value = 0'
       - id: strike_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'strikeCurrency. Nullable, No Value = 0'
       - id: tax_code
         type: u1_nullable
         doc: 'taxCode. Nullable, No Value = 255'
       - id: type_of_corporate_event
-        type: str_2_nullable
+        type: str_utf_8_2_nullable
         doc: 'typeOfCorporateEvent. Nullable, No Value = 0'
       - id: type_of_market_admission
         type: u1
@@ -983,7 +983,7 @@ types:
         type: s8_nullable
         doc: 'issuePrice. Nullable, No Value = -9223372036854775808'
       - id: nominal_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'nominalCurrency. Nullable, No Value = 0'
       - id: issue_price_decimals
         type: u1_nullable
@@ -995,10 +995,10 @@ types:
         type: u1_nullable
         doc: 'liquidInstrumentIndicator. Nullable, No Value = 255'
       - id: market_of_reference_mic
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'marketOfReferenceMIC. Nullable, No Value = 0'
       - id: icb_code
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'iCBCode. Nullable, No Value = 0'
       - id: threshold_lis_post_trade_60mn
         type: u8_nullable
@@ -1010,7 +1010,7 @@ types:
         type: u8_nullable
         doc: 'thresholdLISPostTradeEOD. Nullable, No Value = 18446744073709551615'
       - id: long_mnemonic
-        type: str_6_nullable
+        type: str_utf_8_6_nullable
         doc: 'longMnemonic. Nullable, No Value = 0'
       - id: max_order_amount_call
         type: u8_nullable
@@ -1228,7 +1228,7 @@ types:
       - id: derivatives_instrument_trading_code
         type: str
         size: 18
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'derivativesInstrumentTradingCode'
       - id: exchange_code
         type: u1
@@ -1245,7 +1245,7 @@ types:
         type: u4
         doc: 'contractSymbolIndex'
       - id: cfi_optional
-        type: str_6_nullable
+        type: str_utf_8_6_nullable
         doc: 'cFI. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 52
@@ -1312,7 +1312,7 @@ types:
       - id: contract_name
         type: str
         size: 60
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'contractName'
       - id: contract_type
         type: u1
@@ -1335,28 +1335,28 @@ types:
         type: u1_nullable
         doc: 'ratioDecimals. Nullable, No Value = 255'
       - id: main_depositary
-        type: str_5_nullable
+        type: str_utf_8_5_nullable
         doc: 'mainDepositary. Nullable, No Value = 0'
       - id: mic
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mIC'
       - id: country_of_exchange
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'countryOfExchange'
       - id: product_code
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'productCode'
       - id: underlying_mic
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'underlyingMIC. Nullable, No Value = 0'
       - id: underlying_isin_code
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'underlyingISINCode. Nullable, No Value = 0'
       - id: underlying_expiry
         type: epoch_date_u4_nullable
@@ -1365,12 +1365,12 @@ types:
         type: order_type_rules
         doc: 'OrderTypeRules_set bit set'
       - id: settlement_method
-        type: str_1_nullable
+        type: str_utf_8_1_nullable
         doc: 'settlementMethod. Nullable, No Value = 0'
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'tradingCurrency'
       - id: strike_price_decimals_ratio
         type: u1_nullable
@@ -1389,7 +1389,7 @@ types:
         type: u1_nullable
         doc: 'underlyingSubtype. Nullable, No Value = 255'
       - id: mother_stock_isin
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'motherStockISIN. Nullable, No Value = 0'
       - id: settlement_tick_size
         type: u8_nullable
@@ -1703,10 +1703,10 @@ types:
       - id: isin_code
         type: str
         size: 12
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'iSINCode'
       - id: cfi_optional
-        type: str_6_nullable
+        type: str_utf_8_6_nullable
         doc: 'cFI. Nullable, No Value = 0'
       - id: maturity_date
         type: yyyymmdd_ascii_date
@@ -1724,7 +1724,7 @@ types:
         type: u2_nullable
         doc: 'daysToExpiry. Nullable, No Value = 65535'
       - id: derivatives_instrument_trading_code_optional
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'derivativesInstrumentTradingCode. Nullable, No Value = 0'
       - id: derivatives_instrument_type
         type: u1_nullable
@@ -1733,7 +1733,7 @@ types:
         type: u1_nullable
         doc: 'expiryCycleType. Nullable, No Value = 255'
       - id: underlying_derivatives_instrument_trading_code
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'underlyingDerivativesInstrumentTradingCode. Nullable, No Value = 0'
       - id: underlying_symbol_index
         type: u4_nullable
@@ -1836,7 +1836,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: account_type
         type: u1
@@ -1866,7 +1866,7 @@ types:
       - id: mifid_execution_id
         type: str
         size: 52
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidExecutionID'
       - id: strategy_code
         type: u1
@@ -1916,27 +1916,27 @@ types:
       - id: mifid_instrument_id_type
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidInstrumentIdType'
       - id: mifid_instrument_id
         type: str
         size: 12
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidInstrumentID'
       - id: mic
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mIC'
       - id: currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'currency'
       - id: lei_code
         type: str
         size: 20
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'lEICode'
       - id: event_time
         type: nanosecond_timestamp
@@ -1948,15 +1948,15 @@ types:
       - id: mifid_price
         type: str
         size: 20
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidPrice'
       - id: mifid_quantity
         type: str
         size: 20
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidQuantity'
       - id: apa_origin
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'aPAOrigin. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 105
@@ -1972,24 +1972,24 @@ types:
       - id: mifid_instrument_id_type
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidInstrumentIdType'
       - id: mifid_instrument_id
         type: str
         size: 12
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidInstrumentID'
       - id: full_instrument_name
-        type: str_102_nullable
+        type: str_utf_8_102_nullable
         doc: 'fullInstrumentName. Nullable, No Value = 0'
       - id: cfi_optional
-        type: str_6_nullable
+        type: str_utf_8_6_nullable
         doc: 'cFI. Nullable, No Value = 0'
       - id: notional_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'notionalCurrency. Nullable, No Value = 0'
       - id: second_notional_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'secondNotionalCurrency. Nullable, No Value = 0'
       - id: price_multiplier
         type: u4_nullable
@@ -1998,13 +1998,13 @@ types:
         type: u1_nullable
         doc: 'priceMultiplierDecimals. Nullable, No Value = 255'
       - id: underlying_isin_code
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'underlyingISINCode. Nullable, No Value = 0'
       - id: underlying_index_name
-        type: str_25_nullable
+        type: str_utf_8_25_nullable
         doc: 'underlyingIndexName. Nullable, No Value = 0'
       - id: underlying_index_term
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'underlyingIndexTerm. Nullable, No Value = 0'
       - id: option_type
         type: u1_nullable
@@ -2025,7 +2025,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'expiryDate. Nullable, No Value = 0'
       - id: settlement_method
-        type: str_1_nullable
+        type: str_utf_8_1_nullable
         doc: 'settlementMethod. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 217
@@ -2048,54 +2048,54 @@ types:
       - id: trading_date_time
         type: str
         size: 27
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'tradingDateTime'
       - id: publication_date_time
-        type: str_27_nullable
+        type: str_utf_8_27_nullable
         doc: 'publicationDateTime. Nullable, No Value = 0'
       - id: trade_type
         type: u1
         enum: trade_type
         doc: 'tradeType'
       - id: mifid_instrument_id_type_optional
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mifidInstrumentIdType. Nullable, No Value = 0'
       - id: mifid_instrument_id_optional
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'mifidInstrumentID. Nullable, No Value = 0'
       - id: mifid_transaction_id
         type: str
         size: 52
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'miFIDTransactionID'
       - id: mifid_price_optional
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'mifidPrice. Nullable, No Value = 0'
       - id: mifid_quantity
         type: str
         size: 20
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mifidQuantity'
       - id: mifid_price_notation
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mifidPriceNotation. Nullable, No Value = 0'
       - id: mifid_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'mifidCurrency. Nullable, No Value = 0'
       - id: mifid_qty_in_msrmt_unit_notation
-        type: str_25_nullable
+        type: str_utf_8_25_nullable
         doc: 'miFIDQtyinMsrmtUnitNotation. Nullable, No Value = 0'
       - id: mifid_quantity_measurement_unit
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'mifidQuantityMeasurementUnit. Nullable, No Value = 0'
       - id: mifid_notional_amount
-        type: str_20_nullable
+        type: str_utf_8_20_nullable
         doc: 'miFIDNotionalAmount. Nullable, No Value = 0'
       - id: notional_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'notionalCurrency. Nullable, No Value = 0'
       - id: mifid_clearing_flag
-        type: str_5_nullable
+        type: str_utf_8_5_nullable
         doc: 'miFIDClearingFlag. Nullable, No Value = 0'
       - id: efficient_mmt_market_mechanism
         type: u1_nullable
@@ -2153,7 +2153,7 @@ types:
         enum: efficient_mmt_duplicative_indicator
         doc: 'efficientMMTDuplicativeIndicator. Nullable, No Value = 0'
       - id: trade_reference
-        type: str_30_nullable
+        type: str_utf_8_30_nullable
         doc: 'tradeReference. Nullable, No Value = 0'
       - id: original_report_timestamp
         type: nanosecond_timestamp_nullable
@@ -2167,19 +2167,19 @@ types:
       - id: venue
         type: str
         size: 11
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'venue'
       - id: mifid_emission_allowance_type
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'miFIDEmissionAllowanceType. Nullable, No Value = 0'
       - id: long_trade_reference
-        type: str_52_nullable
+        type: str_utf_8_52_nullable
         doc: 'longTradeReference. Nullable, No Value = 0'
       - id: apa_origin
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'aPAOrigin. Nullable, No Value = 0'
       - id: trade_unique_identifier
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'tradeUniqueIdentifier. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 405
@@ -2200,19 +2200,19 @@ types:
         enum: optiq_segment
         doc: 'optiqSegment'
       - id: isin_code_optional
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'iSINCode. Nullable, No Value = 0'
       - id: sedol_code
-        type: str_7_nullable
+        type: str_utf_8_7_nullable
         doc: 'sEDOLCode. Nullable, No Value = 0'
       - id: long_issuer_name
-        type: str_250_nullable
+        type: str_utf_8_250_nullable
         doc: 'longIssuerName. Nullable, No Value = 0'
       - id: long_instrument_name
-        type: str_250_nullable
+        type: str_utf_8_250_nullable
         doc: 'longInstrumentName. Nullable, No Value = 0'
       - id: currency_optional
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'currency. Nullable, No Value = 0'
       - id: date_of_initial_listing
         type: epoch_date_u2_nullable
@@ -2241,13 +2241,13 @@ types:
         type: s8_nullable
         doc: 'closingPrice. Nullable, No Value = -9223372036854775808'
       - id: mic_optional
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mIC. Nullable, No Value = 0'
       - id: gross_dividend_payable_per_unit
         type: s8_nullable
         doc: 'grossDividendPayablePerUnit. Nullable, No Value = -9223372036854775808'
       - id: dividend_currency
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'dividendCurrency. Nullable, No Value = 0'
       - id: dividend_record_date
         type: epoch_date_u2_nullable
@@ -2266,7 +2266,7 @@ types:
         enum: tax_description_attaching_to_a_dividend
         doc: 'taxDescriptionAttachingToADividend. Nullable, No Value = 0'
       - id: next_meeting
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'nextMeeting. Nullable, No Value = 0'
       - id: gross_dividend_in_euros
         type: s8_nullable
@@ -2275,10 +2275,10 @@ types:
         type: epoch_date_u2_nullable
         doc: 'issueDate. Days since Unix epoch. Nullable, No Value = 65535'
       - id: issuing_country
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'issuingCountry. Nullable, No Value = 0'
       - id: cfi_optional
-        type: str_6_nullable
+        type: str_utf_8_6_nullable
         doc: 'cFI. Nullable, No Value = 0'
       - id: payment_frequency
         type: u1_nullable
@@ -2295,7 +2295,7 @@ types:
         enum: security_condition
         doc: 'securityCondition. Nullable, No Value = 0'
       - id: mifid_price_notation
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mifidPriceNotation. Nullable, No Value = 0'
       - id: price_index_level_decimals
         type: u1_nullable
@@ -2347,7 +2347,7 @@ types:
       - id: mifid_transaction_id
         type: str
         size: 52
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'miFIDTransactionID'
       - id: event_time
         type: nanosecond_timestamp
@@ -2358,7 +2358,7 @@ types:
       - id: mmt_modification_indicator
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mMTModificationIndicator'
       - id: price
         type: s8_nullable
@@ -2373,29 +2373,29 @@ types:
         type: u8
         doc: 'quantity'
       - id: mmt_agency_cross_trade_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTAgencyCrossTradeIndicator. Nullable, No Value = 0'
       - id: mmt_benchmark_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTBenchmarkIndicator. Nullable, No Value = 0'
       - id: mmt_special_dividend_indicator
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mMTSpecialDividendIndicator. Nullable, No Value = 0'
       - id: mmt_trading_mode
         type: u1
         enum: mmt_trading_mode
         doc: 'mMTTradingMode. Nullable, No Value = 0'
       - id: mifid_price_notation
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mifidPriceNotation. Nullable, No Value = 0'
       - id: quantity_notation
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'quantityNotation. Nullable, No Value = 0'
       - id: notional_amount_traded
         type: s8_nullable
         doc: 'notionalAmountTraded. Nullable, No Value = -9223372036854775808'
       - id: trading_currency_optional
-        type: str_3_nullable
+        type: str_utf_8_3_nullable
         doc: 'tradingCurrency. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 148
@@ -2417,12 +2417,12 @@ types:
       - id: mifid_transaction_id
         type: str
         size: 52
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'miFIDTransactionID'
       - id: mmt_modification_indicator
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'mMTModificationIndicator'
       - id: nav_price
         type: s8_nullable
@@ -2551,76 +2551,76 @@ types:
     instances:
       is_null:
         value: value == -128
-  str_27_nullable:
+  str_utf_8_27_nullable:
     seq:
       - id: value
         size: 27
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_4_nullable:
+  str_utf_8_4_nullable:
     seq:
       - id: value
         size: 4
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_12_nullable:
+  str_utf_8_12_nullable:
     seq:
       - id: value
         size: 12
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_20_nullable:
+  str_utf_8_20_nullable:
     seq:
       - id: value
         size: 20
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_3_nullable:
+  str_utf_8_3_nullable:
     seq:
       - id: value
         size: 3
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_25_nullable:
+  str_utf_8_25_nullable:
     seq:
       - id: value
         size: 25
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_5_nullable:
+  str_utf_8_5_nullable:
     seq:
       - id: value
         size: 5
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_30_nullable:
+  str_utf_8_30_nullable:
     seq:
       - id: value
         size: 30
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
   epoch_date_u2_nullable:
@@ -2630,13 +2630,13 @@ types:
     instances:
       is_null:
         value: value.days == 65535
-  str_16_nullable:
+  str_utf_8_16_nullable:
     seq:
       - id: value
         size: 16
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
   hhmmss_time:
@@ -2657,22 +2657,22 @@ types:
     instances:
       is_null:
         value: value.time == -1
-  str_102_nullable:
+  str_utf_8_102_nullable:
     seq:
       - id: value
         size: 102
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_15_nullable:
+  str_utf_8_15_nullable:
     seq:
       - id: value
         size: 15
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
   yyyymmdd_ascii_date:
@@ -2688,31 +2688,31 @@ types:
         value: text.substring(4, 6).to_i
       day:
         value: text.substring(6, 8).to_i
-  str_2_nullable:
+  str_utf_8_2_nullable:
     seq:
       - id: value
         size: 2
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_8_nullable:
+  str_utf_8_8_nullable:
     seq:
       - id: value
         size: 8
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_6_nullable:
+  str_utf_8_6_nullable:
     seq:
       - id: value
         size: 6
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
   epoch_date_u4:
@@ -2729,49 +2729,49 @@ types:
     instances:
       is_null:
         value: value.days == 4294967295
-  str_1_nullable:
+  str_utf_8_1_nullable:
     seq:
       - id: value
         size: 1
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: text == "0"
-  str_18_nullable:
+  str_utf_8_18_nullable:
     seq:
       - id: value
         size: 18
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_52_nullable:
+  str_utf_8_52_nullable:
     seq:
       - id: value
         size: 52
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_7_nullable:
+  str_utf_8_7_nullable:
     seq:
       - id: value
         size: 7
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_250_nullable:
+  str_utf_8_250_nullable:
     seq:
       - id: value
         size: 250
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
 

@@ -120,7 +120,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: order_book_id
@@ -149,7 +149,7 @@ types:
       - id: client_account
         type: str
         size: 10
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Client – a free text field typically used by the customer to indicate the ultimate client making the order'
       - id: order_state
@@ -159,19 +159,19 @@ types:
       - id: customer_info
         type: str
         size: 15
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Customer information – a free text field typically used by the customer to indicate the own order identifier'
       - id: exchange_info
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'A free text field used at the customer’s discretion'
       - id: clearing_participant
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Clearing participant identifier'
       - id: crossing_key
@@ -201,24 +201,24 @@ types:
         enum: directed_wholesale
         doc: 'Directed wholesale indicator for agency orders and transactions'
       - id: execution_venue
-        type: str_4_nullable
+        type: str_iso_8859_1_4_nullable
         doc: 'Execution venue'
       - id: intermediary_id
         type: str
         size: 10
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Intermediary identifier for agency orders and transactions'
       - id: order_origin
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Origin or order information for agency orders and transactions'
       - id: filler
         type: str
         size: 8
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Ignore, not currently used'
   order_rejected_message:
@@ -229,7 +229,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: reject_code
@@ -243,13 +243,13 @@ types:
       - id: replacement_order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The original order token used when the order was entered, or the replacement order token from any prior amendments'
       - id: previous_order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The original order token used when the order was entered, not from any prior amendments'
       - id: order_book_id
@@ -278,7 +278,7 @@ types:
       - id: client_account
         type: str
         size: 10
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Client – a free text field typically used by the customer to indicate the ultimate client making the order'
       - id: order_state
@@ -288,19 +288,19 @@ types:
       - id: customer_info
         type: str
         size: 15
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Customer information – a free text field typically used by the customer to indicate the own order identifier'
       - id: exchange_info
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'A free text field used at the customer’s discretion'
       - id: clearing_participant
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Clearing participant identifier'
       - id: crossing_key
@@ -327,7 +327,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: order_book_id
@@ -352,7 +352,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: order_book_id
@@ -405,13 +405,13 @@ types:
     instances:
       real:
         value: mantissa / 100.0
-  str_4_nullable:
+  str_iso_8859_1_4_nullable:
     seq:
       - id: value
         size: 4
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
 

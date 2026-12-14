@@ -97,7 +97,7 @@ types:
   k_otc_issue_closing_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: data_seq_number
         type: str
@@ -123,7 +123,7 @@ types:
   k_otc_market_operation_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: data_seq_number
         type: str
@@ -150,7 +150,7 @@ types:
   k_otc_market_action_message:
     seq:
       - id: isin_nullable
-        type: str_12_nullable
+        type: str_12_x30_nullable
         doc: 'Standard Code(ISIN) ISIN ← Issue code (in case that data type is not 01, then "0"). Nullable, No Value = 0'
       - id: data_type
         type: str
@@ -192,7 +192,7 @@ types:
   k_otc_quote_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: data_seq_number
         type: str
@@ -287,7 +287,7 @@ types:
         encoding: ASCII
         doc: 'Refer to trading original type code'
       - id: branch_name
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'SPACE'
       - id: filler_33
         size: 33
@@ -299,7 +299,7 @@ types:
   k_otc_order_filled_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: data_seq_number
         type: str
@@ -419,7 +419,7 @@ types:
   otc_bond_traded_info_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: subcategory
         type: str
@@ -562,7 +562,7 @@ types:
   otc_bond_types_per_investor_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: sequence_number
         type: str
@@ -618,7 +618,7 @@ types:
   k_bond_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: data_small_category
         type: str
@@ -724,7 +724,7 @@ types:
         pad-right: 0x20
         doc: 'MKF Bond Index identifier. Refer to the Code Table sheet'
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
@@ -769,7 +769,7 @@ types:
         pad-right: 0x20
         doc: 'MKF Bond Index identifier. Refer to the Code Table sheet'
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
@@ -814,7 +814,7 @@ types:
         pad-right: 0x20
         doc: 'MKF Bond Index identifier. Refer to the Code Table sheet'
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
@@ -859,7 +859,7 @@ types:
         pad-right: 0x20
         doc: 'MKF Bond Index identifier. Refer to the Code Table sheet'
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
@@ -1258,7 +1258,7 @@ types:
   domestic_etf_inav_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
@@ -1283,7 +1283,7 @@ types:
   domestic_etf_estimated_inav_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
@@ -1308,7 +1308,7 @@ types:
   global_etf_inav_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
@@ -1333,7 +1333,7 @@ types:
   etf_tracking_error_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: seq_number
         type: str
@@ -1369,7 +1369,7 @@ types:
   global_etf_tracking_error_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: seq_number
         type: str
@@ -1405,7 +1405,7 @@ types:
   etp_pdf_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: data_seq_number
         type: str
@@ -1469,7 +1469,7 @@ types:
   etp_operator_information_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: seq_number
         type: str
@@ -1510,7 +1510,7 @@ types:
   etp_transfer_agent_batch_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: data_seq_number
         type: str
@@ -1606,7 +1606,7 @@ types:
   etf_risk_appraisement_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: data_seq_number
         type: str
@@ -1674,7 +1674,7 @@ types:
   synthetic_etf_constituents_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: data_seq_number
         type: str
@@ -1696,7 +1696,7 @@ types:
         encoding: ASCII
         doc: 'Unit: constituents (including cash)'
       - id: composition_constituents_code
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'ISIN Standard Code Overseas constituents ''0'' or can set by Space'
       - id: composition_constituents_name
         type: str
@@ -1719,7 +1719,7 @@ types:
   elw_investment_indicator_sensitivity_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
@@ -1804,7 +1804,7 @@ types:
   etn_iiv_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: hours
         type: hhmmss_ascii_time
@@ -1829,7 +1829,7 @@ types:
   etn_disparate_ratio_message:
     seq:
       - id: isin
-        type: str_12_nullable
+        type: str_12_first_x20_nullable
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: seq_number
         type: str
@@ -1883,7 +1883,7 @@ types:
         type: u1
         enum: end_keyword
         doc: 'End of text sentinel (0xFF). Workbook field name: 정보분배메세지종료키워드'
-  str_12_nullable:
+  str_12_first_x20_nullable:
     seq:
       - id: value
         size: 12
@@ -1892,6 +1892,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  str_12_x30_nullable:
+    seq:
+      - id: value
+        size: 12
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: text == "0           "
   yyyymmdd_ascii_date:
     seq:
       - id: text
@@ -1928,7 +1937,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "000000000"
   hhmmss_ascii_time:
     seq:
       - id: text
@@ -1959,7 +1968,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "000000"
   str_40_nullable:
     seq:
       - id: value

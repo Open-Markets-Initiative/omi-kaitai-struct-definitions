@@ -184,7 +184,7 @@ types:
       - id: symbol
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
         type: u8
@@ -263,7 +263,7 @@ types:
       - id: mpid
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Market Participant ID owning the quote (always 4 characters)'
       - id: ask_price
         type: decimal_u8_6
@@ -500,7 +500,7 @@ types:
       - id: symbol
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
         type: u8
@@ -515,12 +515,12 @@ types:
       - id: security_desc
         type: str
         size: 25
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Security description'
       - id: short_name
         type: str
         size: 25
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Short name of the security'
       - id: asset_class
         type: u1
@@ -529,12 +529,12 @@ types:
       - id: security_type
         type: str
         size: 5
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Indicates the type of security'
       - id: primary_market
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Primary market or exchange where the security trades'
       - id: security_id
         type: u4
@@ -576,7 +576,7 @@ types:
       - id: adr_level
         type: str
         size: 15
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'ADR level. Equity ADR/GDR only'
       - id: security_detail
         type: security_detail
@@ -587,7 +587,7 @@ types:
       - id: cusip
         type: str
         size: 9
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'CUSIP identifier'
   extended_security_flags:
     seq:
@@ -635,7 +635,7 @@ types:
       - id: security_detail_name
         type: str
         size: len_security_detail_name
-        encoding: ASCII
+        encoding: UTF-8
         if: len_security_detail_name > 0
         doc: 'Security detail name'
   issuer:
@@ -646,7 +646,7 @@ types:
       - id: issuer_name
         type: str
         size: len_issuer_name
-        encoding: ASCII
+        encoding: UTF-8
         if: len_issuer_name > 0
         doc: 'Issuer name'
   extended_security_no_cusip_message:
@@ -657,7 +657,7 @@ types:
       - id: symbol
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
         type: u8
@@ -672,12 +672,12 @@ types:
       - id: security_desc
         type: str
         size: 25
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Security description'
       - id: short_name
         type: str
         size: 25
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Short name of the security'
       - id: asset_class
         type: u1
@@ -686,12 +686,12 @@ types:
       - id: security_type
         type: str
         size: 5
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Indicates the type of security'
       - id: primary_market
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Primary market or exchange where the security trades'
       - id: security_id
         type: u4
@@ -733,7 +733,7 @@ types:
       - id: adr_level
         type: str
         size: 15
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'ADR level. Equity ADR/GDR only'
       - id: security_detail
         type: security_detail
@@ -765,12 +765,12 @@ types:
       - id: venue
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Executing venue. For the Trade Channel this is always ATS'
       - id: deprecated_utf_85
         type: str
         size: 5
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Deprecated field. Spaces will be sent in message'
       - id: trade_price
         type: decimal_u8_6
@@ -815,12 +815,12 @@ types:
       - id: venue
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Executing venue. For the Trade Channel this is always ATS'
       - id: deprecated_utf_85
         type: str
         size: 5
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Deprecated field. Spaces will be sent in message'
       - id: extended_trade_price
         type: decimal_u8_8

@@ -380,10 +380,10 @@ types:
         type: decimal_s8_4
         doc: 'SSTI posttransparency threshold. Implied decimal with scale 1e-4'
       - id: liquid_instrument
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquid Instrument. Nullable, No Value = 255'
       - id: admission_requested_by_issuer
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Security request for admission to trading by the issuer. Nullable, No Value = 255'
       - id: min_trade_vol
         type: u4
@@ -405,7 +405,7 @@ types:
         encoding: ASCII
         doc: 'Security Description'
       - id: trading_obligation
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Trading obligation. Indicates whether the security has to be traded in a regulated exchange. Nullable, No Value = 255'
       - id: sec_description
         type: str
@@ -479,7 +479,7 @@ types:
         type: decimal_s8_4
         doc: 'Nominal limit cap above which orders are not permitted. Implied decimal with scale 1e-4'
       - id: self_match_prevention
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Indicates whether the security admits self- match prevention. Nullable, No Value = 255'
       - id: commodity_derivative_indicator
         type: u1
@@ -731,10 +731,10 @@ types:
         type: decimal_s8_4
         doc: 'SSTI posttransparency threshold. Implied decimal with scale 1e-4'
       - id: liquid_instrument
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquid Instrument. Nullable, No Value = 255'
       - id: admission_requested_by_issuer
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Security request for admission to trading by the issuer. Nullable, No Value = 255'
       - id: min_trade_vol
         type: u4
@@ -756,7 +756,7 @@ types:
         encoding: ASCII
         doc: 'Security Description'
       - id: trading_obligation
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Trading obligation. Indicates whether the security has to be traded in a regulated exchange. Nullable, No Value = 255'
       - id: sec_description
         type: str
@@ -830,7 +830,7 @@ types:
         type: decimal_s8_4
         doc: 'Nominal limit cap above which orders are not permitted. Implied decimal with scale 1e-4'
       - id: self_match_prevention
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Indicates whether the security admits self- match prevention. Nullable, No Value = 255'
       - id: commodity_derivative_indicator
         type: u1
@@ -1095,7 +1095,7 @@ types:
         type: u4
         doc: 'Visible pending volume'
       - id: retail_cl_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Retail Client Indicator. Nullable, No Value = 255'
   quote_market_pre_transparency_information_message:
     seq:
@@ -1211,7 +1211,7 @@ types:
         enum: market_mechanism
         doc: 'Market Mechanism'
       - id: algo_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: transaction_category
         type: u1
@@ -1265,7 +1265,7 @@ types:
         enum: market_mechanism
         doc: 'Market Mechanism'
       - id: algo_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: transaction_category
         type: u1
@@ -1275,7 +1275,7 @@ types:
         type: u4
         doc: 'System Trade Number of the time-spread or strategy'
       - id: last_change_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Indicates if this trade changes the instrument Last price. Nullable, No Value = 255'
       - id: benc_rfpt_flag
         type: u1
@@ -1361,7 +1361,7 @@ types:
         enum: market_mechanism
         doc: 'Market Mechanism'
       - id: algo_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: transaction_category
         type: u1
@@ -1386,7 +1386,7 @@ types:
         type: u4
         doc: 'Visible pending volume'
       - id: retail_cl_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Retail Client Indicator. Nullable, No Value = 255'
       - id: secondary_order_id_2
         type: u4
@@ -1404,7 +1404,7 @@ types:
         type: u4
         doc: 'Visible pending volume'
       - id: retail_cl_flag_2
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Retail Client Indicator. Nullable, No Value = 255'
   indication_of_interest_message:
     seq:
@@ -1589,7 +1589,7 @@ types:
         type: decimal_s8_6_nullable
         doc: 'Buy price. Implied decimal with scale 1e-6. Nullable, Market Orders = -9223372036854775808'
       - id: retail_cl_bid_flag_1
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'The price is retail or has part of retail. Nullable, No Value = 255'
       - id: ask_orders_1
         type: u2
@@ -1601,7 +1601,7 @@ types:
         type: decimal_s8_6_nullable
         doc: 'Sell price. Implied decimal with scale 1e-6. Nullable, Market Orders = -9223372036854775808'
       - id: retail_cl_ask_flag_1
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'The price is retail or has part of retail. Nullable, No Value = 255'
   order_and_quote_client_data_message:
     seq:
@@ -1612,7 +1612,7 @@ types:
         type: u2_nullable
         doc: 'Client Data ID (to be used as a shortcode in orders and quotes). Valid values: 1-65535 (in response messages, 0 means no ClientDataID used). Nullable, No Value = 0'
       - id: algorithmic_trade_indicator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: client_id
         type: u4
@@ -1623,7 +1623,7 @@ types:
         encoding: ASCII
         doc: 'Account'
       - id: dea_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Direct Electronic Access indicator. Nullable, No Value = 255'
       - id: decisor_id
         type: u4
@@ -1632,7 +1632,7 @@ types:
         type: u4
         doc: 'Mifid II ExecutorID'
       - id: liquidity_provision_activity
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquidity Provision Activity Flag. Nullable, No Value = 255'
       - id: give_in_member
         type: str
@@ -1684,7 +1684,7 @@ types:
         enum: product_type
         doc: 'Derivative type. Nullable, Not Specified = ?'
       - id: delta_protection_time
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'Number of seconds for Delta Protection control. Valid values: 0-60 (between 1 and 60 seconds; zero when the trader is not interested in delta protection). Nullable, No Value = 0'
       - id: delta_protection_volume
         type: u4
@@ -1743,7 +1743,7 @@ types:
         enum: time_in_force
         doc: 'GTD orders are not supported'
       - id: algorithmic_trade_indicator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: client_id
         type: u4
@@ -1754,7 +1754,7 @@ types:
         encoding: ASCII
         doc: 'Account'
       - id: dea_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Direct Electronic Access indicator. Nullable, No Value = 255'
       - id: decisor_id
         type: u4
@@ -1763,7 +1763,7 @@ types:
         type: u4
         doc: 'Mifid II ExecutorID'
       - id: liquidity_provision_activity
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquidity Provision Activity Flag. Nullable, No Value = 255'
       - id: give_in_member
         type: str
@@ -1846,7 +1846,7 @@ types:
         type: u4
         doc: 'Total order volume'
       - id: algorithmic_trade_indicator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: client_id
         type: u4
@@ -1857,7 +1857,7 @@ types:
         encoding: ASCII
         doc: 'Account'
       - id: dea_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Direct Electronic Access indicator. Nullable, No Value = 255'
       - id: decisor_id
         type: u4
@@ -1866,7 +1866,7 @@ types:
         type: u4
         doc: 'Mifid II ExecutorID'
       - id: liquidity_provision_activity
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquidity Provision Activity Flag. Nullable, No Value = 255'
       - id: give_in_member
         type: str
@@ -2004,13 +2004,13 @@ types:
         type: u4
         doc: 'Request ID (for application feedback)'
       - id: status
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Request accepted or rejected. Nullable, No Value = 255'
       - id: client_data_id
         type: u2_nullable
         doc: 'Client Data ID (to be used as a shortcode in orders and quotes). Valid values: 1-65535 (in response messages, 0 means no ClientDataID used). Nullable, No Value = 0'
       - id: algorithmic_trade_indicator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: client_id
         type: u4
@@ -2021,7 +2021,7 @@ types:
         encoding: ASCII
         doc: 'Account'
       - id: dea_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Direct Electronic Access indicator. Nullable, No Value = 255'
       - id: decisor_id
         type: u4
@@ -2030,7 +2030,7 @@ types:
         type: u4
         doc: 'Mifid II ExecutorID'
       - id: liquidity_provision_activity
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquidity Provision Activity Flag. Nullable, No Value = 255'
       - id: give_in_member
         type: str
@@ -2076,7 +2076,7 @@ types:
         type: u4
         doc: 'Request ID (for application feedback)'
       - id: status
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Request accepted or rejected. Nullable, No Value = 255'
       - id: security_group
         type: str
@@ -2088,7 +2088,7 @@ types:
         enum: product_type
         doc: 'Derivative type. Nullable, Not Specified = ?'
       - id: delta_protection_time
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'Number of seconds for Delta Protection control. Valid values: 0-60 (between 1 and 60 seconds; zero when the trader is not interested in delta protection). Nullable, No Value = 0'
       - id: delta_protection_volume
         type: u4
@@ -2360,7 +2360,7 @@ types:
         enum: market_mechanism
         doc: 'Market Mechanism'
       - id: algo_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: transaction_category
         type: u1
@@ -2498,7 +2498,7 @@ types:
         enum: market_mechanism
         doc: 'Market Mechanism'
       - id: algo_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: transaction_category
         type: u1
@@ -2508,7 +2508,7 @@ types:
         type: u4
         doc: 'System Trade Number of the time-spread or strategy'
       - id: last_change_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Indicates if this trade changes the instrument Last price. Nullable, No Value = 255'
       - id: benc_rfpt_flag
         type: u1
@@ -2565,7 +2565,7 @@ types:
         encoding: ASCII
         doc: 'Broker Text'
       - id: cancel_pre_amendment
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'CancelPreAmendment flag indicator. Nullable, No Value = 255'
       - id: secondary_order_id
         type: u4
@@ -2610,7 +2610,7 @@ types:
         type: u2_nullable
         doc: 'Client Data ID (to be used as a shortcode in orders and quotes). Valid values: 1-65535 (in response messages, 0 means no ClientDataID used). Nullable, No Value = 0'
       - id: algorithmic_trade_indicator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: client_id
         type: u4
@@ -2621,7 +2621,7 @@ types:
         encoding: ASCII
         doc: 'Account'
       - id: dea_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Direct Electronic Access indicator. Nullable, No Value = 255'
       - id: decisor_id
         type: u4
@@ -2630,7 +2630,7 @@ types:
         type: u4
         doc: 'Mifid II ExecutorID'
       - id: liquidity_provision_activity
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquidity Provision Activity Flag. Nullable, No Value = 255'
       - id: give_in_member
         type: str
@@ -2694,7 +2694,7 @@ types:
         encoding: ASCII
         doc: 'External Member'
       - id: risk_reduction
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: '“Risk reducing” indicator for Commodity derivatives. Nullable, No Value = 255'
   trade_trade_amendment_or_cancellation_1_leg_sell_private_information_message:
     seq:
@@ -2741,7 +2741,7 @@ types:
         enum: market_mechanism
         doc: 'Market Mechanism'
       - id: algo_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: transaction_category
         type: u1
@@ -2751,7 +2751,7 @@ types:
         type: u4
         doc: 'System Trade Number of the time-spread or strategy'
       - id: last_change_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Indicates if this trade changes the instrument Last price. Nullable, No Value = 255'
       - id: benc_rfpt_flag
         type: u1
@@ -2808,7 +2808,7 @@ types:
         encoding: ASCII
         doc: 'Broker Text'
       - id: cancel_pre_amendment
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'CancelPreAmendment flag indicator. Nullable, No Value = 255'
       - id: secondary_order_id
         type: u4
@@ -2853,7 +2853,7 @@ types:
         type: u2_nullable
         doc: 'Client Data ID (to be used as a shortcode in orders and quotes). Valid values: 1-65535 (in response messages, 0 means no ClientDataID used). Nullable, No Value = 0'
       - id: algorithmic_trade_indicator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: client_id
         type: u4
@@ -2864,7 +2864,7 @@ types:
         encoding: ASCII
         doc: 'Account'
       - id: dea_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Direct Electronic Access indicator. Nullable, No Value = 255'
       - id: decisor_id
         type: u4
@@ -2873,7 +2873,7 @@ types:
         type: u4
         doc: 'Mifid II ExecutorID'
       - id: liquidity_provision_activity
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquidity Provision Activity Flag. Nullable, No Value = 255'
       - id: give_in_member
         type: str
@@ -2937,7 +2937,7 @@ types:
         encoding: ASCII
         doc: 'External Member'
       - id: risk_reduction
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: '“Risk reducing” indicator for Commodity derivatives. Nullable, No Value = 255'
   trade_trade_amendment_or_cancellation_2_legs_private_information_message:
     seq:
@@ -2984,7 +2984,7 @@ types:
         enum: market_mechanism
         doc: 'Market Mechanism'
       - id: algo_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: transaction_category
         type: u1
@@ -2994,7 +2994,7 @@ types:
         type: u4
         doc: 'System Trade Number of the time-spread or strategy'
       - id: last_change_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Indicates if this trade changes the instrument Last price. Nullable, No Value = 255'
       - id: benc_rfpt_flag
         type: u1
@@ -3051,7 +3051,7 @@ types:
         encoding: ASCII
         doc: 'Broker Text'
       - id: cancel_pre_amendment
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'CancelPreAmendment flag indicator. Nullable, No Value = 255'
       - id: secondary_order_id
         type: u4
@@ -3096,7 +3096,7 @@ types:
         type: u2_nullable
         doc: 'Client Data ID (to be used as a shortcode in orders and quotes). Valid values: 1-65535 (in response messages, 0 means no ClientDataID used). Nullable, No Value = 0'
       - id: algorithmic_trade_indicator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: client_id
         type: u4
@@ -3107,7 +3107,7 @@ types:
         encoding: ASCII
         doc: 'Account'
       - id: dea_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Direct Electronic Access indicator. Nullable, No Value = 255'
       - id: decisor_id
         type: u4
@@ -3116,7 +3116,7 @@ types:
         type: u4
         doc: 'Mifid II ExecutorID'
       - id: liquidity_provision_activity
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquidity Provision Activity Flag. Nullable, No Value = 255'
       - id: give_in_member
         type: str
@@ -3180,7 +3180,7 @@ types:
         encoding: ASCII
         doc: 'External Member'
       - id: risk_reduction
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: '“Risk reducing” indicator for Commodity derivatives. Nullable, No Value = 255'
       - id: secondary_order_id_2
         type: u4
@@ -3225,7 +3225,7 @@ types:
         type: u2_nullable
         doc: 'Client Data ID (to be used as a shortcode in orders and quotes). Valid values: 1-65535 (in response messages, 0 means no ClientDataID used). Nullable, No Value = 0'
       - id: algorithmic_trade_indicator_2
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: client_id_2
         type: u4
@@ -3236,7 +3236,7 @@ types:
         encoding: ASCII
         doc: 'Account'
       - id: dea_flag_2
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Direct Electronic Access indicator. Nullable, No Value = 255'
       - id: decisor_id_2
         type: u4
@@ -3245,7 +3245,7 @@ types:
         type: u4
         doc: 'Mifid II ExecutorID'
       - id: liquidity_provision_activity_2
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Liquidity Provision Activity Flag. Nullable, No Value = 255'
       - id: give_in_member_2
         type: str
@@ -3309,7 +3309,7 @@ types:
         encoding: ASCII
         doc: 'External Member 2'
       - id: risk_reduction_2
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: '“Risk reducing” indicator for Commodity derivatives. Nullable, No Value = 255'
   execution_private_information_1_leg_buy_market_order_message:
     seq:
@@ -3356,7 +3356,7 @@ types:
         enum: market_mechanism
         doc: 'Market Mechanism'
       - id: algo_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: transaction_category
         type: u1
@@ -3423,7 +3423,7 @@ types:
         type: u4
         doc: 'Visible pending volume'
       - id: retail_cl_flag_2
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Retail Client Indicator. Nullable, No Value = 255'
   execution_private_information_1_leg_sell_market_order_message:
     seq:
@@ -3470,7 +3470,7 @@ types:
         enum: market_mechanism
         doc: 'Market Mechanism'
       - id: algo_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Algorithmic flag indicator. Nullable, No Value = 255'
       - id: transaction_category
         type: u1
@@ -3495,7 +3495,7 @@ types:
         type: u4
         doc: 'Visible pending volume'
       - id: retail_cl_flag
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'Retail Client Indicator. Nullable, No Value = 255'
       - id: secondary_order_id_2
         type: u4
@@ -3573,7 +3573,7 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
-  u1_nullable:
+  u1_xff_nullable:
     seq:
       - id: value
         type: u1
@@ -3598,6 +3598,13 @@ types:
     seq:
       - id: value
         type: u2
+    instances:
+      is_null:
+        value: value == 0
+  u1_x0_nullable:
+    seq:
+      - id: value
+        type: u1
     instances:
       is_null:
         value: value == 0

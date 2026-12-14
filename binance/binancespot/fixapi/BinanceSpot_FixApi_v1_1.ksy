@@ -129,7 +129,7 @@ types:
       - id: test_req_id_data
         type: str
         size: len_test_req_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_test_req_id_data > 0
   test_request_message:
     seq:
@@ -166,7 +166,7 @@ types:
       - id: ref_msg_type_data
         type: str
         size: len_ref_msg_type_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_ref_msg_type_data > 0
   text:
     seq:
@@ -175,7 +175,7 @@ types:
       - id: text_data
         type: str
         size: len_text_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_text_data > 0
   logout_message:
     seq:
@@ -226,7 +226,7 @@ types:
       - id: cl_ord_id_data
         type: str
         size: len_cl_ord_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_cl_ord_id_data > 0
   symbol:
     seq:
@@ -235,7 +235,7 @@ types:
       - id: symbol_data
         type: str
         size: len_symbol_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_symbol_data > 0
   error_text:
     seq:
@@ -244,7 +244,7 @@ types:
       - id: error_text_data
         type: str
         size: len_error_text_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_error_text_data > 0
   execution_report_message:
     seq:
@@ -504,7 +504,7 @@ types:
       - id: misc_fee_curr_data
         type: str
         size: len_misc_fee_curr_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_misc_fee_curr_data > 0
   orig_cl_ord_id:
     seq:
@@ -513,7 +513,7 @@ types:
       - id: orig_cl_ord_id_data
         type: str
         size: len_orig_cl_ord_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_orig_cl_ord_id_data > 0
   secondary_symbol:
     seq:
@@ -522,7 +522,7 @@ types:
       - id: secondary_symbol_data
         type: str
         size: len_secondary_symbol_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_secondary_symbol_data > 0
   counter_symbol:
     seq:
@@ -531,7 +531,7 @@ types:
       - id: counter_symbol_data
         type: str
         size: len_counter_symbol_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_counter_symbol_data > 0
   order_cancel_reject_message:
     seq:
@@ -576,7 +576,7 @@ types:
       - id: orig_cl_list_id_data
         type: str
         size: len_orig_cl_list_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_orig_cl_list_id_data > 0
   order_cancel_request_and_new_order_single_message:
     seq:
@@ -695,7 +695,7 @@ types:
       - id: cancel_cl_ord_id_data
         type: str
         size: len_cancel_cl_ord_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_cancel_cl_ord_id_data > 0
   logon_message:
     seq:
@@ -745,7 +745,7 @@ types:
       - id: sender_comp_id_data
         type: str
         size: len_sender_comp_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_sender_comp_id_data > 0
   target_comp_id:
     seq:
@@ -754,7 +754,7 @@ types:
       - id: target_comp_id_data
         type: str
         size: len_target_comp_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_target_comp_id_data > 0
   raw_data:
     seq:
@@ -763,7 +763,7 @@ types:
       - id: raw_data_data
         type: str
         size: len_raw_data_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_raw_data_data > 0
   username:
     seq:
@@ -772,7 +772,7 @@ types:
       - id: username_data
         type: str
         size: len_username_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_username_data > 0
   logon_ack_message:
     seq:
@@ -799,7 +799,7 @@ types:
       - id: uuid_data
         type: str
         size: len_uuid_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_uuid_data > 0
   new_order_single_message:
     seq:
@@ -1066,7 +1066,7 @@ types:
       - id: cl_list_id_data
         type: str
         size: len_cl_list_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_cl_list_id_data > 0
   order_cancel_request_message:
     seq:
@@ -1300,7 +1300,7 @@ types:
       - id: req_id_data
         type: str
         size: len_req_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_req_id_data > 0
   limit_response_message:
     seq:
@@ -1364,7 +1364,7 @@ types:
       - id: instrument_req_id_data
         type: str
         size: len_instrument_req_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_instrument_req_id_data > 0
   instrument_list_message:
     seq:
@@ -1443,7 +1443,7 @@ types:
       - id: currency_data
         type: str
         size: len_currency_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_currency_data > 0
   market_data_request_message:
     seq:
@@ -1510,7 +1510,7 @@ types:
       - id: md_req_id_data
         type: str
         size: len_md_req_id_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_md_req_id_data > 0
   market_data_request_reject_message:
     seq:
@@ -1796,7 +1796,7 @@ types:
       - id: headline_data
         type: str
         size: len_headline_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_headline_data > 0
   microsecond_timestamp:
     seq:

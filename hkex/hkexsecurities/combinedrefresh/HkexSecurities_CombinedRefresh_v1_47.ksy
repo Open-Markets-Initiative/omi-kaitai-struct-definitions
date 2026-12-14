@@ -280,7 +280,7 @@ types:
         enum: index_status
         doc: 'Index status. Can be blank if not defined by third party index compilers'
       - id: index_time
-        type: nanosecond_timestamp_nullable
+        type: nanosecond_timestamp_x8000000000000000_nullable
         doc: 'Publisher timestamp. Nanoseconds since Unix epoch UTC, precision to the nearest second. Nanoseconds since Unix epoch. Nullable, No Value = -9223372036854775808'
       - id: index_value
         type: decimal_s8_4_nullable
@@ -523,10 +523,14 @@ types:
         pad-right: 0x20
         doc: 'Currency code of Index Turnover. Can be blank if not defined by third party index compilers'
       - id: security_name_gccs
+        type: str
         size: 60
+        encoding: UTF-16LE
         doc: 'Security name in Traditional Chinese using Unicode UTF-16LE encoding'
       - id: security_name_gb
+        type: str
         size: 60
+        encoding: UTF-16LE
         doc: 'Security name in Simplified Chinese using Unicode UTF-16LE encoding'
       - id: lot_size
         type: u4
@@ -568,10 +572,10 @@ types:
         size: 1
         doc: 'Padding'
       - id: listing_date
-        type: yyyymmdd_date_nullable
+        type: yyyymmdd_date_x121eb25_nullable
         doc: 'Date of security listing. YYYYMMDD. Value is 19000101 for unknown listing date. Nullable, Unknown = 19000101'
       - id: delisting_date
-        type: yyyymmdd_date_nullable
+        type: yyyymmdd_date_x0_nullable
         doc: 'Date of security delisting. YYYYMMDD. Value is 0 if no date exists. Nullable, No Date = 0'
       - id: free_text
         type: str_38_nullable
@@ -847,10 +851,10 @@ types:
         size: 4
         doc: 'Padding'
       - id: start_date_time
-        type: nanosecond_timestamp_nullable
+        type: nanosecond_timestamp_x0_nullable
         doc: 'Start time of the trading status. Nanoseconds since Unix epoch UTC, precision to the nearest second. 0 if no time is available. Nanoseconds since Unix epoch. Nullable, Not Available = 0'
       - id: end_date_time
-        type: nanosecond_timestamp_nullable
+        type: nanosecond_timestamp_x0_nullable
         doc: 'End time of the trading status. Nanoseconds since Unix epoch UTC, precision to the nearest second. 0 if no time is available. Nanoseconds since Unix epoch. Nullable, Not Available = 0'
   security_status_message:
     seq:
@@ -937,7 +941,9 @@ types:
   headline_utf16_value:
     seq:
       - id: headline_utf16
+        type: str
         size: 320
+        encoding: UTF-16LE
         doc: 'News headline. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if NewsType is EXC'
   news_line_ascii_value:
     seq:
@@ -949,7 +955,9 @@ types:
   news_line_utf16_value:
     seq:
       - id: news_line_utf16
+        type: str
         size: 160
+        encoding: UTF-16LE
         doc: 'News line. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if NewsType is EXC'
   nanosecond_timestamp:
     seq:
@@ -971,7 +979,7 @@ types:
     instances:
       real:
         value: mantissa / 1000.0
-  nanosecond_timestamp_nullable:
+  nanosecond_timestamp_x8000000000000000_nullable:
     seq:
       - id: value
         type: nanosecond_timestamp
@@ -1031,13 +1039,20 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
-  yyyymmdd_date_nullable:
+  yyyymmdd_date_x121eb25_nullable:
     seq:
       - id: value
         type: yyyymmdd_date
     instances:
       is_null:
         value: value.packed == 19000101
+  yyyymmdd_date_x0_nullable:
+    seq:
+      - id: value
+        type: yyyymmdd_date
+    instances:
+      is_null:
+        value: value.packed == 0
   str_38_nullable:
     seq:
       - id: value
@@ -1082,6 +1097,13 @@ types:
     instances:
       real:
         value: mantissa / 1000.0
+  nanosecond_timestamp_x0_nullable:
+    seq:
+      - id: value
+        type: nanosecond_timestamp
+    instances:
+      is_null:
+        value: value.time == 0
 
 enums:
   msg_type:

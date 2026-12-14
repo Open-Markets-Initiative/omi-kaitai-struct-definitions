@@ -110,7 +110,7 @@ types:
       - id: transaction_code
         type: s2
         enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)'
+        doc: 'Type of message sent or received'
       - id: log_time
         type: dos_second_timestamp_nullable
         doc: 'Time the message was logged, seconds from midnight January 1 1980. Seconds since Dos epoch. Nullable, No Value = 0'
@@ -806,7 +806,7 @@ types:
       - id: transaction_code
         type: s2
         enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)'
+        doc: 'Type of message sent or received'
       - id: trimmed_message_payload
         type:
           switch-on: transaction_code
@@ -830,9 +830,6 @@ types:
             'transaction_code::quick_acknowledgement_message_20405': quick_acknowledgement_message
   order_entry_request_trimmed_message:
     seq:
-      - id: transcode
-        type: s2
-        doc: 'The transaction code is BOARD_LOT_IN_TR (20000) or TRIMMED_BOARD_LOT_ACK_IN (20400)'
       - id: trader_id
         type: s4
         doc: 'This field should contain the user ID'
@@ -911,10 +908,6 @@ types:
         doc: 'Reserved'
   order_modify_cancel_request_trimmed_message:
     seq:
-      - id: transaction_code
-        type: s2
-        enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)'
       - id: log_time
         type: dos_second_timestamp_nullable
         doc: 'Time the message was logged, seconds from midnight January 1 1980. Seconds since Dos epoch. Nullable, No Value = 0'
@@ -1038,10 +1031,6 @@ types:
         doc: 'Reserved for future use 172 173'
   order_modify_cancel_response_trimmed_message:
     seq:
-      - id: transaction_code
-        type: s2
-        enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)'
       - id: log_time
         type: dos_second_timestamp_nullable
         doc: 'Time the message was logged, seconds from midnight January 1 1980. Seconds since Dos epoch. Nullable, No Value = 0'
@@ -1168,10 +1157,6 @@ types:
         doc: 'Reserved for future use 172 173'
   trade_confirmation_trimmed_message:
     seq:
-      - id: transaction_code
-        type: s2
-        enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)'
       - id: log_time
         type: dos_second_timestamp_nullable
         doc: 'Time the message was logged, seconds from midnight January 1 1980. Seconds since Dos epoch. Nullable, No Value = 0'
@@ -1280,10 +1265,6 @@ types:
         doc: 'Reserved for future use 172 173'
   quick_acknowledgement_message:
     seq:
-      - id: transaction_code
-        type: s2
-        enum: transaction_code
-        doc: 'The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)'
       - id: trader_id
         type: s4
         doc: 'This field should contain the user ID'

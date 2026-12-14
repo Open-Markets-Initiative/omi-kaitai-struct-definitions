@@ -168,7 +168,7 @@ types:
       - id: bids_existing
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'If the value is "1", it will be construed as true (there are bids), in any other case it will be false (there are no bids)'
   catalogue_of_debt_and_metals_instruments_message:
@@ -183,19 +183,19 @@ types:
       - id: type_of_value
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the Type Value'
       - id: issuing_company
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the issuing Company'
       - id: issuance
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the issuance'
       - id: date_of_issuance
@@ -223,7 +223,7 @@ types:
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN Code of the instrument'
       - id: market
@@ -258,19 +258,19 @@ types:
       - id: type_of_value
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the Type Value'
       - id: issuing_company
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the issuing Company'
       - id: series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the Series'
       - id: sector
@@ -288,7 +288,7 @@ types:
       - id: trading_company
         type: str
         size: 10
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the trading company of the investment fund'
       - id: reference_price
@@ -304,13 +304,13 @@ types:
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN Code of the instrument'
       - id: rating
         type: str
         size: 15
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Rating'
   weighted_average_price_message:
@@ -352,7 +352,7 @@ types:
         type: millisecond_timestamp
         doc: 'End time of administrative recess. Used only in case of administrative recess notices and in the case of an automatic resource. Milliseconds since Unix epoch'
       - id: group
-        type: str_8_nullable
+        type: str_iso_8859_1_8_nullable
         doc: 'Group identifier. If blank, it applies at system level'
   reference_price_message:
     seq:
@@ -399,19 +399,19 @@ types:
       - id: type_of_value
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the Type Value'
       - id: issuing_company
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the issuing Company'
       - id: series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the Series'
       - id: type_of_warrant
@@ -437,7 +437,7 @@ types:
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN Code of the instrument'
   catalog_sent_for_instruments_belonging_to_capital_tracs_message:
@@ -452,19 +452,19 @@ types:
       - id: name_of_the_trac
         type: str
         size: 8
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Identifies the name of the Trac'
       - id: underlying_issuing_company
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the issuing company of the underlying value'
       - id: underlying_series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the series of the underlying value'
       - id: securities
@@ -508,19 +508,19 @@ types:
       - id: value_of_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the Type of Value'
       - id: issuing_company
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the issuing Company'
       - id: series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Code of the Series'
       - id: last_price
@@ -549,7 +549,7 @@ types:
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN Code of the instrument'
       - id: market
@@ -616,7 +616,7 @@ types:
         type: s8
         doc: 'Numbering stamp per instrument'
       - id: sets_price
-        type: str_1_nullable
+        type: str_iso_8859_1_1_nullable
         doc: 'If the Value is 1, it will be construed as true, in any other case it will be false'
       - id: type_of_trading
         type: u1
@@ -628,13 +628,13 @@ types:
       - id: purchases
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Short code of the Purchasing Exchange (BMV and BIVA)'
       - id: sells
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Short code of the Selling Exchange (BMV and BIVA)'
       - id: settlement
@@ -715,12 +715,12 @@ types:
         enum: indicator
         doc: 'Denotes if the execution must be reflected for the volume calculations: "N" – No, "Y" – Yes In the case of the BMV this field does not apply and will be sent blank'
       - id: sets_price
-        type: str_1_nullable
+        type: str_iso_8859_1_1_nullable
         doc: 'If the Value is 1, it will be construed as true, in any other case it will be false'
       - id: participant
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Short key of the aggressive Brokerage House (only when the order comes from BIVA)'
   registration_of_order_message:
@@ -751,7 +751,7 @@ types:
       - id: participant
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Short key of the aggressive Brokerage House (only when the order comes from BIVA)'
   cancellations_of_orders_message:
@@ -789,13 +789,13 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
-  str_8_nullable:
+  str_iso_8859_1_8_nullable:
     seq:
       - id: value
         size: 8
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
   decimal_s4_4:
@@ -805,13 +805,13 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
-  str_1_nullable:
+  str_iso_8859_1_1_nullable:
     seq:
       - id: value
         size: 1
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
 

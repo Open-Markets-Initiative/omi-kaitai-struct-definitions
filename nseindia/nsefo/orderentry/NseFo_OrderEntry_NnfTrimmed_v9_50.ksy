@@ -260,7 +260,7 @@ types:
         type: s4
         doc: 'Id of the user entering the order'
       - id: modified_cancelled_by
-        type: str_1_nullable
+        type: str_1_x20_nullable
         doc: 'Who modified or cancelled the order. Nullable, No Value ='
       - id: reserved_1
         size: 1
@@ -385,7 +385,7 @@ types:
         pad-right: 0x20
         doc: 'Time the message reached the gateway'
       - id: modified_cancelled_by
-        type: str_1_nullable
+        type: str_1_x20_nullable
         doc: 'Who modified or cancelled the order. Nullable, No Value ='
       - id: reason_code
         type: s2_nullable
@@ -397,7 +397,7 @@ types:
         type: contract_desc_tr
         doc: 'CONTRACT_DESC_TR'
       - id: closeout_flag
-        type: str_1_nullable
+        type: str_1_first_x20_nullable
         doc: 'Whether the broker is in closeout status'
       - id: reserved_1
         size: 1
@@ -705,7 +705,7 @@ types:
     instances:
       integer:
         value: value.as<s8>
-  str_1_nullable:
+  str_1_x20_nullable:
     seq:
       - id: value
         size: 1
@@ -714,6 +714,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: text == " "
+  str_1_first_x20_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
   dos_nanosecond_timestamp:
     seq:
       - id: time

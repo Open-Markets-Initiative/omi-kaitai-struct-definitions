@@ -110,7 +110,7 @@ types:
   login_request_message:
     seq:
       - id: username
-        type: str_8_nullable
+        type: str_windows_1252_8_nullable
         doc: 'CompID assigned to the client'
   recovery_request_message:
     seq:
@@ -122,7 +122,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: group_id
-        type: str_6_nullable
+        type: str_windows_1252_6_nullable
         doc: 'Group/Segment ID if Request Level is 1. Blank if not'
       - id: request_order_book_type
         type: u1
@@ -223,7 +223,7 @@ types:
       - id: side
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Side'
       - id: size
         type: decimal_u8_8
@@ -246,13 +246,13 @@ types:
         enum: order_book_type
         doc: 'Order book the status applies to'
       - id: participant
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'Not Applicable to Turquoise'
       - id: order_type
         type: u1
         doc: 'Type of the order'
       - id: rfq_id
-        type: str_10_nullable
+        type: str_windows_1252_10_nullable
         doc: 'Not Applicable to Turquoise'
   top_of_book_message:
     seq:
@@ -413,7 +413,7 @@ types:
         type: u8
         doc: 'Unique identifier of the trade'
       - id: cross_id
-        type: str_20_nullable
+        type: str_windows_1252_20_nullable
         doc: 'The unique ID of the BTF Order'
       - id: cross_type
         type: u1
@@ -435,7 +435,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: transaction_identification_code
-        type: str_52_nullable
+        type: str_windows_1252_52_nullable
         doc: 'A unique trade identifier. The value will be right aligned'
       - id: trade_type
         type: u1
@@ -455,46 +455,46 @@ types:
         type: str_27_nullable
         doc: 'Date and time when the transaction was executed/agreed upon'
       - id: instrument_identification_code_type
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Instrument Identification Code Type'
       - id: instrument_identification_code
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'Instrument identification number (ISIN code)'
       - id: price_notation
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Price Notation'
       - id: price_major_currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Major currency in which the price is expressed (applicable if the price is expressed as monetary value)'
       - id: notional_amount
         type: str_20_nullable
         doc: 'Notional value relevant to the security'
       - id: notional_currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Major currency in which the notional amount is denominated'
       - id: venue_of_execution
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Identification of the venue where the transaction was executed'
       - id: publication_date_and_time
         type: str_27_nullable
         doc: 'Date and time when the transaction was published'
       - id: pt_ref_price_waiver_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'PT Ref Price Waiver Flag'
       - id: reserved_4
         size: 4
         doc: 'Reserved for future use'
       - id: market_closing_price_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Market Closing Price Flag'
       - id: pt_algo_trade
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'PT Algo Trade'
       - id: pt_cancellation_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'PT Cancellation Flag'
       - id: pt_amendment_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'PT Amendment Flag'
       - id: reserved_1
         size: 1
@@ -563,7 +563,7 @@ types:
       - id: deferral_enrichment_type
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Deferral/ Enrichment Type'
       - id: duplicative_indicator
         type: u1
@@ -582,10 +582,10 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: transaction_identification_code
-        type: str_52_nullable
+        type: str_windows_1252_52_nullable
         doc: 'A unique trade identifier. The value will be right aligned'
       - id: cross_id
-        type: str_20_nullable
+        type: str_windows_1252_20_nullable
         doc: 'The unique ID of the BTF Order'
       - id: cross_type
         type: u1
@@ -601,25 +601,25 @@ types:
         type: str_27_nullable
         doc: 'Date and time when the transaction was executed/agreed upon'
       - id: instrument_identification_code_type
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Instrument Identification Code Type'
       - id: instrument_identification_code
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'Instrument identification number (ISIN code)'
       - id: price_notation
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Price Notation'
       - id: price_major_currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Major currency in which the price is expressed (applicable if the price is expressed as monetary value)'
       - id: notional_amount
         type: str_20_nullable
         doc: 'Notional value relevant to the security'
       - id: notional_currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Major currency in which the notional amount is denominated'
       - id: venue_of_execution
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Identification of the venue where the transaction was executed'
       - id: publication_date_and_time
         type: str_27_nullable
@@ -628,19 +628,19 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: nt_pre_trade_waiver_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'NT Pre-Trade Waiver Flag'
       - id: pt_algo_trade
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'PT Algo Trade'
       - id: second_reserved_4
         size: 4
         doc: 'Reserved for future use'
       - id: pt_cancellation_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'PT Cancellation Flag'
       - id: pt_amendment_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'PT Amendment Flag'
       - id: reserved_1
         size: 1
@@ -705,7 +705,7 @@ types:
       - id: deferral_enrichment_type
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Deferral/ Enrichment Type'
       - id: duplicative_indicator
         type: u1
@@ -720,10 +720,10 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: isin
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'ISIN code of the instrument'
       - id: sedol
-        type: str_8_nullable
+        type: str_windows_1252_8_nullable
         doc: 'Not Applicable to Turquoise'
       - id: allowed_book_types
         type: allowed_book_types
@@ -733,16 +733,16 @@ types:
         enum: source_venue
         doc: 'Mandatory field if Request Level = 1. Not considered for other Request Levels'
       - id: venue_instrument_id
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'Instrument identifier used by the source venue'
       - id: segment
-        type: str_6_nullable
+        type: str_windows_1252_6_nullable
         doc: 'Segment or instrument group ID as identified by the trading market'
       - id: currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Currency code as per ISO 4217'
       - id: tick_id
-        type: str_2_nullable
+        type: str_windows_1252_2_nullable
         doc: 'The tick structure applicable for the instrument'
       - id: previous_days_closing_price
         type: decimal_sm8_8
@@ -790,13 +790,13 @@ types:
         size: 8
         doc: 'Reserved for future use'
       - id: ex_marker_code
-        type: str_2_nullable
+        type: str_windows_1252_2_nullable
         doc: 'Not Applicable to Turquoise'
       - id: security_type
         type: u1
         doc: 'Type of security'
       - id: country_of_register
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Not Applicable to Turquoise'
       - id: exchange_market_size
         type: u8
@@ -815,7 +815,7 @@ types:
         type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
       - id: security_exchange
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'Market Identifier Code'
       - id: reserved_12
         size: 12
@@ -845,10 +845,10 @@ types:
         size: 2
         doc: 'Reserved for future use'
       - id: symbol
-        type: str_8_nullable
+        type: str_windows_1252_8_nullable
         doc: 'MTF Common Symbol of the instrument'
       - id: description
-        type: str_40_nullable
+        type: str_windows_1252_40_nullable
         doc: 'Description of the instrument'
   allowed_book_types:
     meta:
@@ -926,12 +926,12 @@ types:
       - id: opening_price_indicator
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Not Applicable to Turquoise'
       - id: closing_price_indicator
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Not Applicable to Turquoise'
       - id: iau_price
         type: decimal_sm8_8
@@ -945,7 +945,7 @@ types:
       - id: imbalance_direction
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Not Applicable to Turquoise'
       - id: best_closing_bid_price
         type: decimal_sm8_8
@@ -990,22 +990,22 @@ types:
       - id: dynamic_reference_price
         type: decimal_sm8_8
         doc: 'Not Applicable to Turquoise. Implied decimal with scale 1e-8'
-  str_8_nullable:
+  str_windows_1252_8_nullable:
     seq:
       - id: value
         size: 8
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_6_nullable:
+  str_windows_1252_6_nullable:
     seq:
       - id: value
         size: 6
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   nanosecond_timestamp:
@@ -1054,37 +1054,46 @@ types:
         value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
-  str_11_nullable:
+  str_windows_1252_11_nullable:
     seq:
       - id: value
         size: 11
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_10_nullable:
+  str_windows_1252_10_nullable:
     seq:
       - id: value
         size: 10
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
+      is_null:
+        value: value[0] == 32
+  str_windows_1252_20_nullable:
+    seq:
+      - id: value
+        size: 20
+    instances:
+      text:
+        value: value.to_s("windows-1252")
+      is_null:
+        value: value[0] == 32
+  str_windows_1252_52_nullable:
+    seq:
+      - id: value
+        size: 52
+    instances:
+      text:
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   str_20_nullable:
     seq:
       - id: value
         size: 20
-    instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: value[0] == 32
-  str_52_nullable:
-    seq:
-      - id: value
-        size: 52
     instances:
       text:
         value: value.to_s("ASCII")
@@ -1099,40 +1108,40 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  str_4_nullable:
+  str_windows_1252_4_nullable:
     seq:
       - id: value
         size: 4
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_12_nullable:
+  str_windows_1252_12_nullable:
     seq:
       - id: value
         size: 12
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_3_nullable:
+  str_windows_1252_3_nullable:
     seq:
       - id: value
         size: 3
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_2_nullable:
+  str_windows_1252_2_nullable:
     seq:
       - id: value
         size: 2
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   yyyymmdd_ascii_date:
@@ -1148,13 +1157,13 @@ types:
         value: text.substring(4, 6).to_i
       day:
         value: text.substring(6, 8).to_i
-  str_40_nullable:
+  str_windows_1252_40_nullable:
     seq:
       - id: value
         size: 40
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_u8_4:

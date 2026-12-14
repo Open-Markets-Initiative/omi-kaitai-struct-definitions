@@ -116,7 +116,7 @@ types:
         type: decimal_s8_8
         doc: 'Order price. Implied decimal with scale 1e-8'
       - id: participant
-        type: str_5_nullable
+        type: str_iso_8859_1_5_nullable
         doc: 'Short key of participant (empty field)'
       - id: operation_type
         type: u1
@@ -212,13 +212,13 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
-  str_5_nullable:
+  str_iso_8859_1_5_nullable:
     seq:
       - id: value
         size: 5
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
 

@@ -113,19 +113,19 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Security short name'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human-readable long name of security'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code identifying security'
       - id: financial_product
@@ -135,7 +135,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: number_of_decimals_in_price
@@ -212,7 +212,7 @@ types:
       - id: market_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Market Name'
   combination_order_book_leg_directory:
@@ -287,12 +287,12 @@ types:
       - id: reserved_alpha_7
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
       - id: second_reserved
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
   broken_trade_message:
     seq:
@@ -312,17 +312,17 @@ types:
       - id: reserved_alpha_7
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
       - id: reserved_alpha_5
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
       - id: reserved_alpha_1
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
       - id: side
         type: u1

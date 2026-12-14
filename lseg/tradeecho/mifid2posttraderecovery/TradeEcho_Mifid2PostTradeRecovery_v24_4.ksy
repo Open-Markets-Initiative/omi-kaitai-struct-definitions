@@ -104,7 +104,7 @@ types:
   login_request_message:
     seq:
       - id: username
-        type: str_8_nullable
+        type: str_windows_1252_8_nullable
         doc: 'CompID assigned to the client'
   recovery_request_message:
     seq:
@@ -116,7 +116,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: group_id
-        type: str_6_nullable
+        type: str_windows_1252_6_nullable
         doc: 'Group/Segment ID if Request Level is 1. Blank if not'
       - id: request_order_book_type
         type: u1
@@ -188,7 +188,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: isin
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'ISIN Code of an instrument'
       - id: allowed_book_types
         type: allowed_book_types
@@ -198,10 +198,10 @@ types:
         enum: source_venue
         doc: 'Venue from which market data is received for the instrument'
       - id: venue_instrument_id
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'Instrument identifier used by the source venue'
       - id: tick_id
-        type: str_2_nullable
+        type: str_windows_1252_2_nullable
         doc: 'Not Applicable to TRADEcho'
       - id: price_band_tolerances
         type: decimal_sm8_8
@@ -213,7 +213,7 @@ types:
         type: decimal_sm8_8
         doc: 'Not Applicable to TRADEcho. Implied decimal with scale 1e-8'
       - id: segment
-        type: str_6_nullable
+        type: str_windows_1252_6_nullable
         doc: 'Segment the instrument is assigned to'
       - id: reserved_12
         size: 12
@@ -222,7 +222,7 @@ types:
         size: 11
         doc: 'Reserved for future use'
       - id: currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Currency Code as per ISO 4217'
       - id: reserved_1
         size: 1
@@ -351,12 +351,12 @@ types:
       - id: opening_price_indicator
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Not Applicable to TRADEcho'
       - id: closing_price_indicator
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Not Applicable to TRADEcho'
       - id: iau_price
         type: decimal_sm8_8
@@ -370,7 +370,7 @@ types:
       - id: imbalance_direction
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Not Applicable to TRADEcho'
       - id: best_closing_bid_price
         type: decimal_sm8_8
@@ -399,7 +399,7 @@ types:
       - id: auction_type
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Not Applicable to TRADEcho'
       - id: last_trade_price
         type: decimal_sm8_8
@@ -425,7 +425,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier if Request Level is 0. Blank if not'
       - id: transaction_identification_code
-        type: str_52_nullable
+        type: str_windows_1252_52_nullable
         doc: 'A unique trade identifier'
       - id: total_number_of_transactions
         type: u4
@@ -449,113 +449,113 @@ types:
       - id: instrument_identification_code_type
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Instrument Identification Code Type'
       - id: instrument_identification_code
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'Instrument identification number (ISIN code)'
       - id: price_notation
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Indicates if the price is expressed in monetary value, in percentage or yield'
       - id: price_currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Currency Code as per ISO 4217'
       - id: notional_amount
         type: str_20_nullable
         doc: 'Notional value relevant to the security'
       - id: notional_currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Major currency in which the notional amount is denominated'
       - id: venue_of_execution
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Identification of the venue where the transaction was executed'
       - id: publication_date_and_time
         type: str_27_nullable
         doc: 'Date and time when the transaction was published'
       - id: benchmark_transaction_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Benchmark Transaction Flag'
       - id: agency_cross_trade_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Agency Cross Trade Flag'
       - id: non_price_forming_transactions_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Non Price Forming Transactions Flag'
       - id: non_price_contribution_to_discovery
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Non Price Contribution to Discovery'
       - id: special_dividend_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Special Dividend Flag'
       - id: pt_deferral_reason_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'PT Deferral Reason Flag'
       - id: reference_price_transaction_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Reference Price Transaction Flag'
       - id: nt_liquidity_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'NT Liquidity Flag'
       - id: nt_price_conditions_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'NT Price Conditions Flag'
       - id: algo_transaction_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Algo Transaction Flag'
       - id: pt_illiquid_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'PT Illiquid Flag'
       - id: price_improvement_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Price Improvement Flag'
       - id: cancellation_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Cancellation Flag'
       - id: amendment_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Amendment Flag'
       - id: duplicate_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Duplicate Flag'
       - id: exchange_for_physicals_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Exchange For Physicals Flag'
       - id: limited_details_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Limited Details Flag'
       - id: ld_full_details_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'LD Full Details Flag'
       - id: daily_aggregated_transaction_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Daily Aggregated Transaction Flag'
       - id: da_full_details_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'DA Full Details Flag'
       - id: volume_omission_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Volume Omission Flag'
       - id: vo_full_details_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'VO Full Details Flag'
       - id: four_weeks_aggregation_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Four Weeks Aggregation Flag'
       - id: fa_full_details_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'FA Full Details Flag'
       - id: indefinite_aggregation_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Indefinite Aggregation Flag'
       - id: volume_omission_for_sovereign_debt_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Volume Omission For Sovereign Debt Flag'
       - id: consecutive_aggregation_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Consecutive Aggregation Flag'
       - id: reserved_1
         size: 1
@@ -569,7 +569,7 @@ types:
         enum: venue_book_definition_id
         doc: 'Book Definition ID sent by the venue'
       - id: venue_measurement_unit_notation
-        type: str_25_nullable
+        type: str_windows_1252_25_nullable
         doc: 'Notation of the Quantity in Measurement Unit'
       - id: quantity_in_measurement_unit
         type: str_20_nullable
@@ -579,10 +579,10 @@ types:
         enum: transaction_to_be_cleared
         doc: 'Identifies if the firm intends to clear the transaction. ESMA field for derivatives'
       - id: emission_allowance_type
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Emission Allowance Type'
       - id: venue_of_publication
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Identification of the regulatory regime under which the transaction was published. The value sent by the source venue is passed on'
       - id: market_mechanism
         type: u1
@@ -641,60 +641,60 @@ types:
         enum: duplicative_indicator
         doc: 'Duplicative Indicator'
       - id: third_country_trading_venue_of_execution
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Identification of the third-country trading venue where the transaction was executed'
       - id: portfolio_transaction_flag
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Portfolio Transaction Flag'
       - id: contingent_transaction_flag
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Contingent Transaction Flag'
       - id: price_conditions
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Missing Price (ESMA) / Price Conditions (FCA)'
       - id: market_closing_price_flag
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Market Closing Price Flag'
       - id: nt_large_in_scale_flag
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'NT Large in Scale Flag'
       - id: nt_pre_trade_transparency_flag
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'NT Pre-Trade Transparency Flag'
-  str_8_nullable:
+  str_windows_1252_8_nullable:
     seq:
       - id: value
         size: 8
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_6_nullable:
+  str_windows_1252_6_nullable:
     seq:
       - id: value
         size: 6
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   nanosecond_timestamp:
@@ -710,31 +710,31 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  str_12_nullable:
+  str_windows_1252_12_nullable:
     seq:
       - id: value
         size: 12
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_11_nullable:
+  str_windows_1252_11_nullable:
     seq:
       - id: value
         size: 11
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_2_nullable:
+  str_windows_1252_2_nullable:
     seq:
       - id: value
         size: 2
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_sm8_8:
@@ -750,13 +750,13 @@ types:
         value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
-  str_3_nullable:
+  str_windows_1252_3_nullable:
     seq:
       - id: value
         size: 3
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_sm8_4:
@@ -799,13 +799,13 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
-  str_52_nullable:
+  str_windows_1252_52_nullable:
     seq:
       - id: value
         size: 52
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   str_20_nullable:
@@ -826,22 +826,22 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  str_4_nullable:
+  str_windows_1252_4_nullable:
     seq:
       - id: value
         size: 4
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_25_nullable:
+  str_windows_1252_25_nullable:
     seq:
       - id: value
         size: 25
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
 

@@ -125,25 +125,25 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Orderbook symbol'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human-readable long name of orderbook'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code identifying security'
       - id: asset_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Is currently always set to N/A'
       - id: financial_product
@@ -153,7 +153,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: number_of_decimals_in_price
@@ -199,7 +199,7 @@ types:
       - id: sector_code
         type: str
         size: 4
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Sector Code (Currently set to N/A)'
       - id: number_of_tradable_equities
@@ -240,7 +240,7 @@ types:
       - id: alias_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Alias name of orderbook. The Square Bracket Value from the LongName'
       - id: settlement_date
@@ -265,7 +265,7 @@ types:
       - id: issuer
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Issuer of underlying'
       - id: foreign_ownership_restriction
@@ -275,7 +275,7 @@ types:
       - id: last_trading_time
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Used in conjunction with Last Traded Date. Set to null if no Last Trading time'
       - id: option_style
@@ -286,12 +286,12 @@ types:
         type: u8
         doc: 'The required minimum trade value for initial trade reports'
       - id: cfi_code
-        type: str_6_nullable
+        type: str_iso_8859_1_6_nullable
         doc: 'Currently it is set to blank. 6 Letter Code in line with the ISO Standard for Classification of Financial Instruments'
       - id: upper_level_series
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The Upper-Level series. Only populated for instruments that have an Underlying'
       - id: upper_series_level_order_book_id
@@ -300,7 +300,7 @@ types:
       - id: instrument_type
         type: str
         size: 4
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The four-letter instrument Type'
       - id: status
@@ -318,7 +318,7 @@ types:
       - id: exchange_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Exchange Name'
   market_directory_message:
@@ -332,7 +332,7 @@ types:
       - id: market_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Market Name'
       - id: market_type
@@ -392,7 +392,7 @@ types:
       - id: corporate_action_code
         type: str
         size: 4
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The name of the CA Code (Appendix 1)'
       - id: corporate_action_type
@@ -527,13 +527,13 @@ types:
       - id: state_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Name of the Order Book State'
       - id: display_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The display name of the state'
   business_date_message:
@@ -552,7 +552,7 @@ types:
       - id: trading_state_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Name of the State. NoState means the previous state at Instrument Series level or Underlying Level has been removed'
       - id: instrument_state_level
@@ -562,7 +562,7 @@ types:
       - id: name_of_the_instrument_state_level
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Name of the applicable Instrument State level'
       - id: start_date
@@ -796,13 +796,13 @@ types:
       - id: boq_list
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Corporate action codes. May be null filled'
       - id: participant_id_buy
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Participant ID of participant on Buy side if public. Null otherwise'
       - id: order_id_buy
@@ -811,7 +811,7 @@ types:
       - id: participant_id_sell
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Participant ID of participant on Sell side if public. Null otherwise'
       - id: order_id_sell
@@ -874,7 +874,7 @@ types:
       - id: message_source
         type: str
         size: 80
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'A description of the source of the message, e.g. the market control'
       - id: message_priority
@@ -884,7 +884,7 @@ types:
       - id: header
         type: str
         size: 80
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Header of the message'
       - id: items_url
@@ -893,7 +893,7 @@ types:
       - id: document_url
         type: str
         size: 255
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The URL link where more information may be found, typically a document'
       - id: num_array_of_message_items
@@ -915,7 +915,7 @@ types:
       - id: message_item
         type: str
         size: 80
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'A row in the message'
   end_of_snapshot_message:
@@ -923,7 +923,7 @@ types:
       - id: snapshot_sequence_number
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'MDF SoupBin TCP sequence number when the snapshot was taken, in ASCII'
   second_timestamp:
@@ -966,13 +966,13 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
-  str_6_nullable:
+  str_iso_8859_1_6_nullable:
     seq:
       - id: value
         size: 6
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
   hhmmss_time:

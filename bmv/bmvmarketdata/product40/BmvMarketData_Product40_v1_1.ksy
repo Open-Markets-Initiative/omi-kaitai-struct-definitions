@@ -106,19 +106,19 @@ types:
       - id: value_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Value type code'
       - id: issuer
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Issuer code'
       - id: series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Series code'
       - id: last_price
@@ -136,7 +136,7 @@ types:
       - id: reference
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Reference Catalog'
       - id: current_coupon
@@ -145,7 +145,7 @@ types:
       - id: marketability
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Marketability Catalog on the Connections and Appendix document'
       - id: numeric_marketability
@@ -154,7 +154,7 @@ types:
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN instrument code'
       - id: market
@@ -182,19 +182,19 @@ types:
       - id: value_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Value type code'
       - id: issuer
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Issuer code'
       - id: issue
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Issue code'
       - id: issue_date
@@ -212,7 +212,7 @@ types:
       - id: reference
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Reference Catalog'
       - id: term_days
@@ -224,7 +224,7 @@ types:
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN instrument code'
       - id: market
@@ -262,19 +262,19 @@ types:
       - id: value_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Value type code'
       - id: issuer
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Issuer code'
       - id: series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Series code'
       - id: warrant_type
@@ -296,13 +296,13 @@ types:
       - id: reference
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Reference Catalog'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN instrument code'
       - id: exchange
@@ -320,17 +320,17 @@ types:
       - id: value_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Value type code'
       - id: class_field
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Class name'
       - id: maturity
-        type: str_6_nullable
+        type: str_iso_8859_1_6_nullable
         doc: 'Maturity code. Blank space for swaps'
       - id: option_type
         type: u1
@@ -360,7 +360,7 @@ types:
       - id: product_code
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'CME Identification (Chicago Mercantile Exchange)'
       - id: daily_maturity
@@ -370,13 +370,13 @@ types:
       - id: key_exercise_price
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Key Exercise Price'
       - id: cfi_code
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'CFI Code'
       - id: filler
@@ -390,19 +390,19 @@ types:
       - id: trac_name
         type: str
         size: 8
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Identifies trac name'
       - id: underlying_issuer
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Underlying value issuer code'
       - id: underlying_series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Underlying value series code'
       - id: securities
@@ -437,19 +437,19 @@ types:
       - id: value_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Value type code'
       - id: issuer
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Issuer code'
       - id: series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Series code'
       - id: sector
@@ -467,7 +467,7 @@ types:
       - id: operating_company
         type: str
         size: 10
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Mutual fund operating company code'
       - id: reference_price
@@ -479,19 +479,19 @@ types:
       - id: reference
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Reference Catalog'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN instrument code'
       - id: rating
         type: str
         size: 15
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Rating'
       - id: filler
@@ -505,17 +505,17 @@ types:
       - id: value_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Value type code'
       - id: class_field
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Class name'
       - id: maturity
-        type: str_6_nullable
+        type: str_iso_8859_1_6_nullable
         doc: 'Maturity code. Blank space for swaps'
       - id: type_of_strategy
         type: u1
@@ -553,37 +553,37 @@ types:
       - id: issuer
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Issuer code'
       - id: series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Series code'
       - id: value_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Value type code'
       - id: underlying_issuer
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Underlying value issuer code'
       - id: underlying_series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Underlying value series code'
       - id: underlying_value_type
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Underlying value type code'
       - id: number_of_registered_values
@@ -623,13 +623,13 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
-  str_6_nullable:
+  str_iso_8859_1_6_nullable:
     seq:
       - id: value
         size: 6
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
 

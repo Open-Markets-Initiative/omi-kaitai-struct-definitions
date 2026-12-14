@@ -176,7 +176,7 @@ types:
       - id: price_setter
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'For value equal to 1, be taken as true; otherwise, false'
       - id: operation_type
@@ -189,13 +189,13 @@ types:
       - id: buy
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Buyers’ brokerage house short key'
       - id: sell
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Seller’s brokerage house short key'
       - id: settlement
@@ -236,7 +236,7 @@ types:
       - id: existing_postures
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'For value equal to "1", True (there are postures), otherwise False (there are no postures)'
   mutual_fund_trades_message:
@@ -320,13 +320,13 @@ types:
       - id: buy
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Buyers’ brokerage house short key'
       - id: sell
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Seller’s brokerage house short key'
   order_addition_message:
@@ -353,7 +353,7 @@ types:
       - id: participant
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Short key of participant'
   execution_of_orders_message:

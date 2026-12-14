@@ -79,13 +79,13 @@ types:
       - id: user
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'User assigned to receiver'
       - id: password
         type: str
         size: 10
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Password assigned to receiver, filled with blank spaces to the right'
   replay_request_message:
@@ -122,7 +122,7 @@ types:
       - id: component
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Component'
       - id: recovery_hour

@@ -120,7 +120,7 @@ types:
   enter_order:
     seq:
       - id: order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated unique order identifier'
       - id: order_book_id
         type: s4
@@ -144,18 +144,18 @@ types:
         enum: open_close
         doc: 'Position update indicator'
       - id: client_account
-        type: str_16_nullable
+        type: str_iso_8859_1_16_nullable
         doc: 'Pass-through client/account field'
       - id: customer_info
-        type: str_15_nullable
+        type: str_iso_8859_1_15_nullable
         doc: 'Pass-through customer information'
       - id: exchange_info
-        type: str_32_nullable
+        type: str_iso_8859_1_32_nullable
         doc: 'The Exchange info field is formatted and validated'
   enter_mm_order:
     seq:
       - id: order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated unique order identifier'
       - id: order_book_id
         type: s4
@@ -171,21 +171,21 @@ types:
         type: s4
         doc: 'Signed integer price'
       - id: client_account
-        type: str_16_nullable
+        type: str_iso_8859_1_16_nullable
         doc: 'Pass-through client/account field'
       - id: exchange_info
-        type: str_32_nullable
+        type: str_iso_8859_1_32_nullable
         doc: 'The Exchange info field is formatted and validated'
   replace_order:
     seq:
       - id: existing_order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'References the order to be replaced. Must be the original order token or the most recent successful replacement order token'
       - id: replacement_order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated replacement order identifier'
       - id: quantity
         type: u8
@@ -198,18 +198,18 @@ types:
         enum: open_close
         doc: 'Position update indicator'
       - id: client_account
-        type: str_16_nullable
+        type: str_iso_8859_1_16_nullable
         doc: 'Pass-through client/account field'
       - id: customer_info
-        type: str_15_nullable
+        type: str_iso_8859_1_15_nullable
         doc: 'Pass-through customer information'
       - id: exchange_info
-        type: str_32_nullable
+        type: str_iso_8859_1_32_nullable
         doc: 'The Exchange info field is formatted and validated'
   cancel_order:
     seq:
       - id: order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated unique order identifier'
   cancel_by_order_id:
     seq:
@@ -226,7 +226,7 @@ types:
   mass_cancel:
     seq:
       - id: order_token
-        type: str_14_nullable
+        type: str_iso_8859_1_14_nullable
         doc: 'Client-generated unique order identifier'
       - id: underlying_id
         type: u4
@@ -236,42 +236,42 @@ types:
         enum: scope
         doc: 'Cancellation scope'
       - id: client_account
-        type: str_16_nullable
+        type: str_iso_8859_1_16_nullable
         doc: 'Pass-through client/account field'
-  str_14_nullable:
+  str_iso_8859_1_14_nullable:
     seq:
       - id: value
         size: 14
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
-  str_16_nullable:
+  str_iso_8859_1_16_nullable:
     seq:
       - id: value
         size: 16
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 0
-  str_15_nullable:
+  str_iso_8859_1_15_nullable:
     seq:
       - id: value
         size: 15
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 0
-  str_32_nullable:
+  str_iso_8859_1_32_nullable:
     seq:
       - id: value
         size: 32
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 0
 

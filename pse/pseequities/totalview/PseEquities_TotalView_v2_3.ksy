@@ -256,16 +256,16 @@ types:
         enum: short_sell_eligible
         doc: 'Short Sell Eligible'
       - id: high_collar
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'Maximum allowed price via static limit. Nullable, No Limit = 2147483647'
       - id: low_collar
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'Minimum allowed price via static limit. Nullable, No Limit = 2147483647'
       - id: cb_limit_up
-        type: u4_nullable
+        type: u4_x0_nullable
         doc: 'Circuit breaker maximum movement allowed up as a percentage from the Last Traded Price (dynamic limit). Nullable, No Limit = 0'
       - id: cb_limit_down
-        type: u4_nullable
+        type: u4_x0_nullable
         doc: 'Circuit breaker maximum movement allowed down as a percentage from the Last Traded Price (dynamic limit). Nullable, No Limit = 0'
       - id: cb_limit_decimals
         type: u4
@@ -313,7 +313,7 @@ types:
         type: u4
         doc: 'Used to identify if the event applies to a single orderbook within the Group'
       - id: price
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'The price of the new order, or reference price update. Nullable, Market Order = 2147483647'
   order_executed_message:
     seq:
@@ -444,7 +444,7 @@ types:
         type: u8
         doc: 'The total quantity of the order being added to the book'
       - id: replace_price
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'The price of the new order, or reference price update. Nullable, Market Order = 2147483647'
   indicative_price_quantity_message:
     seq:
@@ -607,13 +607,20 @@ types:
         value: time / 100 % 100
       second:
         value: time % 100
-  u4_nullable:
+  u4_x7fffffff_nullable:
     seq:
       - id: value
         type: u4
     instances:
       is_null:
         value: value == 2147483647
+  u4_x0_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 0
 
 enums:
   message_type:

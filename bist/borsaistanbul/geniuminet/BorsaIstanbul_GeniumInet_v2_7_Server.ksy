@@ -132,19 +132,19 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Security short name'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human-readable long name of security'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code identifying security'
       - id: financial_product
@@ -154,7 +154,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: decimals_in_price
@@ -183,7 +183,7 @@ types:
         type: u4
         doc: 'Order book ID of underlying instrument. Only applicable for derivative instruments except for combinations'
       - id: strike_price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Only applicable for derivative instruments. Nullable, No Value = -2147483648'
       - id: expiration_date
         type: yyyymmdd_date
@@ -237,10 +237,10 @@ types:
         type: u8
         doc: 'Tick Size for the given price range'
       - id: price_from
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Start of price range for this entry. Nullable, No Value = -2147483648'
       - id: price_to
-        type: s4_nullable
+        type: s4_x80000000_x0_nullable
         doc: 'End of price range for this entry. Zero (0) means infinity. Nullable, No Value = -2147483648. Nullable, Infinity = 0'
   short_sell_status:
     seq:
@@ -265,7 +265,7 @@ types:
       - id: state_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Name of Order Book State'
   add_order_no_mpid_attribution:
@@ -290,7 +290,7 @@ types:
         type: u8
         doc: 'The visible quantity of the order. Orders with an undisclosed quantity will have this field set to 0'
       - id: price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'The display price of the new order. If bit 31 is set (MIN_INT), this represents a market order. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
@@ -335,7 +335,7 @@ types:
         type: u8
         doc: 'The visible quantity of the order. Orders with an undisclosed quantity will have this field set to 0'
       - id: price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'The display price of the new order. If bit 31 is set (MIN_INT), this represents a market order. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
@@ -347,7 +347,7 @@ types:
       - id: participant_id
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Market participant identifier associated with the entered order'
   end_of_snapshot_message:
@@ -355,7 +355,7 @@ types:
       - id: sequence_number
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Genium INET ITCH SoupBinTCP sequence number when the snapshot was taken. To be used when logging in to the SoupBinTCP ITCH feed. While GLIMPSE is a binary feed, the SoupBinTCP sequence number is represented using ASCII characters'
   second_timestamp:
@@ -380,7 +380,7 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
-  s4_nullable:
+  s4_x80000000_nullable:
     seq:
       - id: value
         type: s4
@@ -398,6 +398,13 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  s4_x80000000_x0_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == -2147483648 or value == 0
   nanosecond_timestamp:
     seq:
       - id: time

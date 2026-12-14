@@ -248,7 +248,7 @@ types:
         type: str_4_nullable
         doc: 'Instrument identification within a Group. Nullable, No Value = 0'
       - id: order_id_error_notice
-        type: str_20_nullable
+        type: str_20_x30_nullable
         doc: 'Client Order Id Unique identifier for orders as assigned by participants. Trailing blanks are not significant. Nullable, No Value = 0'
       - id: auction_id_optional
         type: str_6_nullable
@@ -262,7 +262,7 @@ types:
         type: str_200_nullable
         doc: 'Free format text string used to provide additional detail on errors. Left justified, right blank filled Format rules: None of the following ascii characters: ‘%’ (percent sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign), ‘ “ ’ (double-quote) and ‘|’ (pipe) ASCII characters in the decimal code ranges between 0 and 31 and 127 and up'
       - id: client_order_id
-        type: str_20_nullable
+        type: str_20_first_x20_nullable
         doc: 'Client Order Id Unique identifier for orders as assigned by participants. Trailing blanks are not significant'
   bulk_quote_data_acknowledgement:
     seq:
@@ -360,7 +360,7 @@ types:
   owner_data:
     seq:
       - id: client_order_id
-        type: str_20_nullable
+        type: str_20_first_x20_nullable
         doc: 'Client Order Id Unique identifier for orders as assigned by participants. Trailing blanks are not significant'
       - id: pound_sign
         type: str_1_nullable
@@ -1415,7 +1415,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "000000"
   str_8_nullable:
     seq:
       - id: value
@@ -1424,7 +1424,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "00000000"
   hhmmss_ascii_time:
     seq:
       - id: text
@@ -1446,7 +1446,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "00"
   str_4_nullable:
     seq:
       - id: value
@@ -1455,8 +1455,8 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
-  str_20_nullable:
+        value: text == "0000"
+  str_20_x30_nullable:
     seq:
       - id: value
         size: 20
@@ -1464,11 +1464,20 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "0                   "
   str_200_nullable:
     seq:
       - id: value
         size: 200
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_20_first_x20_nullable:
+    seq:
+      - id: value
+        size: 20
     instances:
       text:
         value: value.to_s("ASCII")
@@ -1509,7 +1518,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "0000000000"
 
 enums:
   disconnection_instruction_note_cancel_quotes_only_q_quotes_only:

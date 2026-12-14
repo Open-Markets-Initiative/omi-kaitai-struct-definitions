@@ -205,7 +205,7 @@ types:
         enum: security_trading_status
         doc: 'securityTradingStatus'
       - id: security_trading_event
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'securityTradingEvent. Nullable, No Value = 255'
       - id: trade_date
         type: epoch_date_u2
@@ -247,7 +247,7 @@ types:
         enum: trading_session_sub_id
         doc: 'tradingSessionSubID'
       - id: security_trading_event
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'securityTradingEvent. Nullable, No Value = 255'
       - id: trade_date
         type: epoch_date_u2
@@ -306,7 +306,7 @@ types:
         type: decimal_s8_8_nullable
         doc: 'minPriceIncrement. Implied decimal with scale 1e-8. Nullable, No Value = -9223372036854775808'
       - id: strike_price
-        type: decimal_s8_4_nullable
+        type: decimal_s8_4_x8000000000000000_nullable
         doc: 'strikePrice. Implied decimal with scale 1e-4. Nullable, No Value = -9223372036854775808'
       - id: contract_multiplier
         type: decimal_s8_8_nullable
@@ -354,7 +354,7 @@ types:
         type: epoch_date_s4_nullable
         doc: 'endDate. Days since Unix epoch. Nullable, No Value = 0'
       - id: settl_type
-        type: u2_nullable
+        type: u2_xffff_nullable
         doc: 'settlType. Nullable, No Value = 65535'
       - id: settl_date
         type: epoch_date_s4_nullable
@@ -396,47 +396,47 @@ types:
         type: str_3_nullable
         doc: 'securityStrategyType. Nullable, No Value = 0'
       - id: lot_type
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'lotType. Nullable, No Value = 255'
       - id: tick_size_denominator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'tickSizeDenominator. Nullable, No Value = 255'
       - id: product
         type: u1
         enum: product
         doc: 'product'
       - id: exercise_style
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'exerciseStyle. Nullable, No Value = 255'
       - id: put_or_call
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'putOrCall. Nullable, No Value = 255'
       - id: price_type_optional
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'priceType. Nullable, No Value = 0'
       - id: market_segment_id
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'marketSegmentID. Nullable, No Value = 0'
       - id: governance_indicator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'governanceIndicator. Nullable, No Value = 255'
       - id: security_match_type
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'securityMatchType. Nullable, No Value = 255'
       - id: last_fragment
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'lastFragment. Nullable, No Value = 255'
       - id: multi_leg_model
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'multiLegModel. Nullable, No Value = 255'
       - id: multi_leg_price_method
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'multiLegPriceMethod. Nullable, No Value = 255'
       - id: min_cross_qty
         type: s8_nullable
         doc: 'minCrossQty. Nullable, No Value = -9223372036854775808'
       - id: implied_market_indicator
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'impliedMarketIndicator. Nullable, No Value = 255'
       - id: block_extension
         size: _parent.message_header.block_length - 231
@@ -456,30 +456,30 @@ types:
   maturity_month_year:
     seq:
       - id: year
-        type: u2_nullable
+        type: u2_x0_nullable
         doc: 'year. Nullable, No Value = 0'
       - id: month
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'month. Nullable, No Value = 0'
       - id: day
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'day. Nullable, No Value = 0'
       - id: week
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'week. Nullable, No Value = 0'
   contract_settl_month:
     seq:
       - id: year
-        type: u2_nullable
+        type: u2_x0_nullable
         doc: 'year. Nullable, No Value = 0'
       - id: month
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'month. Nullable, No Value = 0'
       - id: day
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'day. Nullable, No Value = 0'
       - id: week
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'week. Nullable, No Value = 0'
   underlyings_groups:
     seq:
@@ -577,7 +577,7 @@ types:
       - id: security_desc_data
         type: str
         size: len_security_desc_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_security_desc_data > 0
         doc: 'textual description for the financial instrument'
   news_5_message:
@@ -630,7 +630,7 @@ types:
       - id: headline_data
         type: str
         size: len_headline_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_headline_data > 0
         doc: 'Bytes of the string, encoded in UTF-8'
   text:
@@ -641,7 +641,7 @@ types:
       - id: text_data
         type: str
         size: len_text_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_text_data > 0
         doc: 'Bytes of the string, encoded in UTF-8'
   url_link:
@@ -652,7 +652,7 @@ types:
       - id: url_link_data
         type: str
         size: len_url_link_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_url_link_data > 0
         doc: 'Bytes of the string, encoded in UTF-8'
   opening_price_15_message:
@@ -711,7 +711,7 @@ types:
         type: epoch_date_u2
         doc: 'tradeDate. Days since Unix epoch'
       - id: md_corporate_offset_price_optional
-        type: decimal_s8_4_nullable
+        type: decimal_s8_4_x8000000000000000_nullable
         doc: 'mDEntryPx. Implied decimal with scale 1e-4. Nullable, No Value = -9223372036854775808'
       - id: md_entry_size_optional
         type: s8_nullable
@@ -836,19 +836,19 @@ types:
         type: match_event_indicator
         doc: 'MatchEventIndicator bit set'
       - id: price_band_type
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'priceBandType. Nullable, No Value = 255'
       - id: price_limit_type
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'priceLimitType. Nullable, No Value = 255'
       - id: price_band_midpoint_price_type
-        type: u1_nullable
+        type: u1_xff_nullable
         doc: 'priceBandMidpointPriceType. Nullable, No Value = 255'
       - id: low_limit_price
-        type: decimal_s8_4_nullable
+        type: decimal_s8_4_x8000000000000000_nullable
         doc: 'lowLimitPrice. Implied decimal with scale 1e-4. Nullable, No Value = -9223372036854775808'
       - id: high_limit_price
-        type: decimal_s8_4_nullable
+        type: decimal_s8_4_x8000000000000000_nullable
         doc: 'highLimitPrice. Implied decimal with scale 1e-4. Nullable, No Value = -9223372036854775808'
       - id: trading_reference_price
         type: decimal_s8_8_nullable
@@ -956,13 +956,13 @@ types:
         type: u4_nullable
         doc: 'rptSeq. Nullable, No Value = 0'
       - id: seller_days
-        type: u2_nullable
+        type: u2_x0_nullable
         doc: 'sellerDays. Nullable, No Value = 0'
       - id: md_entry_interest_rate
-        type: decimal_s8_4_nullable
+        type: decimal_s8_4_x0_nullable
         doc: 'mDEntryInterestRate. Implied decimal with scale 1e-4. Nullable, No Value = 0'
       - id: trd_sub_type
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'trdSubType. Nullable, No Value = 0'
       - id: padding_3
         size: 3
@@ -1120,7 +1120,7 @@ types:
         size: 1
         doc: '1 bytes padding'
       - id: md_corporate_offset_price_optional
-        type: decimal_s8_4_nullable
+        type: decimal_s8_4_x8000000000000000_nullable
         doc: 'mDEntryPx. Implied decimal with scale 1e-4. Nullable, No Value = -9223372036854775808'
       - id: md_entry_size
         type: s8
@@ -1247,7 +1247,7 @@ types:
         type: epoch_date_u2
         doc: 'tradeDate. Days since Unix epoch'
       - id: trd_sub_type
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'trdSubType. Nullable, No Value = 0'
       - id: offset_43_padding_1
         size: 1
@@ -1301,13 +1301,13 @@ types:
         type: u4_nullable
         doc: 'rptSeq. Nullable, No Value = 0'
       - id: seller_days
-        type: u2_nullable
+        type: u2_x0_nullable
         doc: 'sellerDays. Nullable, No Value = 0'
       - id: md_entry_interest_rate
-        type: decimal_s8_4_nullable
+        type: decimal_s8_4_x0_nullable
         doc: 'mDEntryInterestRate. Implied decimal with scale 1e-4. Nullable, No Value = 0'
       - id: trd_sub_type
-        type: u1_nullable
+        type: u1_x0_nullable
         doc: 'trdSubType. Nullable, No Value = 0'
       - id: padding_3
         size: 3
@@ -1373,7 +1373,7 @@ types:
         type: s8
         doc: 'tradeVolume'
       - id: vwap_px
-        type: decimal_s8_4_nullable
+        type: decimal_s8_4_x8000000000000000_nullable
         doc: 'vwapPx. Implied decimal with scale 1e-4. Nullable, No Value = -9223372036854775808'
       - id: net_chg_prev_day
         type: decimal_s8_8_nullable
@@ -1453,7 +1453,7 @@ types:
   snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group:
     seq:
       - id: md_corporate_offset_price_optional
-        type: decimal_s8_4_nullable
+        type: decimal_s8_4_x8000000000000000_nullable
         doc: 'mDEntryPx. Implied decimal with scale 1e-4. Nullable, No Value = -9223372036854775808'
       - id: md_entry_size
         type: s8
@@ -1519,7 +1519,7 @@ types:
     instances:
       is_null:
         value: value.time == 0
-  u1_nullable:
+  u1_xff_nullable:
     seq:
       - id: value
         type: u1
@@ -1561,7 +1561,7 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
-  decimal_s8_4_nullable:
+  decimal_s8_4_x8000000000000000_nullable:
     seq:
       - id: value
         type: decimal_s8_4
@@ -1623,7 +1623,7 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 0
-  u2_nullable:
+  u2_xffff_nullable:
     seq:
       - id: value
         type: u2
@@ -1639,6 +1639,20 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 0
+  u2_x0_nullable:
+    seq:
+      - id: value
+        type: u2
+    instances:
+      is_null:
+        value: value == 0
+  u1_x0_nullable:
+    seq:
+      - id: value
+        type: u1
+    instances:
+      is_null:
+        value: value == 0
   str_3_nullable:
     seq:
       - id: value
@@ -1669,6 +1683,13 @@ types:
     instances:
       is_null:
         value: value.days == 0
+  decimal_s8_4_x0_nullable:
+    seq:
+      - id: value
+        type: decimal_s8_4
+    instances:
+      is_null:
+        value: value.mantissa == 0
 
 enums:
   template_id:

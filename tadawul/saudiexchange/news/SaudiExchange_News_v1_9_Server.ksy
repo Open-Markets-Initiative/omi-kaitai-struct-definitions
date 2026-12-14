@@ -224,10 +224,10 @@ types:
         pad-right: 0x20
         doc: 'The instrument type code'
       - id: underlying_orderbook
-        type: u4_nullable
+        type: u4_x0_nullable
         doc: 'Unique orderbook for underlying market identifier. Nullable, No Value = 0'
       - id: strike_price
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'The strike price for the Option. This field uses the StrikePriceDecimal field for decoding (Refer to section 2.1). Nullable, No Value = 2147483647'
       - id: strike_interval
         type: u4
@@ -333,13 +333,20 @@ types:
     instances:
       is_null:
         value: value.packed == 0
-  u4_nullable:
+  u4_x0_nullable:
     seq:
       - id: value
         type: u4
     instances:
       is_null:
         value: value == 0
+  u4_x7fffffff_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 2147483647
 
 enums:
   client_packet_type:

@@ -140,7 +140,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -325,7 +325,7 @@ types:
   new_order_message_free_text_section_group:
     seq:
       - id: free_text
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'freeText. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 18
@@ -437,13 +437,13 @@ types:
   order_clearing_fields_group:
     seq:
       - id: clearing_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clearingFirmID. Nullable, No Value = 0'
       - id: client_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clientID. Nullable, No Value = 0'
       - id: account_number
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumber. Nullable, No Value = 0'
       - id: technical_origin
         type: u1_nullable
@@ -527,7 +527,7 @@ types:
   additional_infos_group:
     seq:
       - id: long_client_id
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'longClientID. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 16
@@ -540,7 +540,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time_optional
         type: u8_nullable
@@ -695,7 +695,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: trade_time
         type: u8
@@ -756,7 +756,7 @@ types:
         type: u1_nullable
         doc: 'eSCBMembership. Nullable, No Value = 255'
       - id: trade_unique_identifier
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'tradeUniqueIdentifier. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 118
@@ -814,13 +814,13 @@ types:
   fill_optional_field_group:
     seq:
       - id: counterpart_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'counterpartFirmID. Nullable, No Value = 0'
       - id: other_leg_last_px
         type: s8_nullable
         doc: 'otherLegLastPx. Nullable, No Value = -9223372036854775808'
       - id: package_id
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'packageID. Nullable, No Value = 0'
       - id: underlying_instrument_id
         type: u4_nullable
@@ -856,7 +856,7 @@ types:
         type: u4_nullable
         doc: 'executionID. Nullable, No Value = 4294967295'
       - id: trade_unique_identifier
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'tradeUniqueIdentifier. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 41
@@ -896,7 +896,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time_optional
         type: u8_nullable
@@ -984,7 +984,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -1123,13 +1123,13 @@ types:
   cancel_replace_clearing_fields_group:
     seq:
       - id: clearing_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clearingFirmID. Nullable, No Value = 0'
       - id: client_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clientID. Nullable, No Value = 0'
       - id: account_number
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumber. Nullable, No Value = 0'
       - id: technical_origin
         type: u1_nullable
@@ -1149,7 +1149,7 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: firm_id_optional
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'firmID. Nullable, No Value = 0'
       - id: sending_time_optional
         type: u8_nullable
@@ -1234,7 +1234,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -1322,13 +1322,13 @@ types:
   clearing_dataset_group:
     seq:
       - id: clearing_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clearingFirmID. Nullable, No Value = 0'
       - id: client_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clientID. Nullable, No Value = 0'
       - id: account_number
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumber. Nullable, No Value = 0'
       - id: technical_origin
         type: u1_nullable
@@ -1340,7 +1340,7 @@ types:
         type: u2_nullable
         doc: 'clearingInstruction. Nullable, No Value = 65535'
       - id: free_text
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'freeText. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 51
@@ -1387,7 +1387,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time_optional
         type: u8_nullable
@@ -1481,7 +1481,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -1512,7 +1512,7 @@ types:
         type: u1_nullable
         doc: 'firmIDPublication. Nullable, No Value = 255'
       - id: end_client
-        type: str_11_nullable
+        type: str_utf_8_11_nullable
         doc: 'endClient. Nullable, No Value = 0'
       - id: dark_execution_instruction
         type: dark_execution_instruction
@@ -1534,7 +1534,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -1589,7 +1589,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -1610,7 +1610,7 @@ types:
         type: u1_nullable
         doc: 'eMM. Nullable, No Value = 255'
       - id: instrument_group_code
-        type: str_2_nullable
+        type: str_utf_8_2_nullable
         doc: 'instrumentGroupCode. Nullable, No Value = 0'
       - id: side_optional
         type: u1_nullable
@@ -1625,7 +1625,7 @@ types:
         type: u4_nullable
         doc: 'contractID. Nullable, No Value = 4294967295'
       - id: maturity
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'maturity. Nullable, No Value = 0'
       - id: account_type_optional
         type: u1_nullable
@@ -1656,7 +1656,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time_optional
         type: u8_nullable
@@ -1692,7 +1692,7 @@ types:
         type: u1_nullable
         doc: 'eMM. Nullable, No Value = 255'
       - id: instrument_group_code
-        type: str_2_nullable
+        type: str_utf_8_2_nullable
         doc: 'instrumentGroupCode. Nullable, No Value = 0'
       - id: side_optional
         type: u1_nullable
@@ -1707,7 +1707,7 @@ types:
         type: u4_nullable
         doc: 'contractID. Nullable, No Value = 4294967295'
       - id: maturity
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'maturity. Nullable, No Value = 0'
       - id: account_type_optional
         type: u1_nullable
@@ -1738,7 +1738,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -1779,7 +1779,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: client_order_id
         type: s8
@@ -1813,7 +1813,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -1860,7 +1860,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: book_in
         type: u8
@@ -1900,10 +1900,10 @@ types:
         type: u4_nullable
         doc: 'parentSymbolIndex. Nullable, No Value = 4294967295'
       - id: trade_unique_identifier
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'tradeUniqueIdentifier. Nullable, No Value = 0'
       - id: parent_trade_unique_identifier
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'parentTradeUniqueIdentifier. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 113
@@ -1916,7 +1916,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -1954,7 +1954,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -1993,7 +1993,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -2029,7 +2029,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: symbol_index
         type: u4
@@ -2053,7 +2053,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: symbol_index
         type: u4
@@ -2073,7 +2073,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: book_in
         type: u8
@@ -2094,7 +2094,7 @@ types:
         type: u8
         doc: 'orderQty'
       - id: counterpart_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'counterpartFirmID. Nullable, No Value = 0'
       - id: symbol_index
         type: u4
@@ -2111,7 +2111,7 @@ types:
         type: u1_nullable
         doc: 'side. Nullable, No Value = 255'
       - id: end_client
-        type: str_11_nullable
+        type: str_utf_8_11_nullable
         doc: 'endClient. Nullable, No Value = 0'
       - id: dark_execution_instruction
         type: dark_execution_instruction
@@ -2133,7 +2133,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: book_in
         type: u8
@@ -2185,7 +2185,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: book_in
         type: u8
@@ -2227,7 +2227,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: execution_within_firm_short_code_optional
         type: s4_nullable
@@ -2236,7 +2236,7 @@ types:
         type: s4_nullable
         doc: 'clientIdentificationShortcode. Nullable, No Value = -2147483648'
       - id: family_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'familyID. Nullable, No Value = 0'
       - id: symbol_index_optional
         type: u4_nullable
@@ -2271,7 +2271,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -2296,10 +2296,10 @@ types:
         type: s4
         doc: 'executionWithinFirmShortCode'
       - id: clearing_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clearingFirmID. Nullable, No Value = 0'
       - id: account_number
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumber. Nullable, No Value = 0'
       - id: technical_origin
         type: u1_nullable
@@ -2311,10 +2311,10 @@ types:
         type: u2_nullable
         doc: 'clearingInstruction. Nullable, No Value = 65535'
       - id: free_text
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'freeText. Nullable, No Value = 0'
       - id: long_client_id
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'longClientID. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 102
@@ -2327,7 +2327,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time_optional
         type: u8_nullable
@@ -2370,10 +2370,10 @@ types:
         type: s4
         doc: 'executionWithinFirmShortCode'
       - id: clearing_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clearingFirmID. Nullable, No Value = 0'
       - id: account_number
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumber. Nullable, No Value = 0'
       - id: technical_origin
         type: u1_nullable
@@ -2385,10 +2385,10 @@ types:
         type: u2_nullable
         doc: 'clearingInstruction. Nullable, No Value = 65535'
       - id: free_text
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'freeText. Nullable, No Value = 0'
       - id: long_client_id
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'longClientID. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 150
@@ -2457,7 +2457,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -2510,7 +2510,7 @@ types:
         type: s8_nullable
         doc: 'legStrikePrice. Nullable, No Value = -9223372036854775808'
       - id: leg_last_trading_date
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'legLastTradingDate. Nullable, No Value = 0'
       - id: leg_side
         type: u1
@@ -2527,7 +2527,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time_optional
         type: u8_nullable
@@ -2567,7 +2567,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -2628,7 +2628,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time_optional
         type: u8_nullable
@@ -2727,7 +2727,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -2821,7 +2821,7 @@ types:
         enum: leg_security_type
         doc: 'legSecurityType'
       - id: leg_last_trading_date
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'legLastTradingDate. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 51
@@ -2850,13 +2850,13 @@ types:
         enum: account_type
         doc: 'accountType'
       - id: clearing_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clearingFirmID. Nullable, No Value = 0'
       - id: long_client_id
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'longClientID. Nullable, No Value = 0'
       - id: account_number
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumber. Nullable, No Value = 0'
       - id: technical_origin
         type: u1_nullable
@@ -2868,7 +2868,7 @@ types:
         type: u2_nullable
         doc: 'clearingInstruction. Nullable, No Value = 65535'
       - id: free_text
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'freeText. Nullable, No Value = 0'
       - id: non_executing_client_id
         type: u2_nullable
@@ -2896,7 +2896,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time_optional
         type: u8_nullable
@@ -3046,7 +3046,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -3084,7 +3084,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -3160,13 +3160,13 @@ types:
   cross_clearing_fields_group:
     seq:
       - id: clearing_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clearingFirmID. Nullable, No Value = 0'
       - id: long_client_id
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'longClientID. Nullable, No Value = 0'
       - id: account_number
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumber. Nullable, No Value = 0'
       - id: technical_origin
         type: u1_nullable
@@ -3219,7 +3219,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: book_in
         type: u8
@@ -3309,7 +3309,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -3396,7 +3396,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -3488,7 +3488,7 @@ types:
         type: u4_nullable
         doc: 'lastMsgSeqNum. Nullable, No Value = 4294967295'
       - id: software_provider
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'softwareProvider. Nullable, No Value = 0'
       - id: queueing_indicator
         type: u1
@@ -3501,7 +3501,7 @@ types:
       - id: exchange_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'exchangeID'
       - id: last_cl_msg_seq_num
         type: u4
@@ -3514,7 +3514,7 @@ types:
       - id: exchange_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'exchangeID'
       - id: logon_reject_code
         type: u1
@@ -3566,7 +3566,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -3586,7 +3586,7 @@ types:
         enum: emm
         doc: 'eMM'
       - id: entering_counterparty
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'enteringCounterparty. Nullable, No Value = 0'
       - id: side
         type: u1
@@ -3605,13 +3605,13 @@ types:
         type: s4_nullable
         doc: 'clientIdentificationShortcode. Nullable, No Value = -2147483648'
       - id: mi_cof_secondary_listing
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mICofSecondaryListing. Nullable, No Value = 0'
       - id: centralisation_date
-        type: str_10_nullable
+        type: str_utf_8_10_nullable
         doc: 'centralisationDate. Nullable, No Value = 0'
       - id: clearing_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clearingFirmID. Nullable, No Value = 0'
       - id: account_type
         type: u1
@@ -3644,10 +3644,10 @@ types:
         type: u1_nullable
         doc: 'transactionPriceType. Nullable, No Value = 255'
       - id: principal_code
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'principalCode. Nullable, No Value = 0'
       - id: principal_code_cross
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'principalCodeCross. Nullable, No Value = 0'
       - id: start_time_vwap
         type: u4_nullable
@@ -3659,16 +3659,16 @@ types:
         type: s8_nullable
         doc: 'grossTradeAmount. Nullable, No Value = -9223372036854775808'
       - id: account_number
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumber. Nullable, No Value = 0'
       - id: account_number_cross
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumberCross. Nullable, No Value = 0'
       - id: free_text
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'freeText. Nullable, No Value = 0'
       - id: free_text_cross
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'freeTextCross. Nullable, No Value = 0'
       - id: investment_decision_w_firm_short_code
         type: s4_nullable
@@ -3690,7 +3690,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: declaration_id_optional
         type: u8_nullable
@@ -3706,7 +3706,7 @@ types:
         enum: emm
         doc: 'eMM'
       - id: mi_cof_secondary_listing
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mICofSecondaryListing. Nullable, No Value = 0'
       - id: operation_type
         type: u1
@@ -3760,7 +3760,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: client_order_id_optional
         type: s8_nullable
@@ -3784,7 +3784,7 @@ types:
         enum: emm
         doc: 'eMM'
       - id: entering_counterparty
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'enteringCounterparty. Nullable, No Value = 0'
       - id: side_optional
         type: u1_nullable
@@ -3802,13 +3802,13 @@ types:
         type: u8_nullable
         doc: 'tradeTime. Nullable, No Value = 18446744073709551615'
       - id: mi_cof_secondary_listing
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mICofSecondaryListing. Nullable, No Value = 0'
       - id: centralisation_date
-        type: str_10_nullable
+        type: str_utf_8_10_nullable
         doc: 'centralisationDate. Nullable, No Value = 0'
       - id: clearing_firm_id
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'clearingFirmID. Nullable, No Value = 0'
       - id: account_type_optional
         type: u1_nullable
@@ -3835,10 +3835,10 @@ types:
         type: u1_nullable
         doc: 'transactionPriceType. Nullable, No Value = 255'
       - id: principal_code
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'principalCode. Nullable, No Value = 0'
       - id: principal_code_cross
-        type: str_8_nullable
+        type: str_utf_8_8_nullable
         doc: 'principalCodeCross. Nullable, No Value = 0'
       - id: start_time_vwap
         type: u4_nullable
@@ -3850,16 +3850,16 @@ types:
         type: s8_nullable
         doc: 'grossTradeAmount. Nullable, No Value = -9223372036854775808'
       - id: account_number
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumber. Nullable, No Value = 0'
       - id: account_number_cross
-        type: str_12_nullable
+        type: str_utf_8_12_nullable
         doc: 'accountNumberCross. Nullable, No Value = 0'
       - id: free_text
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'freeText. Nullable, No Value = 0'
       - id: free_text_cross
-        type: str_18_nullable
+        type: str_utf_8_18_nullable
         doc: 'freeTextCross. Nullable, No Value = 0'
       - id: waiver_indicator
         type: waiver_indicator
@@ -3874,7 +3874,7 @@ types:
         type: u1_nullable
         doc: 'cCPID. Nullable, No Value = 255'
       - id: trade_unique_identifier
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'tradeUniqueIdentifier. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 218
@@ -3893,7 +3893,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -3916,7 +3916,7 @@ types:
         enum: action_type
         doc: 'actionType'
       - id: trade_unique_identifier
-        type: str_16_nullable
+        type: str_utf_8_16_nullable
         doc: 'tradeUniqueIdentifier. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.message_header.block_length - 58
@@ -3929,7 +3929,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: sending_time
         type: nanosecond_timestamp
@@ -3961,7 +3961,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: client_order_id
         type: s8
@@ -3990,7 +3990,7 @@ types:
       - id: firm_id
         type: str
         size: 8
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'firmID'
       - id: client_order_id
         type: s8
@@ -4002,7 +4002,7 @@ types:
         type: u1_nullable
         doc: 'eMM. Nullable, No Value = 255'
       - id: mi_cof_secondary_listing
-        type: str_4_nullable
+        type: str_utf_8_4_nullable
         doc: 'mICofSecondaryListing. Nullable, No Value = 0'
       - id: operation_type
         type: u1
@@ -4057,13 +4057,13 @@ types:
     instances:
       is_null:
         value: value == 65535
-  str_18_nullable:
+  str_utf_8_18_nullable:
     seq:
       - id: value
         size: 18
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
   s4_nullable:
@@ -4094,67 +4094,67 @@ types:
     instances:
       is_null:
         value: value == -128
-  str_8_nullable:
+  str_utf_8_8_nullable:
     seq:
       - id: value
         size: 8
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_12_nullable:
+  str_utf_8_12_nullable:
     seq:
       - id: value
         size: 12
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_16_nullable:
+  str_utf_8_16_nullable:
     seq:
       - id: value
         size: 16
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_11_nullable:
+  str_utf_8_11_nullable:
     seq:
       - id: value
         size: 11
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_2_nullable:
+  str_utf_8_2_nullable:
     seq:
       - id: value
         size: 2
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_4_nullable:
+  str_utf_8_4_nullable:
     seq:
       - id: value
         size: 4
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_10_nullable:
+  str_utf_8_10_nullable:
     seq:
       - id: value
         size: 10
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
 

@@ -177,7 +177,7 @@ types:
       - id: price_setter
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'For value equal to 1, be taken as true; otherwise, false'
       - id: operation_type
@@ -190,13 +190,13 @@ types:
       - id: buy
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Buyers’ brokerage house short key'
       - id: sell
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Seller’s brokerage house short key'
       - id: settlement
@@ -237,7 +237,7 @@ types:
       - id: existing_postures
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'For value equal to "1", True (there are postures), otherwise False (there are no postures)'
   registry_operations_message:
@@ -256,19 +256,19 @@ types:
       - id: value_type
         type: str
         size: 4
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Value type'
       - id: issuer
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Issuers code'
       - id: series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Series code'
       - id: maximum_volume
@@ -286,7 +286,7 @@ types:
       - id: firm
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Managing Brokerage Firm'
       - id: movement
@@ -374,13 +374,13 @@ types:
       - id: buy
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Buyers’ brokerage house short key'
       - id: sell
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Seller’s brokerage house short key'
   order_addition_message:
@@ -407,7 +407,7 @@ types:
       - id: participant
         type: str
         size: 5
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Short key of participant'
   execution_of_orders_message:

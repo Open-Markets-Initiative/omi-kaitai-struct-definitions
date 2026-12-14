@@ -511,7 +511,7 @@ types:
       - id: security_desc_data
         type: str
         size: len_security_desc_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_security_desc_data > 0
   quotation_list:
     seq:

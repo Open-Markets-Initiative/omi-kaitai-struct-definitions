@@ -113,16 +113,16 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique instrument series name (ins_id_s in ASX Trade)'
       - id: long_name
-        type: str_32_nullable
+        type: str_iso_8859_1_32_nullable
         doc: 'Additional instrument series information. May be blank and may not necessarily be unique across all series (long_ins_id_s in ASX Trade)'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code identifying the instrument'
       - id: financial_product
@@ -132,7 +132,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: number_of_decimals_in_price
@@ -164,16 +164,16 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique instrument series name (ins_id_s in ASX Trade)'
       - id: long_name
-        type: str_32_nullable
+        type: str_iso_8859_1_32_nullable
         doc: 'Additional instrument series information. May be blank and may not necessarily be unique across all series (long_ins_id_s in ASX Trade)'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code identifying the instrument'
       - id: financial_product
@@ -183,7 +183,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: number_of_decimals_in_price
@@ -207,7 +207,7 @@ types:
       - id: leg_1_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique series name of the leg'
       - id: leg_1_side
@@ -220,7 +220,7 @@ types:
       - id: leg_2_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique series name of the leg'
       - id: leg_2_side
@@ -233,7 +233,7 @@ types:
       - id: leg_3_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique series name of the leg'
       - id: leg_3_side
@@ -246,7 +246,7 @@ types:
       - id: leg_4_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'The unique series name of the leg'
       - id: leg_4_side
@@ -293,7 +293,7 @@ types:
       - id: state_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Name of the session state'
   add_order_no_participant_id_message:
@@ -381,7 +381,7 @@ types:
       - id: participant_id
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Participant identifier associated with the entered order'
   order_executed_message:
@@ -406,10 +406,10 @@ types:
         size: 12
         doc: 'Assigned by the system to each match executed'
       - id: participant_id_owner
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant identifier of the owner of the order. Blank for anonymous instruments'
       - id: participant_id_counterparty
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant identifier of the counterparty to the execution. Blank for anonymous instruments'
   order_executed_with_price_message:
     seq:
@@ -433,10 +433,10 @@ types:
         size: 12
         doc: 'Assigned by the system to each match executed'
       - id: participant_id_owner
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant identifier of the owner of the order. Blank for anonymous instruments'
       - id: participant_id_counterparty
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant identifier of the counterparty to the execution. Blank for anonymous instruments'
       - id: trade_price
         type: decimal_s4_2
@@ -513,10 +513,10 @@ types:
         type: decimal_s4_2
         doc: 'The traded price. Implied decimal with scale 1e-2'
       - id: participant_id_owner
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant identifier of the owner of the order. Blank for anonymous instruments'
       - id: participant_id_counterparty
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant identifier of the counterparty to the execution. Blank for anonymous instruments'
       - id: printable
         type: u1
@@ -577,13 +577,13 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
-  str_32_nullable:
+  str_iso_8859_1_32_nullable:
     seq:
       - id: value
         size: 32
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
   decimal_s4_2:
@@ -593,13 +593,13 @@ types:
     instances:
       real:
         value: mantissa / 100.0
-  str_7_nullable:
+  str_iso_8859_1_7_nullable:
     seq:
       - id: value
         size: 7
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
 

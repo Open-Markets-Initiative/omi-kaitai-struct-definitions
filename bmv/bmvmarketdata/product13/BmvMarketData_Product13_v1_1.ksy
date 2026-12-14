@@ -116,7 +116,7 @@ types:
       - id: component
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Components Catalog on the Connections and Appendix document'
       - id: sector

@@ -247,16 +247,16 @@ types:
         enum: short_sell_eligible
         doc: 'Short Sell Eligible'
       - id: high_collar
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'Maximum allowed price via static limit. Nullable, No Limit = 2147483647'
       - id: low_collar
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'Minimum allowed price via static limit. Nullable, No Limit = 2147483647'
       - id: cb_limit_up
-        type: u4_nullable
+        type: u4_x0_nullable
         doc: 'Circuit breaker maximum movement allowed up as a percentage from the Last Traded Price (dynamic limit). Nullable, No Limit = 0'
       - id: cb_limit_down
-        type: u4_nullable
+        type: u4_x0_nullable
         doc: 'Circuit breaker maximum movement allowed down as a percentage from the Last Traded Price (dynamic limit). Nullable, No Limit = 0'
       - id: cb_limit_decimals
         type: u4
@@ -356,13 +356,13 @@ types:
         type: u4
         doc: 'Used to identify if the event applies to a single orderbook within the Group'
       - id: best_bid_price
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'Best Bid price for the orderbook, or reference price update. Nullable, No Bid Depth = 2147483647'
       - id: best_bid_size
         type: u8_nullable
         doc: 'Aggregated number of visible shares at the best bid price. Nullable, Reference Price Update = 9223372036854775807'
       - id: best_offer_price
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'Best Offer price for the orderbook. Nullable, No Offer Depth = 2147483647'
       - id: best_offer_size
         type: u8_nullable
@@ -418,13 +418,20 @@ types:
         value: time / 100 % 100
       second:
         value: time % 100
-  u4_nullable:
+  u4_x7fffffff_nullable:
     seq:
       - id: value
         type: u4
     instances:
       is_null:
         value: value == 2147483647
+  u4_x0_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 0
   u8_nullable:
     seq:
       - id: value

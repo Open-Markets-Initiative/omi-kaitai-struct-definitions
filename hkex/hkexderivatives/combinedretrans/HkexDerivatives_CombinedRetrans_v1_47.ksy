@@ -218,7 +218,9 @@ types:
         size: 1
         doc: 'Padding'
       - id: header
+        type: str
         size: 320
+        encoding: UTF-16LE
         doc: 'Header'
       - id: last_fragment
         type: u1
@@ -236,7 +238,9 @@ types:
         type: u1
         doc: 'Maximum 3 lines'
       - id: content
+        type: str
         size: 320
+        encoding: UTF-16LE
         repeat: expr
         repeat-expr: num_content
         doc: 'Market Alert Content'

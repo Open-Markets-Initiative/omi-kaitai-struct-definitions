@@ -159,17 +159,17 @@ types:
         type: u4
         doc: 'Identifier assigned per issue on an execution basis, unique and sequential each business day'
       - id: best_offer
-        type: decimal_u8_4_nullable
+        type: decimal_u8_4_x0_nullable
         doc: 'Best offer at the time the execution processing finishes; set to 0 at market close. Implied decimal with scale 1e-4. Nullable, No Best Offer = 0'
       - id: best_bid
-        type: decimal_u8_4_nullable
+        type: decimal_u8_4_x0_nullable
         doc: 'Best bid at the time the execution processing finishes; set to 0 at market close. Implied decimal with scale 1e-4. Nullable, No Best Bid = 0'
       - id: price_direction
         type: u1
         enum: price_direction
         doc: 'Price change compared to the most recent price'
       - id: stq_reference_price
-        type: decimal_u8_4_nullable
+        type: decimal_u8_4_x0_nullable
         doc: 'Reference execution price of Sequential Trade Quote when that execution occurs; otherwise set to 0. Implied decimal with scale 1e-4. Nullable, No Stq Reference Price = 0'
   add_order_message:
     seq:
@@ -187,7 +187,7 @@ types:
         size: 6
         doc: 'Order quantity registered on the order book in number of shares'
       - id: price
-        type: decimal_u8_4_nullable
+        type: decimal_u8_4_xffffffffffffffff_nullable
         doc: 'Price registered on the order book; for market orders set to the maximum 64-bit value. Implied decimal with scale 1e-4. Nullable, Market Order = 18446744073709551615'
       - id: order_condition
         type: u1
@@ -308,13 +308,20 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
-  decimal_u8_4_nullable:
+  decimal_u8_4_x0_nullable:
     seq:
       - id: value
         type: decimal_u8_4
     instances:
       is_null:
         value: value.mantissa == 0
+  decimal_u8_4_xffffffffffffffff_nullable:
+    seq:
+      - id: value
+        type: decimal_u8_4
+    instances:
+      is_null:
+        value: value.mantissa == 18446744073709551615
 
 enums:
   message_type:

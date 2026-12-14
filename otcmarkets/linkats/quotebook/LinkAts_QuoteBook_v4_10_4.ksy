@@ -176,7 +176,7 @@ types:
       - id: symbol
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
         type: u8
@@ -255,7 +255,7 @@ types:
       - id: mpid
         type: str
         size: 4
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Market Participant ID owning the quote (always 4 characters)'
       - id: ask_price
         type: decimal_u8_6

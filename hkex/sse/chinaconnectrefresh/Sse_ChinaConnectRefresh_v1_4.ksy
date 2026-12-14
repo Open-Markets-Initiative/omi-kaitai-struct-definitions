@@ -161,7 +161,9 @@ types:
         size: 60
         doc: 'Padding'
       - id: security_name_gb
+        type: str
         size: 60
+        encoding: UTF-16LE
         doc: 'Security name in Simplified Chinese using Unicode UTF-16LE encoding'
       - id: lot_size
         type: u4

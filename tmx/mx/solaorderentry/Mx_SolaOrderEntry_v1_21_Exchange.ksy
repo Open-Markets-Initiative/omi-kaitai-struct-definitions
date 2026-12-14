@@ -1285,7 +1285,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "00000000"
   hhmmss_ascii_time:
     seq:
       - id: text

@@ -119,7 +119,7 @@ types:
       - id: component
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Components Catalog on the Connections and Appendix document'
       - id: sector
@@ -132,13 +132,13 @@ types:
       - id: issuer
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Issuer code'
       - id: series
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Series code'
       - id: indices_stocks

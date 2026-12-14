@@ -174,7 +174,7 @@ types:
       - id: symbol
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Ticker symbol'
       - id: last_update_milli
         type: u8
@@ -189,12 +189,12 @@ types:
       - id: security_desc
         type: str
         size: 25
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Security description'
       - id: short_name
         type: str
         size: 25
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Short name of the security'
       - id: asset_class
         type: u1
@@ -203,12 +203,12 @@ types:
       - id: security_type
         type: str
         size: 5
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Indicates the type of security'
       - id: primary_market
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Primary market or exchange where the security trades'
       - id: security_id
         type: u4
@@ -250,7 +250,7 @@ types:
       - id: adr_level
         type: str
         size: 15
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'ADR level. Equity ADR/GDR only'
       - id: security_detail
         type: security_detail
@@ -304,7 +304,7 @@ types:
       - id: security_detail_name
         type: str
         size: len_security_detail_name
-        encoding: ASCII
+        encoding: UTF-8
         if: len_security_detail_name > 0
         doc: 'Security detail name'
   issuer:
@@ -315,7 +315,7 @@ types:
       - id: issuer_name
         type: str
         size: len_issuer_name
-        encoding: ASCII
+        encoding: UTF-8
         if: len_issuer_name > 0
         doc: 'Issuer name'
   millisecond_timestamp:

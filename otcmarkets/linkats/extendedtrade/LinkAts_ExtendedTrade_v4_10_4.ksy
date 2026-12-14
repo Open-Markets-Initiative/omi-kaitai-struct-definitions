@@ -190,12 +190,12 @@ types:
       - id: venue
         type: str
         size: 3
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Executing venue. Values: ATS, ECN, NQB'
       - id: deprecated_utf_85
         type: str
         size: 5
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Deprecated field. Spaces will be sent in message'
       - id: trade_price
         type: decimal_u8_8

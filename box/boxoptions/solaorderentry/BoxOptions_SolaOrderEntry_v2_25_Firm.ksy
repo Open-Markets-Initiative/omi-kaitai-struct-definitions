@@ -957,7 +957,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "0000"
   hhmmss_ascii_time:
     seq:
       - id: text
@@ -979,7 +979,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "000000"
   str_2_nullable:
     seq:
       - id: value
@@ -988,7 +988,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "00"
   str_20_nullable:
     seq:
       - id: value
@@ -1024,7 +1024,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "00000000"
   str_10_nullable:
     seq:
       - id: value
@@ -1033,7 +1033,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "0000000000"
   str_16_nullable:
     seq:
       - id: value

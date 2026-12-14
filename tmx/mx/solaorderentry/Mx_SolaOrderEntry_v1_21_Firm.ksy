@@ -115,13 +115,13 @@ types:
         encoding: ASCII
         doc: 'Contact MX’s Technical Help Desk for details. (MD5 Encryption)'
       - id: session_id
-        type: str_4_nullable
+        type: str_4_x20202020_nullable
         doc: 'Identifies the current Session ID. If set to blank spaces, means that the Participant wants to connect to the current Session ID. Nullable, No Value ='
       - id: user_message_timestamp_local_hhmmss
         type: hhmmss_ascii_time
         doc: 'User message or trading engine timestamp, Local, HHMMSS'
       - id: exchange_message_id
-        type: str_6_nullable
+        type: str_6_x202020202020_nullable
         doc: 'Identifies a message sent by the exchange for a Participant connection. It represents the exchange identifier of the message for the current session. It is used in a connection message as a retransmission starting point. • Zeroes = start from 1st message of the session • Blanks = start from next message for Participant • Valid Exchange Message ID = start at this message ID or the next message for the Participant • Contains spaces = it means that this field is not subject to re-transmission. Nullable, No Value ='
       - id: inactivity_interval
         type: str
@@ -195,7 +195,7 @@ types:
         encoding: ASCII
         doc: 'Identifies the Participant for a given connection. User ID must be referenced in the SOLA® configuration database'
       - id: session_id
-        type: str_4_nullable
+        type: str_4_x20202020_nullable
         doc: 'Identifies the current Session ID. If set to blank spaces, means that the Participant wants to connect to the current Session ID. Nullable, No Value ='
   order_request:
     seq:
@@ -213,7 +213,7 @@ types:
         encoding: ASCII
         doc: 'Identifies the Trader: 4 first characters = Firm identifier 4 last characters = Trader identifier'
       - id: user_sequence_id
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Identifies all the incoming business messages for one connection. Must be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in message sequence. Nullable, No Value = 0'
   bulk_quote_data:
     seq:
@@ -237,28 +237,28 @@ types:
         encoding: ASCII
         doc: 'Stated inline as Numeric (2)'
       - id: minimum_volume
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: filler_2
         size: 2
         doc: 'Stated inline as String (2)'
       - id: calculation_time_interval
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Stated inline as Numeric (8). Nullable, No Value = 0'
       - id: maximum_total_volume
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: maximum_total_value
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Stated inline as Numeric (8). Nullable, No Value = 0'
       - id: delta_maximum_volume
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: delta_maximum_value
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Stated inline as Numeric (8). Nullable, No Value = 0'
       - id: anti_wash_id
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Anti-Wash ID for the Wash Trade Protection. Note: This field cannot be empty if the AntiWashInstruction is set to a value. Nullable, No Value = 0'
       - id: filler_20
         size: 20
@@ -328,7 +328,7 @@ types:
   firm_risk_config_trader_team_trader:
     seq:
       - id: trader
-        type: str_4_nullable
+        type: str_4_x30_nullable
         doc: 'Last four (4) Characters of the Trader ID. Nullable, No Value = 0'
   global_cancellation:
     seq:
@@ -350,17 +350,17 @@ types:
         type: incoming_messages_header
         doc: 'The guide states these fields once, as the Incoming Messages Header, for every business message a Participant sends. Message Type is read by the packet before the branch, so it is not repeated here'
       - id: group_filter
-        type: str_2_nullable
+        type: str_2_x2020_nullable
         doc: 'Group identification within the system. A group is composed of instruments. Nullable, No Value ='
       - id: instrument_filter
-        type: str_4_nullable
+        type: str_4_x20202020_nullable
         doc: 'Instrument identification within a group. Nullable, No Value ='
       - id: type_of_cancellation
         type: u1
         enum: type_of_cancellation
         doc: 'Type of cancellation: A = All Q = QuotesOnly O = OrdersOnly S = StopOrdersOnly M = MarketOrdersOnly'
       - id: account_type_filter
-        type: str_8_nullable
+        type: str_8_x2020202020202020_nullable
         doc: 'List of account types: ‘24’ for both House and Pro ‘12’ for both Customer and House. Nullable, No Value ='
   set_group_risk_limits:
     seq:
@@ -384,7 +384,7 @@ types:
   set_group_risk_limits_occurrence:
     seq:
       - id: trader
-        type: str_4_nullable
+        type: str_4_x30_nullable
         doc: 'Last four (4) Characters of the Trader ID. Nullable, No Value = 0'
       - id: group
         type: str
@@ -421,13 +421,13 @@ types:
         encoding: ASCII
         doc: 'Number of contracts or shares'
       - id: net_position_limit
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: long_position_limit
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: short_position_limit
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: net_exposure_limit
         type: str_10_nullable
@@ -492,13 +492,13 @@ types:
         type: str_10_nullable
         doc: 'Price format with format indicator and price mantissa: Format indicator (1) • Alpha: the price is negative (‘A’ means negative value with no decimal, ‘B’ means negative value with 1 decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the price is positive (‘0’ means positive value with no decimal, ‘1’ means positive value with one decimal, ‘2’ means positive value with 2 decimals, etc.) • Set to spaces: the price is not significant Price mantissa (9) • Represents the price value including the number of decimals defined in the format indicator Examples: • Format indicator = 2; Price mantissa = 3509438; Price = 35094.38 • Format indicator = A; Price mantissa = 3567838; Price = -3567838 • Format indicator = ; Price mantissa = 3567838; Price = not significant'
       - id: default_net_position_limit
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: default_long_position_limit
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: default_short_position_limit
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
   order_entry:
     seq:
@@ -524,7 +524,7 @@ types:
         enum: verb_side
         doc: 'Identifies an order/quote side: B = Buy S = Sell'
       - id: quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price
         type: str_10_nullable
@@ -543,7 +543,7 @@ types:
         enum: quantity_term
         doc: 'If included, must contain one of the following values: ‘ ’ = None D = Disclosed M = Minimum'
       - id: additional_quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Minimum Quantity Indicates the number of contracts that the trader wishes to trade on the market as soon as the order is introduced. If the market situation allows this minimum amount to be filled immediately, the balance of the order is put in the order book. Otherwise, the order is automatically eliminated. Disclosed Quantity • Indicates the number of contracts that the trader wishes to display on the market sheet • Must be different from ‘0’ if Quantity Term is equal to ‘M’ or ‘D’ • Must be lower than the number in the Quantity field. Nullable, No Value = 0'
       - id: duration_type
         type: u1
@@ -553,7 +553,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Year, Month and Day (YYYYMMDD). Nullable, No Value = 0'
       - id: executing_participant
-        type: str_4_nullable
+        type: str_4_x20202020_nullable
         doc: 'Identifies a firm referenced in the system. Nullable, No Value ='
       - id: filler_1
         size: 1
@@ -565,7 +565,7 @@ types:
         type: owner_data
         doc: 'The guide states this field once, as Owner Data, for every message that carries it'
       - id: anti_wash_id
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Anti-Wash ID for the Wash Trade Protection. Note: This field cannot be empty if the AntiWashInstruction is set to a value. Nullable, No Value = 0'
       - id: anti_wash_instruction
         type: u1
@@ -602,7 +602,7 @@ types:
         enum: quantity_sign
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price
         type: str_10_nullable
@@ -621,7 +621,7 @@ types:
         enum: quantity_term
         doc: 'If included, must contain one of the following values: ‘ ’ = None D = Disclosed M = Minimum'
       - id: additional_quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Minimum Quantity Indicates the number of contracts that the trader wishes to trade on the market as soon as the order is introduced. If the market situation allows this minimum amount to be filled immediately, the balance of the order is put in the order book. Otherwise, the order is automatically eliminated. Disclosed Quantity • Indicates the number of contracts that the trader wishes to display on the market sheet • Must be different from ‘0’ if Quantity Term is equal to ‘M’ or ‘D’ • Must be lower than the number in the Quantity field. Nullable, No Value = 0'
       - id: duration_type
         type: u1
@@ -648,7 +648,7 @@ types:
         type: owner_data
         doc: 'The guide states this field once, as Owner Data, for every message that carries it'
       - id: anti_wash_id
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Anti-Wash ID for the Wash Trade Protection. Note: This field cannot be empty if the AntiWashInstruction is set to a value. Nullable, No Value = 0'
       - id: anti_wash_instruction
         type: u1
@@ -715,7 +715,7 @@ types:
         size: 1
         doc: 'Stated inline as String (1)'
       - id: quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price
         type: str_10_nullable
@@ -835,10 +835,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_2
-        type: str_2_nullable
+        type: str_2_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_4
-        type: str_4_nullable
+        type: str_4_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_6_quantity_2:
     seq:
@@ -886,10 +886,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_2
-        type: str_2_nullable
+        type: str_2_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_6
-        type: str_6_nullable
+        type: str_6_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_8_quantity_2:
     seq:
@@ -937,10 +937,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_2
-        type: str_2_nullable
+        type: str_2_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_8
-        type: str_8_nullable
+        type: str_8_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_10_quantity_2:
     seq:
@@ -988,7 +988,7 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_2
-        type: str_2_nullable
+        type: str_2_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price
         type: str_10_nullable
@@ -1039,10 +1039,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_4
-        type: str_4_nullable
+        type: str_4_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_4
-        type: str_4_nullable
+        type: str_4_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_6_quantity_4:
     seq:
@@ -1090,10 +1090,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_4
-        type: str_4_nullable
+        type: str_4_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_6
-        type: str_6_nullable
+        type: str_6_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_8_quantity_4:
     seq:
@@ -1141,10 +1141,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_4
-        type: str_4_nullable
+        type: str_4_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_8
-        type: str_8_nullable
+        type: str_8_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_10_quantity_4:
     seq:
@@ -1192,7 +1192,7 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_4
-        type: str_4_nullable
+        type: str_4_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price
         type: str_10_nullable
@@ -1243,10 +1243,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_6
-        type: str_6_nullable
+        type: str_6_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_4
-        type: str_4_nullable
+        type: str_4_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_6_quantity_6:
     seq:
@@ -1294,10 +1294,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_6
-        type: str_6_nullable
+        type: str_6_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_6
-        type: str_6_nullable
+        type: str_6_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_8_quantity_6:
     seq:
@@ -1345,10 +1345,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_6
-        type: str_6_nullable
+        type: str_6_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_8
-        type: str_8_nullable
+        type: str_8_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_10_quantity_6:
     seq:
@@ -1396,7 +1396,7 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity_6
-        type: str_6_nullable
+        type: str_6_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price
         type: str_10_nullable
@@ -1447,10 +1447,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_4
-        type: str_4_nullable
+        type: str_4_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_6_quantity_8:
     seq:
@@ -1498,10 +1498,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_6
-        type: str_6_nullable
+        type: str_6_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote_price_8_quantity_8:
     seq:
@@ -1549,10 +1549,10 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price_8
-        type: str_8_nullable
+        type: str_8_first_x20_nullable
         doc: 'Price format with format indicator and price mantissa'
   bulk_quote:
     seq:
@@ -1600,7 +1600,7 @@ types:
         enum: quantity_sign_or
         doc: 'For an order or quote update, it identifies how to handle the quantity: ‘+’ adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked quantity ‘=’ replaces the booked quantity with the incoming quantity'
       - id: quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: price
         type: str_10_nullable
@@ -1621,7 +1621,7 @@ types:
         encoding: ASCII
         doc: 'Instrument identification within a group'
       - id: quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
       - id: market_side
         type: u1
@@ -1657,7 +1657,7 @@ types:
         encoding: ASCII
         doc: 'Instrument identification within a group'
       - id: quantity
-        type: str_8_nullable
+        type: str_8_x30_nullable
         doc: 'Number of contracts or shares. Nullable, No Value = 0'
   order_cancellation:
     seq:
@@ -1679,7 +1679,7 @@ types:
         size: 8
         encoding: ASCII
         doc: 'Identifies an order. Associated with Group ID and Instrument ID. It is the order key identifier'
-  str_4_nullable:
+  str_4_x20202020_nullable:
     seq:
       - id: value
         size: 4
@@ -1701,7 +1701,7 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
-  str_6_nullable:
+  str_6_x202020202020_nullable:
     seq:
       - id: value
         size: 6
@@ -1710,7 +1710,7 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: text == "      "
-  str_8_nullable:
+  str_8_x30_nullable:
     seq:
       - id: value
         size: 8
@@ -1718,7 +1718,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: text == "0"
+        value: text == "00000000"
   str_50_nullable:
     seq:
       - id: value
@@ -1728,7 +1728,16 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  str_2_nullable:
+  str_4_x30_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: text == "0000"
+  str_2_x2020_nullable:
     seq:
       - id: value
         size: 2
@@ -1737,6 +1746,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: text == "  "
+  str_8_x2020202020202020_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: text == "        "
   str_10_nullable:
     seq:
       - id: value
@@ -1759,6 +1777,51 @@ types:
         value: text.substring(4, 6).to_i
       day:
         value: text.substring(6, 8).to_i
+  str_2_x30_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: text == "00"
+  str_4_first_x20_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_6_first_x20_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_8_first_x20_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  str_6_x30_nullable:
+    seq:
+      - id: value
+        size: 6
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: text == "000000"
 
 enums:
   disconnection_instruction_note_cancel_quotes_only_q_quotes_only:

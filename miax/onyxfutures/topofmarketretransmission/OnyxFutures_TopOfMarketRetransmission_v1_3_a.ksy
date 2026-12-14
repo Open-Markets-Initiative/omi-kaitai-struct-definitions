@@ -180,10 +180,10 @@ types:
         type: u4
         doc: 'The amount of aggregate open contracts in a Simple Instrument'
       - id: high_limit_price
-        type: decimal_s8_9_nullable
+        type: decimal_s8_9_xde0b6b3a763ffff_nullable
         doc: 'The Upper Band of the Daily Trading Limit of a Futures Product. Implied decimal with scale 1e-9. Nullable, No Limit = 999999999999999999'
       - id: low_limit_price
-        type: decimal_s8_9_nullable
+        type: decimal_s8_9_xf21f494c589c0001_nullable
         doc: 'The Lower Band of the Daily Trading Limit of a Futures Product. Implied decimal with scale 1e-9. Nullable, No Limit = -999999999999999999'
       - id: trading_collar_variation_type
         type: u1
@@ -219,7 +219,7 @@ types:
         type: epoch_date_u2
         doc: 'Last Delivery Date will be the seventh business day following the Last Trading Date of the Simple Instrument. Days since Unix epoch'
       - id: option_strike_price
-        type: decimal_s8_9_nullable
+        type: decimal_s8_9_xde0b6b3a763ffff_nullable
         doc: 'NULL when Instrument Type not equal to. Implied decimal with scale 1e-9. Nullable, Not An Option = 999999999999999999'
       - id: option_strike_currency
         type: u1
@@ -493,13 +493,13 @@ types:
         type: u4
         doc: 'Unique numeric ID assigned by MIAX Futures Onyx for a Simple instrument and is permanent for the life of a Simple instrument'
       - id: mbb_price
-        type: decimal_s8_9_nullable
+        type: decimal_s8_9_xf21f494c589c0001_nullable
         doc: 'Will be provided for updates as a result of any changes to the prices or sizes of the MBBO for a Simple Instrument or a Complex Instrument. Implied decimal with scale 1e-9. Nullable, No Interest = -999999999999999999'
       - id: mbb_size
         type: u4
         doc: 'Aggregate size in contracts at the displayed of f er price'
       - id: mbo_price
-        type: decimal_s8_9_nullable
+        type: decimal_s8_9_xde0b6b3a763ffff_nullable
         doc: 'Will be provided for updates as a result of any changes to the prices or sizes of the MBBO for a Simple Instrument or a Complex Instrument. Implied decimal with scale 1e-9. Nullable, No Interest = 999999999999999999'
       - id: mbo_size
         type: u4
@@ -703,13 +703,20 @@ types:
     instances:
       real:
         value: mantissa / 1000000000.0
-  decimal_s8_9_nullable:
+  decimal_s8_9_xde0b6b3a763ffff_nullable:
     seq:
       - id: value
         type: decimal_s8_9
     instances:
       is_null:
         value: value.mantissa == 999999999999999999
+  decimal_s8_9_xf21f494c589c0001_nullable:
+    seq:
+      - id: value
+        type: decimal_s8_9
+    instances:
+      is_null:
+        value: value.mantissa == -999999999999999999
   epoch_date_u2:
     seq:
       - id: days

@@ -70,7 +70,7 @@ types:
       - id: msgtype
         type: str
         size: 4
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Message type'
       - id: sendingtime
@@ -87,13 +87,13 @@ types:
       - id: sendercompid
         type: str
         size: 32
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Sender code'
       - id: targetcompid
         type: str
         size: 32
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Receiver code'
       - id: heartbtint
@@ -102,7 +102,7 @@ types:
       - id: applverid
         type: str
         size: 8
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Protocol version, in the format mm.nn, where mm is the major version number and nn is the minor version number, for example 0.30, 12.22'
   logout_message:
@@ -114,7 +114,7 @@ types:
       - id: text
         type: str
         size: 256
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Text'
   channel_heartbeat:
@@ -157,7 +157,7 @@ types:
       - id: rejecttext
         type: str
         size: 32
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Valid only in retransmission reply messages. Gives the reason the retransmission was rejected (if any)'
   market_status_message:
@@ -173,7 +173,7 @@ types:
       - id: tradingsessionid
         type: str
         size: 8
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Market data status: this field is an 8-character string; each position, counted from the left, has a specific meaning; a position with no definition is filled with a space'
       - id: totnorelatedsym
@@ -198,19 +198,19 @@ types:
       - id: mdstreamid
         type: str
         size: 5
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Market data category'
       - id: securityid
         type: str
         size: 8
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Product code'
       - id: symbol
         type: str
         size: 8
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Product short name'
       - id: preclosepx
@@ -228,7 +228,7 @@ types:
       - id: tradingphasecode
         type: str
         size: 8
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Real-time phase and flags'
       - id: market_data_snapshot_message_extendfields
@@ -259,7 +259,7 @@ types:
       - id: index_market_data_snapshot_entries_mdentrytype
         type: str
         size: 2
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Market data entry type'
       - id: index_market_data_snapshot_entries_mdentrypx
@@ -279,7 +279,7 @@ types:
       - id: market_data_snapshot_entries_mdentrytype
         type: str
         size: 2
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Market data entry type'
       - id: market_data_snapshot_entries_mdentrypx
@@ -306,13 +306,13 @@ types:
       - id: mdstreamid
         type: str
         size: 5
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Market data category'
       - id: securityid
         type: str
         size: 8
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Product code'
       - id: transacttime
@@ -348,19 +348,19 @@ types:
       - id: quoteid
         type: str
         size: 18
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Order number; for an order deletion, the order number of the deleted order'
       - id: memberid
         type: str
         size: 12
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Institution code of the quoting party''s trading participant. Blank if the initiator chooses to be anonymous'
       - id: tradercode
         type: str
         size: 12
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Quoting trader''s Yizhaitong account. Blank if the initiator chooses to be anonymous'
       - id: fullamounttrade
@@ -383,13 +383,13 @@ types:
       - id: basketid
         type: str
         size: 16
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Basket information. Positions from the left stand for basket 1 to basket N. For example, to specify baskets 1, 2 and 5, fill in "1100100000000000"'
       - id: investorname
         type: str
         size: 32
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Investor name'
       - id: bidtranstype
@@ -406,7 +406,7 @@ types:
       - id: secondaryorderid
         type: str
         size: 18
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Order number that the response price declaration corresponds to (that is, the competitive bidding declaration number)'
       - id: minqty
@@ -417,13 +417,13 @@ types:
       - id: bidapplseqnum
         type: str
         size: 18
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Buyer order number (QuoteID). Blank when there is no corresponding order'
       - id: offerapplseqnum
         type: str
         size: 18
-        encoding: ASCII
+        encoding: GBK
         pad-right: 0x20
         doc: 'Seller order number (QuoteID). Blank when there is no corresponding order'
       - id: tickbytick_trade_market_data_extension_fields_totalvaluetraded

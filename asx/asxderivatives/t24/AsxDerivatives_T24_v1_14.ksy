@@ -163,13 +163,13 @@ types:
       - id: exchange
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Denotes the exchange identifier of the contract'
       - id: instrument
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Denotes the instrument identifier of the contract'
       - id: contract_type
@@ -205,7 +205,7 @@ types:
       - id: currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Currency of contract'
       - id: lot_size_or_face_value
@@ -238,7 +238,7 @@ types:
       - id: exchange
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Denotes the exchange identifier of the contract'
       - id: contract_type
@@ -281,13 +281,13 @@ types:
       - id: exchange
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Denotes the exchange identifier of the contract'
       - id: instrument
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Denotes the instrument identifier of the contract'
       - id: contract_type
@@ -346,7 +346,7 @@ types:
       - id: currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Currency of contract'
       - id: lot_size_or_face_value
@@ -733,7 +733,7 @@ types:
       - id: trade_side_of_leg
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: '‘B’ – Order Leg is Buyer, ‘S’ – Order Leg is Seller'
       - id: printable
@@ -754,7 +754,7 @@ types:
       - id: side_of_buyer
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Side of order: “B” – Buy Order, “S” – Sell Order'
       - id: buyer_order_number
@@ -769,7 +769,7 @@ types:
       - id: side_of_seller
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Side of order: “B” – Buy Order, “S” – Sell Order'
       - id: selling_order_number
@@ -834,7 +834,7 @@ types:
       - id: trade_side_of_leg
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: '‘B’ – Order Leg is Buyer, ‘S’ – Order Leg is Seller'
       - id: printable
@@ -887,7 +887,7 @@ types:
       - id: trade_side_of_non_custom_order
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Side of non-custom order: “B” – is the Buyer, “S” – is the Seller'
       - id: printable
@@ -1009,7 +1009,7 @@ types:
       - id: settlement_type
         type: str
         size: 1
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Settlement Type'
   ad_hoc_text_message:
@@ -1023,13 +1023,13 @@ types:
       - id: source_id
         type: str
         size: 6
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Indicates source of message'
       - id: text_message
         type: str
         size: 100
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Text message'
   request_for_quote_message:

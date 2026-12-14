@@ -130,13 +130,13 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Instrument short name'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human readable long name of Instrument series'
       - id: reserved_12
@@ -149,7 +149,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading Currency'
       - id: number_of_decimals_in_price
@@ -181,13 +181,13 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Instrument short name'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human readable long name of Instrument series'
       - id: reserved_12
@@ -200,7 +200,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading Currency'
       - id: number_of_decimals_in_price
@@ -224,7 +224,7 @@ types:
       - id: leg_1_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_1_side
@@ -237,7 +237,7 @@ types:
       - id: leg_2_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_2_side
@@ -250,7 +250,7 @@ types:
       - id: leg_3_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_3_side
@@ -263,7 +263,7 @@ types:
       - id: leg_4_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_4_side
@@ -301,7 +301,7 @@ types:
       - id: state_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Name of Order Book State'
   add_order_message:
@@ -351,7 +351,7 @@ types:
       - id: itch_sequence_number
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Itch SoupBinTcp sequence number when the snapshot was taken'
   second_timestamp:

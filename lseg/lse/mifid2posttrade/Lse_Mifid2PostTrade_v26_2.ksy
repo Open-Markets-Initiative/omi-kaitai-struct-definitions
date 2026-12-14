@@ -109,7 +109,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: isin
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'ISIN Code of an instrument'
       - id: allowed_book_types
         type: allowed_book_types
@@ -119,10 +119,10 @@ types:
         enum: source_venue
         doc: 'Venue from which market data is received for the instrument'
       - id: venue_instrument_id
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'Instrument identifier used by the source venue'
       - id: tick_id
-        type: str_2_nullable
+        type: str_windows_1252_2_nullable
         doc: 'The tick structure applicable for the instrument'
       - id: reserved_8
         size: 8
@@ -134,7 +134,7 @@ types:
         type: decimal_sm8_8
         doc: 'Static Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: segment
-        type: str_6_nullable
+        type: str_windows_1252_6_nullable
         doc: 'Segment the instrument is assigned to'
       - id: reserved_12
         size: 12
@@ -143,12 +143,12 @@ types:
         size: 11
         doc: 'Reserved for future use'
       - id: currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Currency Code as per ISO 4217'
       - id: partition_id
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Trading System''s partition in which the instrument is traded'
       - id: reserved_4
         size: 4
@@ -230,7 +230,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: transaction_identification_code
-        type: str_52_nullable
+        type: str_windows_1252_52_nullable
         doc: 'A unique trade identifier. The value will be right aligned'
       - id: mifid_trade_type
         type: u1
@@ -252,35 +252,35 @@ types:
       - id: instrument_identification_code_type
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Only relevant for non-equity instruments. Empty for equity and equity-like instruments'
       - id: instrument_identification_code
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'Instrument identification number (ISIN code)'
       - id: price_notation
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Indicates if the price is expressed in monetary value or in percentage. Only relevant for non-equity instruments'
       - id: price_major_currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Major currency in which the price is expressed (applicable if the price is expressed as monetary value). Currency Code as per ISO 4217'
       - id: notional_amount
         type: str_20_nullable
         doc: 'Notional value relevant to the security. {DECIMAL-18/5} Only relevant for non-equity instruments'
       - id: notional_currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Major Currency in which the notional amount is denominated. Only relevant for non-equity instruments'
       - id: venue_of_execution
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Identification of the venue where the transaction was executed'
       - id: publication_date_and_time
         type: str_27_nullable
         doc: 'Date and time when the transaction was published'
       - id: pt_ref_price_waiver_flag
-        type: str_4_nullable
+        type: str_windows_1252_4_nullable
         doc: 'Not Applicable to LSE'
       - id: reserved_4
         size: 4
@@ -288,25 +288,25 @@ types:
       - id: market_closing_price_flag
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Market closing price flag'
       - id: pt_algo_trade
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Algorithmic trade flag'
       - id: pt_cancellation_flag
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Trade cancellation flag'
       - id: pt_amendment_flag
         type: str
         size: 4
-        encoding: ASCII
+        encoding: windows-1252
         pad-right: 0x20
         doc: 'Trade amendment flag'
       - id: reserved_1
@@ -394,31 +394,31 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  str_12_nullable:
+  str_windows_1252_12_nullable:
     seq:
       - id: value
         size: 12
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_11_nullable:
+  str_windows_1252_11_nullable:
     seq:
       - id: value
         size: 11
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_2_nullable:
+  str_windows_1252_2_nullable:
     seq:
       - id: value
         size: 2
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_sm8_8:
@@ -434,22 +434,22 @@ types:
         value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
-  str_6_nullable:
+  str_windows_1252_6_nullable:
     seq:
       - id: value
         size: 6
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_3_nullable:
+  str_windows_1252_3_nullable:
     seq:
       - id: value
         size: 3
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_sm8_4:
@@ -478,13 +478,13 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
-  str_52_nullable:
+  str_windows_1252_52_nullable:
     seq:
       - id: value
         size: 52
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   str_20_nullable:
@@ -505,13 +505,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  str_4_nullable:
+  str_windows_1252_4_nullable:
     seq:
       - id: value
         size: 4
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
 

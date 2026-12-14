@@ -117,19 +117,19 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Security short name'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human-readable long name of security'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code identifying security'
       - id: financial_product
@@ -139,7 +139,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: number_of_decimals_in_price
@@ -171,19 +171,19 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Security short name'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human-readable long name of security'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code identifying security'
       - id: financial_product
@@ -193,7 +193,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: number_of_decimals_in_price
@@ -217,7 +217,7 @@ types:
       - id: leg_1_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_1_side
@@ -230,7 +230,7 @@ types:
       - id: leg_2_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_2_side
@@ -243,7 +243,7 @@ types:
       - id: leg_3_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_3_side
@@ -256,7 +256,7 @@ types:
       - id: leg_4_symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Leg Symbol'
       - id: leg_4_side
@@ -303,7 +303,7 @@ types:
       - id: state_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Name of Order Book State'
   stressed_market_message:
@@ -433,7 +433,7 @@ types:
       - id: participant_id
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Market participant identifier associated with the entered order'
   order_executed_message:
@@ -458,10 +458,10 @@ types:
         size: 12
         doc: 'Assigned by the system to each match executed'
       - id: participant_id_owner
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant ID, owner. NOTE: Will be set to blank (space) for anonymous markets'
       - id: participant_id_counterparty
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant ID, counterparty. NOTE: Will be set to blank (space) for anonymous markets'
   order_executed_with_price_message:
     seq:
@@ -485,10 +485,10 @@ types:
         size: 12
         doc: 'Assigned by the system to each match executed'
       - id: participant_id_owner
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant ID, owner. NOTE: Will be set to blank (space) for anonymous markets'
       - id: participant_id_counterparty
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant ID, counterparty. NOTE: Will be set to blank (space) for anonymous markets'
       - id: trade_price
         type: s4
@@ -565,10 +565,10 @@ types:
         type: s4
         doc: 'Trade price'
       - id: participant_id_owner
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant ID, owner. NOTE: Will be set to blank (space) for anonymous markets'
       - id: participant_id_counterparty
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Participant ID, counterparty. NOTE: Will be set to blank (space) for anonymous markets'
       - id: printable
         type: u1
@@ -660,13 +660,13 @@ types:
     instances:
       is_null:
         value: value == -2147483648
-  str_7_nullable:
+  str_iso_8859_1_7_nullable:
     seq:
       - id: value
         size: 7
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
 

@@ -113,19 +113,19 @@ types:
       - id: symbol
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Security short name'
       - id: long_name
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Human-readable long name'
       - id: isin
         type: str
         size: 12
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'ISIN code'
       - id: financial_product
@@ -135,7 +135,7 @@ types:
       - id: trading_currency
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Trading currency'
       - id: decimals_in_price
@@ -164,7 +164,7 @@ types:
         type: u4
         doc: 'Underlying instrument ID'
       - id: strike_price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Derivative strike price. Nullable, No Value = -2147483648'
       - id: expiration_date
         type: yyyymmdd_date
@@ -214,10 +214,10 @@ types:
         type: u8
         doc: 'Tick Size for the range'
       - id: price_from
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Start of price range. Nullable, No Value = -2147483648'
       - id: price_to
-        type: s4_nullable
+        type: s4_x80000000_x0_nullable
         doc: 'End of price range. Nullable, No Value = -2147483648. Nullable, Infinity = 0'
   system_event_message:
     seq:
@@ -239,7 +239,7 @@ types:
       - id: state_name
         type: str
         size: 20
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Name of Order Book State'
   add_order_no_mpid:
@@ -264,7 +264,7 @@ types:
         type: u8
         doc: 'Visible quantity'
       - id: price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Display price. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
@@ -318,7 +318,7 @@ types:
         type: u8
         doc: 'Visible quantity'
       - id: price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Display price. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
@@ -330,7 +330,7 @@ types:
       - id: participant_id
         type: str
         size: 7
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'Market participant identifier'
   order_executed_message:
@@ -358,10 +358,10 @@ types:
         type: u4
         doc: 'Used to group combination executions'
       - id: participant_id_owner
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Owner ID (blank for anonymous markets)'
       - id: participant_id_counterparty
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Counterparty ID (blank for anonymous markets)'
   order_executed_with_price_message:
     seq:
@@ -388,13 +388,13 @@ types:
         type: u4
         doc: 'Used to group combination executions'
       - id: owner_participant_id
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Owner ID (blank for anonymous markets)'
       - id: counterparty_participant_id
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Counterparty ID (blank for anonymous markets)'
       - id: trade_price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Execution price. Nullable, No Value = -2147483648'
       - id: occurred_at_cross
         type: u1
@@ -426,7 +426,7 @@ types:
         type: u8
         doc: 'Visible quantity'
       - id: price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Display price. Nullable, No Value = -2147483648'
       - id: order_attributes
         type: order_attributes
@@ -468,13 +468,13 @@ types:
         type: u4
         doc: 'Primary identifier of an order book'
       - id: trade_price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Execution price. Nullable, No Value = -2147483648'
       - id: owner_participant_id
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Owner ID (blank for anonymous markets)'
       - id: counterparty_participant_id
-        type: str_7_nullable
+        type: str_iso_8859_1_7_nullable
         doc: 'Counterparty ID (blank for anonymous markets)'
       - id: printable
         type: u1
@@ -499,7 +499,7 @@ types:
         type: u8
         doc: 'Quantity at equilibrium price on the ask side'
       - id: equilibrium_price
-        type: s4_nullable
+        type: s4_x80000000_nullable
         doc: 'Equilibrium Price. Nullable, No Value = -2147483648'
       - id: reserved_24
         size: 24
@@ -526,7 +526,7 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
-  s4_nullable:
+  s4_x80000000_nullable:
     seq:
       - id: value
         type: s4
@@ -544,13 +544,20 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
-  str_7_nullable:
+  s4_x80000000_x0_nullable:
+    seq:
+      - id: value
+        type: s4
+    instances:
+      is_null:
+        value: value == -2147483648 or value == 0
+  str_iso_8859_1_7_nullable:
     seq:
       - id: value
         size: 7
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("ISO-8859-1")
       is_null:
         value: value[0] == 32
 

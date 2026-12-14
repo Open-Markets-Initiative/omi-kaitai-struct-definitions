@@ -194,7 +194,7 @@ types:
       - id: reason_data
         type: str
         size: len_reason_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_reason_data > 0
   terminate_message:
     seq:
@@ -401,7 +401,7 @@ types:
       - id: md_req_rej_reason_data
         type: str
         size: len_md_req_rej_reason_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_md_req_rej_reason_data > 0
   security_definition_message:
     seq:

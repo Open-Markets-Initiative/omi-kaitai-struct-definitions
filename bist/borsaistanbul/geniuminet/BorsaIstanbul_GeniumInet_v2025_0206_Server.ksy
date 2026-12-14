@@ -122,7 +122,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: order_book_id
@@ -152,7 +152,7 @@ types:
       - id: client_account
         type: str
         size: 16
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Pass-thru field. Mandatory for Fund orders (Agency/Fund Code). Account Info should use this field for the derivatives market'
       - id: order_state
@@ -162,13 +162,13 @@ types:
       - id: customer_info
         type: str
         size: 15
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Pass-thru client reference field. Non-printable ASCII characters should not exist in this field'
       - id: exchange_info_alpha_32
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Client account number. Only the first 16 bytes are used. Account Info should use this field for the equity market'
       - id: pre_trade_quantity
@@ -196,7 +196,7 @@ types:
       - id: smp_id
         type: str
         size: 3
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Defines that the order is eligible for self-match prevention. For SMP Level 1, assigned by member; for SMP Level 2, assigned by the exchange'
   order_rejected:
@@ -207,7 +207,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: reject_code
@@ -221,13 +221,13 @@ types:
       - id: replacement_order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Client-generated replacement order identifier. Must not be a token previously used in Enter Order or Replace Order transactions'
       - id: previous_order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Order token of the order that was replaced'
       - id: order_book_id
@@ -257,7 +257,7 @@ types:
       - id: client_account
         type: str
         size: 16
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Pass-thru field. Mandatory for Fund orders (Agency/Fund Code). Account Info should use this field for the derivatives market'
       - id: order_state
@@ -267,13 +267,13 @@ types:
       - id: customer_info
         type: str
         size: 15
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Pass-thru client reference field. Non-printable ASCII characters should not exist in this field'
       - id: exchange_info_alpha_32
         type: str
         size: 32
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Client account number. Only the first 16 bytes are used. Account Info should use this field for the equity market'
       - id: pre_trade_quantity
@@ -294,7 +294,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: order_book_id
@@ -319,7 +319,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: order_book_id
@@ -349,7 +349,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: order_book_id
@@ -380,7 +380,7 @@ types:
       - id: order_token
         type: str
         size: 14
-        encoding: ASCII
+        encoding: ISO-8859-9
         pad-right: 0x20
         doc: 'Client-generated order identifier'
       - id: order_book_id

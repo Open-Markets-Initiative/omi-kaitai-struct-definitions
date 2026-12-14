@@ -408,10 +408,14 @@ types:
         pad-right: 0x20
         doc: 'Base currency code of the market segment'
       - id: security_name_gccs
+        type: str
         size: 60
+        encoding: UTF-16LE
         doc: 'Security name in Traditional Chinese using Unicode UTF-16LE encoding'
       - id: security_name_gb
+        type: str
         size: 60
+        encoding: UTF-16LE
         doc: 'Security name in Simplified Chinese using Unicode UTF-16LE encoding'
       - id: lot_size
         type: u4
@@ -453,10 +457,10 @@ types:
         size: 1
         doc: 'Padding'
       - id: listing_date
-        type: yyyymmdd_date_nullable
+        type: yyyymmdd_date_x121eb25_nullable
         doc: 'Date of security listing. YYYYMMDD. Value is 19000101 for unknown listing date. Nullable, Unknown = 19000101'
       - id: delisting_date
-        type: yyyymmdd_date_nullable
+        type: yyyymmdd_date_x0_nullable
         doc: 'Date of security delisting. YYYYMMDD. Value is 0 if no date exists. Nullable, No Date = 0'
       - id: free_text
         type: str_38_nullable
@@ -855,7 +859,9 @@ types:
   headline_utf16_value:
     seq:
       - id: headline_utf16
+        type: str
         size: 320
+        encoding: UTF-16LE
         doc: 'News headline. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if NewsType is EXC'
   news_line_ascii_value:
     seq:
@@ -867,7 +873,9 @@ types:
   news_line_utf16_value:
     seq:
       - id: news_line_utf16
+        type: str
         size: 160
+        encoding: UTF-16LE
         doc: 'News line. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if NewsType is EXC'
   nanosecond_timestamp:
     seq:
@@ -900,13 +908,20 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
-  yyyymmdd_date_nullable:
+  yyyymmdd_date_x121eb25_nullable:
     seq:
       - id: value
         type: yyyymmdd_date
     instances:
       is_null:
         value: value.packed == 19000101
+  yyyymmdd_date_x0_nullable:
+    seq:
+      - id: value
+        type: yyyymmdd_date
+    instances:
+      is_null:
+        value: value.packed == 0
   str_38_nullable:
     seq:
       - id: value

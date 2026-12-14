@@ -219,7 +219,7 @@ types:
       - id: encoded_security_desc_data
         type: str
         size: len_encoded_security_desc_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_encoded_security_desc_data > 0
   security_desc:
     seq:
@@ -228,7 +228,7 @@ types:
       - id: security_desc_data
         type: str
         size: len_security_desc_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_security_desc_data > 0
   encoded_short_security_desc:
     seq:
@@ -237,7 +237,7 @@ types:
       - id: encoded_short_security_desc_data
         type: str
         size: len_encoded_short_security_desc_data
-        encoding: ASCII
+        encoding: UTF-8
         if: len_encoded_short_security_desc_data > 0
   nanosecond_timestamp:
     seq:

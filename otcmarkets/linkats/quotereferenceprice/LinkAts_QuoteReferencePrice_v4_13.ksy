@@ -177,7 +177,7 @@ types:
       - id: symbol
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
         type: millisecond_timestamp
@@ -328,7 +328,7 @@ types:
       - id: symbol
         type: str
         size: 10
-        encoding: ASCII
+        encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
         type: millisecond_timestamp

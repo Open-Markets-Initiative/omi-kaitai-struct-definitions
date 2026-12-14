@@ -128,7 +128,7 @@ types:
       - id: indices
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Samples Catalog on the Connections and Appendix document'
   effective_spread_message:
@@ -168,7 +168,7 @@ types:
       - id: indices
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Samples Catalog on the Connections and Appendix document'
   spread_quality_message:
@@ -199,7 +199,7 @@ types:
       - id: indices
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Samples Catalog on the Connections and Appendix document'
   spread_message:
@@ -233,7 +233,7 @@ types:
       - id: indices
         type: str
         size: 2
-        encoding: ASCII
+        encoding: ISO-8859-1
         pad-right: 0x20
         doc: 'See Indices Samples Catalog on the Connections and Appendix document'
   millisecond_timestamp:

@@ -116,7 +116,7 @@ types:
         type: u8
         doc: 'GTP Instrument identifier'
       - id: isin
-        type: str_12_nullable
+        type: str_windows_1252_12_nullable
         doc: 'ISIN Code of an instrument'
       - id: allowed_book_types
         type: allowed_book_types
@@ -126,10 +126,10 @@ types:
         enum: source_venue
         doc: 'Venue from which market data is received for the instrument'
       - id: venue_instrument_id
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'Instrument identifier used by the source venue'
       - id: tick_id
-        type: str_2_nullable
+        type: str_windows_1252_2_nullable
         doc: 'The tick structure applicable for the instrument'
       - id: reserved_8
         size: 8
@@ -141,7 +141,7 @@ types:
         type: decimal_sm8_8
         doc: 'Static Circuit Breaker Tolerance (%) of the instrument. Implied decimal with scale 1e-8'
       - id: segment
-        type: str_6_nullable
+        type: str_windows_1252_6_nullable
         doc: 'Segment the instrument is assigned to'
       - id: reserved_12
         size: 12
@@ -150,12 +150,12 @@ types:
         size: 11
         doc: 'Reserved for future use'
       - id: currency
-        type: str_3_nullable
+        type: str_windows_1252_3_nullable
         doc: 'Currency Code as per ISO 4217'
       - id: partition_id
         type: str
         size: 1
-        encoding: ASCII
+        encoding: windows-1252
         doc: 'Trading System''s partition in which the instrument is traded'
       - id: reserved_4
         size: 4
@@ -257,14 +257,14 @@ types:
         enum: order_book_type
         doc: 'Order book the status applies to'
       - id: participant
-        type: str_11_nullable
+        type: str_windows_1252_11_nullable
         doc: 'Identity of trading participant that submitted the order'
       - id: order_type
         type: u1
         enum: order_type
         doc: 'Type of the order'
       - id: rfq_id
-        type: str_10_nullable
+        type: str_windows_1252_10_nullable
         doc: 'Unique ID assigned to a particular RFQ by the system. Only relevant when Order Book Type is 4 = Private RFQ'
   order_modify_message:
     seq:
@@ -556,31 +556,31 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  str_12_nullable:
+  str_windows_1252_12_nullable:
     seq:
       - id: value
         size: 12
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_11_nullable:
+  str_windows_1252_11_nullable:
     seq:
       - id: value
         size: 11
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_2_nullable:
+  str_windows_1252_2_nullable:
     seq:
       - id: value
         size: 2
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_sm8_8:
@@ -596,22 +596,22 @@ types:
         value: 'negative ? -(magnitude.as<s8>) : magnitude.as<s8>'
       real:
         value: mantissa / 100000000.0
-  str_6_nullable:
+  str_windows_1252_6_nullable:
     seq:
       - id: value
         size: 6
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
-  str_3_nullable:
+  str_windows_1252_3_nullable:
     seq:
       - id: value
         size: 3
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_sm8_4:
@@ -647,13 +647,13 @@ types:
     instances:
       real:
         value: mantissa / 100000000.0
-  str_10_nullable:
+  str_windows_1252_10_nullable:
     seq:
       - id: value
         size: 10
     instances:
       text:
-        value: value.to_s("ASCII")
+        value: value.to_s("windows-1252")
       is_null:
         value: value[0] == 32
   decimal_u8_4:

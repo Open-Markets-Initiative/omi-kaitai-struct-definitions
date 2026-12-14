@@ -145,7 +145,7 @@ types:
         enum: event_code
         doc: 'System Event Codes'
       - id: orderbook_optional
-        type: u4_nullable
+        type: u4_x0_nullable
         doc: 'Used to identify if the event applies to a single orderbook within the Group. Set to 0 if the event does not apply at Orderbook level. Nullable, No Value = 0'
   price_tick_size_message:
     seq:
@@ -235,10 +235,10 @@ types:
         pad-right: 0x20
         doc: 'The instrument type code'
       - id: underlying_orderbook
-        type: u4_nullable
+        type: u4_x0_nullable
         doc: 'Unique orderbook for underlying market identifier. Nullable, No Value = 0'
       - id: strike_price
-        type: u4_nullable
+        type: u4_x7fffffff_nullable
         doc: 'The strike price for the Option. This field uses the StrikePriceDecimal field for decoding (Refer to section 2.1). Nullable, No Value = 2147483647'
       - id: strike_interval
         type: u4
@@ -540,7 +540,7 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
-  u4_nullable:
+  u4_x0_nullable:
     seq:
       - id: value
         type: u4
@@ -565,6 +565,13 @@ types:
     instances:
       is_null:
         value: value.packed == 0
+  u4_x7fffffff_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 2147483647
   decimal_u8_0:
     seq:
       - id: mantissa
