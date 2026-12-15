@@ -107,15 +107,15 @@ types:
         doc: 'Which currency the Tier Size is in and which way the prices are quoted. The section 3.3 example leaves it zero in every tier, though section 3 states only D and I'
       - id: bid_price
         type: bid_price
-        doc: 'Bid Price mantissa, which Bid Price Exponent scales. Zero for Tier Status Z. Nullable, No Value = 0'
+        doc: 'Bid Price mantissa, which Bid Price Exponent scales. Zero for Tier Status Z'
       - id: offer_price
         type: offer_price
-        doc: 'Offer Price mantissa, which Offer Price Exponent scales. Zero for Tier Status Z. Nullable, No Value = 0'
+        doc: 'Offer Price mantissa, which Offer Price Exponent scales. Zero for Tier Status Z'
   bid_price:
     seq:
       - id: bid_price_mantissa
         type: s4
-        doc: 'Bid Price mantissa, which Bid Price Exponent scales. Zero for Tier Status Z'
+        doc: 'Bid Price mantissa, which Bid Price Exponent scales. Zero for Tier Status Z. Nullable, No Value = 0'
       - id: bid_price_exponent
         type: s1
         doc: 'Power of ten the Bid Price mantissa is multiplied by, for example -5 for 0.00001'
@@ -126,7 +126,7 @@ types:
     seq:
       - id: offer_price_mantissa
         type: s4
-        doc: 'Offer Price mantissa, which Offer Price Exponent scales. Zero for Tier Status Z'
+        doc: 'Offer Price mantissa, which Offer Price Exponent scales. Zero for Tier Status Z. Nullable, No Value = 0'
       - id: offer_price_exponent
         type: s1
         doc: 'Power of ten the Offer Price mantissa is multiplied by'

@@ -211,7 +211,7 @@ types:
         type: record_header
         doc: 'DBN common header of every record'
       - id: record_body
-        size: record_header.record_length * 4 - 24
+        size: 'record_header.record_length * 4 - (16 + (_root.metadata.ts_out == ts_out::yes_field ? 8 : 0))'
         type:
           switch-on: record_header.rtype
           cases:
