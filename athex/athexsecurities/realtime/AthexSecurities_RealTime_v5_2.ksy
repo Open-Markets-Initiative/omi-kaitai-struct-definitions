@@ -119,7 +119,7 @@ types:
     seq:
       - id: free_text
         type: str
-        size-eos: true
+        size: _io.size - _io.pos - 2
         encoding: ASCII
         doc: 'The actual message, of any size between one and four hundred characters, written in English'
   trade_message:

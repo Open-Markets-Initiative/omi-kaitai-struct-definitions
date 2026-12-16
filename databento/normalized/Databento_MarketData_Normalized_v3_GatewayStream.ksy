@@ -55,11 +55,17 @@ seq:
     doc: 'The gateway sends this response following the client''s authentication request (success, and error or session_id)'
   - id: metadata
     type: metadata_struct
+    size: peek_metadata_length + 8
     doc: 'DBN metadata header, once at the start of a file or stream'
   - id: record
     type: record_struct
     repeat: eos
     doc: 'A DBN record: the common header, the record its rtype selects, and the ts_out trailer when the metadata asks for it'
+
+instances:
+  peek_metadata_length:
+    pos: _io.pos + 4
+    type: u4
 
 types:
   greeting_struct:
@@ -175,7 +181,7 @@ types:
         repeat-expr: num_symbol_mapping
         doc: 'The mappings of one raw symbol'
       - id: metadata_padding
-        size: metadata_length + 8 - 495
+        size-eos: true
         doc: 'Padding to an 8 byte boundary'
   symbol_mapping:
     seq:

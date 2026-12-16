@@ -173,9 +173,9 @@ types:
         type: u1
         enum: exchange_code
         doc: 'For listed equity markets, the market where this symbol is listed'
-      - id: price_scale_code
+      - id: symbol_price_scale_code
         type: u1
-        enum: price_scale_code
+        enum: symbol_price_scale_code
         doc: 'Specifies placement of the decimal point in price fields for this security'
       - id: security_type
         type: u1
@@ -185,7 +185,7 @@ types:
         type: u2
         doc: 'Round lot size in shares'
       - id: prev_close_price
-        type: u4
+        type: s4
         doc: 'The previous day''s closing price for this security'
       - id: prev_close_volume
         type: u4
@@ -199,8 +199,8 @@ types:
         enum: round_lot
         doc: 'Round Lots Accepted'
       - id: mpv
-        type: u2
-        doc: 'The minimum trade price increment for this security on the Pillar equity markets, in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed'
+        type: decimal_u2_4
+        doc: 'The minimum trade price increment for this security on the Pillar equity markets, in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed. Implied decimal with scale 1e-4'
       - id: unit_of_trade
         type: u2
         doc: 'The Unit of Trade in shares for this security on the Pillar equity markets. Valid values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex feed'
@@ -252,10 +252,10 @@ types:
         size: 4
         doc: 'Reserved for future use'
       - id: price_1
-        type: u4
+        type: s4
         doc: 'Default value is 0. SSR Triggering Trade Price or Indication Low Price depending on Security Status'
       - id: price_2
-        type: u4
+        type: s4
         doc: 'Default value is 0. Indication High Price if securityStatus = G or I'
       - id: ssr_triggering_exchange_id
         type: u1
@@ -305,17 +305,16 @@ types:
         type: str
         size: 11
         encoding: ASCII
-        doc: 'Underlying symbol for options in NYSE symbology (EX. BRK B)'
+        doc: 'Underlying symbol for options in NYSE symbology (EX. BRK B). NYSE Options Select - for intraday added series, this field will be zeroed out'
       - id: underlying_index
         type: u4
-        doc: 'Underlying stock mapping index'
+        doc: 'Underlying stock mapping index. NYSE Options Select - for intraday added series, this field will be zeroed out'
       - id: price_scale_code
         type: u1
-        enum: price_scale_code
         doc: 'Specifies placement of the decimal point in price fields for this security'
       - id: contract_multiplier
         type: u2
-        doc: 'Number of Underlying shares per option contract'
+        doc: 'Number of Underlying shares per option contract. NYSE Options Select - for intraday added series, this field will be zeroed out'
       - id: maturity_date
         type: yymmdd_ascii_date
         doc: 'Option maturity date - YYMMDD'
@@ -331,7 +330,7 @@ types:
       - id: closing_only_indicator
         type: u1
         enum: closing_only_indicator
-        doc: 'Closing Only Indicator'
+        doc: 'Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be zeroed out'
       - id: reserved_1
         size: 1
         doc: 'Reserved for future use'
@@ -949,6 +948,13 @@ types:
         value: time / 1000 % 1000
       nanosecond:
         value: time % 1000
+  decimal_u2_4:
+    seq:
+      - id: mantissa
+        type: u2
+    instances:
+      real:
+        value: mantissa / 10000.0
   hhmmssmmm_time:
     seq:
       - id: time
@@ -1122,6 +1128,9 @@ enums:
     11:
       id: 'nyse_texas_equities'
       doc: 'NYSE Texas Equities'
+    200:
+      id: 'nyse_options_select'
+      doc: 'NYSE Options Select'
   exchange_code:
     0x41:
       id: 'nyse_american'
@@ -1153,7 +1162,7 @@ enums:
     0x20:
       id: 'otc_or_index_based_product_space_or_0_x_20'
       doc: '(space or 0x20) for OTC or Index based product. (Note: security Type = C to identify OTC or Security Type = M to identify Index)'
-  price_scale_code:
+  symbol_price_scale_code:
     6:
       id: 'low_priced_securities'
       doc: 'Low Priced Securities'

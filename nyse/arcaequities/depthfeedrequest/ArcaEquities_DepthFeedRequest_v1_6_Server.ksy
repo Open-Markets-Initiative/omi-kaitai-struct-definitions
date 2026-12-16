@@ -37,7 +37,9 @@ meta:
   endian: le
 
 doc: 'New York Stock Exchange Nyse Arca Equities Depth Feed Request Pillar v1.6'
-doc-ref: https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Depth_Client_Specification.pdf
+doc-ref:
+  - https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Depth_Client_Specification.pdf
+  - https://www.nyse.com/market-data/technical-documents
 
 seq:
   - id: packet_header

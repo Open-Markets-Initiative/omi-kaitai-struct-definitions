@@ -131,7 +131,7 @@ types:
         type: str
         size: 10
         encoding: ASCII
-        doc: 'The execution price of the order'
+        doc: 'The execution price of the order. Implied decimal with scale 1e-4'
       - id: execution_id
         type: str
         size: 12

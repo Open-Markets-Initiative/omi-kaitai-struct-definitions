@@ -708,6 +708,13 @@ types:
         type: purge_order_bitfield_2
         if: number_of_purge_order_bitfields >= 2
         doc: 'BitSet PurgeOrder byte 2'
+      - id: num_custom_group_id
+        type: u1
+        doc: 'Number of repeating CustomGroupID included in this message'
+      - id: custom_group_id
+        type: u2
+        repeat: expr
+        repeat-expr: num_custom_group_id
       - id: clearing_firm
         type: str_4_nullable
         if: number_of_purge_order_bitfields >= 1 and purge_order_bitfield_1.purge_order_bitfield_1_clearing_firm
@@ -733,7 +740,7 @@ types:
     seq:
       - id: purge_order_bitfield_1_clearing_firm
         type: b1
-      - id: purge_order_bitfield_1_reserved_2
+      - id: purge_order_bitfield_1_mass_cancel_lockout
         type: b1
       - id: purge_order_bitfield_1_mass_cancel_inst
         type: b1
@@ -741,7 +748,7 @@ types:
         type: b1
       - id: purge_order_bitfield_1_mass_cancel_id
         type: b1
-      - id: purge_order_bitfield_1_reserved_32
+      - id: purge_order_bitfield_1_routing_firm_id
         type: b1
       - id: purge_order_bitfield_1_manual_order_indicator
         type: b1
@@ -751,9 +758,9 @@ types:
     meta:
       bit-endian: le
     seq:
-      - id: purge_order_bitfield_2_reserved_1
+      - id: purge_order_bitfield_2_symbol
         type: b1
-      - id: purge_order_bitfield_2_reserved_2
+      - id: purge_order_bitfield_2_symbol_sfx
         type: b1
       - id: purge_order_bitfield_2_reserved_4
         type: b1

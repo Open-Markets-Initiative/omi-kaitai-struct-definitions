@@ -464,17 +464,19 @@ types:
         enum: participant_id
         doc: 'ASCII character that identifies the Participant or Processor that initiated the message'
       - id: denominator_code
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'The Bid Size identifies the number of contracts being bought for an option at the Bid Price'
+        type: u1
+        enum: denominator_code
+        doc: 'The following Denominator Codes are used for all Denominator Code fields. These are Best Bid Price Denominator Code, Best Offer Price Denominator Code, Index Value Denominator Code, Premium Price Denominator Code, Strike Price Denominator Code, and Underlying Price Denominator Code'
       - id: price
         type: s4
         doc: 'Represents the price at which a buyer is willing to buy an option'
       - id: size
         type: u4
         doc: 'Identifies the number of contracts being bought for an option at the Price'
+    instances:
+      scaled_price:
+        value: 'denominator_code == denominator_code::ten ? price / 10.0 : denominator_code == denominator_code::hundred ? price / 100.0 : denominator_code == denominator_code::thousand ? price / 1000.0 : denominator_code == denominator_code::ten_thousand ? price / 10000.0 : denominator_code == denominator_code::hundred_thousand ? price / 100000.0 : denominator_code == denominator_code::million ? price / 1000000.0 : denominator_code == denominator_code::ten_million ? price / 10000000.0 : denominator_code == denominator_code::hundred_million ? price / 100000000.0 : denominator_code == denominator_code::no_fraction ? price * 1.0 : price * 1.0'
+        doc: 'Price scaled by the decimals Denominator Code states'
   best_offer_appendage:
     seq:
       - id: participant_id
@@ -482,17 +484,19 @@ types:
         enum: participant_id
         doc: 'ASCII character that identifies the Participant or Processor that initiated the message'
       - id: denominator_code
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'The Bid Size identifies the number of contracts being bought for an option at the Bid Price'
+        type: u1
+        enum: denominator_code
+        doc: 'The following Denominator Codes are used for all Denominator Code fields. These are Best Bid Price Denominator Code, Best Offer Price Denominator Code, Index Value Denominator Code, Premium Price Denominator Code, Strike Price Denominator Code, and Underlying Price Denominator Code'
       - id: price
         type: s4
         doc: 'Represents the price at which a buyer is willing to buy an option'
       - id: size
         type: u4
         doc: 'Identifies the number of contracts being bought for an option at the Price'
+    instances:
+      scaled_price:
+        value: 'denominator_code == denominator_code::ten ? price / 10.0 : denominator_code == denominator_code::hundred ? price / 100.0 : denominator_code == denominator_code::thousand ? price / 1000.0 : denominator_code == denominator_code::ten_thousand ? price / 10000.0 : denominator_code == denominator_code::hundred_thousand ? price / 100000.0 : denominator_code == denominator_code::million ? price / 1000000.0 : denominator_code == denominator_code::ten_million ? price / 10000000.0 : denominator_code == denominator_code::hundred_million ? price / 100000000.0 : denominator_code == denominator_code::no_fraction ? price * 1.0 : price * 1.0'
+        doc: 'Price scaled by the decimals Denominator Code states'
   best_bid_and_offer_appendage:
     seq:
       - id: best_bid_participant_id
@@ -502,7 +506,7 @@ types:
       - id: best_bid_denominator_code
         type: u1
         enum: best_bid_denominator_code
-        doc: 'The Bed Bid Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field'
+        doc: 'The Best Bid Price Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field'
       - id: best_bid_price
         type: s4
         doc: 'Represents the best price at which a buyer is willing to buy an option'
@@ -516,7 +520,7 @@ types:
       - id: best_offer_denominator_code
         type: u1
         enum: best_offer_denominator_code
-        doc: 'The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field'
+        doc: 'The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field'
       - id: best_offer_price
         type: s4
         doc: 'Represents the best price at which a seller is offering to sell an option'
@@ -700,7 +704,7 @@ types:
       - id: index_value_denominator_code
         type: u1
         enum: index_value_denominator_code
-        doc: 'Contains the index value using last sale values of index components'
+        doc: 'The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields'
       - id: index_value
         type: s4
         doc: 'Contains the index value using last sale values of index components'
@@ -733,7 +737,7 @@ types:
       - id: index_value_denominator_code
         type: u1
         enum: index_value_denominator_code
-        doc: 'Contains the index value using last sale values of index components'
+        doc: 'The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields'
       - id: bid_index_value
         type: s4
         doc: 'The Bid Index Value represents the value of the index’s calculation formula using the current bid values of the component securities'
@@ -1259,6 +1263,34 @@ enums:
     0x20:
       id: 'not_included_in_the_bbo'
       doc: 'Not Included In The Bbo'
+  denominator_code:
+    0x41:
+      id: 'ten'
+      doc: 'Ten'
+    0x42:
+      id: 'hundred'
+      doc: 'Hundred'
+    0x43:
+      id: 'thousand'
+      doc: 'Thousand'
+    0x44:
+      id: 'ten_thousand'
+      doc: 'Ten Thousand'
+    0x45:
+      id: 'hundred_thousand'
+      doc: 'Hundred Thousand'
+    0x46:
+      id: 'million'
+      doc: 'Million'
+    0x47:
+      id: 'ten_million'
+      doc: 'Ten Million'
+    0x48:
+      id: 'hundred_million'
+      doc: 'Hundred Million'
+    0x49:
+      id: 'no_fraction'
+      doc: 'No Fraction'
   best_bid_participant_id:
     0x41:
       id: 'nyse_american'

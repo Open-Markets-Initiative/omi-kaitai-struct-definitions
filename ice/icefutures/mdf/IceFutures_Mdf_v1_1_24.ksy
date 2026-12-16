@@ -459,9 +459,8 @@ types:
     seq:
       - id: market_id
         type: s4
-      - id: volume
+      - id: end_of_day_volume
         type: s4
-        doc: 'Electronic trade volume only, excluding block and other volumes'
       - id: block_volume
         type: s4
       - id: efs_volume
@@ -477,17 +476,17 @@ types:
       - id: low
         type: s8
         doc: 'DealPriceDenominator for the market should be applied to get the real price'
-      - id: vwap
+      - id: end_of_day_vwap
         type: s8
-        doc: 'Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price'
-      - id: settlement_price_with_deal_price_precision
+        doc: 'DealPriceDenominator for the market should be applied to get the real price'
+      - id: end_of_day_settlement_price_with_deal_price_precision
         type: s8
-        doc: 'DealPriceDenominator for the market should be applied to get this price'
+        doc: 'DealPriceDenominator for the market should be applied to get the real price. This field is kept here for backward compatibility. Client should use the new SettlementPrice field (added in 1.1.23) for better precision. DealPriceDenominator and SettlePriceDenominator might be different for some markets'
       - id: open_interest
         type: s4
       - id: message_date_time
         type: millisecond_timestamp
-        doc: 'Date time the trade was investigated. Milliseconds since Unix epoch'
+        doc: 'Date time this message was sent. Milliseconds since Unix epoch'
       - id: settlement_price
         type: s8
         doc: 'SettlePriceDenominator for the market should be applied to get the real settlement price'
@@ -1329,53 +1328,55 @@ types:
         doc: 'Apply 2 as the denominator to get the real value. For example, delta of 3.00 will be sent as 300. Implied decimal with scale 1e-2'
   old_style_options_trade_and_market_stats_message:
     seq:
-      - id: underlying_market_id
+      - id: old_style_underlying_market_id
         type: s4
-        doc: 'Unique identifier of the underlying market'
-      - id: trade_id
+        doc: 'The underlying market ID of this options market'
+      - id: old_style_trade_id
         type: s8
-        doc: 'Unique identifier of the trade message, unique per market'
-      - id: price
+      - id: old_style_price
         type: s8
-        doc: 'DealPriceDenominator for the market should be applied to get the real price'
+        doc: 'NumDecimalsOptionsPrice from the underlying market should be applied to get the real price'
       - id: quantity
         type: s4
-      - id: off_market_trade_indicator
+      - id: old_style_off_market_trade_type
         type: u1
-        enum: off_market_trade_indicator
-        doc: 'Legacy field that supports all single character trade types on ICE. The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier than 2015), ICE anticipates the introduction of 3 character trade types that will only be available in the new field. Trade types that are longer than a single character will be represented with “#” in this field'
+        enum: old_style_off_market_trade_type
+        doc: 'Only for off market trade. The value is ‘ ‘ when it is a regular trade. See Appendix B for the codes and descriptions'
       - id: transact_date_time
         type: millisecond_timestamp
         doc: 'Deal date time. Milliseconds since Unix epoch'
-      - id: option_type
+      - id: old_style_option_type
         type: u1
-        enum: option_type
-        doc: '“C” – Call, “P” – Put'
-      - id: strike_price
+        enum: old_style_option_type
+        doc: '‘1’ – Call, ‘2’ – Put'
+      - id: old_style_strike_price
         type: s8
-        doc: 'Strike Price of the option. Used in conjunction with the NumDecimalsStrikePrice. This is often different from the premium price decimals'
+        doc: 'NumDecimalsStrikePrice from the underlying market should be applied to get the real strike price'
       - id: event_code
         type: u1
         enum: event_code
-        doc: 'Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade'
+        doc: '‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade'
       - id: total_volume
         type: s4
         doc: 'N/A if set to -1'
-      - id: block_volume
+      - id: old_style_block_volume
         type: s4
-      - id: efs_volume
+        doc: 'N/A if set to -1'
+      - id: old_style_efs_volume
         type: s4
-      - id: efp_volume
+        doc: 'N/A if set to -1'
+      - id: old_style_efp_volume
         type: s4
-      - id: high
+        doc: 'N/A if set to -1'
+      - id: old_style_high
         type: s8
-        doc: 'DealPriceDenominator for the market should be applied to get the real price'
-      - id: low
+        doc: 'NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1'
+      - id: old_style_low
         type: s8
-        doc: 'DealPriceDenominator for the market should be applied to get the real price'
-      - id: vwap
+        doc: 'NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1'
+      - id: old_style_vwap
         type: s8
-        doc: 'Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price'
+        doc: 'NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1'
   millisecond_timestamp:
     seq:
       - id: time
@@ -1464,7 +1465,7 @@ enums:
       doc: 'Open Price Message'
     0x63:
       id: 'close_price_message'
-      doc: 'Close Price Message'
+      doc: 'Currently IFLX, IFLL and IFLO supports a close price published thru the iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’ settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the front end systems for IFLX. All exchange web reports will display close price as Last traded price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it does today.'
     0x4f:
       id: 'settlement_price_message'
       doc: 'Settlement prices could be official or unofficial. For a given market, the exchange usually sends out unofficial price before the official one.'
@@ -1473,10 +1474,10 @@ enums:
       doc: 'The exchange sends out Marker/Index Prices when there is an update.'
     0x75:
       id: 'end_of_day_market_summary_message'
-      doc: 'End of Day Market Summary Message'
+      doc: 'The message is streamed to client when market is closed and settlement price is available for the current trading day. This message is supported for both options and non-options markets.'
     0x66:
       id: 'market_event_message'
-      doc: 'End of Day Market Summary Message'
+      doc: 'Market Event Message'
     0x67:
       id: 'pre_open_price_indicator_message'
       doc: 'This message contains the estimate of what the opening price could be, based on the orders in the market or previous settlement price.'
@@ -1512,7 +1513,7 @@ enums:
       doc: 'This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.'
     0x34:
       id: 'fixing_lockdown_message'
-      doc: 'This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.'
+      doc: 'This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated at the end of each auction round, and again once the auction end, and the final price is published.'
     0x6d:
       id: 'market_snapshot_price_level_message'
       doc: 'This message is for price level in snapshot only.'
@@ -1542,7 +1543,7 @@ enums:
       doc: 'Option settlement prices could be official or unofficial. For a given market, the exchange usually sends out unofficial price before the official one.'
     0x57:
       id: 'old_style_options_trade_and_market_stats_message'
-      doc: 'Option settlement prices could be official or unofficial. For a given market, the exchange usually sends out unofficial price before the official one.'
+      doc: 'Old style options markets are not pre-defined and do not have their own market IDs. Deals and market statistics for old style options will be sent out via this message type. These messages can be ignored if clients are not interested in old style options. Currently it is only used for OTC options (except Henry Hub).'
   trading_status:
     0x4f:
       id: 'open'
@@ -1617,8 +1618,8 @@ enums:
       doc: 'System Priced Leg'
   aggressor_side:
     0x20:
-      id: 'none'
-      doc: 'None'
+      id: 'no_aggressor'
+      doc: 'No Aggressor'
     0x31:
       id: 'buy'
       doc: 'Buy'
@@ -1661,15 +1662,12 @@ enums:
       id: 'ipl_lower_bound_violation'
       doc: 'Ipl Lower Bound Violation Asking Too Low'
   leg_side:
-    0x20:
-      id: 'none'
-      doc: 'None'
     0x31:
-      id: 'bid'
-      doc: 'Bid'
+      id: 'buy'
+      doc: 'Buy'
     0x32:
-      id: 'offer'
-      doc: 'Offer'
+      id: 'sell'
+      doc: 'Sell'
   security_sub_type:
     0:
       id: 'none'
@@ -2507,17 +2505,14 @@ enums:
       doc: 'Final'
     0x4e:
       id: 'no_field'
-      doc: 'Final'
+      doc: 'Not Final'
   hedge_side:
-    0x20:
-      id: 'none'
-      doc: 'None'
     0x31:
-      id: 'bid'
-      doc: 'Bid'
+      id: 'buy'
+      doc: 'Buy'
     0x32:
-      id: 'offer'
-      doc: 'Offer'
+      id: 'sell'
+      doc: 'Sell'
   option_type:
     0x43:
       id: 'call'
@@ -2562,6 +2557,44 @@ enums:
     0x4e:
       id: 'no_field'
       doc: 'Guaranteed Cross Not Supported'
+  old_style_off_market_trade_type:
+    0x20:
+      id: 'regular'
+      doc: 'Regular'
+    0x4b:
+      id: 'block'
+      doc: 'Block'
+    0x53:
+      id: 'efs'
+      doc: 'EFS'
+    0x45:
+      id: 'efp'
+      doc: 'EFP'
+    0x4f:
+      id: 'efp_efs'
+      doc: 'EFP/EFS'
+    0x51:
+      id: 'eoo'
+      doc: 'EOO'
+    0x49:
+      id: 'efm'
+      doc: 'EFM'
+    0x35:
+      id: 'guaranteed_cross'
+      doc: 'Guaranteed Cross'
+    0x34:
+      id: 'basis'
+      doc: 'Basis'
+    0x56:
+      id: 'bilateral_off_exchange_trade'
+      doc: 'Bilateral Off-Exchange Trade'
+  old_style_option_type:
+    0x31:
+      id: 'call'
+      doc: 'Call'
+    0x32:
+      id: 'put'
+      doc: 'Put'
   event_code:
     0x30:
       id: 'normal_trade'

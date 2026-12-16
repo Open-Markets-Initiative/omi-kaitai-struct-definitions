@@ -772,15 +772,13 @@ types:
         type: purge_orders_bitfield_2
         if: number_of_purge_orders_bitfields >= 2
         doc: 'BitSet PurgeOrders byte 2'
-      - id: custom_group_id_cnt
+      - id: num_custom_group_id
         type: u1
         doc: 'Number of repeating CustomGroupID included in this message'
-      - id: custom_group_id_one
+      - id: custom_group_id
         type: u2
-        doc: 'First CustomGroupID. Only present if CustomGroupIDCnt is non-zero'
-      - id: custom_group_idn
-        type: u2
-        doc: 'Last CustomGroupID'
+        repeat: expr
+        repeat-expr: num_custom_group_id
       - id: clearing_firm
         type: str_4_nullable
         if: number_of_purge_orders_bitfields >= 1 and purge_orders_bitfield_1.purge_orders_bitfield_1_clearing_firm

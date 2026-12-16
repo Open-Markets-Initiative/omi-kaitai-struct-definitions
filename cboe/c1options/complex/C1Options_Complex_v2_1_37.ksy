@@ -582,7 +582,7 @@ types:
         enum: auction_opening_type
         doc: 'Auction Opening Type'
       - id: reference_price
-        type: decimal_s8_4
+        type: decimal_u8_4
         doc: 'Not used for complex series. Will contain zero value. Implied decimal with scale 1e-4'
       - id: buy_contracts
         type: u4
@@ -712,6 +712,13 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
+  decimal_u8_4:
+    seq:
+      - id: mantissa
+        type: u8
+    instances:
+      real:
+        value: mantissa / 10000.0
 
 enums:
   message_type:

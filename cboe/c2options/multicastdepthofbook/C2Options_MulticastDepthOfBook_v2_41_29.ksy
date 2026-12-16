@@ -98,7 +98,7 @@ types:
             'message_type::symbol_mapping_message': symbol_mapping_message
             'message_type::trading_status_message': trading_status_message
             'message_type::width_update': width_update
-            'message_type::auction_update_message': auction_update_message
+            'message_type::options_auction_update_message': options_auction_update_message
             'message_type::auction_summary_message': auction_summary_message
   message_header:
     seq:
@@ -529,7 +529,7 @@ types:
       - id: multiplier
         type: decimal_u4_1
         doc: 'Width multiplier. Implied decimal with scale 1e-1'
-  auction_update_message:
+  options_auction_update_message:
     seq:
       - id: time_offset
         type: nanosecond_offset
@@ -543,10 +543,10 @@ types:
       - id: auction_type
         type: u1
         enum: auction_type
-        doc: 'Auction Type'
+        doc: 'G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening'
       - id: reference_price
-        type: u8
-        doc: 'Collared price at which the periodic auction would trade'
+        type: decimal_u8_4
+        doc: 'Collared VMIM price computed on the queuing book only. Implied decimal with scale 1e-4'
       - id: buy_contracts
         type: u4
         doc: 'Cumulative Buy contracts at the Reference Price and above'
@@ -560,11 +560,9 @@ types:
         type: decimal_u8_4
         doc: 'Uncollared VMIM price computed on the queuing book only. Implied decimal with scale 1e-4'
       - id: opening_condition
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Opening Condition Values'
+        type: u1
+        enum: opening_condition
+        doc: 'O = Would open, Q = Need quote to open, B = Need more buyers (C1 Only), S = Need more sellers (C1 Only), C = Crossed Composite Market'
       - id: composite_market_bid_price
         type: decimal_u8_4
         doc: 'Bid Price of the prevailing Composite Market. Implied decimal with scale 1e-4'
@@ -582,12 +580,10 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Symbol'
-      - id: auction_summary_type
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Auction Opening Type'
+      - id: auction_type
+        type: u1
+        enum: auction_type
+        doc: 'O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only)'
       - id: price
         type: decimal_u8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
@@ -716,8 +712,8 @@ enums:
       id: 'width_update'
       doc: 'The Width Update message is used to communicate opening quote width multiplier'
     0xd1:
-      id: 'auction_update_message'
-      doc: 'On the BYX Exchange, Auction Update messages will be sent out at a randomized time between the start of an auction period and the end of the auction period minus 1 millisecond to inform participants that a Periodic Auction is taking place'
+      id: 'options_auction_update_message'
+      doc: 'Options Auction Update messages are used to disseminate price and size information and Composite Market bid and offer prices during Opening and Re-Opening (halt) auctions on the Cboe Options Exchange. Options Auction Update messages are sent every five seconds during an opening period provided that one of the field values has changed. When no values have changed, a message is sent once every 60 seconds. Refer to the Cboe Options Opening Process specification for more information.'
     0x96:
       id: 'auction_summary_message'
       doc: 'Auction Summary messages are used to disseminate the results of an auction of a complex instrument. An Opening or Re-Opening Auction Summary message for each complex instrument is sent at the conclusion of its Opening or Re-Opening auction and represents Cboe opening price.'
@@ -823,19 +819,32 @@ enums:
       id: 'rth_trading'
       doc: 'Rth Trading'
   auction_type:
+    0x47:
+      id: 'gth_opening'
+      doc: 'Gth Opening'
+    0x4f:
+      id: 'rth_opening'
+      doc: 'Rth Opening'
     0x48:
       id: 'halt_re_opening'
       doc: 'Halt Re Opening'
     0x56:
       id: 'volatility_opening'
       doc: 'Volatility Opening'
+  opening_condition:
+    0x4f:
+      id: 'would_open'
+      doc: 'Would Open'
+    0x51:
+      id: 'need_quote_to_open'
+      doc: 'Need Quote To Open'
+    0x42:
+      id: 'need_more_buyers'
+      doc: 'Need More Buyers'
+    0x53:
+      id: 'need_more_sellers'
+      doc: 'Need More Sellers'
     0x43:
-      id: 'closing_auction'
-      doc: 'Closing Auction'
-    0x49:
-      id: 'ipo_auction'
-      doc: 'Ipo Auction'
-    0x4d:
-      id: 'cboe_market_close'
-      doc: 'Cboe Market Close'
+      id: 'crossed_composite_market'
+      doc: 'Crossed Composite Market'
 

@@ -497,9 +497,8 @@ types:
     seq:
       - id: market_id
         type: s4
-      - id: volume
+      - id: end_of_day_volume
         type: s4
-        doc: 'Electronic trade volume only, excluding block and other volumes'
       - id: block_volume
         type: s4
       - id: efs_volume
@@ -515,17 +514,17 @@ types:
       - id: low
         type: s8
         doc: 'DealPriceDenominator for the market should be applied to get the real price'
-      - id: vwap
+      - id: end_of_day_vwap
         type: s8
-        doc: 'Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price'
-      - id: settlement_price_with_deal_price_precision
+        doc: 'DealPriceDenominator for the market should be applied to get the real price'
+      - id: end_of_day_settlement_price_with_deal_price_precision
         type: s8
-        doc: 'DealPriceDenominator for the market should be applied to get this price'
+        doc: 'DealPriceDenominator for the market should be applied to get the real price. This field is kept here for backward compatibility. Client should use the new SettlementPrice field (added in 1.1.23) for better precision. DealPriceDenominator and SettlePriceDenominator might be different for some markets'
       - id: open_interest
         type: s4
       - id: message_date_time
         type: millisecond_timestamp
-        doc: 'Date time the trade was investigated. Milliseconds since Unix epoch'
+        doc: 'Date time this message was sent. Milliseconds since Unix epoch'
       - id: settlement_price
         type: s8
         doc: 'SettlePriceDenominator for the market should be applied to get the real settlement price'
@@ -2008,7 +2007,7 @@ enums:
       doc: 'Open Price Message'
     0x63:
       id: 'close_price_message'
-      doc: 'Close Price Message'
+      doc: 'Currently IFLX, IFLL and IFLO support a close price published thru the iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’ settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the front end systems for IFLX. All exchange web reports will display close price as Last traded price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it does today.'
     0x4f:
       id: 'settlement_price_message'
       doc: 'Settlement prices could be official or unofficial. For a given market, the exchange usually sends out unofficial price before the official one.'
@@ -2017,10 +2016,10 @@ enums:
       doc: 'The exchange sends out Marker/Index Prices when there is an update'
     0x75:
       id: 'end_of_day_market_summary_message'
-      doc: 'The message is streamed to client when market is closed and settlement price is available for the current trading day.'
+      doc: 'The message is streamed to client when market is closed, and settlement price is available for the current trading day. This message is supported for both options and non-options markets.'
     0x66:
       id: 'market_event_message'
-      doc: 'End of Day Market Summary Message'
+      doc: 'Market Event Message'
     0x67:
       id: 'pre_open_price_indicator_message'
       doc: 'This message contains the estimate of what the opening price could be, based on the orders in the market or previous settlement price.'
@@ -2068,10 +2067,10 @@ enums:
       doc: 'This message indicates where a bundle of messages starts or ends.'
     0x33:
       id: 'fixing_transition_message'
-      doc: 'This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.'
+      doc: 'This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated when there is a transition of the fixing market.'
     0x34:
       id: 'fixing_lockdown_message'
-      doc: 'This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.'
+      doc: 'This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated at the end of each auction round, and again once the auction end, and the final price is published.'
     0x30:
       id: 'fixing_indicative_price_message'
       doc: 'This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and is disseminated at the end of the final auction when the final price is published'
@@ -2136,8 +2135,8 @@ enums:
       doc: 'System Priced Leg'
   aggressor_side:
     0x20:
-      id: 'none'
-      doc: 'None'
+      id: 'no_aggressor'
+      doc: 'No Aggressor'
     0x31:
       id: 'buy'
       doc: 'Buy'
@@ -2203,15 +2202,12 @@ enums:
       id: 'tpl'
       doc: 'TPL'
   leg_side:
-    0x20:
-      id: 'none'
-      doc: 'None'
     0x31:
-      id: 'bid'
-      doc: 'Bid'
+      id: 'buy'
+      doc: 'Buy'
     0x32:
-      id: 'offer'
-      doc: 'Offer'
+      id: 'sell'
+      doc: 'Sell'
   security_sub_type:
     0:
       id: 'none'
@@ -3113,15 +3109,12 @@ enums:
       id: 'seconds_to_end_tpl_hold'
       doc: 'If the TPL hold is scheduled to end early this will contain the number of seconds remaining for the hold period'
   hedge_side:
-    0x20:
-      id: 'none'
-      doc: 'None'
     0x31:
-      id: 'bid'
-      doc: 'Bid'
+      id: 'buy'
+      doc: 'Buy'
     0x32:
-      id: 'offer'
-      doc: 'Offer'
+      id: 'sell'
+      doc: 'Sell'
   option_type:
     0x43:
       id: 'call'
@@ -3155,10 +3148,10 @@ enums:
   flex_allowed:
     0x59:
       id: 'yes_field'
-      doc: 'Final'
+      doc: 'Flexible strikes can be created for the option market'
     0x4e:
       id: 'no_field'
-      doc: 'Not Final'
+      doc: 'Flexible strikes cannot be created for the option market'
   guaranteed_cross_supported:
     0x59:
       id: 'yes_field'

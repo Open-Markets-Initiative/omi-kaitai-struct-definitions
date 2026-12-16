@@ -608,7 +608,7 @@ types:
       - id: auction_type
         type: u1
         enum: auction_type
-        doc: 'G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening'
+        doc: 'O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only)'
       - id: price_long
         type: decimal_u8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
@@ -632,7 +632,7 @@ types:
       - id: auction_type
         type: u1
         enum: auction_type
-        doc: 'G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening'
+        doc: 'B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None'
       - id: side
         type: u1
         enum: side
@@ -1043,30 +1043,18 @@ enums:
       id: 'volatility'
       doc: 'Volatility'
   auction_type:
-    0x4f:
-      id: 'opening_auction'
-      doc: 'Opening Auction'
-    0x43:
-      id: 'closing_auction'
-      doc: 'Closing Auction'
     0x47:
       id: 'gth_opening'
       doc: 'Gth Opening'
+    0x4f:
+      id: 'rth_opening'
+      doc: 'Rth Opening'
     0x48:
-      id: 'halt_auction'
-      doc: 'Halt Auction'
-    0x49:
-      id: 'ipo_auction'
-      doc: 'Ipo Auction'
-    0x4d:
-      id: 'cboe_market_close'
-      doc: 'Cboe Market Close'
+      id: 'halt_re_opening'
+      doc: 'Halt Re Opening'
     0x56:
-      id: 'volitility_auction'
-      doc: 'Volitility Auction'
-    0x50:
-      id: 'periodic_auction'
-      doc: 'Periodic Auction'
+      id: 'volatility_opening'
+      doc: 'Volatility Opening'
   opening_condition:
     0x4f:
       id: 'would_open'

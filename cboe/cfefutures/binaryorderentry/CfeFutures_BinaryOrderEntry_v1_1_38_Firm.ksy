@@ -418,11 +418,13 @@ types:
       - id: oeo_id
         type: str_18_nullable
         doc: 'Identifies the Order Entry Operator responsible for this message'
-      - id: custom_group_id_cnt
+      - id: num_custom_group_id
         type: u1
         doc: 'Number of repeating CustomGroupId’s included in this message'
       - id: custom_group_id
         type: u2
+        repeat: expr
+        repeat-expr: num_custom_group_id
         doc: 'Used to group orders for use in mass cancels where multiple orders can be cancelled by specifying a list of CustomGroupIds'
   quote_update:
     seq:

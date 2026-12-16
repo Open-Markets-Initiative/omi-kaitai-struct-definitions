@@ -103,7 +103,7 @@ types:
   replay_complete_message:
     seq:
       - id: message_count
-        type: u8
+        type: u4
         doc: 'The number of messages which were sent in the replay'
   stream_begin_message:
     seq:
@@ -199,26 +199,26 @@ enums:
       doc: 'Malformed Token'
     0x55:
       id: 'token_type_unsupported'
-      doc: 'Token type unsupported by this server'
+      doc: 'Token type unsupported (by this server)'
     0x56:
       id: 'token_type_invalid'
-      doc: 'Token type invalid on any server'
+      doc: 'Token Type invalid (on any server)'
     0x41:
       id: 'authorization_failed'
       doc: 'Authorization failed'
   replay_reject_code:
     0x52:
       id: 'replay_requests_are_not_allowed'
-      doc: 'Stream requests are not allowed by this server. Must use replay requests to receive data'
+      doc: 'Replay requests are not allowed by this server. Must use stream requests to receive data'
     0x41:
       id: 'replay_all_requests_are_not_allowed'
-      doc: 'Replay all requests are not allowed by this server'
+      doc: 'Replay all requests are not allowed by this server. Must use ranged replay requests to receive data'
     0x50:
       id: 'not_the_active_session'
       doc: 'The session ID on the request is not the active session'
     0x53:
       id: 'sequence_number_out_of_range'
-      doc: 'Start sequence number out of range'
+      doc: 'The start sequence number is out of range'
   stream_reject_code:
     0x52:
       id: 'stream_requests_are_not_allowed'

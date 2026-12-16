@@ -37,7 +37,9 @@ meta:
   endian: le
 
 doc: 'New York Stock Exchange New York Stock Exchange Equities Depth Feed Request Pillar v1.1'
-doc-ref: https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Depth_Client_Specification.pdf
+doc-ref:
+  - https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Depth_Client_Specification.pdf
+  - https://www.nyse.com/market-data/technical-documents
 
 seq:
   - id: packet_header

@@ -6,7 +6,7 @@
 #   Protocol: Best Quote And Trade
 #   Encoding: Exchange Data Publisher
 #   Version: 1.7.a
-#   Date: 07/24/2017
+#   Date: 06/01/2016
 #   Specification: NYSE_BQT_Client_Specification.pdf
 #
 # Script:
@@ -98,7 +98,7 @@ types:
             'message_type::bqt_message': bqt_message
             'message_type::consolidated_single_sided_quote_message': consolidated_single_sided_quote_message
             'message_type::consolidated_trade_message': consolidated_trade_message
-            'message_type::consolidated_trade_cancel_message': consolidated_trade_cancel_message
+            'message_type::consolidated_trade_cancel_bust_message': consolidated_trade_cancel_bust_message
             'message_type::consolidated_trade_correction_message': consolidated_trade_correction_message
             'message_type::consolidated_stock_summary_message': consolidated_stock_summary_message
             'message_type::consolidated_volume_message': consolidated_volume_message
@@ -295,9 +295,9 @@ types:
       - id: symbol_index
         type: u4
         doc: 'The unique ID of this symbol for all products within this market. This ID cannot be used to cross reference a security between markets'
-      - id: next_source_seq_num
+      - id: next_source_seq_number
         type: u4
-        doc: 'The sequence number in the next message for this symbol'
+        doc: 'The source sequence number value that the recipient should expect in the immediately succeeding data packet for the specified symbol'
       - id: market_id
         type: u2
         enum: market_id
@@ -313,12 +313,12 @@ types:
       - id: symbol_index
         type: u4
         doc: 'The unique ID of this symbol for all products within this market. This ID cannot be used to cross reference a security between markets'
-      - id: symbol_seq_num
+      - id: symbol_seq_number
         type: u4
         doc: 'The unique ID of this message in the sequence of messages published for this specific symbol'
       - id: trade_session
         type: trade_session
-        doc: 'A trading session value'
+        doc: 'A Trading Session can be a combination of the three-bit values'
       - id: market_id
         type: u2
         enum: market_id
@@ -336,7 +336,7 @@ types:
       - id: ok_for_late_hours
         type: b1
         doc: 'Ok for late hours'
-      - id: reserved
+      - id: reserved_5
         type: b5
         doc: 'Reserved'
   consolidated_security_status_message:
@@ -350,7 +350,7 @@ types:
       - id: symbol_index
         type: u4
         doc: 'The unique ID of this symbol for all products within this market. This ID cannot be used to cross reference a security between markets'
-      - id: symbol_seq_num
+      - id: symbol_seq_number
         type: u4
         doc: 'The unique ID of this message in the sequence of messages published for this specific symbol'
       - id: security_status
@@ -377,17 +377,17 @@ types:
       - id: ssr_triggering_exchange_id
         type: u1
         enum: ssr_triggering_exchange_id
-        doc: 'This field is only populated when securityStatus = A and this security is listed on this exchange. Otherwise it is defaulted to 0x20'
+        doc: 'This field is only populated when securityStatus = ‘A’, and otherwise is defaulted to ‘0x20’'
       - id: ssr_triggering_volume
         type: u4
-        doc: 'This field is only populated when securityStatus = A and this security is listed on this exchange'
+        doc: 'Default value is 0. This field is only populated when securityStatus = ‘A’'
       - id: time
         type: hhmmssmmm_time_nullable
         doc: 'Format : HHMMSSmmm (mmm = milliseconds). Nullable, Not Applicable = 0'
       - id: ssr_state
         type: u1
         enum: ssr_state
-        doc: 'The current SSR state, which this msg updates if the Security Status field contains an SSR Code. Valid. Nullable, No Value = 0'
+        doc: 'The current SSR state, which this msg updates if the Security Status field contains an SSR Code. Nullable, No Value = 0'
       - id: market_state
         type: u1
         enum: market_state
@@ -395,7 +395,7 @@ types:
       - id: session_state
         type: u1
         enum: session_state
-        doc: 'Unused. Defaulted to 0x00. Nullable, No Value = 0'
+        doc: 'The current Session State. Nullable, No Value = 0'
   refresh_header_message:
     seq:
       - id: current_refresh_pkt
@@ -426,13 +426,13 @@ types:
         doc: 'The unique ID of this message in the sequence of messages published for this specific symbol'
       - id: ask_price
         type: u4
-        doc: 'The Ask price'
+        doc: 'The Ask price. Use the Price scale from the symbol mapping index'
       - id: ask_volume
         type: u4
         doc: 'The Ask size'
       - id: bid_price
         type: u4
-        doc: 'The Bid price'
+        doc: 'The Bid price. Use the Price scale from the symbol mapping index'
       - id: bid_volume
         type: u4
         doc: 'The Bid size'
@@ -445,8 +445,7 @@ types:
         enum: bid_quote_condition
         doc: 'Bid Quote Condition'
       - id: retail_pricing_indicator
-        type: u1
-        enum: retail_pricing_indicator
+        type: retail_pricing_indicator
         doc: 'Retail Pricing Indicator'
       - id: market_id_of_best_ask
         type: u2
@@ -456,6 +455,19 @@ types:
         type: u2
         enum: market_id_of_best_bid
         doc: 'The ID of the Originating Market of best bid'
+  retail_pricing_indicator:
+    meta:
+      bit-endian: le
+    seq:
+      - id: retail_interest_on_the_bid_side
+        type: b1
+        doc: 'Retail Interest on the Bid side'
+      - id: retail_interest_on_the_ask_side
+        type: b1
+        doc: 'Retail Interest on the Ask side'
+      - id: reserved_6
+        type: b6
+        doc: 'Reserved'
   consolidated_single_sided_quote_message:
     seq:
       - id: symbol_index
@@ -470,7 +482,7 @@ types:
         doc: 'The side of the order'
       - id: price
         type: u4
-        doc: 'The price'
+        doc: 'The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification'
       - id: volume
         type: u4
         doc: 'The order quantity in shares'
@@ -478,10 +490,9 @@ types:
         type: u1
         enum: quote_condition
         doc: 'Quote Condition value. Nullable, Empty Quote = 0'
-      - id: rpi_indicator
-        type: u1
-        enum: rpi_indicator
-        doc: 'Retail Pricing Indicator value'
+      - id: retail_pricing_indicator
+        type: retail_pricing_indicator
+        doc: 'Retail Pricing Indicator'
       - id: market_id
         type: u2
         enum: market_id
@@ -497,7 +508,7 @@ types:
       - id: symbol_index
         type: u4
         doc: 'The unique ID of this symbol for all products within this market. This ID cannot be used to cross reference a security between markets'
-      - id: symbol_seq_num
+      - id: symbol_seq_number
         type: u4
         doc: 'The unique ID of this message in the sequence of messages published for this specific symbol'
       - id: trade_id
@@ -505,7 +516,7 @@ types:
         doc: 'The unique Trade ID assigned by the source system'
       - id: price
         type: u4
-        doc: 'The price'
+        doc: 'The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification'
       - id: volume
         type: u4
         doc: 'The order quantity in shares'
@@ -525,11 +536,30 @@ types:
         type: u1
         enum: trade_condition_4
         doc: 'SRO Required Detail'
+      - id: trade_through_exempt
+        type: u1
+        enum: trade_through_exempt
+        doc: 'Trade Through Exempt'
+      - id: liquidity_flag
+        type: u1
+        doc: 'This field indicates which side added liquidity to the trade. Bit Shift values: 0x01 Buy Side, 0x02 Sell Side, 0x04 No Liquidity added. A value of 32 or '' '' denotes information not available from source system'
+      - id: ask_price
+        type: u4
+        doc: 'The Ask price. Use the Price scale from the symbol mapping index'
+      - id: ask_volume
+        type: u4
+        doc: 'The Ask size'
+      - id: bid_price
+        type: u4
+        doc: 'The Bid price. Use the Price scale from the symbol mapping index'
+      - id: bid_volume
+        type: u4
+        doc: 'The Bid size'
       - id: market_id
         type: u2
         enum: market_id
         doc: 'ID of the Originating Market'
-  consolidated_trade_cancel_message:
+  consolidated_trade_cancel_bust_message:
     seq:
       - id: source_time
         type: second_timestamp
@@ -545,7 +575,7 @@ types:
         doc: 'The unique ID of this message in the sequence of messages published for this specific symbol'
       - id: trade_id
         type: u4
-        doc: 'The unique Trade ID assigned by the source system'
+        doc: 'The ID of trade being cancelled'
       - id: market_id
         type: u2
         enum: market_id
@@ -569,10 +599,10 @@ types:
         doc: 'The ID of the Trade being corrected'
       - id: trade_id
         type: u4
-        doc: 'The unique Trade ID assigned by the source system'
+        doc: 'The Trade ID identifies a unique Trade execution'
       - id: price
         type: u4
-        doc: 'The price'
+        doc: 'The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification'
       - id: volume
         type: u4
         doc: 'The order quantity in shares'
@@ -592,6 +622,10 @@ types:
         type: u1
         enum: trade_condition_4
         doc: 'SRO Required Detail'
+      - id: trade_through_exempt
+        type: u1
+        enum: trade_through_exempt
+        doc: 'Trade Through Exempt'
       - id: market_id
         type: u2
         enum: market_id
@@ -631,16 +665,23 @@ types:
         type: u2
         enum: market_id_of_open_price
         doc: 'The ID of the Originating Market'
-      - id: num_close_prices
+      - id: num_close_price
         type: u1
         doc: 'The number of Market ID/Closing Price pairs. Values can be 0-3'
+      - id: close_price
+        type: close_price
+        repeat: expr
+        repeat-expr: num_close_price
+        doc: 'Market ID/Closing Price pairs'
+  close_price:
+    seq:
       - id: market_id_of_the_close
         type: u2
         enum: market_id_of_the_close
         doc: 'The ID of the Originating Market'
       - id: close
         type: u4
-        doc: 'The Closing price of the stock for the day'
+        doc: 'The Closing price of the stock for the day. Use the Price scale from the symbol mapping index'
   consolidated_volume_message:
     seq:
       - id: symbol_index
@@ -781,10 +822,10 @@ enums:
       doc: 'In case of a failure and recovery of a Matching Engine or an XDP Publisher, the publisher may send a full state refresh for every symbol affected. This kind of unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of a Symbol Clear message by clearing all state information for the specified symbol in anticipation of receiving a full state refresh.'
     33:
       id: 'consolidated_trading_session_change_message'
-      doc: 'This message is sent on both the BBO feed and the Trades feed from the Arca market only.'
+      doc: 'This message is sent on both the BBO feed and the Trades feed.'
     34:
       id: 'consolidated_security_status_message'
-      doc: 'This message informs clients of changes in the status of a specific security, such as Trading Halts, Short Sale Restriction state changes, etc.'
+      doc: 'This message is sent on both the BBO feed and the Trades feed. This message will be sent to inform the subscribers of Trading Halts on the securities traded. The Market ID allows clients to know which exchange is involved.'
     35:
       id: 'refresh_header_message'
       doc: 'The first message in each packet of refresh messages published over the Refresh multicast channels is of this type.'
@@ -798,7 +839,7 @@ enums:
       id: 'consolidated_trade_message'
       doc: 'The Trade messages provided on the Trades feed are the same Trade messages provided to the Cta. All Trades are passed through and marked with the originating Market ID.'
     221:
-      id: 'consolidated_trade_cancel_message'
+      id: 'consolidated_trade_cancel_bust_message'
       doc: 'This message is sent when a trade is cancelled'
     222:
       id: 'consolidated_trade_correction_message'
@@ -814,29 +855,14 @@ enums:
       id: 'nyse_group_bqt'
       doc: 'NYSE Group (BQT)'
     1:
-      id: 'nyse_cash'
-      doc: 'NYSE Cash'
+      id: 'nyse'
+      doc: 'NYSE'
     3:
-      id: 'nyse_arca_cash'
-      doc: 'NYSE Arca Cash'
-    4:
-      id: 'nyse_arca_options'
-      doc: 'NYSE Arca Options'
-    5:
-      id: 'nyse_bonds'
-      doc: 'NYSE Bonds'
-    6:
-      id: 'global_otc'
-      doc: 'Global OTC'
-    8:
-      id: 'nyse_amex_options'
-      doc: 'NYSE Amex Options'
+      id: 'nyse_arca'
+      doc: 'NYSE Arca'
     9:
-      id: 'nyse_american_equities'
-      doc: 'NYSE American Equities'
-    10:
-      id: 'nyse_national_equities'
-      doc: 'NYSE National Equities'
+      id: 'nyse_mkt'
+      doc: 'NYSE MKT'
   exchange_code:
     0x41:
       id: 'nyse_american'
@@ -966,7 +992,7 @@ enums:
   security_status:
     0x33:
       id: 'opening_delay'
-      doc: 'Opening Delay (NYSE tape A only)'
+      doc: 'Opening Delay (NYSE/MKT only)'
     0x34:
       id: 'trading_halt'
       doc: 'Trading Halt'
@@ -975,7 +1001,7 @@ enums:
       doc: 'Resume'
     0x36:
       id: 'no_openno_resume'
-      doc: 'No open/no resume (NYSE tape A only)'
+      doc: 'No open/no resume (NYSE/MKT only)'
     0x41:
       id: 'short_sale_restriction_activated_day_1'
       doc: 'Short Sale Restriction Activated (Day 1)'
@@ -989,14 +1015,14 @@ enums:
       id: 'pre_opening'
       doc: 'Pre-opening'
     0x4f:
-      id: 'core_session'
-      doc: 'Core session'
+      id: 'opened'
+      doc: 'Opened'
     0x58:
       id: 'closed'
       doc: 'Closed'
     0x54:
-      id: 'time'
-      doc: 'Time'
+      id: 't_time'
+      doc: 'T - Time'
     0x49:
       id: 'price_indication'
       doc: 'Price Indication'
@@ -1042,14 +1068,14 @@ enums:
       doc: 'Market Wide Circuit Breaker Halt Level 3'
   ssr_triggering_exchange_id:
     0x41:
-      id: 'nyse_american'
-      doc: 'NYSE American'
+      id: 'nyse_mkt'
+      doc: 'NYSE MKT'
     0x42:
       id: 'nasdaq_omx_bx'
       doc: 'NASDAQ OMX BX'
     0x43:
-      id: 'nyse_national'
-      doc: 'NYSE National'
+      id: 'nsx'
+      doc: 'NSX'
     0x44:
       id: 'finra'
       doc: 'FINRA'
@@ -1080,9 +1106,6 @@ enums:
     0x54:
       id: 'nasdaq_omx'
       doc: 'NASDAQ OMX'
-    0x56:
-      id: 'iex'
-      doc: 'IEX'
     0x57:
       id: 'cbsx'
       doc: 'CBSX'
@@ -1108,10 +1131,10 @@ enums:
   market_state:
     0x50:
       id: 'pre_opening'
-      doc: 'Pre-opening'
+      doc: 'Pre-Opening'
     0x4f:
-      id: 'core_session'
-      doc: 'Core session'
+      id: 'opened'
+      doc: 'Opened'
     0x58:
       id: 'closed'
       doc: 'Closed'
@@ -1151,19 +1174,6 @@ enums:
     0x57:
       id: 'slow_on_the_bid_and_ask'
       doc: 'Slow on the Bid and Ask due to a Set Slow List'
-  retail_pricing_indicator:
-    0x00:
-      id: 'no_retail_interest'
-      doc: 'No Retail Interest'
-    0x01:
-      id: 'retail_interest_on_the_bid_side'
-      doc: 'Retail Interest on the Bid side'
-    0x02:
-      id: 'retail_interest_on_the_ask_side'
-      doc: 'Retail Interest on the Ask side'
-    0x03:
-      id: 'combination_of_retail_interest_on_bid_and_ask_side'
-      doc: 'Combination of Retail Interest on Bid and Ask side'
   market_id_of_best_ask:
     0:
       id: 'nyse_group_bqt'
@@ -1175,8 +1185,8 @@ enums:
       id: 'nyse_arca'
       doc: 'NYSE Arca'
     9:
-      id: 'nyse_american'
-      doc: 'NYSE American'
+      id: 'nyse_mkt'
+      doc: 'NYSE MKT'
   market_id_of_best_bid:
     0:
       id: 'nyse_group_bqt'
@@ -1188,8 +1198,8 @@ enums:
       id: 'nyse_arca'
       doc: 'NYSE Arca'
     9:
-      id: 'nyse_american'
-      doc: 'NYSE American'
+      id: 'nyse_mkt'
+      doc: 'NYSE MKT'
   side:
     0x42:
       id: 'buy'
@@ -1210,19 +1220,6 @@ enums:
     0x57:
       id: 'slow_on_the_bid_and_ask'
       doc: 'Slow on the Bid and Ask due to a Set Slow List'
-  rpi_indicator:
-    0x20:
-      id: 'no_retail_interest'
-      doc: 'Space means no retail interest (default)'
-    0x41:
-      id: 'interest_on_bid'
-      doc: 'Retail interest on the bid side'
-    0x42:
-      id: 'interest_on_offer'
-      doc: 'Retail interest on the offer side'
-    0x43:
-      id: 'interest_on_bid_and_offer'
-      doc: 'Retail interest on the bid and offer sides'
   trade_condition_1:
     0x40:
       id: 'regular_sale'
@@ -1294,8 +1291,8 @@ enums:
       id: 'odd_lot_trade'
       doc: 'Odd Lot Trade'
     0x4b:
-      id: 'rule_127_nyse_only_or_rule_155_nyse_american_only'
-      doc: 'Rule 127 (NYSE only) or Rule 155 (NYSE American Only)'
+      id: 'rule_127_nyse_only_or_rule_155_nyse_mkt_only'
+      doc: 'Rule 127 (NYSE only) or Rule 155 (NYSE MKT Only)'
     0x4d:
       id: 'official_closing_price'
       doc: 'Official Closing Price'
@@ -1311,6 +1308,13 @@ enums:
     0x58:
       id: 'cross_trade'
       doc: 'Cross Trade'
+  trade_through_exempt:
+    0x58:
+      id: 'value_x58'
+      doc: '611 Trade through Exempt'
+    0x20:
+      id: 'na'
+      doc: 'N/A'
   market_id_of_high_price:
     0:
       id: 'nyse_group_bqt'
@@ -1322,8 +1326,8 @@ enums:
       id: 'nyse_arca'
       doc: 'NYSE Arca'
     9:
-      id: 'nyse_american'
-      doc: 'NYSE American'
+      id: 'nyse_mkt'
+      doc: 'NYSE MKT'
   market_id_of_low_price:
     0:
       id: 'nyse_group_bqt'
@@ -1335,8 +1339,8 @@ enums:
       id: 'nyse_arca'
       doc: 'NYSE Arca'
     9:
-      id: 'nyse_american'
-      doc: 'NYSE American'
+      id: 'nyse_mkt'
+      doc: 'NYSE MKT'
   market_id_of_open_price:
     0:
       id: 'nyse_group_bqt'
@@ -1348,8 +1352,8 @@ enums:
       id: 'nyse_arca'
       doc: 'NYSE Arca'
     9:
-      id: 'nyse_american'
-      doc: 'NYSE American'
+      id: 'nyse_mkt'
+      doc: 'NYSE MKT'
   market_id_of_the_close:
     0:
       id: 'nyse_group_bqt'
@@ -1361,8 +1365,8 @@ enums:
       id: 'nyse_arca'
       doc: 'NYSE Arca'
     9:
-      id: 'nyse_american'
-      doc: 'NYSE American'
+      id: 'nyse_mkt'
+      doc: 'NYSE MKT'
   reason:
     0:
       id: 'new_trade'

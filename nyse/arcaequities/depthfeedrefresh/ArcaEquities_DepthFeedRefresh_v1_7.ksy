@@ -37,7 +37,9 @@ meta:
   endian: le
 
 doc: 'New York Stock Exchange Nyse Arca Equities Depth Feed Refresh Pillar v1.7'
-doc-ref: https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Depth_Client_Specification.pdf
+doc-ref:
+  - https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Depth_Client_Specification.pdf
+  - https://www.nyse.com/market-data/technical-documents
 
 seq:
   - id: packet_header
@@ -153,7 +155,7 @@ types:
         type: u2
         doc: 'Round lot size in shares'
       - id: prev_close_price
-        type: u4
+        type: s4
         doc: 'The previous day''s closing price for this security'
       - id: prev_close_volume
         type: u4
@@ -205,10 +207,10 @@ types:
         size: 2
         doc: 'Reserved for future use. Disregard any content'
       - id: price_1
-        type: u4
+        type: s4
         doc: 'Default value is 0. If securityStatus = A and this security is listed on this exchange, then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is the Indication Low Price'
       - id: price_2
-        type: u4
+        type: s4
         doc: 'Default value is 0. If securityStatus = G or I, then this field is the Indication High Price'
       - id: ssr_triggering_exchange_id
         type: u1

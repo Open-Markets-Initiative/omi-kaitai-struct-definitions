@@ -556,7 +556,7 @@ types:
       - id: best_bid_denominator_code
         type: u1
         enum: best_bid_denominator_code
-        doc: 'The Bed Bid Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field'
+        doc: 'The Best Bid Price Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field'
       - id: best_bid_price
         type: s4
         doc: 'Represents the best price at which a buyer is willing to buy an option'
@@ -576,7 +576,7 @@ types:
       - id: best_offer_denominator_code
         type: u1
         enum: best_offer_denominator_code
-        doc: 'The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field'
+        doc: 'The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field'
       - id: best_offer_price
         type: s4
         doc: 'Represents the best price at which a seller is offering to sell an option'
@@ -596,7 +596,7 @@ types:
       - id: best_bid_denominator_code
         type: u1
         enum: best_bid_denominator_code
-        doc: 'The Bed Bid Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field'
+        doc: 'The Best Bid Price Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field'
       - id: best_bid_price
         type: s4
         doc: 'Represents the best price at which a buyer is willing to buy an option'
@@ -610,7 +610,7 @@ types:
       - id: best_offer_denominator_code
         type: u1
         enum: best_offer_denominator_code
-        doc: 'The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field'
+        doc: 'The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field'
       - id: best_offer_price
         type: s4
         doc: 'Represents the best price at which a seller is offering to sell an option'
@@ -781,7 +781,7 @@ types:
       - id: index_value_denominator_code
         type: u1
         enum: index_value_denominator_code
-        doc: 'Contains the index value using last sale values of index components'
+        doc: 'The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields'
       - id: index_value
         type: s4
         doc: 'Contains the index value using last sale values of index components'
@@ -817,7 +817,7 @@ types:
       - id: index_value_denominator_code
         type: u1
         enum: index_value_denominator_code
-        doc: 'Contains the index value using last sale values of index components'
+        doc: 'The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields'
       - id: bid_index_value
         type: s4
         doc: 'The Bid Index Value represents the value of the index’s calculation formula using the current bid values of the component securities'

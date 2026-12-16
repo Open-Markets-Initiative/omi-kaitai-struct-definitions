@@ -432,8 +432,8 @@ types:
         enum: price_protection
         doc: 'L=Local Market, N=National Market'
       - id: effective_time
-        type: u8
-        doc: 'Agreed upon time for the stopped price. UTC time in milliseconds'
+        type: millisecond_timestamp
+        doc: 'Agreed upon time for the stopped price. UTC time in milliseconds. Milliseconds since Unix epoch'
       - id: disclosure_mask
         type: u1
         doc: 'See Disclosure Mask Field (bits 0-5: Firm, Clearing Account, CMTA Account, Side, Price, Quantity; a set bit makes the attribute visible)'
@@ -688,6 +688,19 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  millisecond_timestamp:
+    seq:
+      - id: time
+        type: s8
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
 
 enums:
   client_packet_type:

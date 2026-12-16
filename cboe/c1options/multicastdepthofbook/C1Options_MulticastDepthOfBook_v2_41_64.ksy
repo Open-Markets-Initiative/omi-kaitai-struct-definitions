@@ -578,7 +578,7 @@ types:
       - id: auction_type
         type: u1
         enum: auction_type
-        doc: 'Auction Type'
+        doc: 'G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening'
       - id: reference_price
         type: decimal_u8_4
         doc: 'Collared VMIM price computed on the queuing book only. Implied decimal with scale 1e-4'
@@ -618,7 +618,7 @@ types:
       - id: auction_type
         type: u1
         enum: auction_type
-        doc: 'Auction Type'
+        doc: 'O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only)'
       - id: price_long
         type: decimal_u8_4
         doc: 'The limit order price. Implied decimal with scale 1e-4'
@@ -642,7 +642,7 @@ types:
       - id: auction_type
         type: u1
         enum: auction_type
-        doc: 'Auction Type'
+        doc: 'B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None'
       - id: side
         type: str
         size: 1

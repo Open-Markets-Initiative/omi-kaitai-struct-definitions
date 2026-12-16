@@ -131,7 +131,7 @@ types:
         type: str
         size: 10
         encoding: ASCII
-        doc: 'BBO Collared auction price'
+        doc: 'BBO Collared auction price. Implied decimal with scale 1e-4'
       - id: buy_shares
         type: str
         size: 10
@@ -146,12 +146,12 @@ types:
         type: str
         size: 10
         encoding: ASCII
-        doc: 'Price at which the auction book and the continuous book would match'
+        doc: 'Price at which the auction book and the continuous book would match. Implied decimal with scale 1e-4'
       - id: auction_only_price_short
         type: str
         size: 10
         encoding: ASCII
-        doc: 'Price at which the auction book would match using only Eligible Auction Orders'
+        doc: 'Price at which the auction book would match using only Eligible Auction Orders. Implied decimal with scale 1e-4'
   extended_auction_update_message:
     seq:
       - id: stock_symbol
@@ -205,7 +205,7 @@ types:
         type: str
         size: 10
         encoding: ASCII
-        doc: 'Auction price or CMC match price'
+        doc: 'Auction price or CMC match price. Implied decimal with scale 1e-4'
       - id: shares
         type: str
         size: 10
