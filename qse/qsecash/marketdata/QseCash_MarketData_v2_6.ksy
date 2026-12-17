@@ -1168,7 +1168,7 @@ types:
         type: yyyymmdd_date
         doc: 'Date of order (YYYYMMDD)'
       - id: order_priority_date
-        type: u4
+        type: yyyymmdd_date
         doc: 'Date giving the priority of the order (YYYYMMDD)'
       - id: order_priority_time
         type: hhmmssmmm_time

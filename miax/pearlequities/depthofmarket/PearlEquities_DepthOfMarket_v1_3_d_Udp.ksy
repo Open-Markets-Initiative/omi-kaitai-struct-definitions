@@ -557,6 +557,13 @@ enums:
     0x53:
       id: 'sell'
       doc: 'Sell'
+  order_position:
+    0:
+      id: 'kept_position'
+      doc: 'Order kept its position in the book'
+    1:
+      id: 'lost_position'
+      doc: 'Order lost its position in the book'
   esesm_packet_type:
     0x73:
       id: 'sequenced_data_packet'

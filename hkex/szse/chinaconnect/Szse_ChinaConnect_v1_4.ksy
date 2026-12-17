@@ -195,8 +195,8 @@ types:
         size: 6
         doc: 'Padding'
       - id: listing_date
-        type: u4
-        doc: 'Date of security listing. YYYYMMDD. Value is 19000101 for unknown listing date'
+        type: yyyymmdd_date_nullable
+        doc: 'Date of security listing. YYYYMMDD. Value is 19000101 for unknown listing date. Nullable, Unknown = 19000101'
       - id: filler_7
         size: 7
         doc: 'Padding'
@@ -284,6 +284,24 @@ types:
     instances:
       real:
         value: mantissa / 1000.0
+  yyyymmdd_date:
+    seq:
+      - id: packed
+        type: s4
+    instances:
+      year:
+        value: packed / 10000
+      month:
+        value: packed / 100 % 100
+      day:
+        value: packed % 100
+  yyyymmdd_date_nullable:
+    seq:
+      - id: value
+        type: yyyymmdd_date
+    instances:
+      is_null:
+        value: value.packed == 19000101
   decimal_s8_3:
     seq:
       - id: mantissa

@@ -87,7 +87,7 @@ types:
           cases:
             '"01"': stock_issue_code
             '"02"': cb_issue_code
-            _: blank_issue_code_value
+            _: other_issue_code_value
   message_serial_no:
     seq:
       - id: multicast_group_number
@@ -381,7 +381,15 @@ types:
         size: 12
         encoding: ASCII
         pad-right: 0x20
-        doc: 'Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7) sets to spaces. The twelve bytes are on the wire either way, so they are read rather than skipped'
+        doc: 'Issue Code of a Control, Index or Statistics Message or of ToSTNeT market information, set to spaces'
+  other_issue_code_value:
+    seq:
+      - id: other_issue_code
+        type: str
+        size: 12
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Issue Code for an Issue Classification Large Classification that 5.3.3 (6) does not list'
   str_2_nullable:
     seq:
       - id: value

@@ -665,9 +665,243 @@ types:
         doc: '1 to 25 single-side Order, cancel or replace'
   liquidity_units:
     seq:
+      - id: liquidity_unit_type
+        type: u1
+        enum: liquidity_unit_type
+        doc: 'Liquidity unit type: AutoReplace Order (A), Standard Order - New (O), Standard Order - Cancel/Replace (R) or Standard Order - Cancel (C)'
       - id: liquidity_unit
-        size: 57
-        doc: 'Can contain 1 AutoReplace Order, Standard Order, Standard Order Cancel or Standard Order Replace in each unit. Number of units should match the count specified in the count field'
+        type:
+          switch-on: liquidity_unit_type
+          cases:
+            'liquidity_unit_type::auto_replace_order': auto_replace_order
+            'liquidity_unit_type::standard_order_new': standard_order_new
+            'liquidity_unit_type::standard_order_cancel_replace': standard_order_cancel_replace
+            'liquidity_unit_type::standard_order_cancel': standard_order_cancel
+            _: liquidity_unit_bytes_value
+  auto_replace_order:
+    seq:
+      - id: client_order_id
+        type: u4
+        doc: 'Client order ID'
+      - id: mpid
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'PEARL assigned ID of the Member'
+      - id: product_id
+        type: u4
+        doc: 'PEARL Product ID mapped to a given option. It is assigned per trading session and is valid for that session'
+      - id: time_in_force_tif
+        type: u1
+        enum: time_in_force_tif
+        doc: 'Time in force'
+      - id: order_instruction
+        type: u1
+        enum: order_instruction
+        doc: 'Order instruction'
+      - id: origin
+        type: u1
+        enum: origin
+        doc: 'Specifies the order origin type'
+      - id: mvp
+        type: s1
+        doc: 'Number or price levels up to which the order will trade from the initial market price at time of arrival. Negative value indicates MEO to use Exchange default value'
+      - id: price
+        type: decimal_u4_4
+        doc: 'Price that was sent in the Order. 0 for market orders. Implied decimal with scale 1e-4'
+      - id: size
+        type: u4
+        doc: 'Number of contracts'
+      - id: side
+        type: u1
+        enum: side
+        doc: 'The side of Product ID to reset'
+      - id: open_close
+        type: u1
+        enum: open_close
+        doc: 'Open or close'
+      - id: covered_uncovered
+        type: u1
+        enum: covered_uncovered
+        doc: 'Covered or uncovered'
+      - id: clearing_account
+        type: str
+        size: 5
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'OCC Sub account (Multi-account) for non-MM orders or MM MPID for EEMs sending MM orders (in which case MPID field above becomes Executing MPID)'
+      - id: cmta
+        type: u4
+        doc: 'CMTA sent in the order'
+      - id: account
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Customer ID defined by the firms'
+      - id: additional_text
+        type: str
+        size: 8
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Additional text that can hold billing, clearing or pertinent information that firms need. This will be passed through for clearing. Replaceable: N'
+      - id: reserved_2
+        size: 2
+        doc: 'Reserved for future use'
+  standard_order_new:
+    seq:
+      - id: client_order_id
+        type: u4
+        doc: 'Client order ID'
+      - id: mpid
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'PEARL assigned ID of the Member'
+      - id: product_id
+        type: u4
+        doc: 'PEARL Product ID mapped to a given option. It is assigned per trading session and is valid for that session'
+      - id: time_in_force_tif
+        type: u1
+        enum: time_in_force_tif
+        doc: 'Time in force'
+      - id: order_instruction
+        type: u1
+        enum: order_instruction
+        doc: 'Order instruction'
+      - id: origin
+        type: u1
+        enum: origin
+        doc: 'Specifies the order origin type'
+      - id: mvp
+        type: s1
+        doc: 'Number or price levels up to which the order will trade from the initial market price at time of arrival. Negative value indicates MEO to use Exchange default value'
+      - id: price
+        type: decimal_u4_4
+        doc: 'Price that was sent in the Order. 0 for market orders. Implied decimal with scale 1e-4'
+      - id: size
+        type: u4
+        doc: 'Number of contracts'
+      - id: side
+        type: u1
+        enum: side
+        doc: 'The side of Product ID to reset'
+      - id: open_close
+        type: u1
+        enum: open_close
+        doc: 'Open or close'
+      - id: covered_uncovered
+        type: u1
+        enum: covered_uncovered
+        doc: 'Covered or uncovered'
+      - id: clearing_account
+        type: str
+        size: 5
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'OCC Sub account (Multi-account) for non-MM orders or MM MPID for EEMs sending MM orders (in which case MPID field above becomes Executing MPID)'
+      - id: cmta
+        type: u4
+        doc: 'CMTA sent in the order'
+      - id: account
+        type: str
+        size: 10
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Customer ID defined by the firms'
+      - id: additional_text
+        type: str
+        size: 8
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Additional text that can hold billing, clearing or pertinent information that firms need. This will be passed through for clearing. Replaceable: N'
+      - id: reserved_2
+        size: 2
+        doc: 'Reserved for future use'
+  standard_order_cancel_replace:
+    seq:
+      - id: client_order_id
+        type: u4
+        doc: 'Client order ID'
+      - id: mpid
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'PEARL assigned ID of the Member'
+      - id: product_id
+        type: u4
+        doc: 'PEARL Product ID mapped to a given option. It is assigned per trading session and is valid for that session'
+      - id: target_client_order_id
+        type: u4
+        doc: 'Target Client Order of the order that was replaced'
+      - id: time_in_force_tif
+        type: u1
+        enum: time_in_force_tif
+        doc: 'Time in force'
+      - id: order_instruction
+        type: u1
+        enum: order_instruction
+        doc: 'Order instruction'
+      - id: origin
+        type: u1
+        enum: origin
+        doc: 'Specifies the order origin type'
+      - id: mvp
+        type: s1
+        doc: 'Number or price levels up to which the order will trade from the initial market price at time of arrival. Negative value indicates MEO to use Exchange default value'
+      - id: price
+        type: decimal_u4_4
+        doc: 'Price that was sent in the Order. 0 for market orders. Implied decimal with scale 1e-4'
+      - id: size
+        type: u4
+        doc: 'Number of contracts'
+      - id: side
+        type: u1
+        enum: side
+        doc: 'The side of Product ID to reset'
+      - id: open_close
+        type: u1
+        enum: open_close
+        doc: 'Open or close'
+      - id: covered_uncovered
+        type: u1
+        enum: covered_uncovered
+        doc: 'Covered or uncovered'
+      - id: clearing_account
+        type: str
+        size: 5
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'OCC Sub account (Multi-account) for non-MM orders or MM MPID for EEMs sending MM orders (in which case MPID field above becomes Executing MPID)'
+      - id: cmta
+        type: u4
+        doc: 'CMTA sent in the order'
+      - id: reserved_16
+        size: 16
+        doc: 'Reserved for future use'
+  standard_order_cancel:
+    seq:
+      - id: client_order_id
+        type: u4
+        doc: 'Client order ID'
+      - id: mpid
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'PEARL assigned ID of the Member'
+      - id: product_id
+        type: u4
+        doc: 'PEARL Product ID mapped to a given option. It is assigned per trading session and is valid for that session'
+      - id: target_client_order_id
+        type: u4
+        doc: 'Target Client Order of the order that was replaced'
+      - id: reserved_40
+        size: 40
+        doc: 'Reserved for future use'
   bulk_liquidity_message_response:
     seq:
       - id: client_message_id
@@ -1066,6 +1300,11 @@ types:
         size: _parent.sesm_packet_header.sesm_packet_length - 1
         encoding: ASCII
         doc: 'Free form human readable text'
+  liquidity_unit_bytes_value:
+    seq:
+      - id: liquidity_unit_bytes
+        size: 56
+        doc: 'Liquidity unit bytes after a type the document does not define'
   nanosecond_timestamp:
     seq:
       - id: time
@@ -1505,6 +1744,75 @@ enums:
     0x2a:
       id: 'downgraded_from_older_version'
       doc: 'Downgraded From Older Version'
+  liquidity_unit_type:
+    0x41:
+      id: 'auto_replace_order'
+      doc: 'Auto Replace Order'
+    0x4f:
+      id: 'standard_order_new'
+      doc: 'Standard Order New'
+    0x52:
+      id: 'standard_order_cancel_replace'
+      doc: 'Standard Order Cancel Replace'
+    0x43:
+      id: 'standard_order_cancel'
+      doc: 'Standard Order Cancel'
+  time_in_force_tif:
+    0x44:
+      id: 'day'
+      doc: 'Day'
+    0x49:
+      id: 'ioc'
+      doc: 'Ioc'
+  order_instruction:
+    0x52:
+      id: 'regular'
+      doc: 'Regular'
+    0x53:
+      id: 'iso'
+      doc: 'Iso'
+    0x50:
+      id: 'post_only'
+      doc: 'Post Only'
+  origin:
+    0x30:
+      id: 'priority_customer'
+      doc: 'Priority Customer'
+    0x31:
+      id: 'firm'
+      doc: 'Firm'
+    0x32:
+      id: 'broker_dealer'
+      doc: 'Broker Dealer'
+    0x34:
+      id: 'market_maker'
+      doc: 'Market Maker (PEARL MM)'
+    0x35:
+      id: 'non_member_market_maker'
+      doc: 'Non-Member Market Maker (Away MM)'
+    0x38:
+      id: 'non_priority_customer'
+      doc: 'Non Priority Customer'
+  open_close:
+    0x4f:
+      id: 'open'
+      doc: 'Open'
+    0x43:
+      id: 'close'
+      doc: 'Close'
+    0x4e:
+      id: 'na'
+      doc: 'For MMs Origin 4 or 5'
+  covered_uncovered:
+    0x43:
+      id: 'covered'
+      doc: 'Covered'
+    0x55:
+      id: 'uncovered'
+      doc: 'Uncovered'
+    0x4e:
+      id: 'na'
+      doc: 'For MMs'
   bulk_order_status:
     0x20:
       id: 'bulk_liquidity_block_is_valid'
@@ -1723,62 +2031,6 @@ enums:
     0x2a:
       id: 'downgraded_from_older_version'
       doc: 'Downgraded From Older Version'
-  time_in_force_tif:
-    0x44:
-      id: 'day'
-      doc: 'Day'
-    0x49:
-      id: 'ioc'
-      doc: 'Ioc'
-  order_instruction:
-    0x52:
-      id: 'regular'
-      doc: 'Regular'
-    0x53:
-      id: 'iso'
-      doc: 'Iso'
-    0x50:
-      id: 'post_only'
-      doc: 'Post Only'
-  origin:
-    0x30:
-      id: 'priority_customer'
-      doc: 'Priority Customer'
-    0x31:
-      id: 'firm'
-      doc: 'Firm'
-    0x32:
-      id: 'broker_dealer'
-      doc: 'Broker Dealer'
-    0x34:
-      id: 'market_maker'
-      doc: 'Market Maker (PEARL MM)'
-    0x35:
-      id: 'non_member_market_maker'
-      doc: 'Non-Member Market Maker (Away MM)'
-    0x38:
-      id: 'non_priority_customer'
-      doc: 'Non Priority Customer'
-  open_close:
-    0x4f:
-      id: 'open'
-      doc: 'Open'
-    0x43:
-      id: 'close'
-      doc: 'Close'
-    0x4e:
-      id: 'na'
-      doc: 'For MMs Origin 4 or 5'
-  covered_uncovered:
-    0x43:
-      id: 'covered'
-      doc: 'Covered'
-    0x55:
-      id: 'uncovered'
-      doc: 'Uncovered'
-    0x4e:
-      id: 'na'
-      doc: 'For MMs'
   login_status:
     0x20:
       id: 'login_successful'

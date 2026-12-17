@@ -133,10 +133,7 @@ types:
         pad-right: 0x20
         doc: 'Instrument symbol Left justified, Blank padded'
       - id: expiration_date
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: yymmdd_ascii_date
         doc: 'Expiration date of the instrument YYMMDD'
       - id: strike_price
         type: str
@@ -268,10 +265,7 @@ types:
         pad-right: 0x20
         doc: 'Instrument symbol Left justified, Blank padded'
       - id: expiration_date
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: yymmdd_ascii_date
         doc: 'Expiration date of the instrument YYMMDD'
       - id: strike_price
         type: str
@@ -403,10 +397,7 @@ types:
         pad-right: 0x20
         doc: 'Instrument symbol Left justified, Blank padded'
       - id: expiration_date
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: yymmdd_ascii_date
         doc: 'Expiration date of the instrument YYMMDD'
       - id: strike_price
         type: str
@@ -538,10 +529,7 @@ types:
         pad-right: 0x20
         doc: 'Instrument symbol Left justified, Blank padded'
       - id: expiration_date
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: yymmdd_ascii_date
         doc: 'Expiration date of the instrument YYMMDD'
       - id: strike_price
         type: str
@@ -673,10 +661,7 @@ types:
         pad-right: 0x20
         doc: 'Instrument symbol Left justified, Blank padded'
       - id: expiration_date
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: yymmdd_ascii_date
         doc: 'Expiration date of the instrument YYMMDD'
       - id: strike_price
         type: str
@@ -820,10 +805,7 @@ types:
         pad-right: 0x20
         doc: 'Instrument symbol Left justified, Blank padded'
       - id: expiration_date
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: yymmdd_ascii_date
         doc: 'Expiration date of the instrument YYMMDD'
       - id: strike_price
         type: str
@@ -975,6 +957,19 @@ types:
       minute:
         value: text.substring(2, 4).to_i
       second:
+        value: text.substring(4, 6).to_i
+  yymmdd_ascii_date:
+    seq:
+      - id: text
+        type: str
+        size: 6
+        encoding: ASCII
+    instances:
+      year:
+        value: text.substring(0, 2).to_i
+      month:
+        value: text.substring(2, 4).to_i
+      day:
         value: text.substring(4, 6).to_i
 
 enums:

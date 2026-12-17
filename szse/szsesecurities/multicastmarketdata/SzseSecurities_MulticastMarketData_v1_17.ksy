@@ -84,7 +84,7 @@ types:
         doc: 'Flag bits identifying packet attributes, most significant bit first'
       - id: original_size
         type: u4
-        if: flag.compress > 0
+        if: flag.compress > 0 or flag.encryption > 0
         doc: 'The length of the packet body before compression and encryption'
       - id: compressed_size
         type: u4

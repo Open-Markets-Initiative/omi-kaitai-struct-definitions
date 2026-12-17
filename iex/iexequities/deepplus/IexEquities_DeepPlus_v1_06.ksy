@@ -687,4 +687,11 @@ enums:
     0x35:
       id: 'sell'
       doc: 'Sell'
+  priority:
+    0:
+      id: 'reset_priority'
+      doc: 'Order lost its queue priority'
+    1:
+      id: 'maintain_priority'
+      doc: 'Order kept its queue priority'
 

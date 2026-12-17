@@ -50,7 +50,7 @@ types:
     seq:
       - id: market_data_packet_header
         type: market_data_packet_header
-        doc: 'MarketDataDummyMessage'
+        doc: 'Packet sending time, packet serial number, packet size and flags'
       - id: server_body
         size: market_data_packet_header.msg_size - 16
         type:
@@ -133,7 +133,7 @@ types:
     seq:
       - id: incremental_packet_header
         type: incremental_packet_header
-        doc: 'MarketDataDummyMessage'
+        doc: 'Start time of transaction processing in matching and the trading session identifier'
       - id: server_replay_message
         type: server_replay_message
         repeat: eos

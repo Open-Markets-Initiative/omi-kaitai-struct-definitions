@@ -201,10 +201,10 @@ types:
   mapping_interval:
     seq:
       - id: start_date
-        type: u4
+        type: yyyymmdd_date
         doc: 'The UTC start date of the mapping interval, as a YYYYMMDD integer'
       - id: end_date
-        type: u4
+        type: yyyymmdd_date
         doc: 'The UTC end date of the mapping interval, as a YYYYMMDD integer'
       - id: mapped_symbol
         type: str
@@ -1064,6 +1064,17 @@ types:
     instances:
       is_null:
         value: value == 255
+  yyyymmdd_date:
+    seq:
+      - id: packed
+        type: s4
+    instances:
+      year:
+        value: packed / 10000
+      month:
+        value: packed / 100 % 100
+      day:
+        value: packed % 100
   decimal_s8_9:
     seq:
       - id: mantissa

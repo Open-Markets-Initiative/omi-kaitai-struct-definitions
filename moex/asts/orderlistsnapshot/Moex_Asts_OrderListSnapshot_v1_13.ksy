@@ -42,7 +42,7 @@ doc-ref: http://ftp.moex.com/pub/SIMBA/ASTS/
 seq:
   - id: market_data_packet_header
     type: market_data_packet_header_struct
-    doc: 'MarketDataDummyMessage'
+    doc: 'Packet sending time, packet serial number, packet size and flags'
   - id: message
     type: message_struct
     repeat: eos

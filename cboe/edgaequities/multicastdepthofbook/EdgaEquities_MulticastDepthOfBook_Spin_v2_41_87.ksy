@@ -7,7 +7,7 @@
 #   Encoding: Spin
 #   Version: 2.41.87
 #   Date: 11/10/2026
-#   Specification: technical-specifications-cboe-titanium-u-s-equitiesoptions-multicast-pitch-specification.pdf
+#   Specification: technical-specifications-cboe-titanium-u-s-equitiesoptions-multicast-pitch-specification (2026-12-09).pdf
 #
 # Script:
 #   Generator: 1.0.0.0
@@ -725,7 +725,7 @@ enums:
       doc: 'The End of Session message is sent for each unit when the unit shuts down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit may be received.'
     0x31:
       id: 'trading_status_message'
-      doc: 'The Trading Status message is used to indicate the current trading status of a security. A Trading Status message will be sent whenever a security''s trading status changes. Trading Status of S is to be implied at system startup for all symbols. Sequenced Trading Status messages are sent upon system start up for all active securities with Trading Status = ''S'' (suspended). Trading Status messages will continue to be published upon symbol state changes, such as at the beginning of order acceptance. Effective 12/07/26 for EDGX Equities only: Trading Status of S is to be implied for all symbols during the daily System Pause (8:00 p.m. - 9:00 p.m. ET). Order queueing begins at 8:55 p.m. ET ahead of the Overnight Trading Session, and Cboe will send a Trading Status of A once orders can be accepted for queuing/trading in preparation for that session. A Trading Status of T will be sent at 9:00 p.m. ET when the Overnight Trading Session begins. A Trading Status of S will be sent at 8:00 p.m. ET.'
+      doc: 'The Trading Status message is used to indicate the current trading status of a security. A Trading Status message will be sent whenever a security''s trading status changes. Trading Status of S is to be implied at system startup for all symbols. Sequenced Trading Status messages are sent upon system start up for all active securities with Trading Status = ''S'' (suspended). Trading Status messages will continue to be published upon symbol state changes, such as at the beginning of order acceptance. For EDGX Equities only: Trading Status of S is to be implied for all symbols during the daily System Pause (8:00 p.m. - 9:00 p.m. ET). Order queueing begins at 8:55 p.m. ET ahead of the Overnight Trading Session, and Cboe will send a Trading Status of A once orders can be accepted for queuing/trading in preparation for that session. A Trading Status of T will be sent at 9:00 p.m. ET when the Overnight Trading Session begins. A Trading Status of S will be sent at 8:00 p.m. ET.'
     0x95:
       id: 'auction_update_message'
       doc: 'BYX and BZX Equities Only. Auction Update messages are used to disseminate Cboe price and size information during auctions for Cboe listed securities and for Cboe Market Close (CMC) crosses on BZX, and for Periodic Auctions on BYX. This is the BZX Equities layout (Table 31).'

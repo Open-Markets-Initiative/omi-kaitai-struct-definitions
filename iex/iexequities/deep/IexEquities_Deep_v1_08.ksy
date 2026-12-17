@@ -410,9 +410,7 @@ types:
         enum: imbalance_side
         doc: 'Side of the unpaired shares at the Reference Price using orders on the Auction Book'
       - id: extension_number
-        type: str
-        size: 1
-        encoding: ASCII
+        type: u1
         doc: 'Number of extensions an auction received'
       - id: scheduled_auction_time
         type: second_timestamp

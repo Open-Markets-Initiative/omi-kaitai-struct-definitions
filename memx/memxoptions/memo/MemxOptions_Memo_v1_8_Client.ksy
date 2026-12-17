@@ -172,11 +172,11 @@ types:
         doc: 'Type of the order'
       - id: price_optional
         type: decimal_u8_8_nullable
-        doc: 'Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req''d Description. Implied decimal with scale 1e-8. Nullable, No Value = 18446744073709551615'
+        doc: 'Price per unit of quantity (e.g. per contract). Implied decimal with scale 1e-8. Nullable, No Value = 18446744073709551615'
       - id: time_in_force
         type: u1
         enum: time_in_force
-        doc: 'Defines the time during which an order is eligible for execution'
+        doc: 'Time during which an order is eligible for execution'
       - id: position_effect_optional
         type: u1
         enum: position_effect_optional
@@ -190,22 +190,22 @@ types:
         doc: 'Trading Capacity of allocation'
       - id: reprice_frequency
         type: u1_nullable
-        doc: 'Defines the frequency of a MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 38 Field Offset Length Type Tag Ref Num Req''d Description reprice. If this tag is not sent then the order will not be repriced. Nullable, No Value = 255'
+        doc: 'Frequency of a reprice. If this tag is not sent then the order will not be repriced. Nullable, No Value = 255'
       - id: reprice_behavior
         type: u1_nullable
-        doc: 'Defines the reprice behavior when market is locked or crossed. Nullable, No Value = 255'
+        doc: 'Reprice behavior when market is locked or crossed. Nullable, No Value = 255'
       - id: mtp_group_id
         type: u2_nullable
         doc: 'Unique identifier of custom match-trade prevention group. Nullable, No Value = 65535'
       - id: match_trade_prevention
         type: u1_nullable
-        doc: 'Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
+        doc: 'Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
       - id: cancel_group_id
         type: u2_nullable
         doc: 'Unique identifier of custom cancel group. Nullable, No Value = 65535'
       - id: risk_group_id
         type: u2_nullable
-        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req''d Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req''d Description. Nullable, No Value = 65535'
+        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. Nullable, No Value = 65535'
       - id: block_extension
         size: _parent.sbe_header.block_length - 64
         doc: 'Bytes the stated block holds beyond the 64 this version reads'
@@ -255,11 +255,11 @@ types:
         type: str
         size: 1
         encoding: ASCII
-        doc: 'Identifies class or source of the PartyID (448) value. The exchange currently accepts the following values for this field: - ''D'' for Proprietary/Custom Code'
+        doc: 'Class or source of the PartyID (448) value. The exchange currently accepts the following values for this field: - ''D'' for Proprietary/Custom Code'
       - id: party_role
         type: u1
         enum: party_role
-        doc: 'Identifies the type or role of the PartyID (448) specified. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 14 3.3.7 Execution Allocations Group (Repeating Group 124) The Execution Allocations Group repeating group allows for identification of the original Exchange Trade that post trade allocations are occurring on. Though this is denoted as a repeating group, at the current time, this group will always contain a single entry. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. (Always set to 1) Field Offset Length Type Tag Ref Num Req''d Description'
+        doc: 'Type or role of the PartyID (448) specified'
       - id: block_extension
         size: _parent.repeating_group_dimensions.block_length_short - 18
         doc: 'Bytes the stated block holds beyond the 18 this version reads'
@@ -276,7 +276,7 @@ types:
       - id: time_in_force
         type: u1
         enum: time_in_force
-        doc: 'Defines the time during which an order is eligible for execution'
+        doc: 'Time during which an order is eligible for execution'
       - id: exec_inst
         type: exec_inst
         doc: 'ExecInstType bit set'
@@ -289,13 +289,13 @@ types:
         doc: 'Unique identifier of custom match-trade prevention group. Nullable, No Value = 65535'
       - id: match_trade_prevention
         type: u1_nullable
-        doc: 'Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
+        doc: 'Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
       - id: cancel_group_id
         type: u2_nullable
         doc: 'Unique identifier of custom cancel group. Nullable, No Value = 65535'
       - id: risk_group_id
         type: u2_nullable
-        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req''d Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req''d Description. Nullable, No Value = 65535'
+        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. Nullable, No Value = 65535'
       - id: block_extension
         size: _parent.sbe_header.block_length - 39
         doc: 'Bytes the stated block holds beyond the 39 this version reads'
@@ -336,7 +336,7 @@ types:
         doc: 'Ask side quantity of the quote'
       - id: offer_px
         type: decimal_u2_2
-        doc: 'Ask side price of the quote. Price per unit of quantity. 3.3.3 Long Two Sided Quote Group The Two Sided Quote repeating group allows for up to 20 two sided quotes in messages. This group is used within the LongTwoSidedBulkQuote message. All quotes in a Long Two Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by a RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req''d Description. Implied decimal with scale 1e-2'
+        doc: 'Ask side price of the quote. Price per unit of quantity. Implied decimal with scale 1e-2'
       - id: block_extension
         size: _parent.repeating_group_dimensions.block_length_short - 17
         doc: 'Bytes the stated block holds beyond the 17 this version reads'
@@ -353,7 +353,7 @@ types:
       - id: time_in_force
         type: u1
         enum: time_in_force
-        doc: 'Defines the time during which an order is eligible for execution'
+        doc: 'Time during which an order is eligible for execution'
       - id: exec_inst
         type: exec_inst
         doc: 'ExecInstType bit set'
@@ -366,13 +366,13 @@ types:
         doc: 'Unique identifier of custom match-trade prevention group. Nullable, No Value = 65535'
       - id: match_trade_prevention
         type: u1_nullable
-        doc: 'Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
+        doc: 'Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
       - id: cancel_group_id
         type: u2_nullable
         doc: 'Unique identifier of custom cancel group. Nullable, No Value = 65535'
       - id: risk_group_id
         type: u2_nullable
-        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req''d Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req''d Description. Nullable, No Value = 65535'
+        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. Nullable, No Value = 65535'
       - id: block_extension
         size: _parent.sbe_header.block_length - 39
         doc: 'Bytes the stated block holds beyond the 39 this version reads'
@@ -430,7 +430,7 @@ types:
       - id: time_in_force
         type: u1
         enum: time_in_force
-        doc: 'Defines the time during which an order is eligible for execution'
+        doc: 'Time during which an order is eligible for execution'
       - id: exec_inst
         type: exec_inst
         doc: 'ExecInstType bit set'
@@ -443,13 +443,13 @@ types:
         doc: 'Unique identifier of custom match-trade prevention group. Nullable, No Value = 65535'
       - id: match_trade_prevention
         type: u1_nullable
-        doc: 'Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
+        doc: 'Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
       - id: cancel_group_id
         type: u2_nullable
         doc: 'Unique identifier of custom cancel group. Nullable, No Value = 65535'
       - id: risk_group_id
         type: u2_nullable
-        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req''d Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req''d Description. Nullable, No Value = 65535'
+        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. Nullable, No Value = 65535'
       - id: block_extension
         size: _parent.sbe_header.block_length - 39
         doc: 'Bytes the stated block holds beyond the 39 this version reads'
@@ -488,7 +488,7 @@ types:
         doc: 'Contracts in the quote'
       - id: price_short
         type: decimal_u2_2
-        doc: 'Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req''d Description. Implied decimal with scale 1e-2'
+        doc: 'Price of the quote. Price per unit of quantity. Implied decimal with scale 1e-2'
       - id: block_extension
         size: _parent.repeating_group_dimensions.block_length_short - 14
         doc: 'Bytes the stated block holds beyond the 14 this version reads'
@@ -505,7 +505,7 @@ types:
       - id: time_in_force
         type: u1
         enum: time_in_force
-        doc: 'Defines the time during which an order is eligible for execution'
+        doc: 'Time during which an order is eligible for execution'
       - id: exec_inst
         type: exec_inst
         doc: 'ExecInstType bit set'
@@ -518,13 +518,13 @@ types:
         doc: 'Unique identifier of custom match-trade prevention group. Nullable, No Value = 65535'
       - id: match_trade_prevention
         type: u1_nullable
-        doc: 'Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
+        doc: 'Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention. Nullable, No Value = 255'
       - id: cancel_group_id
         type: u2_nullable
         doc: 'Unique identifier of custom cancel group. Nullable, No Value = 65535'
       - id: risk_group_id
         type: u2_nullable
-        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req''d Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req''d Description. Nullable, No Value = 65535'
+        doc: 'Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. Nullable, No Value = 65535'
       - id: block_extension
         size: _parent.sbe_header.block_length - 39
         doc: 'Bytes the stated block holds beyond the 39 this version reads'
@@ -587,7 +587,7 @@ types:
         type: str
         size: 20
         encoding: ASCII
-        doc: 'ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req''d Description (NOT the initial order of the day)'
+        doc: 'ClOrdID (11) of the previous order (NOT the initial order of the day)'
       - id: security_id
         type: str
         size: 8
@@ -606,7 +606,7 @@ types:
         doc: 'Type of the order'
       - id: price_optional
         type: decimal_u8_8_nullable
-        doc: 'Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req''d Description. Implied decimal with scale 1e-8. Nullable, No Value = 18446744073709551615'
+        doc: 'Price per unit of quantity (e.g. per contract). Implied decimal with scale 1e-8. Nullable, No Value = 18446744073709551615'
       - id: block_extension
         size: _parent.sbe_header.block_length - 79
         doc: 'Bytes the stated block holds beyond the 79 this version reads'
@@ -628,7 +628,7 @@ types:
         doc: 'Unique identifier for a single Quote within the collection. Note the ListSeqNo must be continuous starting with a value of 1 for the quote group'
       - id: origclordid_optional
         type: str_20_nullable
-        doc: 'ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req''d Description (NOT the initial order of the day). Nullable, No Value = 0'
+        doc: 'ClOrdID (11) of the previous order (NOT the initial order of the day) as assigned by the customer. Nullable, No Value = 0'
       - id: security_id
         type: str
         size: 8
@@ -708,7 +708,7 @@ types:
         doc: 'The Underlying symbol on which to cancel orders. If UnderlyingOrSeries is set to CancelAllOnSeries, cancels will be limited in scope for the OptionsSecurityID provided on this message'
       - id: lockout_id
         type: u8
-        doc: 'The LockoutID of a previous lockout, returned in a PendingMassCancel message. 5.1.10 MassCancelBulkClearAllLockoutsRequest The mass cancel clear all lockouts request message requests the clearing of previously placed lockouts. A lockout can be requested as part of a MassCancelRequest using the MassCancelInst field. The MassCancelBulkClearAllLockoutsRequest will clear all existing lockouts for the FIRM associated with the port. A MassCancelBulkClearLockoutAccepted message will be sent on the requesting port if the request is deemed valid else a MassCancelBulkClearLockoutReject will be sent instead with the appropriate reject reason code. note: Lockouts initiated via a different port sent in parallel to this request may be cleared as part of this operation as well. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 49 Field Offset Length Type Tag Ref Num Req''d Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 32'
+        doc: 'The LockoutID of a previous lockout, returned in a PendingMassCancel message'
       - id: block_extension
         size: _parent.sbe_header.block_length - 42
         doc: 'Bytes the stated block holds beyond the 42 this version reads'
@@ -757,11 +757,11 @@ types:
       - id: alloc_type
         type: u1
         enum: alloc_type
-        doc: 'Specifies the purpose or type of Allocation message'
+        doc: 'Purpose or type of Allocation message'
       - id: alloc_trans_type
         type: u1
         enum: alloc_trans_type
-        doc: 'Identifies allocation transaction type being requested (New or Replace) RefAllocID 37 20 CHAR 72 C Required when AllocTransType = Replace, contains the IndividualAllocID of the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 51 Field Offset Length Type Tag Ref Num Req''d Description allocation unit being changed'
+        doc: 'Allocation transaction type being requested (New or Replace)'
       - id: ref_alloc_id_optional
         type: str_20_nullable
         doc: 'RefAllocID. Nullable, No Value = 0'
@@ -803,7 +803,7 @@ types:
         doc: 'Qty of original Trade'
       - id: last_px
         type: decimal_u8_8
-        doc: 'Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req''d Description. Implied decimal with scale 1e-8'
+        doc: 'Price of this (last) fill. Implied decimal with scale 1e-8'
       - id: block_extension
         size: _parent.repeating_group_dimensions.block_length_short - 20
         doc: 'Bytes the stated block holds beyond the 20 this version reads'
@@ -853,11 +853,11 @@ types:
         type: str
         size: 1
         encoding: ASCII
-        doc: 'Identifies class or source of the NestedPartyID (524) value. The exchange currently accepts the following values for this field: • ''D'' for Proprietary/Custom Code'
+        doc: 'Class or source of the NestedPartyID (524) value. The exchange currently accepts the following values for this field: • ''D'' for Proprietary/Custom Code'
       - id: nested_party_role
         type: u1
         enum: nested_party_role
-        doc: 'Identifies the type or role of the NestedPartyID (524) specified. 3.3.9 Request Allocations Group (Repeating Group 78) The Request Allocations Group repeating group allows for multiple allocations to be supplied in a post-trade request message. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 15 This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req''d Description'
+        doc: 'Type or role of the NestedPartyID (524) specified'
       - id: block_extension
         size: _parent.repeating_group_dimensions.block_length_short - 18
         doc: 'Bytes the stated block holds beyond the 18 this version reads'

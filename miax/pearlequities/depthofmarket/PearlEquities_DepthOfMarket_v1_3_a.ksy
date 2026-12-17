@@ -552,6 +552,13 @@ enums:
     1:
       id: 'lost_position'
       doc: 'Order Lost Its Position In The Book'
+  order_position:
+    0:
+      id: 'kept_position'
+      doc: 'Order kept its position in the book'
+    1:
+      id: 'lost_position'
+      doc: 'Order lost its position in the book'
   order_execution_flags_enum:
     0:
       id: 'not_reportable'

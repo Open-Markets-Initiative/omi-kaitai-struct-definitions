@@ -808,9 +808,193 @@ types:
         doc: '1 to 25 single-side Order, cancel or replace'
   liquidity_units:
     seq:
+      - id: liquidity_unit_type
+        type: u1
+        enum: liquidity_unit_type
+        doc: 'Liquidity unit type: AutoReplace Order (A), Standard Binary Order - New (O), Standard Binary Order - Cancel/Replace (R) or Standard Binary Order - Cancel (C)'
       - id: liquidity_unit
-        size: 40
-        doc: 'Can contain 1 AutoReplace Order, Standard Order, Standard Order Cancel or Standard Order Replace in each unit. Number of units should match the count specified in the count field'
+        type:
+          switch-on: liquidity_unit_type
+          cases:
+            'liquidity_unit_type::auto_replace_order': auto_replace_order
+            'liquidity_unit_type::standard_binary_order_new': standard_binary_order_new
+            'liquidity_unit_type::standard_binary_order_cancel_replace': standard_binary_order_cancel_replace
+            'liquidity_unit_type::standard_binary_order_cancel': standard_binary_order_cancel
+            _: liquidity_unit_bytes_value
+  auto_replace_order:
+    seq:
+      - id: client_order_id
+        type: u4
+        doc: 'Client order ID in Simple Binary Order. Set to zero for Complex Binary order'
+      - id: mpid
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Sapphire assigned ID of the Member'
+      - id: product_id
+        type: u4
+        doc: 'Sapphire Product ID mapped to a given option. It is assigned per trading session and is valid for that session'
+      - id: time_in_force_tif
+        type: u1
+        enum: time_in_force_tif
+        doc: 'Time in force. Replaceable: N'
+      - id: order_instruction
+        type: u1
+        enum: order_instruction
+        doc: 'Order instruction. Replaceable: N'
+      - id: mvp
+        type: s1
+        doc: 'Number or price levels up to which the order will trade from the initial market price at time of arrival. Negative value indicates MEO to use Exchange default value. Replaceable: N'
+      - id: price
+        type: decimal_u4_4
+        doc: 'Limit order price. Max Price is defined in Regulatory Circulars. Replaceable: Y. Implied decimal with scale 1e-4'
+      - id: size
+        type: u4
+        doc: 'Number of times to execute the specified strategy'
+      - id: side
+        type: u1
+        enum: side
+        doc: 'Side of complex binary order'
+      - id: slap_codes
+        type: slap_codes
+        doc: 'SLAP codes, one bit per code; bit 0 is the least significant bit'
+      - id: reserved_14
+        size: 14
+        doc: 'Reserved for future use'
+  slap_codes:
+    meta:
+      bit-endian: le
+    seq:
+      - id: slap_code_1
+        type: b1
+        doc: 'Bit 0: SLAP Code 1'
+      - id: slap_code_2
+        type: b1
+        doc: 'Bit 1: SLAP Code 2'
+      - id: slap_code_3
+        type: b1
+        doc: 'Bit 2: SLAP Code 3'
+      - id: slap_code_4
+        type: b1
+        doc: 'Bit 3: SLAP Code 4'
+      - id: slap_code_5
+        type: b1
+        doc: 'Bit 4: SLAP Code 5'
+      - id: slap_code_6
+        type: b1
+        doc: 'Bit 5: SLAP Code 6'
+      - id: slap_code_7
+        type: b1
+        doc: 'Bit 6: SLAP Code 7'
+      - id: slap_code_8
+        type: b1
+        doc: 'Bit 7: SLAP Code 8'
+  standard_binary_order_new:
+    seq:
+      - id: client_order_id
+        type: u4
+        doc: 'Client order ID in Simple Binary Order. Set to zero for Complex Binary order'
+      - id: mpid
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Sapphire assigned ID of the Member'
+      - id: product_id
+        type: u4
+        doc: 'Sapphire Product ID mapped to a given option. It is assigned per trading session and is valid for that session'
+      - id: time_in_force_tif
+        type: u1
+        enum: time_in_force_tif
+        doc: 'Time in force. Replaceable: N'
+      - id: order_instruction
+        type: u1
+        enum: order_instruction
+        doc: 'Order instruction. Replaceable: N'
+      - id: mvp
+        type: s1
+        doc: 'Number or price levels up to which the order will trade from the initial market price at time of arrival. Negative value indicates MEO to use Exchange default value. Replaceable: N'
+      - id: price
+        type: decimal_u4_4
+        doc: 'Limit order price. Max Price is defined in Regulatory Circulars. Replaceable: Y. Implied decimal with scale 1e-4'
+      - id: size
+        type: u4
+        doc: 'Number of times to execute the specified strategy'
+      - id: side
+        type: u1
+        enum: side
+        doc: 'Side of complex binary order'
+      - id: slap_codes
+        type: slap_codes
+        doc: 'SLAP codes, one bit per code; bit 0 is the least significant bit'
+      - id: reserved_14
+        size: 14
+        doc: 'Reserved for future use'
+  standard_binary_order_cancel_replace:
+    seq:
+      - id: client_order_id
+        type: u4
+        doc: 'Client order ID in Simple Binary Order. Set to zero for Complex Binary order'
+      - id: mpid
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Sapphire assigned ID of the Member'
+      - id: product_id
+        type: u4
+        doc: 'Sapphire Product ID mapped to a given option. It is assigned per trading session and is valid for that session'
+      - id: target_client_order_id
+        type: u4
+        doc: 'If an Order with this Target Client Order ID is found for the same MPID, this replace is processed and the Target Client Order is replaced with this order. If not, this replace is rejected. Replaceable: N'
+      - id: time_in_force_tif
+        type: u1
+        enum: time_in_force_tif
+        doc: 'Time in force. Replaceable: N'
+      - id: order_instruction
+        type: u1
+        enum: order_instruction
+        doc: 'Order instruction. Replaceable: N'
+      - id: mvp
+        type: s1
+        doc: 'Number or price levels up to which the order will trade from the initial market price at time of arrival. Negative value indicates MEO to use Exchange default value. Replaceable: N'
+      - id: price
+        type: decimal_u4_4
+        doc: 'Limit order price. Max Price is defined in Regulatory Circulars. Replaceable: Y. Implied decimal with scale 1e-4'
+      - id: size
+        type: u4
+        doc: 'Number of times to execute the specified strategy'
+      - id: side
+        type: u1
+        enum: side
+        doc: 'Side of complex binary order'
+      - id: slap_codes
+        type: slap_codes
+        doc: 'SLAP codes, one bit per code; bit 0 is the least significant bit'
+      - id: reserved_10
+        size: 10
+        doc: 'For future use'
+  standard_binary_order_cancel:
+    seq:
+      - id: client_order_id
+        type: u4
+        doc: 'Client order ID in Simple Binary Order. Set to zero for Complex Binary order'
+      - id: mpid
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Sapphire assigned ID of the Member'
+      - id: product_id
+        type: u4
+        doc: 'Sapphire Product ID mapped to a given option. It is assigned per trading session and is valid for that session'
+      - id: target_client_order_id
+        type: u4
+        doc: 'If an Order with this Target Client Order ID is found for the same MPID, this replace is processed and the Target Client Order is replaced with this order. If not, this replace is rejected. Replaceable: N'
+      - id: reserved_23
+        size: 23
+        doc: 'Reserved for future use'
   simple_bulk_liquidity_message_response:
     seq:
       - id: client_message_id
@@ -917,34 +1101,6 @@ types:
       - id: reserved_6
         size: 6
         doc: 'For future use'
-  slap_codes:
-    meta:
-      bit-endian: le
-    seq:
-      - id: slap_code_1
-        type: b1
-        doc: 'Bit 0: SLAP Code 1'
-      - id: slap_code_2
-        type: b1
-        doc: 'Bit 1: SLAP Code 2'
-      - id: slap_code_3
-        type: b1
-        doc: 'Bit 2: SLAP Code 3'
-      - id: slap_code_4
-        type: b1
-        doc: 'Bit 3: SLAP Code 4'
-      - id: slap_code_5
-        type: b1
-        doc: 'Bit 4: SLAP Code 5'
-      - id: slap_code_6
-        type: b1
-        doc: 'Bit 5: SLAP Code 6'
-      - id: slap_code_7
-        type: b1
-        doc: 'Bit 6: SLAP Code 7'
-      - id: slap_code_8
-        type: b1
-        doc: 'Bit 7: SLAP Code 8'
   liquidity_mass_cancel_response:
     seq:
       - id: client_message_id
@@ -1229,6 +1385,11 @@ types:
         size: _parent.sesm_packet_header.sesm_packet_length - 1
         encoding: ASCII
         doc: 'Free form human readable text'
+  liquidity_unit_bytes_value:
+    seq:
+      - id: liquidity_unit_bytes
+        size: 39
+        doc: 'Liquidity unit bytes after a type the document does not define'
   nanosecond_timestamp:
     seq:
       - id: time
@@ -1781,6 +1942,33 @@ enums:
     0x2a:
       id: 'downgraded_from_older_version'
       doc: 'Downgraded From Older Version'
+  liquidity_unit_type:
+    0x41:
+      id: 'auto_replace_order'
+      doc: 'Auto Replace Order'
+    0x4f:
+      id: 'standard_binary_order_new'
+      doc: 'Standard Binary Order New'
+    0x52:
+      id: 'standard_binary_order_cancel_replace'
+      doc: 'Standard Binary Order Cancel Replace'
+    0x43:
+      id: 'standard_binary_order_cancel'
+      doc: 'Standard Binary Order Cancel'
+  time_in_force_tif:
+    0x44:
+      id: 'day'
+      doc: 'Day'
+    0x49:
+      id: 'ioc'
+      doc: 'Ioc'
+  order_instruction:
+    0x52:
+      id: 'regular'
+      doc: 'Regular'
+    0x53:
+      id: 'iso'
+      doc: 'Iso'
   bulk_order_status:
     0x20:
       id: 'bulk_liquidity_block_is_valid'

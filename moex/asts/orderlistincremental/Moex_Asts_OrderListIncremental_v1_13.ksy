@@ -42,10 +42,10 @@ doc-ref: http://ftp.moex.com/pub/SIMBA/ASTS/
 seq:
   - id: market_data_packet_header
     type: market_data_packet_header_struct
-    doc: 'MarketDataDummyMessage'
+    doc: 'Packet sending time, packet serial number, packet size and flags'
   - id: incremental_packet_header
     type: incremental_packet_header_struct
-    doc: 'MarketDataDummyMessage'
+    doc: 'Start time of transaction processing in matching and the trading session identifier'
   - id: message
     type: message_struct
     repeat: eos

@@ -50,7 +50,7 @@ types:
     seq:
       - id: market_data_packet_header
         type: market_data_packet_header
-        doc: 'MarketDataDummyMessage'
+        doc: 'Packet sending time, packet serial number, packet size and flags'
       - id: client_message
         type: client_message
         doc: 'Moex Simba Replay Request Message'

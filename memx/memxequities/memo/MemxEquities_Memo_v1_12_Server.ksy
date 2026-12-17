@@ -206,7 +206,7 @@ types:
       - id: ord_type
         type: u1
         enum: ord_type
-        doc: 'Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req''d Description'
+        doc: 'Type of the order'
       - id: order_qty
         type: u4
         doc: 'Quantity ordered. This represents the number of shares. Number of shares may not exceed 1MM. The notional value of an order may not exceed $30MM'
@@ -216,11 +216,11 @@ types:
       - id: time_in_force
         type: u1
         enum: time_in_force
-        doc: 'Defines the time during which an order is eligible for execution'
+        doc: 'Time during which an order is eligible for execution'
       - id: order_capacity
         type: u1
         enum: order_capacity
-        doc: 'Designates the capacity of the firm placing the order'
+        doc: 'Capacity of the firm placing the order'
       - id: cust_order_capacity
         type: u1
         enum: cust_order_capacity
@@ -233,7 +233,7 @@ types:
         doc: 'Amount(signed) added to the peg for a pegged order. Implied decimal with scale 1e-6. Nullable, No Value = -9223372036854775808'
       - id: peg_price_type
         type: u1_nullable
-        doc: 'Defines the type of peg. Nullable, No Value = 255'
+        doc: 'Type of peg. Nullable, No Value = 255'
       - id: expire_time
         type: nanosecond_timestamp_nullable
         doc: 'The expiration time of a GoodForTime TimeInForce order. Expiration time must be at least a 1 millisecond in the future. If omitted, expiration time will be set to the end of the MEMX post-market trading session. Specified in UTC timestamp since unix epoch in nanoseconds. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
@@ -246,22 +246,22 @@ types:
       - id: display_method
         type: u1
         enum: display_method
-        doc: 'Defines the replenishment size behavior for a reserve order. This should be MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num Req''d Description null for a fully displayed order. Nullable, No Value = 0'
+        doc: 'Replenishment size behavior for a reserve order. This should be null for a fully displayed order. Nullable, No Value = 0'
       - id: reserve_replenish_timing
         type: u1_nullable
-        doc: 'Defines the replenishment timing behavior for a reserve order. Nullable, No Value = 255'
+        doc: 'Replenishment timing behavior for a reserve order. Nullable, No Value = 255'
       - id: display_min_incr
         type: u4_nullable
-        doc: 'Defines the minimum increment to be used when calculating a random refresh of DisplayQty. Nullable, No Value = 4294967295'
+        doc: 'Minimum increment to be used when calculating a random refresh of DisplayQty. Nullable, No Value = 4294967295'
       - id: locate_reqd
         type: str_1_nullable
         doc: 'Required on Short Sell and Short Sell Exempt orders only. Only acceptable value is ''N'' which indicates the member has secured the required locate. Nullable, No Value = 0'
       - id: reprice_frequency
         type: u1_nullable
-        doc: 'Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced. Nullable, No Value = 255'
+        doc: 'Frequency of a reprice. If this tag is not sent then the order will not be repriced. Nullable, No Value = 255'
       - id: reprice_behavior
         type: u1_nullable
-        doc: 'Defines the reprice behavior when market is locked or crossed. Nullable, No Value = 255'
+        doc: 'Reprice behavior when market is locked or crossed. Nullable, No Value = 255'
       - id: cancel_group_id
         type: u2_nullable
         doc: 'CancelGroupId. Nullable, No Value = 65535'
@@ -270,7 +270,7 @@ types:
         doc: 'StpGroupId. Nullable, No Value = 65535'
       - id: self_trade_prevention
         type: u1_nullable
-        doc: 'Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention. Nullable, No Value = 255'
+        doc: 'Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention. Nullable, No Value = 255'
       - id: risk_group_id
         type: u2_nullable
         doc: 'RiskGroupId. Nullable, No Value = 65535'
@@ -285,7 +285,7 @@ types:
         doc: 'LnkId. Nullable, No Value = 0'
       - id: locate_broker_optional
         type: str_4_nullable
-        doc: 'For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. 5.1.2 OrderCancelReplaceRequest The order cancel/replace request is used to change the parameters of an existing order. This message corresponds to FIX message type G Field Offset Length Type Tag Ref Num Req''d Description SBE. Nullable, No Value = 0'
+        doc: 'For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.sbe_header.block_length - 133
         doc: 'Bytes the stated block holds beyond the 133 this version reads'
@@ -341,7 +341,7 @@ types:
       - id: ord_type
         type: u1
         enum: ord_type
-        doc: 'Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req''d Description'
+        doc: 'Type of the order'
       - id: order_qty
         type: u4
         doc: 'Quantity ordered. This represents the number of shares. Number of shares may not exceed 1MM. The notional value of an order may not exceed $30MM'
@@ -351,11 +351,11 @@ types:
       - id: time_in_force
         type: u1
         enum: time_in_force
-        doc: 'Defines the time during which an order is eligible for execution'
+        doc: 'Time during which an order is eligible for execution'
       - id: order_capacity
         type: u1
         enum: order_capacity
-        doc: 'Designates the capacity of the firm placing the order'
+        doc: 'Capacity of the firm placing the order'
       - id: cust_order_capacity
         type: u1
         enum: cust_order_capacity
@@ -368,7 +368,7 @@ types:
         doc: 'Amount(signed) added to the peg for a pegged order. Implied decimal with scale 1e-6. Nullable, No Value = -9223372036854775808'
       - id: peg_price_type
         type: u1_nullable
-        doc: 'Defines the type of peg. Nullable, No Value = 255'
+        doc: 'Type of peg. Nullable, No Value = 255'
       - id: expire_time
         type: nanosecond_timestamp_nullable
         doc: 'The expiration time of a GoodForTime TimeInForce order. Expiration time must be at least a 1 millisecond in the future. If omitted, expiration time will be set to the end of the MEMX post-market trading session. Specified in UTC timestamp since unix epoch in nanoseconds. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
@@ -381,22 +381,22 @@ types:
       - id: display_method
         type: u1
         enum: display_method
-        doc: 'Defines the replenishment size behavior for a reserve order. This should be MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num Req''d Description null for a fully displayed order. Nullable, No Value = 0'
+        doc: 'Replenishment size behavior for a reserve order. This should be null for a fully displayed order. Nullable, No Value = 0'
       - id: reserve_replenish_timing
         type: u1_nullable
-        doc: 'Defines the replenishment timing behavior for a reserve order. Nullable, No Value = 255'
+        doc: 'Replenishment timing behavior for a reserve order. Nullable, No Value = 255'
       - id: display_min_incr
         type: u4_nullable
-        doc: 'Defines the minimum increment to be used when calculating a random refresh of DisplayQty. Nullable, No Value = 4294967295'
+        doc: 'Minimum increment to be used when calculating a random refresh of DisplayQty. Nullable, No Value = 4294967295'
       - id: locate_reqd
         type: str_1_nullable
         doc: 'Required on Short Sell and Short Sell Exempt orders only. Only acceptable value is ''N'' which indicates the member has secured the required locate. Nullable, No Value = 0'
       - id: reprice_frequency
         type: u1_nullable
-        doc: 'Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced. Nullable, No Value = 255'
+        doc: 'Frequency of a reprice. If this tag is not sent then the order will not be repriced. Nullable, No Value = 255'
       - id: reprice_behavior
         type: u1_nullable
-        doc: 'Defines the reprice behavior when market is locked or crossed. Nullable, No Value = 255'
+        doc: 'Reprice behavior when market is locked or crossed. Nullable, No Value = 255'
       - id: cancel_group_id
         type: u2_nullable
         doc: 'CancelGroupId. Nullable, No Value = 65535'
@@ -405,7 +405,7 @@ types:
         doc: 'StpGroupId. Nullable, No Value = 65535'
       - id: self_trade_prevention
         type: u1_nullable
-        doc: 'Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention. Nullable, No Value = 255'
+        doc: 'Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention. Nullable, No Value = 255'
       - id: risk_group_id
         type: u2_nullable
         doc: 'RiskGroupId. Nullable, No Value = 65535'
@@ -423,7 +423,7 @@ types:
         doc: 'LnkId. Nullable, No Value = 0'
       - id: locate_broker_optional
         type: str_4_nullable
-        doc: 'For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. 5.1.2 OrderCancelReplaceRequest The order cancel/replace request is used to change the parameters of an existing order. This message corresponds to FIX message type G Field Offset Length Type Tag Ref Num Req''d Description SBE. Nullable, No Value = 0'
+        doc: 'For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.sbe_header.block_length - 141
         doc: 'Bytes the stated block holds beyond the 141 this version reads'
@@ -506,7 +506,7 @@ types:
       - id: last_liquidity_ind
         type: u1
         enum: last_liquidity_ind
-        doc: 'Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req''d Description liquidity to the MEMX book'
+        doc: 'Whether the referenced order removed liquidity from or added liquidity to the MEMX book'
       - id: last_mkt
         type: u1
         enum: last_mkt
@@ -521,7 +521,7 @@ types:
         type: str
         size: 1
         encoding: ASCII
-        doc: 'Security Listing Tape indicator (“A”, “B”, “C”). MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 38 5.2.1.5 ExecutionReport_PendingCancel The ExecutionReport_PendingCancel is a response to OrderCancelRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req''d Description SBE'
+        doc: 'Security Listing Tape indicator (“A”, “B”, “C”)'
       - id: block_extension
         size: _parent.sbe_header.block_length - 84
         doc: 'Bytes the stated block holds beyond the 84 this version reads'
@@ -693,7 +693,7 @@ types:
       - id: ord_type
         type: u1
         enum: ord_type
-        doc: 'Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req''d Description'
+        doc: 'Type of the order'
       - id: price
         type: decimal_s8_6_nullable
         doc: 'Price per unit of quantity (e.g. per share). Implied decimal with scale 1e-6. Nullable, No Value = -9223372036854775808'
@@ -718,7 +718,7 @@ types:
         doc: 'LnkId. Nullable, No Value = 0'
       - id: locate_broker_optional
         type: str_4_nullable
-        doc: 'For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. 5.1.2 OrderCancelReplaceRequest The order cancel/replace request is used to change the parameters of an existing order. This message corresponds to FIX message type G Field Offset Length Type Tag Ref Num Req''d Description SBE. Nullable, No Value = 0'
+        doc: 'For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.sbe_header.block_length - 104
         doc: 'Bytes the stated block holds beyond the 104 this version reads'
@@ -759,7 +759,7 @@ types:
       - id: ord_type
         type: u1
         enum: ord_type
-        doc: 'Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req''d Description'
+        doc: 'Type of the order'
       - id: price
         type: decimal_s8_6_nullable
         doc: 'Price per unit of quantity (e.g. per share). Implied decimal with scale 1e-6. Nullable, No Value = -9223372036854775808'
@@ -787,7 +787,7 @@ types:
         doc: 'LnkId. Nullable, No Value = 0'
       - id: locate_broker_optional
         type: str_4_nullable
-        doc: 'For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. 5.1.2 OrderCancelReplaceRequest The order cancel/replace request is used to change the parameters of an existing order. This message corresponds to FIX message type G Field Offset Length Type Tag Ref Num Req''d Description SBE. Nullable, No Value = 0'
+        doc: 'For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.sbe_header.block_length - 112
         doc: 'Bytes the stated block holds beyond the 112 this version reads'
@@ -836,7 +836,7 @@ types:
         type: str
         size: 1
         encoding: ASCII
-        doc: 'Security Listing Tape indicator (“A”, “B”, “C”). MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 38 5.2.1.5 ExecutionReport_PendingCancel The ExecutionReport_PendingCancel is a response to OrderCancelRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req''d Description SBE'
+        doc: 'Security Listing Tape indicator (“A”, “B”, “C”)'
       - id: block_extension
         size: _parent.sbe_header.block_length - 82
         doc: 'Bytes the stated block holds beyond the 82 this version reads'
@@ -879,7 +879,7 @@ types:
         type: str
         size: 1
         encoding: ASCII
-        doc: 'Security Listing Tape indicator (“A”, “B”, “C”). MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 38 5.2.1.5 ExecutionReport_PendingCancel The ExecutionReport_PendingCancel is a response to OrderCancelRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req''d Description SBE'
+        doc: 'Security Listing Tape indicator (“A”, “B”, “C”)'
       - id: block_extension
         size: _parent.sbe_header.block_length - 70
         doc: 'Bytes the stated block holds beyond the 70 this version reads'
@@ -944,7 +944,7 @@ types:
       - id: cxl_rej_response_to
         type: u1
         enum: cxl_rej_response_to
-        doc: 'Identifies the request that this cancel reject is responding to'
+        doc: 'Type of request that this cancel reject is responding to'
       - id: cxl_rej_reason
         type: u1
         enum: cxl_rej_reason

@@ -248,8 +248,8 @@ types:
         type: str_4_nullable
         doc: 'Instrument identification within a Group. Nullable, No Value = 0'
       - id: order_id_error_notice
-        type: str_20_x30_nullable
-        doc: 'Client Order Id Unique identifier for orders as assigned by participants. Trailing blanks are not significant. Nullable, No Value = 0'
+        type: str_20_nullable
+        doc: 'Client Order Id Unique identifier for orders as assigned by participants. Trailing blanks are not significant'
       - id: auction_id_optional
         type: str_6_nullable
         doc: 'Identifies the number of an auction (Improvement Phase). It is a sequential number which is unique per Instrument and per Trading Day. Current Auction identifier if the trade occurred during an auction. Nullable, No Value = 0'
@@ -262,7 +262,7 @@ types:
         type: str_200_nullable
         doc: 'Free format text string used to provide additional detail on errors. Left justified, right blank filled Format rules: None of the following ascii characters: ‘%’ (percent sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign), ‘ “ ’ (double-quote) and ‘|’ (pipe) ASCII characters in the decimal code ranges between 0 and 31 and 127 and up'
       - id: client_order_id
-        type: str_20_first_x20_nullable
+        type: str_20_nullable
         doc: 'Client Order Id Unique identifier for orders as assigned by participants. Trailing blanks are not significant'
   bulk_quote_data_acknowledgement:
     seq:
@@ -360,7 +360,7 @@ types:
   owner_data:
     seq:
       - id: client_order_id
-        type: str_20_first_x20_nullable
+        type: str_20_nullable
         doc: 'Client Order Id Unique identifier for orders as assigned by participants. Trailing blanks are not significant'
       - id: pound_sign
         type: str_1_nullable
@@ -1456,28 +1456,19 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: text == "0000"
-  str_20_x30_nullable:
+  str_20_nullable:
     seq:
       - id: value
         size: 20
-    instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: text == "0                   "
-  str_200_nullable:
-    seq:
-      - id: value
-        size: 200
     instances:
       text:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  str_20_first_x20_nullable:
+  str_200_nullable:
     seq:
       - id: value
-        size: 20
+        size: 200
     instances:
       text:
         value: value.to_s("ASCII")
