@@ -210,10 +210,8 @@ types:
         type: u2
         doc: 'Contract size of Instrument. Contract sizes less than 1 are represented with a 0 value; refer to the product specification for the contract size'
       - id: listing_state
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: listing_state
         doc: 'Listing State Values'
       - id: price_increment
         type: decimal_s8_4
@@ -294,10 +292,8 @@ types:
         type: u8
         doc: 'Day-specific identifier assigned to this order'
       - id: side_indicator
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: side_indicator
         doc: 'Side Indicator Values'
       - id: quantity_long
         type: u4
@@ -320,10 +316,8 @@ types:
         type: u8
         doc: 'Day-specific identifier assigned to this order'
       - id: side_indicator
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: side_indicator
         doc: 'Side Indicator Values'
       - id: quantity_short
         type: u2
@@ -382,10 +376,8 @@ types:
         type: decimal_s8_4
         doc: 'Settlement Price. Implied decimal with scale 1e-4'
       - id: issue
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: issue
         doc: 'Issue Values'
   price_limits_message:
     seq:
@@ -461,7 +453,7 @@ types:
       - id: low_price_is_offer
         type: b1
         doc: 'Set if low price was set by the lowest offer'
-      - id: offer_close_valid
+      - id: open_close_valid
         type: b1
         doc: 'Set if open price and close price contain valid values'
       - id: reserved_flags_3
@@ -595,6 +587,23 @@ enums:
     0x53:
       id: 'spin_already_in_progress_only_one_spin_can_be_running_at_a_time'
       doc: 'Spin Already In Progress Only One Spin Can Be Running At A Time'
+  listing_state:
+    0x41:
+      id: 'active'
+      doc: 'Active'
+    0x49:
+      id: 'inactive'
+      doc: 'Inactive'
+    0x54:
+      id: 'test'
+      doc: 'Test'
+  side_indicator:
+    0x42:
+      id: 'buy_order'
+      doc: 'Buy Order'
+    0x53:
+      id: 'sell_order'
+      doc: 'Sell Order'
   trading_status:
     0x53:
       id: 'suspended'
@@ -608,4 +617,17 @@ enums:
     0x48:
       id: 'halted'
       doc: 'Halted'
+  issue:
+    0x69:
+      id: 'periodic_indicative_settlement'
+      doc: 'Periodic Indicative Settlement'
+    0x49:
+      id: 'indicative_settlement'
+      doc: 'Indicative Settlement'
+    0x53:
+      id: 'initial_settlement'
+      doc: 'Initial Settlement'
+    0x52:
+      id: 're_issued_settlement'
+      doc: 'Re Issued Settlement'
 

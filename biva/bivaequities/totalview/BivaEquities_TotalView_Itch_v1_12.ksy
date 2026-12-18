@@ -259,8 +259,8 @@ types:
         type: u4
         doc: 'Used to identify if the event applies to a single orderbook within the Group'
       - id: reference_price
-        type: u4
-        doc: 'The reference price, 0x7FFFFFFF when unavailable'
+        type: u4_nullable
+        doc: 'The reference price, 0x7FFFFFFF when unavailable. Nullable, Unavailable = 2147483647'
       - id: price_type
         type: u1
         enum: price_type
@@ -288,8 +288,8 @@ types:
         type: u4
         doc: 'Used to identify if the event applies to a single orderbook within the Group'
       - id: price
-        type: u4
-        doc: 'The price of the new order, 0x7FFFFFFF for a market order'
+        type: u4_nullable
+        doc: 'The price of the new order, 0x7FFFFFFF for a market order. Nullable, Market Order = 2147483647'
       - id: participant_id
         type: u4
         doc: 'Unique identifier for the market participant'
@@ -420,8 +420,8 @@ types:
         type: u8
         doc: 'Total quantity of the order being added to the book'
       - id: price
-        type: u4
-        doc: 'The price of the new order, 0x7FFFFFFF for a market order'
+        type: u4_nullable
+        doc: 'The price of the new order, 0x7FFFFFFF for a market order. Nullable, Market Order = 2147483647'
   indicative_price_quantity_message:
     seq:
       - id: nanoseconds
@@ -517,6 +517,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 2147483647
 
 enums:
   message_type:

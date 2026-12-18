@@ -512,7 +512,7 @@ types:
         size: 4
         doc: 'Reserved, 4 bytes'
       - id: trading_reference_date
-        type: u2
+        type: epoch_date_u2
         doc: 'The trading session date corresponding to the settlement price in trading_reference_price, in number of days since the UNIX epoch. Days since Unix epoch'
       - id: appl_id
         type: s2
@@ -1016,6 +1016,13 @@ types:
     instances:
       is_null:
         value: value.mantissa == 9223372036854775807
+  epoch_date_u2:
+    seq:
+      - id: days
+        type: u2
+    instances:
+      unix_seconds:
+        value: days * 86400
   s4_nullable:
     seq:
       - id: value

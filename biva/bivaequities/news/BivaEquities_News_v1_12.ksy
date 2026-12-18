@@ -248,8 +248,8 @@ types:
         type: nanosecond_offset
         doc: 'Nanoseconds since last Time Stamp seconds message. Nanoseconds since Second epoch'
       - id: orderbook
-        type: u4
-        doc: 'Used to identify if the event applies to a single orderbook within the Group'
+        type: u4_nullable
+        doc: 'Used to identify if the event applies to a single orderbook within the Group. Nullable, No Orderbook = 2147483647'
       - id: news_id
         type: u4
         doc: 'Unique news item identifier'
@@ -342,6 +342,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 2147483647
 
 enums:
   message_type:

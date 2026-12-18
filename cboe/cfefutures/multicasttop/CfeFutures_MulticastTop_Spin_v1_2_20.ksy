@@ -209,10 +209,8 @@ types:
         type: u2
         doc: 'Contract size of Instrument. Contract sizes less than 1 are represented with a 0 value; refer to the product specification for the contract size'
       - id: listing_state
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: listing_state
         doc: 'Listing State Values'
       - id: price_increment
         type: decimal_s8_4
@@ -334,10 +332,8 @@ types:
         type: u2
         doc: 'Number of contracts traded on the last trade (if this value is 0 the Last Trade Price is invalid)'
       - id: last_trade_condition
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: last_trade_condition
         doc: 'Last Trade Condition Values'
       - id: total_volume
         type: u4
@@ -385,10 +381,8 @@ types:
         type: u4
         doc: 'Number of contracts traded on the last trade (if this value is 0 the Last Trade Price is invalid)'
       - id: last_trade_condition
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: last_trade_condition
         doc: 'Last Trade Condition Values'
       - id: total_volume
         type: u4
@@ -421,10 +415,8 @@ types:
         type: decimal_s8_4
         doc: 'Settlement Price. Implied decimal with scale 1e-4'
       - id: issue
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: u1
+        enum: issue
         doc: 'Issue Values'
   end_of_day_summary_message:
     seq:
@@ -483,7 +475,7 @@ types:
       - id: low_price_is_offer
         type: b1
         doc: 'Set if low price was set by the lowest offer'
-      - id: offer_close_valid
+      - id: open_close_valid
         type: b1
         doc: 'Set if open price and close price contain valid values'
       - id: reserved_flags_3
@@ -614,6 +606,38 @@ enums:
     0x53:
       id: 'spin_already_in_progress_only_one_spin_can_be_running_at_a_time'
       doc: 'Spin Already In Progress Only One Spin Can Be Running At A Time'
+  listing_state:
+    0x41:
+      id: 'active'
+      doc: 'Active'
+    0x49:
+      id: 'inactive'
+      doc: 'Inactive'
+    0x54:
+      id: 'test'
+      doc: 'Test'
+  last_trade_condition:
+    0x20:
+      id: 'normal_trade'
+      doc: 'Normal Trade'
+    0x4f:
+      id: 'opening_trade'
+      doc: 'Opening Trade'
+    0x53:
+      id: 'spread_trade'
+      doc: 'Spread Trade'
+    0x42:
+      id: 'block_trade'
+      doc: 'Block Trade'
+    0x45:
+      id: 'ecrp_trade'
+      doc: 'Ecrp Trade'
+    0x58:
+      id: 'trade_break'
+      doc: 'Trade Break'
+    0x44:
+      id: 'derived'
+      doc: 'Derived'
   trading_status:
     0x53:
       id: 'suspended'
@@ -627,4 +651,17 @@ enums:
     0x48:
       id: 'halted'
       doc: 'Halted'
+  issue:
+    0x69:
+      id: 'periodic_indicative_settlement'
+      doc: 'Periodic Indicative Settlement'
+    0x49:
+      id: 'indicative_settlement'
+      doc: 'Indicative Settlement'
+    0x53:
+      id: 'initial_settlement'
+      doc: 'Initial Settlement'
+    0x52:
+      id: 're_issued_settlement'
+      doc: 'Re Issued Settlement'
 

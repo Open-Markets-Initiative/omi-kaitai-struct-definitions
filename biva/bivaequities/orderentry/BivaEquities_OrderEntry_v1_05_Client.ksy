@@ -138,8 +138,8 @@ types:
         type: u4
         doc: 'Unique orderbook identifier'
       - id: price
-        type: u4
-        doc: 'The price of this order, 0x7FFFFFFF for a market order'
+        type: u4_nullable
+        doc: 'The price of this order, 0x7FFFFFFF for a market order. Nullable, Market Order = 2147483647'
       - id: time_in_force
         type: u4
         enum: time_in_force
@@ -169,6 +169,13 @@ types:
       - id: order_token
         type: u4
         doc: 'Token must be unique for each Ouch user per trading cycle'
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 2147483647
 
 enums:
   client_packet_type:

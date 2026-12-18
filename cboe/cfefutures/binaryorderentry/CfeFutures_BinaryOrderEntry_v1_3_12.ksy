@@ -2540,8 +2540,8 @@ types:
       - id: leaves_qty
         type: u4
       - id: working_price
-        type: u8
-        doc: 'New working price'
+        type: decimal_s8_4
+        doc: 'New working price. Implied decimal with scale 1e-4'
       - id: symbol_short
         type: str_6_nullable
         doc: 'CFE native identifier'

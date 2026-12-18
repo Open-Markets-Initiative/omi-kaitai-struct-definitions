@@ -514,7 +514,7 @@ types:
       - id: low_price_is_offer
         type: b1
         doc: 'Set if low price was set by the lowest offer'
-      - id: offer_close_valid
+      - id: open_close_valid
         type: b1
         doc: 'Set if open price and close price contain valid values'
       - id: unused_3

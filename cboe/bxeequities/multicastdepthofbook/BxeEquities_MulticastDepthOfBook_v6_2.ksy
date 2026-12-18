@@ -548,7 +548,8 @@ types:
         enum: auction_type
         doc: 'O = Opening Auction C = Closing Auction H = Halt Auction V = Volatility Auction'
       - id: reference_price
-        type: u8
+        type: decimal_u8_4
+        doc: 'Implied decimal with scale 1e-4'
       - id: buy_shares
         type: u4
         doc: 'Number of shares on the buy side at the Indicative Price'
@@ -556,8 +557,8 @@ types:
         type: u4
         doc: 'Number of shares on the sell side at the Indicative Price'
       - id: indicative_price
-        type: u8
-        doc: 'Price at which the auction would match if executed at the time of the message'
+        type: decimal_u8_4
+        doc: 'Price at which the auction would match if executed at the time of the message. Implied decimal with scale 1e-4'
       - id: reserved_8
         size: 8
   auction_summary_message:
