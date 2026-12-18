@@ -69,8 +69,8 @@ types:
         type: u4
         doc: 'The packet sequence number, unique for each broadcast stream and used for gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each trading day. It is unique for packets containing market data only, and heartbeats inherit it from the last market data packet or packet sequence number reset packet'
       - id: send_time
-        type: u4
-        doc: 'Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch trait represents, so the field carries no epoch and a reader resolves the absolute time against the Sunday preceding the capture'
+        type: millisecond_timestamp
+        doc: 'Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC. Milliseconds since Sunday epoch'
       - id: service_id
         type: u2
         doc: 'Numeric value identifying the broadcast stream. Section 1.1 states that the possible values are described in the XDP CDE Configuration document, a companion this specification does not reproduce, so no value set is declared here'
@@ -179,7 +179,7 @@ types:
         doc: 'The number of instruments from the index portfolio, whose quotation at the current session did not change as compared with the closing quotation at the session on the previous day'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: level_scale_code
         type: u1
         doc: 'To be combined with values of the following fields : IndexLevel SessionHigh, SessionLow, IndIndexOpeningPortfolio, PercentChangeTOI, PctChangeIndexValPrevSession, PctChangeIndexValPrevYear, TOI, PointChange, ValueTrading, IndexValueBid, IndexValueAsk, MidSpreadIndex, DifferenceCentralSpread'
@@ -275,7 +275,7 @@ types:
         doc: 'Index adjustment coefficient K(t) for the closing index (To be combined with IndexAdjustmentScaleCode)'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: level_scale_code
         type: u1
         doc: 'To be combined with values of the following fields : IndexLevel SessionHigh, SessionLow, IndIndexOpeningPortfolio, PercentChangeTOI, PctChangeIndexValPrevSession, PctChangeIndexValPrevYear, TOI, PointChange, ValueTrading, IndexValueBid, IndexValueAsk, MidSpreadIndex, DifferenceCentralSpread'
@@ -348,7 +348,7 @@ types:
         doc: 'Total number of instruments in the index / given product For strategy indices (in 548 message the field ProductClassification filled in with value "S" or "L") the field is filled in with number of days between current and previous session'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: index_adjustment_scale_code
         type: u1
         doc: 'To be combined with IndexAdjustmentCoefficient'

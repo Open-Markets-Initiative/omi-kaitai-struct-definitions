@@ -122,8 +122,8 @@ types:
         type: second_timestamp
         doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 30'
@@ -137,8 +137,8 @@ types:
         type: second_timestamp
         doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 30'
@@ -203,8 +203,8 @@ types:
         type: second_timestamp
         doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 30'
@@ -280,8 +280,8 @@ types:
         type: second_timestamp
         doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 30'
@@ -311,8 +311,8 @@ types:
         type: second_timestamp
         doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 30'
@@ -329,8 +329,8 @@ types:
         type: second_timestamp
         doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 30'
@@ -664,8 +664,8 @@ types:
         type: second_timestamp
         doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 30'
@@ -725,6 +725,17 @@ types:
         value: time / 60 % 60
       second:
         value: time % 60
+  nanosecond_offset:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      millisecond:
+        value: time / 1000000 % 1000
+      microsecond:
+        value: time / 1000 % 1000
+      nanosecond:
+        value: time % 1000
   str_8_nullable:
     seq:
       - id: value

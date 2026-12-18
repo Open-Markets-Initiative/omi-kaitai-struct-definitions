@@ -568,7 +568,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -758,7 +758,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -898,7 +898,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -1038,7 +1038,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -1178,7 +1178,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -1318,7 +1318,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -1458,7 +1458,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -1598,7 +1598,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -1738,7 +1738,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -1878,7 +1878,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -2018,7 +2018,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -2158,7 +2158,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -2298,7 +2298,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -2438,7 +2438,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'
@@ -2578,7 +2578,7 @@ types:
         doc: 'Pin code, branch and terminal of the dealer, followed by the algo, vendor and exchange digits'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'Time the order was written to the order book; zero on sending'
+        doc: 'Time the order was written to the order book; zero on sending. Seconds since Dos epoch'
       - id: reserved_2
         size: 2
         doc: 'Reserved'

@@ -490,7 +490,7 @@ types:
         type: str_4_nullable
         doc: 'Optionally specified. If specified the Executing Broker of firm attributed to this quote'
       - id: auction_end_offset
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanosecond offset from last timestamp. Nanoseconds since Field epoch'
       - id: client_id
         type: str_4_nullable
@@ -670,19 +670,6 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s4
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   decimal_u8_4:
     seq:
       - id: mantissa

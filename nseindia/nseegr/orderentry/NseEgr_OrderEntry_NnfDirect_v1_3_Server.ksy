@@ -649,7 +649,7 @@ types:
         doc: 'This field should contain a 15 digit a unique identifier for various products deployed as per Exchange circular download ref no'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'This field is used to store the time of writing to the order book'
+        doc: 'This field is used to store the time of writing to the order book. Seconds since Dos epoch'
       - id: second_reserved_4
         size: 4
         doc: 'Reserved for future use'
@@ -808,7 +808,7 @@ types:
         doc: 'This field should contain a 15 digit a unique identifier for various products deployed as per Exchange circular download ref no'
       - id: exec_time_stamp
         type: floating_point_integer
-        doc: 'This field is used to store the time of writing to the order book'
+        doc: 'This field is used to store the time of writing to the order book. Seconds since Dos epoch'
       - id: second_reserved_4
         size: 4
         doc: 'Reserved for future use'

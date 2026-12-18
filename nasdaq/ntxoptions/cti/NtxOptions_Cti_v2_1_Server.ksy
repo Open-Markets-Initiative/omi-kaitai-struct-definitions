@@ -117,11 +117,11 @@ types:
   system_event_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400)'
+        type: second_timestamp
+        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 21'
@@ -132,11 +132,11 @@ types:
   options_directory_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400)'
+        type: second_timestamp
+        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 21'
@@ -198,11 +198,11 @@ types:
   security_trading_action_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400)'
+        type: second_timestamp
+        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 21'
@@ -229,11 +229,11 @@ types:
   trade_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400)'
+        type: second_timestamp
+        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 21'
@@ -561,11 +561,11 @@ types:
   cancel_trade_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400)'
+        type: second_timestamp
+        doc: 'Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: version
         type: u1
         doc: 'CTI version, decoded as Mn (major, minor): currently set to 21'
@@ -611,6 +611,28 @@ types:
       - id: match_id
         type: u4
         doc: 'Execution Id for this side of the trade. Uniquely identifies an execution for a given day; can be used to match executions sent on other feeds'
+  second_timestamp:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      hour:
+        value: time / 3600 % 24
+      minute:
+        value: time / 60 % 60
+      second:
+        value: time % 60
+  nanosecond_offset:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      millisecond:
+        value: time / 1000000 % 1000
+      microsecond:
+        value: time / 1000 % 1000
+      nanosecond:
+        value: time % 1000
   str_5_nullable:
     seq:
       - id: value

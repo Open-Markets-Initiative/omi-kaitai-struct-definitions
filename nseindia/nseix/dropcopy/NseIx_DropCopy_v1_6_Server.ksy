@@ -5185,7 +5185,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -5511,7 +5511,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -5703,7 +5703,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -5895,7 +5895,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -6087,7 +6087,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -6279,7 +6279,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -6471,7 +6471,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -6663,7 +6663,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -6855,7 +6855,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -7047,7 +7047,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -7239,7 +7239,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -7431,7 +7431,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -7623,7 +7623,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -7815,7 +7815,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -8007,7 +8007,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16
@@ -8199,7 +8199,7 @@ types:
         doc: 'Fifteen digit unique identifier'
       - id: spread_entry_time
         type: floating_point_integer
-        doc: 'Time the order entered the system, stamped at the host end'
+        doc: 'Time the order entered the system, stamped at the host end. Seconds since Dos epoch'
       - id: echo_back
         type: str
         size: 16

@@ -66,7 +66,7 @@ types:
         type: u1
         doc: 'Number of messages in packet'
       - id: packet_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds since local time midnight (EST/EDT). Milliseconds since Midnight epoch'
   packet_flag:
     meta:
@@ -121,7 +121,7 @@ types:
         enum: spin_type
         doc: 'Spin type'
       - id: spin_start_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
@@ -139,7 +139,7 @@ types:
         type: u4
         doc: 'Total number of messages in the spin'
       - id: spin_end_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
@@ -150,10 +150,10 @@ types:
         type: u4
         doc: 'Monotonically increasing message sequence number at the channel level'
       - id: market_open
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Market open time in milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: market_close
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Anticipated market close time in milliseconds since UTC epoch. Milliseconds since Unix epoch'
   market_close_message:
     seq:
@@ -161,7 +161,7 @@ types:
         type: u4
         doc: 'Monotonically increasing message sequence number at the channel level'
       - id: market_close_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Market close time in milliseconds since UTC epoch midnight. Milliseconds since Unix epoch'
       - id: market_msg_ct
         type: u4
@@ -177,7 +177,7 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -239,10 +239,10 @@ types:
         type: decimal_u8_6_nullable
         doc: 'Coupon rate with 6 decimal places assumed. Fixed income only. Implied decimal with scale 1e-6. Nullable, No Value = 0'
       - id: maturity_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Maturity date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: callable_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Callable date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: adr_ratio
         type: decimal_u8_6_nullable
@@ -332,10 +332,23 @@ types:
         encoding: UTF-8
         if: len_issuer_name > 0
         doc: 'Issuer name'
-  millisecond_timestamp:
+  millisecond_timestamp_4:
     seq:
       - id: time
         type: s4
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
+  millisecond_timestamp_8:
+    seq:
+      - id: time
+        type: s8
     instances:
       hour:
         value: time / 3600000 % 24
@@ -359,10 +372,10 @@ types:
     instances:
       is_null:
         value: value.mantissa == 0
-  millisecond_timestamp_nullable:
+  millisecond_timestamp_8_nullable:
     seq:
       - id: value
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
     instances:
       is_null:
         value: value.time == 0

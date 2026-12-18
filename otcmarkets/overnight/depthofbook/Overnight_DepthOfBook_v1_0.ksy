@@ -66,7 +66,7 @@ types:
         type: u1
         doc: 'Number of messages in packet'
       - id: packet_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds since local time midnight (EST/EDT). Milliseconds since Midnight epoch'
   packet_flag:
     meta:
@@ -125,7 +125,7 @@ types:
         enum: spin_type
         doc: 'Spin type'
       - id: spin_start_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
@@ -140,7 +140,7 @@ types:
         type: u4
         doc: 'Total messages in spin'
       - id: spin_end_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
@@ -148,7 +148,7 @@ types:
   trading_session_message:
     seq:
       - id: session_time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: '"Time" in the PDF, renamed to disambiguate from the 4-byte midnight "Time" field used in other messages. Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: trading_session
         type: u1
@@ -162,7 +162,7 @@ types:
         encoding: ASCII
         doc: 'Ticker symbol'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds from UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -213,7 +213,7 @@ types:
   order_add_message:
     seq:
       - id: time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds from midnight. Milliseconds since Midnight epoch'
       - id: order_id
         type: str
@@ -250,7 +250,7 @@ types:
   order_update_message:
     seq:
       - id: time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds from midnight. Milliseconds since Midnight epoch'
       - id: order_id
         type: str
@@ -269,7 +269,7 @@ types:
   order_delete_message:
     seq:
       - id: time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds from midnight. Milliseconds since Midnight epoch'
       - id: order_id
         type: str
@@ -279,7 +279,7 @@ types:
   order_execution_message:
     seq:
       - id: time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds from midnight. Milliseconds since Midnight epoch'
       - id: order_id
         type: str
@@ -298,7 +298,7 @@ types:
   order_execution_with_price_message:
     seq:
       - id: time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds from midnight. Milliseconds since Midnight epoch'
       - id: order_id
         type: str
@@ -320,7 +320,7 @@ types:
   trade_message:
     seq:
       - id: time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds from midnight. Milliseconds since Midnight epoch'
       - id: side_indicator
         type: u1
@@ -346,7 +346,7 @@ types:
   imbalance_message:
     seq:
       - id: time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds from midnight. Milliseconds since Midnight epoch'
       - id: symbol
         type: str
@@ -389,12 +389,25 @@ types:
         type: u4
         doc: 'Sequence Number that you should use when recovery starts. If set to 0, sequence number will not reset. Only set when Recovery Type is ''S'''
       - id: recovery_start_time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Expected time recovery spin will start. Milliseconds since Unix epoch'
-  millisecond_timestamp:
+  millisecond_timestamp_4:
     seq:
       - id: time
         type: s4
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
+  millisecond_timestamp_8:
+    seq:
+      - id: time
+        type: s8
     instances:
       hour:
         value: time / 3600000 % 24

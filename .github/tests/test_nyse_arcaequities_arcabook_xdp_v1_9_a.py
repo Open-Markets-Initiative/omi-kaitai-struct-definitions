@@ -37,6 +37,21 @@ class NyseArcaequitiesArcabookXdpV19ATests(unittest.TestCase):
             parsed = NyseArcaequitiesArcabookXdpV19A.from_bytes(payload)
             self.assertTrue(parsed._io.is_eof())
 
+    def test_securitystatusmessage(self):
+        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.ArcaBook.Xdp.v1.9.a/SecurityStatusMessage.pcap"):
+            parsed = NyseArcaequitiesArcabookXdpV19A.from_bytes(payload)
+            self.assertTrue(parsed._io.is_eof())
+
+    def test_sourcetimereferencemessage(self):
+        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.ArcaBook.Xdp.v1.9.a/SourceTimeReferenceMessage.pcap"):
+            parsed = NyseArcaequitiesArcabookXdpV19A.from_bytes(payload)
+            self.assertTrue(parsed._io.is_eof())
+
+    def test_tradingsessionchangemessage(self):
+        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.ArcaBook.Xdp.v1.9.a/TradingSessionChangeMessage.pcap"):
+            parsed = NyseArcaequitiesArcabookXdpV19A.from_bytes(payload)
+            self.assertTrue(parsed._io.is_eof())
+
 
 if __name__ == "__main__":
     unittest.main()

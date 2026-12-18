@@ -81,7 +81,7 @@ types:
         type: u4
         doc: 'Directional session based sequence number'
       - id: timestamp
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Time in milliseconds since midnight GMT. Milliseconds since Midnight epoch'
       - id: message_type
         type: u1
@@ -145,7 +145,7 @@ types:
         pad-right: 0x20
         doc: 'Currency pair or metal code'
       - id: settlement_date
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Epoch ms for settlement date. Milliseconds since Unix epoch'
   instrument_info_ack_message:
     seq:
@@ -302,7 +302,7 @@ types:
         encoding: ASCII
         doc: 'Paid or given'
       - id: transact_time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Epoch ms of trade. Milliseconds since Unix epoch'
   wamr_with_confidence_factor_message:
     seq:
@@ -374,10 +374,23 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Rejection reason text'
-  millisecond_timestamp:
+  millisecond_timestamp_4:
     seq:
       - id: time
         type: s4
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
+  millisecond_timestamp_8:
+    seq:
+      - id: time
+        type: s8
     instances:
       hour:
         value: time / 3600000 % 24

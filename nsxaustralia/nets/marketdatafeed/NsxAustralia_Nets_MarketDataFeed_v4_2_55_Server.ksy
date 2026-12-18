@@ -134,7 +134,7 @@ types:
   system_event_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: group
         type: str
@@ -167,7 +167,7 @@ types:
   price_tick_size_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: tick_size_table_id
         type: u4
@@ -181,7 +181,7 @@ types:
   quantity_tick_size_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: tick_size_table_id
         type: u4
@@ -195,7 +195,7 @@ types:
   orderbook_directory_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: orderbook
         type: u4
@@ -279,7 +279,7 @@ types:
   orderbook_trading_action_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: orderbook
         type: u4
@@ -295,7 +295,7 @@ types:
   orderbook_attribute_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: orderbook
         type: u4
@@ -314,7 +314,7 @@ types:
   firm_directory_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: firm_id
         type: u4
@@ -328,7 +328,7 @@ types:
   add_order_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: order_number
         type: u8
@@ -352,7 +352,7 @@ types:
   order_executed_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: order_number
         type: u8
@@ -373,7 +373,7 @@ types:
   order_executed_with_price_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: order_number
         type: u8
@@ -394,7 +394,7 @@ types:
   broken_trade_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: match_number
         type: u8
@@ -406,7 +406,7 @@ types:
   order_delete_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: order_number
         type: u8
@@ -414,7 +414,7 @@ types:
   order_replace_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: original_order_number
         type: u8
@@ -431,7 +431,7 @@ types:
   indicative_price_quantity_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: theoretical_opening_quantity
         type: u8
@@ -461,7 +461,7 @@ types:
   trade_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: executed_quantity
         type: u8
@@ -496,7 +496,7 @@ types:
   news_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: orderbook
         type: u4
@@ -528,7 +528,7 @@ types:
   index_member_directory_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: index_orderbook
         type: u4
@@ -542,7 +542,7 @@ types:
   index_value_message:
     seq:
       - id: timestamp
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanoseconds since last ITCH Timestamp "T" message. Nanoseconds since Field epoch'
       - id: index_orderbook
         type: u4

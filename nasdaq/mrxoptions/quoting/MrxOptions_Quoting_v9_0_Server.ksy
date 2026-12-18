@@ -230,11 +230,11 @@ types:
   underlying_permission_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -254,11 +254,11 @@ types:
   mm_parameter_definition_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -296,11 +296,11 @@ types:
   active_qp_self_replenishment_parameter_definition_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -322,11 +322,11 @@ types:
   system_event_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: event_code
         type: u1
         enum: event_code
@@ -340,11 +340,11 @@ types:
   simple_instrument_directory_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: instrument_id
         type: u4
         doc: 'Simple Instrument ID'
@@ -388,11 +388,11 @@ types:
   complex_instrument_directory_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: instrument_id
         type: u4
         doc: 'Simple Instrument ID'
@@ -428,11 +428,11 @@ types:
   simple_instrument_trading_action_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: instrument_id
         type: u4
         doc: 'Simple Instrument ID'
@@ -443,11 +443,11 @@ types:
   complex_instrument_trading_action_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: instrument_id
         type: u4
         doc: 'Simple Instrument ID'
@@ -458,11 +458,11 @@ types:
   simple_quote_execution_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -501,11 +501,11 @@ types:
   complex_quote_execution_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -544,11 +544,11 @@ types:
   complex_quote_leg_execution_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -593,11 +593,11 @@ types:
   simple_msar_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -640,11 +640,11 @@ types:
   complex_msar_leg_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -700,11 +700,11 @@ types:
   complex_msar_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -750,11 +750,11 @@ types:
   opening_rotation_quote_spread_multiplier_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: underlying_symbol
         type: str
         size: 13
@@ -1012,11 +1012,11 @@ types:
   auction_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: instrument_type
         type: u1
         enum: instrument_type
@@ -1097,11 +1097,11 @@ types:
   instrument_purge_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -1127,11 +1127,11 @@ types:
   underlying_purge_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -1157,11 +1157,11 @@ types:
   market_reentry_notification_message:
     seq:
       - id: seconds
-        type: u4
-        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)'
+        type: second_timestamp
+        doc: 'Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399). Seconds since Midnight epoch'
       - id: nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp (0 to 999999999)'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp (0 to 999999999). Nanoseconds since Second epoch'
       - id: badge
         type: str
         size: 4
@@ -1191,6 +1191,28 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  second_timestamp:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      hour:
+        value: time / 3600 % 24
+      minute:
+        value: time / 60 % 60
+      second:
+        value: time % 60
+  nanosecond_offset:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      millisecond:
+        value: time / 1000000 % 1000
+      microsecond:
+        value: time / 1000 % 1000
+      nanosecond:
+        value: time % 1000
   decimal_s8_6:
     seq:
       - id: mantissa

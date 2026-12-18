@@ -178,7 +178,7 @@ types:
         doc: 'Zero-filled (0x00)'
       - id: time_offset_from_reference_time
         type: u4
-        doc: 'The number of nanoseconds from the Reference Timestamp of the Block Header'
+        doc: 'The number of nanoseconds from the Reference Timestamp of the Block Header. Nanoseconds since Field epoch'
   login_message:
     seq:
       - id: user

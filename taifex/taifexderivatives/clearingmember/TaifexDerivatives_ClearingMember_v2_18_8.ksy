@@ -97,7 +97,7 @@ types:
         type: second_timestamp
         doc: 'Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC. Seconds since Unix epoch'
       - id: header_ms
-        type: millisecond_timestamp
+        type: millisecond_timestamp_2
         doc: 'One thousandth of a second, the millisecond fraction of the second carried beside it. Milliseconds since Second epoch'
   wake_up_call_message:
     seq:
@@ -390,7 +390,7 @@ types:
         type: second_timestamp
         doc: 'Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC. Seconds since Unix epoch'
       - id: ms
-        type: millisecond_timestamp
+        type: millisecond_timestamp_2
         doc: 'One thousandth of a second. Milliseconds since Second epoch'
   transact_time_msg_time:
     seq:
@@ -398,7 +398,7 @@ types:
         type: second_timestamp
         doc: 'Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC. Seconds since Unix epoch'
       - id: ms
-        type: millisecond_timestamp
+        type: millisecond_timestamp_2
         doc: 'One thousandth of a second. Milliseconds since Second epoch'
   order_status_report_long_format_message:
     seq:
@@ -967,7 +967,7 @@ types:
       - id: check_sum
         type: u1
         doc: 'Check sum, the remainder of the sum of the binary values of every byte from the front-end field up to the field right before the CheckSum field divided by 256'
-  millisecond_timestamp:
+  millisecond_timestamp_6:
     seq:
       - id: time
         type: b48
@@ -991,6 +991,19 @@ types:
         value: time / 60 % 60
       second:
         value: time % 60
+  millisecond_timestamp_2:
+    seq:
+      - id: time
+        type: s2
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
   nanosecond_offset:
     seq:
       - id: time

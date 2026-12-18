@@ -66,7 +66,7 @@ types:
         type: u1
         doc: 'Number of messages in packet'
       - id: packet_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds since local time midnight (EST/EDT). Milliseconds since Midnight epoch'
   packet_flag:
     meta:
@@ -126,7 +126,7 @@ types:
         enum: spin_type
         doc: 'Spin type'
       - id: spin_start_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
@@ -144,7 +144,7 @@ types:
         type: u4
         doc: 'Total number of messages in the spin'
       - id: spin_end_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
@@ -155,10 +155,10 @@ types:
         type: u4
         doc: 'Monotonically increasing message sequence number at the channel level'
       - id: market_open
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Market open time in milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: market_close
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Anticipated market close time in milliseconds since UTC epoch. Milliseconds since Unix epoch'
   market_close_message:
     seq:
@@ -166,7 +166,7 @@ types:
         type: u4
         doc: 'Monotonically increasing message sequence number at the channel level'
       - id: market_close_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Market close time in milliseconds since UTC epoch midnight. Milliseconds since Unix epoch'
       - id: market_msg_ct
         type: u4
@@ -182,7 +182,7 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -270,7 +270,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: ask_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: bid_price
         type: decimal_u8_6
@@ -282,7 +282,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: bid_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
@@ -361,7 +361,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid/offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: quote_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
@@ -401,7 +401,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: ask_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: fractional_bid_price
         type: decimal_u8_8
@@ -413,7 +413,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: bid_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
@@ -442,7 +442,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid/offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: quote_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
@@ -461,7 +461,7 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -495,10 +495,23 @@ types:
       - id: min_quote_size
         type: u4
         doc: 'Minimum size that can be entered on a quote. Zero means any size can be entered, even fractions below 1'
-  millisecond_timestamp:
+  millisecond_timestamp_4:
     seq:
       - id: time
         type: s4
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
+  millisecond_timestamp_8:
+    seq:
+      - id: time
+        type: s8
     instances:
       hour:
         value: time / 3600000 % 24

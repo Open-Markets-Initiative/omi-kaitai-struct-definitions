@@ -105,8 +105,8 @@ types:
   order_book_directory:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: order_book_id
         type: u4
         doc: 'Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may be reused for new instruments'
@@ -201,8 +201,8 @@ types:
   market_directory:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: country_id
         type: u1
         doc: 'Country Code'
@@ -218,8 +218,8 @@ types:
   combination_order_book_leg_directory:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: combination_order_book_id
         type: u4
         doc: 'Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may be reused for new instruments'
@@ -235,8 +235,8 @@ types:
   tick_size_table_entry:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: order_book_id
         type: u4
         doc: 'Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may be reused for new instruments'
@@ -252,8 +252,8 @@ types:
   system_event_message:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: event_code
         type: u1
         enum: event_code
@@ -261,8 +261,8 @@ types:
   reported_trade:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: order_book_id
         type: u4
         doc: 'Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may be reused for new instruments'
@@ -297,15 +297,15 @@ types:
   broken_trade_message:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: match_id
         type: u8
   quote_request_message:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: order_book_id
         type: u4
         doc: 'Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may be reused for new instruments'
@@ -334,8 +334,8 @@ types:
   open_interest_messsage:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: order_book_id
         type: u4
         doc: 'Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may be reused for new instruments'
@@ -348,8 +348,8 @@ types:
   price_message:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: price_type
         type: u1
         enum: price_type
@@ -367,8 +367,8 @@ types:
   market_by_level_message:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: order_book_id
         type: u4
         doc: 'Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may be reused for new instruments'
@@ -399,8 +399,8 @@ types:
   underlying_price_message:
     seq:
       - id: timestamp_nanoseconds
-        type: u4
-        doc: 'Nanoseconds portion of the timestamp'
+        type: nanosecond_offset
+        doc: 'Nanoseconds portion of the timestamp. Nanoseconds since Second epoch'
       - id: underlying_order_book_id
         type: u4
         doc: 'Order book ID of underlying instrument. NOTE: Only applicable for underlying instruments'
@@ -438,6 +438,17 @@ types:
         value: time / 60 % 60
       second:
         value: time % 60
+  nanosecond_offset:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      millisecond:
+        value: time / 1000000 % 1000
+      microsecond:
+        value: time / 1000 % 1000
+      nanosecond:
+        value: time % 1000
   yyyymmdd_date:
     seq:
       - id: packed

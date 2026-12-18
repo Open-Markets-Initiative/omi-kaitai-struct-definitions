@@ -113,12 +113,12 @@ types:
   milliseconds_message:
     seq:
       - id: milliseconds
-        type: millisecond_ascii_timestamp
+        type: millisecond_ascii_timestamp_3
         doc: 'Number of milliseconds since last Second message. Milliseconds since Second epoch'
   expanded_spin_message:
     seq:
       - id: timestamp
-        type: millisecond_ascii_timestamp
+        type: millisecond_ascii_timestamp_8
         doc: 'Time of top of book update; milliseconds since midnight, Eastern time. Milliseconds since Midnight epoch'
       - id: symbol_expanded
         type: str
@@ -147,7 +147,7 @@ types:
         encoding: ASCII
         doc: 'Ask quantity; 0 if no offers'
       - id: last_trade_time
-        type: millisecond_ascii_timestamp
+        type: millisecond_ascii_timestamp_8
         doc: 'Time of last trade; milliseconds since midnight, Eastern time. Milliseconds since Midnight epoch'
       - id: last_trade_price
         type: str
@@ -486,11 +486,26 @@ types:
         value: text.to_i / 60 % 60
       second:
         value: text.to_i % 60
-  millisecond_ascii_timestamp:
+  millisecond_ascii_timestamp_3:
     seq:
       - id: text
         type: str
         size: 3
+        encoding: ASCII
+    instances:
+      hour:
+        value: text.to_i / 3600000 % 24
+      minute:
+        value: text.to_i / 60000 % 60
+      second:
+        value: text.to_i / 1000 % 60
+      millisecond:
+        value: text.to_i % 1000
+  millisecond_ascii_timestamp_8:
+    seq:
+      - id: text
+        type: str
+        size: 8
         encoding: ASCII
     instances:
       hour:

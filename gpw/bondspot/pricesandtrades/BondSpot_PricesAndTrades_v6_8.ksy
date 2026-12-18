@@ -69,8 +69,8 @@ types:
         type: u4
         doc: 'The packet sequence number, unique for each broadcast stream and used for gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each trading day. It is unique for packets containing market data only, and heartbeats inherit it from the last market data packet or packet sequence number reset packet'
       - id: send_time
-        type: u4
-        doc: 'Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch trait represents, so the field carries no epoch and a reader resolves the absolute time against the Sunday preceding the capture'
+        type: millisecond_timestamp
+        doc: 'Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC. Milliseconds since Sunday epoch'
       - id: service_id
         type: u2
         doc: 'Numeric value identifying the broadcast stream. Section 1.1 states that the possible values are described in the XDP CDE Configuration document, a companion this specification does not reproduce, so no value set is declared here'
@@ -157,7 +157,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds'
+        doc: 'Number of micro seconds. Microseconds since Field epoch'
       - id: price_currency
         type: str
         size: 3
@@ -322,7 +322,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds'
+        doc: 'Number of micro seconds. Microseconds since Field epoch'
       - id: type_of_price
         type: u2
         enum: type_of_price

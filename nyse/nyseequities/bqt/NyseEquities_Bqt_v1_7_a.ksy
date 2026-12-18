@@ -1310,7 +1310,7 @@ enums:
       doc: 'Cross Trade'
   trade_through_exempt:
     0x58:
-      id: 'value_x58'
+      id: 'rule_611_trade_through_exempt'
       doc: '611 Trade through Exempt'
     0x20:
       id: 'na'

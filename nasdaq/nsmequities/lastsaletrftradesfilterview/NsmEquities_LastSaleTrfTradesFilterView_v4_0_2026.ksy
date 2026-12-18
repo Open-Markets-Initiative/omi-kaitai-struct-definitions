@@ -99,7 +99,7 @@ types:
         type: u2
         doc: 'Nasdaq internal tracking number'
       - id: timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_6
         doc: 'Timestamp. Nanoseconds since Midnight epoch'
       - id: event_code
         type: u1
@@ -111,10 +111,10 @@ types:
         type: u2
         doc: 'Nasdaq internal tracking number'
       - id: timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_6
         doc: 'Timestamp. Nanoseconds since Midnight epoch'
       - id: client_timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_8
         doc: 'TRF Reported timestamp. Set to 0 for non-TRF trades. Nanoseconds since Midnight epoch'
       - id: originating_market_center_identifier
         type: u1
@@ -154,10 +154,10 @@ types:
         type: u2
         doc: 'Nasdaq internal tracking number'
       - id: timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_6
         doc: 'Timestamp. Nanoseconds since Midnight epoch'
       - id: client_timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_8
         doc: 'TRF Reported timestamp. Set to 0 for non-TRF trades. Nanoseconds since Midnight epoch'
       - id: originating_market_center_identifier
         type: u1
@@ -197,10 +197,10 @@ types:
         type: u2
         doc: 'Nasdaq internal tracking number'
       - id: timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_6
         doc: 'Timestamp. Nanoseconds since Midnight epoch'
       - id: client_timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_8
         doc: 'TRF Reported timestamp. Set to 0 for non-TRF trades. Nanoseconds since Midnight epoch'
       - id: originating_market_center_identifier
         type: u1
@@ -258,7 +258,7 @@ types:
         type: u2
         doc: 'Nasdaq internal tracking number'
       - id: timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_6
         doc: 'Timestamp. Nanoseconds since Midnight epoch'
       - id: issue_symbol
         type: str
@@ -276,7 +276,7 @@ types:
         type: u2
         doc: 'Nasdaq internal tracking number'
       - id: timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_6
         doc: 'Timestamp. Nanoseconds since Midnight epoch'
       - id: stock
         type: str
@@ -348,7 +348,7 @@ types:
         type: u2
         doc: 'Nasdaq internal tracking number'
       - id: timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_6
         doc: 'Timestamp. Nanoseconds since Midnight epoch'
       - id: issue_symbol
         type: str
@@ -369,7 +369,7 @@ types:
         type: u2
         doc: 'Nasdaq internal tracking number'
       - id: timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_6
         doc: 'Timestamp. Nanoseconds since Midnight epoch'
       - id: level_1
         type: decimal_u8_8
@@ -386,13 +386,13 @@ types:
         type: u2
         doc: 'Nasdaq internal tracking number'
       - id: timestamp
-        type: nanosecond_timestamp
+        type: nanosecond_timestamp_6
         doc: 'Timestamp. Nanoseconds since Midnight epoch'
       - id: breached_level
         type: u1
         enum: breached_level
         doc: 'Denotes the MWCB Level that was breached'
-  nanosecond_timestamp:
+  nanosecond_timestamp_6:
     seq:
       - id: time
         type: b48
@@ -405,6 +405,19 @@ types:
         value: time.as<s8> / 1000000000 % 60
       millisecond:
         value: time.as<s8> / 1000000 % 1000
+  nanosecond_timestamp_8:
+    seq:
+      - id: time
+        type: s8
+    instances:
+      hour:
+        value: time / 3600000000000 % 24
+      minute:
+        value: time / 60000000000 % 60
+      second:
+        value: time / 1000000000 % 60
+      millisecond:
+        value: time / 1000000 % 1000
   decimal_u8_4:
     seq:
       - id: mantissa

@@ -66,7 +66,7 @@ types:
         type: u1
         doc: 'Number of messages in packet'
       - id: packet_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Milliseconds since local time midnight (EST/EDT). Milliseconds since Midnight epoch'
   packet_flag:
     meta:
@@ -138,7 +138,7 @@ types:
         enum: spin_type
         doc: 'Spin type'
       - id: spin_start_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
@@ -156,7 +156,7 @@ types:
         type: u4
         doc: 'Total number of messages in the spin'
       - id: spin_end_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
@@ -167,10 +167,10 @@ types:
         type: u4
         doc: 'Monotonically increasing message sequence number at the channel level'
       - id: market_open
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Market open time in milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: market_close
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Anticipated market close time in milliseconds since UTC epoch. Milliseconds since Unix epoch'
   market_close_message:
     seq:
@@ -178,7 +178,7 @@ types:
         type: u4
         doc: 'Monotonically increasing message sequence number at the channel level'
       - id: market_close_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Market close time in milliseconds since UTC epoch midnight. Milliseconds since Unix epoch'
       - id: market_msg_ct
         type: u4
@@ -194,7 +194,7 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -282,7 +282,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: ask_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: bid_price
         type: decimal_u8_6
@@ -294,7 +294,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: bid_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
@@ -373,7 +373,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid/offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: quote_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
@@ -406,7 +406,7 @@ types:
         type: u4
         doc: 'Number of shares on the ask'
       - id: ask_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: bid_price
         type: decimal_u8_6
@@ -415,7 +415,7 @@ types:
         type: u4
         doc: 'Number of shares on the bid'
       - id: bid_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: ask_num_priced_mp
         type: u1
@@ -441,7 +441,7 @@ types:
         type: u4
         doc: 'Number of shares'
       - id: inside_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Timestamp in milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: num_priced_mp
         type: u1
@@ -471,7 +471,7 @@ types:
         type: u4
         doc: 'Number of shares on the ask'
       - id: ask_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: bid_price
         type: decimal_u8_6
@@ -480,7 +480,7 @@ types:
         type: u4
         doc: 'Number of shares on the bid'
       - id: bid_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
   reference_price_update_message:
     seq:
@@ -500,7 +500,7 @@ types:
         type: u4
         doc: 'Number of shares'
       - id: time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Timestamp in milliseconds since UTC epoch. Milliseconds since Unix epoch'
   extended_security_message:
     seq:
@@ -513,7 +513,7 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -575,10 +575,10 @@ types:
         type: decimal_u8_6_nullable
         doc: 'Coupon rate with 6 decimal places assumed. Fixed income only. Implied decimal with scale 1e-6. Nullable, No Value = 0'
       - id: maturity_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Maturity date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: callable_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Callable date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: adr_ratio
         type: decimal_u8_6_nullable
@@ -679,7 +679,7 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -741,10 +741,10 @@ types:
         type: decimal_u8_6_nullable
         doc: 'Coupon rate with 6 decimal places assumed. Fixed income only. Implied decimal with scale 1e-6. Nullable, No Value = 0'
       - id: maturity_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Maturity date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: callable_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Callable date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: adr_ratio
         type: decimal_u8_6_nullable
@@ -798,7 +798,7 @@ types:
         type: u4
         doc: 'Number of shares'
       - id: trade_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds from UTC epoch. Milliseconds since Unix epoch'
   trade_status:
     meta:
@@ -848,7 +848,7 @@ types:
         type: decimal_u8_8
         doc: 'Number of shares. Eight decimal places assumed for fractional shares. Implied decimal with scale 1e-8'
       - id: trade_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds from UTC epoch. Milliseconds since Unix epoch'
   fractional_quote_message:
     seq:
@@ -882,7 +882,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: ask_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: fractional_bid_price
         type: decimal_u8_8
@@ -894,7 +894,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: bid_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
@@ -923,7 +923,7 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid/offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: quote_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
@@ -956,7 +956,7 @@ types:
         type: decimal_u8_8
         doc: 'Number of shares, 8 decimal places assumed. Implied decimal with scale 1e-8'
       - id: ask_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: fractional_bid_price
         type: decimal_u8_8
@@ -965,7 +965,7 @@ types:
         type: decimal_u8_8
         doc: 'Number of shares, 8 decimal places assumed. Implied decimal with scale 1e-8'
       - id: bid_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: ask_num_priced_mp
         type: u1
@@ -991,7 +991,7 @@ types:
         type: decimal_u8_8
         doc: 'Number of shares, 8 decimal places assumed. Implied decimal with scale 1e-8'
       - id: inside_time_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Timestamp in milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: num_priced_mp
         type: u1
@@ -1007,7 +1007,7 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -1052,7 +1052,7 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -1114,10 +1114,10 @@ types:
         type: decimal_u8_6_nullable
         doc: 'Coupon rate with 6 decimal places assumed. Fixed income only. Implied decimal with scale 1e-6. Nullable, No Value = 0'
       - id: maturity_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Maturity date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: callable_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Callable date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: adr_ratio
         type: decimal_u8_6_nullable
@@ -1155,7 +1155,7 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
@@ -1217,10 +1217,10 @@ types:
         type: decimal_u8_6_nullable
         doc: 'Coupon rate with 6 decimal places assumed. Fixed income only. Implied decimal with scale 1e-6. Nullable, No Value = 0'
       - id: maturity_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Maturity date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: callable_date_milli
-        type: millisecond_timestamp_nullable
+        type: millisecond_timestamp_8_nullable
         doc: 'Callable date in milliseconds since UTC epoch. Fixed income only. Milliseconds since Unix epoch. Nullable, No Value = 0'
       - id: adr_ratio
         type: decimal_u8_6_nullable
@@ -1242,10 +1242,23 @@ types:
       - id: min_quote_size
         type: u4
         doc: 'Minimum size that can be entered on a quote. Zero means any size can be entered, even fractions below 1'
-  millisecond_timestamp:
+  millisecond_timestamp_4:
     seq:
       - id: time
         type: s4
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
+  millisecond_timestamp_8:
+    seq:
+      - id: time
+        type: s8
     instances:
       hour:
         value: time / 3600000 % 24
@@ -1269,10 +1282,10 @@ types:
     instances:
       is_null:
         value: value.mantissa == 0
-  millisecond_timestamp_nullable:
+  millisecond_timestamp_8_nullable:
     seq:
       - id: value
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
     instances:
       is_null:
         value: value.time == 0

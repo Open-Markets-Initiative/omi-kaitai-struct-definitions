@@ -385,7 +385,7 @@ types:
         pad-right: 0x20
         doc: 'ISIN Code'
       - id: calculation_time
-        type: hhmmss_ascii_time
+        type: hhmmss_ascii_time_6
         doc: 'Calculation Time (HHMMSS)'
       - id: index
         type: str
@@ -433,7 +433,7 @@ types:
         pad-right: 0x20
         doc: 'ISIN Code'
       - id: calculation_time
-        type: hhmmss_ascii_time
+        type: hhmmss_ascii_time_6
         doc: 'Calculation Time (HHMMSS)'
       - id: index
         type: str
@@ -484,7 +484,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Business Date'
       - id: calculation_time
-        type: hhmmss_ascii_time
+        type: hhmmss_ascii_time_6
         doc: 'Calculation Time (HHMMSS)'
       - id: index
         type: str
@@ -519,7 +519,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Calculation date in YYYYMMDD format'
       - id: calculating_time
-        type: hhmmss_ascii_time
+        type: hhmmss_ascii_time_8
         doc: 'Calculation time in HHMMSS plus two trailing spaces'
       - id: group_code
         type: str
@@ -597,7 +597,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Base date for the index calculation in YYYYMMDD format'
       - id: base_time
-        type: hhmmss_ascii_time
+        type: hhmmss_ascii_time_6
         doc: 'Base time for the index calculation in HHMMSS format'
       - id: total_profit_index
         type: str
@@ -665,7 +665,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Base date for the index calculation in YYYYMMDD format'
       - id: base_time
-        type: hhmmss_ascii_time
+        type: hhmmss_ascii_time_6
         doc: 'Base time for the index calculation in HHMMSS format'
       - id: isin_code
         type: str
@@ -3100,7 +3100,7 @@ types:
   securities_investor_activities_per_industry_message:
     seq:
       - id: calculation_time
-        type: hhmmss_ascii_time
+        type: hhmmss_ascii_time_6
         doc: 'Calculation Time (HHMMSS)'
       - id: investor_code
         type: str
@@ -3193,7 +3193,7 @@ types:
   securities_investor_activities_per_commodities_message:
     seq:
       - id: calculation_time
-        type: hhmmss_ascii_time
+        type: hhmmss_ascii_time_6
         doc: 'Calculation Time (HHMMSS)'
       - id: investor_code
         type: str
@@ -3880,7 +3880,7 @@ types:
   securities_program_trading_activity_per_investor_message:
     seq:
       - id: calculation_time
-        type: hhmmss_ascii_time
+        type: hhmmss_ascii_time_6
         doc: 'Calculation Time (HHMMSS)'
       - id: investor_code
         type: str
@@ -5817,7 +5817,7 @@ types:
         value: text.substring(0, 2).to_i
       minute:
         value: text.substring(2, 4).to_i
-  hhmmss_ascii_time:
+  hhmmss_ascii_time_6:
     seq:
       - id: text
         type: str
@@ -5843,6 +5843,19 @@ types:
         value: text.substring(4, 6).to_i
       day:
         value: text.substring(6, 8).to_i
+  hhmmss_ascii_time_8:
+    seq:
+      - id: text
+        type: str
+        size: 8
+        encoding: ASCII
+    instances:
+      hour:
+        value: text.substring(0, 2).to_i
+      minute:
+        value: text.substring(2, 4).to_i
+      second:
+        value: text.substring(4, 6).to_i
   hhmmssmm_ascii_time:
     seq:
       - id: text

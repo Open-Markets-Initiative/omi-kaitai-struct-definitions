@@ -203,7 +203,7 @@ types:
         pad-right: 0x20
         doc: 'Executing Broker (optional) of firm attributed to this quote'
       - id: auction_end_offset
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanosecond offset from last timestamp. Nanoseconds since Field epoch'
       - id: client_id
         type: str
@@ -342,19 +342,6 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s4
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   decimal_u8_4:
     seq:
       - id: mantissa

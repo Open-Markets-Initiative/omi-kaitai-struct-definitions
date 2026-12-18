@@ -78,7 +78,7 @@ types:
         type: u4
         doc: 'Directional session based sequence number'
       - id: timestamp
-        type: millisecond_timestamp
+        type: millisecond_timestamp_4
         doc: 'Time in milliseconds since midnight GMT. Milliseconds since Midnight epoch'
       - id: message_type
         type: u1
@@ -142,7 +142,7 @@ types:
         pad-right: 0x20
         doc: 'Free form instrument definition string'
       - id: settlement_date
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Settlement date in milliseconds since midnight 01 January 1900 GMT. Milliseconds since Unix epoch'
   instrument_info_ack:
     seq:
@@ -238,7 +238,7 @@ types:
         enum: ticker_type
         doc: 'Trade execution rate'
       - id: transact_time
-        type: millisecond_timestamp
+        type: millisecond_timestamp_8
         doc: 'Trade transaction time in epoch time GMT. Milliseconds since Unix epoch'
   reject_message:
     seq:
@@ -256,10 +256,23 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Free form reject reason text'
-  millisecond_timestamp:
+  millisecond_timestamp_4:
     seq:
       - id: time
         type: s4
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
+  millisecond_timestamp_8:
+    seq:
+      - id: time
+        type: s8
     instances:
       hour:
         value: time / 3600000 % 24

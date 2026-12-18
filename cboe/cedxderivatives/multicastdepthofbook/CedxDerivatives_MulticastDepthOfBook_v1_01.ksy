@@ -609,7 +609,7 @@ types:
         pad-right: 0x20
         doc: 'Executing Broker (optional) of firm attributed to this quote'
       - id: auction_end_offset
-        type: nanosecond_timestamp
+        type: u4
         doc: 'Nanosecond offset from last timestamp. Nanoseconds since Field epoch'
   auction_cancel_message:
     seq:
