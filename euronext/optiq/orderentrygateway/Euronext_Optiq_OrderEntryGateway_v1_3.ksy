@@ -346,7 +346,7 @@ types:
         type: u8_nullable
         doc: 'quoteReqID. Nullable, No Value = 18446744073709551615'
       - id: order_expiration_time
-        type: u4_nullable
+        type: hhmmss_time_nullable
         doc: 'orderExpirationTime. Nullable, No Value = 4294967295'
       - id: order_expiration_date
         type: u2_nullable
@@ -469,26 +469,26 @@ types:
         encoding: ASCII
         doc: 'firmID'
       - id: sending_time_optional
-        type: u8_nullable
-        doc: 'sendingTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'sendingTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_member
-        type: u8_nullable
-        doc: 'oEGINFromMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_time_to_me
-        type: u8_nullable
-        doc: 'oEGOUTTimeToME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time_optional
-        type: u8_nullable
-        doc: 'bookOUTTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_me_optional
-        type: u8_nullable
-        doc: 'oEGINFromME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: client_order_id_optional
         type: s8_nullable
         doc: 'clientOrderID. Nullable, No Value = -9223372036854775808'
@@ -554,17 +554,17 @@ types:
         encoding: ASCII
         doc: 'firmID'
       - id: trade_time
-        type: u8
-        doc: 'tradeTime'
+        type: nanosecond_timestamp
+        doc: 'tradeTime. Nanoseconds since Unix epoch'
       - id: book_out_time_optional
-        type: u8_nullable
-        doc: 'bookOUTTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_me_optional
-        type: u8_nullable
-        doc: 'oEGINFromME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: client_order_id_optional
         type: s8_nullable
         doc: 'clientOrderID. Nullable, No Value = -9223372036854775808'
@@ -707,26 +707,26 @@ types:
         encoding: ASCII
         doc: 'firmID'
       - id: sending_time_optional
-        type: u8_nullable
-        doc: 'sendingTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'sendingTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_member
-        type: u8_nullable
-        doc: 'oEGINFromMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_time_to_me
-        type: u8_nullable
-        doc: 'oEGOUTTimeToME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time_optional
-        type: u8_nullable
-        doc: 'bookOUTTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_me_optional
-        type: u8_nullable
-        doc: 'oEGINFromME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: client_order_id_optional
         type: s8_nullable
         doc: 'clientOrderID. Nullable, No Value = -9223372036854775808'
@@ -858,7 +858,7 @@ types:
         type: u8_nullable
         doc: 'disclosedQty. Nullable, No Value = 18446744073709551615'
       - id: order_expiration_time
-        type: u4_nullable
+        type: hhmmss_time_nullable
         doc: 'orderExpirationTime. Nullable, No Value = 4294967295'
       - id: order_expiration_date
         type: u2_nullable
@@ -917,26 +917,26 @@ types:
         type: str_8_nullable
         doc: 'firmID. Nullable, No Value = 0'
       - id: sending_time_optional
-        type: u8_nullable
-        doc: 'sendingTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'sendingTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_member
-        type: u8_nullable
-        doc: 'oEGINFromMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_time_to_me
-        type: u8_nullable
-        doc: 'oEGOUTTimeToME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: book_in_optional
-        type: u8_nullable
-        doc: 'bookIn. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookIn. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: book_out_time_optional
-        type: u8_nullable
-        doc: 'bookOUTTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_me_optional
-        type: u8_nullable
-        doc: 'oEGINFromME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: client_order_id_optional
         type: s8_nullable
         doc: 'clientOrderID. Nullable, No Value = -9223372036854775808'
@@ -1115,26 +1115,26 @@ types:
         encoding: ASCII
         doc: 'firmID'
       - id: sending_time_optional
-        type: u8_nullable
-        doc: 'sendingTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'sendingTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_member
-        type: u8_nullable
-        doc: 'oEGINFromMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_time_to_me
-        type: u8_nullable
-        doc: 'oEGOUTTimeToME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time_optional
-        type: u8_nullable
-        doc: 'bookOUTTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_me_optional
-        type: u8_nullable
-        doc: 'oEGINFromME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: client_order_id
         type: s8
         doc: 'clientOrderID'
@@ -1348,26 +1348,26 @@ types:
         encoding: ASCII
         doc: 'firmID'
       - id: sending_time_optional
-        type: u8_nullable
-        doc: 'sendingTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'sendingTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_member
-        type: u8_nullable
-        doc: 'oEGINFromMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_time_to_me
-        type: u8_nullable
-        doc: 'oEGOUTTimeToME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTTimeToME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time
-        type: u8
-        doc: 'bookOUTTime'
+        type: nanosecond_timestamp
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch'
       - id: oeg_in_from_me
-        type: u8
-        doc: 'oEGINFromME'
+        type: nanosecond_timestamp
+        doc: 'oEGINFromME. Nanoseconds since Unix epoch'
       - id: oeg_out_to_member
-        type: u8
-        doc: 'oEGOUTToMember'
+        type: nanosecond_timestamp
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch'
       - id: client_order_id
         type: s8
         doc: 'clientOrderID'
@@ -1531,17 +1531,17 @@ types:
         encoding: ASCII
         doc: 'firmID'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time_optional
-        type: u8_nullable
-        doc: 'bookOUTTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_me_optional
-        type: u8_nullable
-        doc: 'oEGINFromME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: symbol_index
         type: u4
         doc: 'symbolIndex'
@@ -1729,17 +1729,17 @@ types:
         encoding: ASCII
         doc: 'firmID'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time_optional
-        type: u8_nullable
-        doc: 'bookOUTTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_me_optional
-        type: u8_nullable
-        doc: 'oEGINFromME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: quote_req_id
         type: u8
         doc: 'quoteReqID'
@@ -1780,17 +1780,17 @@ types:
         encoding: ASCII
         doc: 'firmID'
       - id: book_in
-        type: u8
-        doc: 'bookIn'
+        type: nanosecond_timestamp
+        doc: 'bookIn. Nanoseconds since Unix epoch'
       - id: book_out_time_optional
-        type: u8_nullable
-        doc: 'bookOUTTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'bookOUTTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_in_from_me_optional
-        type: u8_nullable
-        doc: 'oEGINFromME. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGINFromME. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: quote_req_id
         type: u8
         doc: 'quoteReqID'
@@ -1900,7 +1900,7 @@ types:
         type: str_4_nullable
         doc: 'mICofSecondaryListing. Nullable, No Value = 0'
       - id: centralisation_date
-        type: str_10_nullable
+        type: iso_date
         doc: 'centralisationDate. Nullable, No Value = 0'
       - id: clearing_firm_id
         type: str_8_nullable
@@ -2085,13 +2085,13 @@ types:
         type: u1_nullable
         doc: 'preMatchingType. Nullable, No Value = 255'
       - id: trade_time_optional
-        type: u8_nullable
-        doc: 'tradeTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'tradeTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: mi_cof_secondary_listing
         type: str_4_nullable
         doc: 'mICofSecondaryListing. Nullable, No Value = 0'
       - id: centralisation_date
-        type: str_10_nullable
+        type: iso_date
         doc: 'centralisationDate. Nullable, No Value = 0'
       - id: clearing_firm_id
         type: str_8_nullable
@@ -2297,8 +2297,8 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: resynchronization_id
         type: u2
         doc: 'resynchronizationID'
@@ -2336,14 +2336,14 @@ types:
         type: u4
         doc: 'msgSeqNum'
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: resynchronization_id
         type: u2
         doc: 'resynchronizationID'
       - id: last_book_in_time
-        type: u8
-        doc: 'lastBookInTime'
+        type: nanosecond_timestamp
+        doc: 'lastBookInTime. Nanoseconds since Unix epoch'
       - id: block_extension
         size: _parent.message_header.block_length - 22
         doc: 'Bytes the stated block holds beyond the 22 this version reads'
@@ -2412,8 +2412,8 @@ types:
   technical_reject_message:
     seq:
       - id: oeg_out_to_member_optional
-        type: u8_nullable
-        doc: 'oEGOUTToMember. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'oEGOUTToMember. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: rejected_client_message_sequence_number
         type: u4_nullable
         doc: 'rejectedClientMessageSequenceNumber. Nullable, No Value = 4294967295'
@@ -2486,13 +2486,24 @@ types:
     instances:
       is_null:
         value: value == 18446744073709551615
-  u4_nullable:
+  hhmmss_time:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      hour:
+        value: time / 10000 % 100
+      minute:
+        value: time / 100 % 100
+      second:
+        value: time % 100
+  hhmmss_time_nullable:
     seq:
       - id: value
-        type: u4
+        type: hhmmss_time
     instances:
       is_null:
-        value: value == 4294967295
+        value: value.time == -1
   s1_nullable:
     seq:
       - id: value
@@ -2518,6 +2529,20 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 0
+  nanosecond_timestamp_nullable:
+    seq:
+      - id: value
+        type: nanosecond_timestamp
+    instances:
+      is_null:
+        value: value.time == -1
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 4294967295
   str_11_nullable:
     seq:
       - id: value
@@ -2545,15 +2570,19 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 0
-  str_10_nullable:
+  iso_date:
     seq:
-      - id: value
+      - id: text
+        type: str
         size: 10
+        encoding: ASCII
     instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: value[0] == 0
+      year:
+        value: text.substring(0, 4).to_i
+      month:
+        value: text.substring(5, 7).to_i
+      day:
+        value: text.substring(8, 10).to_i
 
 enums:
   template_id:

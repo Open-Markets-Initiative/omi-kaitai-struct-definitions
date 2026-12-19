@@ -188,8 +188,8 @@ types:
         type: decimal_s8_9
         doc: 'The Dollar Value or Percentage Value used in the calculation of the Trading Collar. Implied decimal with scale 1e-9'
       - id: contract_date
-        type: u4
-        doc: 'The Contract Date will be assigned to each Simple Instrument'
+        type: u4_nullable
+        doc: 'The Contract Date will be assigned to each Simple Instrument. Nullable, Not Applicable = 0'
       - id: maturity_date
         type: epoch_date_u2
         doc: 'Maturity Date is the expiration date of a Simple Instrument. Days since Unix epoch'
@@ -592,6 +592,13 @@ types:
     instances:
       is_null:
         value: value.mantissa == -999999999999999999
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 0
   epoch_date_u2:
     seq:
       - id: days

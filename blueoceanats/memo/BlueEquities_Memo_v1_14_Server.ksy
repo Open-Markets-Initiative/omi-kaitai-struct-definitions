@@ -235,8 +235,8 @@ types:
         type: u1_nullable
         doc: 'Defines the type of peg used in a peg order. Nullable, No Value = 255'
       - id: expire_time
-        type: u8_nullable
-        doc: 'Expiration time of a GoodForTime order, at least one millisecond in the future; defaults to the end of the post market session, nanoseconds since the unix epoch. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'Expiration time of a GoodForTime order, at least one millisecond in the future; defaults to the end of the post market session, nanoseconds since the unix epoch. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: min_qty
         type: u4_nullable
         doc: 'Minimum quantity of an order to be executed. Nullable, No Value = 4294967295'
@@ -407,8 +407,8 @@ types:
         type: u1_nullable
         doc: 'Defines the type of peg used in a peg order. Nullable, No Value = 255'
       - id: expire_time
-        type: u8_nullable
-        doc: 'Expiration time of a GoodForTime order, at least one millisecond in the future; defaults to the end of the post market session, nanoseconds since the unix epoch. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'Expiration time of a GoodForTime order, at least one millisecond in the future; defaults to the end of the post market session, nanoseconds since the unix epoch. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: min_qty
         type: u4_nullable
         doc: 'Minimum quantity of an order to be executed. Nullable, No Value = 4294967295'
@@ -453,8 +453,8 @@ types:
         type: u4
         doc: 'Total quantity filled'
       - id: transact_time
-        type: u8
-        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch'
+        type: nanosecond_timestamp
+        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch. Nanoseconds since Unix epoch'
       - id: link_id_optional
         type: str_4_nullable
         doc: 'A link identifier clients assign for their own order tracking. Nullable, No Value = 0'
@@ -544,8 +544,8 @@ types:
         type: u4
         doc: 'Total quantity filled'
       - id: transact_time
-        type: u8
-        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch'
+        type: nanosecond_timestamp
+        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch. Nanoseconds since Unix epoch'
       - id: last_liquidity_ind
         type: u1
         enum: last_liquidity_ind
@@ -685,8 +685,8 @@ types:
         type: u1_nullable
         doc: 'Reason code for the order cancellation. Nullable, No Value = 255'
       - id: transact_time
-        type: u8
-        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch'
+        type: nanosecond_timestamp
+        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch. Nanoseconds since Unix epoch'
       - id: link_id_optional
         type: str_4_nullable
         doc: 'A link identifier clients assign for their own order tracking. Nullable, No Value = 0'
@@ -836,8 +836,8 @@ types:
         type: u4
         doc: 'Total quantity filled'
       - id: transact_time
-        type: u8
-        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch'
+        type: nanosecond_timestamp
+        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch. Nanoseconds since Unix epoch'
       - id: link_id_optional
         type: str_4_nullable
         doc: 'A link identifier clients assign for their own order tracking. Nullable, No Value = 0'
@@ -985,8 +985,8 @@ types:
         enum: exec_restatement_reason
         doc: 'Defines the reason for a restatement'
       - id: transact_time
-        type: u8
-        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch'
+        type: nanosecond_timestamp
+        doc: 'The time at which the transaction occurred, nanoseconds since the unix epoch. Nanoseconds since Unix epoch'
       - id: extended_restatement_reason
         type: u1_nullable
         doc: 'Defines the extended reason for a restatement. Nullable, No Value = 255'
@@ -1104,13 +1104,13 @@ types:
     instances:
       is_null:
         value: value == 255
-  u8_nullable:
+  nanosecond_timestamp_nullable:
     seq:
       - id: value
-        type: u8
+        type: nanosecond_timestamp
     instances:
       is_null:
-        value: value == 18446744073709551615
+        value: value.time == -1
   u4_nullable:
     seq:
       - id: value

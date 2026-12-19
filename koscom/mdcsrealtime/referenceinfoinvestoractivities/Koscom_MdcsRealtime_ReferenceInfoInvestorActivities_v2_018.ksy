@@ -314,7 +314,7 @@ types:
         encoding: ASCII
         doc: 'Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent'
       - id: transmission_time
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'Transmission time in HHMMSSMM format (8 ASCII digits)'
       - id: end_keyword
         type: u1
@@ -825,10 +825,7 @@ types:
         pad-right: 0x20
         doc: 'ISIN Code'
       - id: transmission_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Transmission Date'
       - id: buy_in_type_code
         type: str
@@ -901,7 +898,7 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
-  hhmmssmm_ascii_time:
+  hhmmsscc_ascii_time:
     seq:
       - id: text
         type: str

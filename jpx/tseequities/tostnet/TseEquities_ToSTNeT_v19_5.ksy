@@ -255,7 +255,7 @@ types:
         enum: sign
         doc: 'Indicates Sign of Price'
       - id: precise_time
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'Indicates the time at which the trade was established'
   trading_volume:
     seq:
@@ -410,7 +410,7 @@ types:
         value: text.substring(0, 2).to_i
       minute:
         value: text.substring(2, 4).to_i
-  hhmmssmm_ascii_time:
+  hhmmsscc_ascii_time:
     seq:
       - id: text
         type: str

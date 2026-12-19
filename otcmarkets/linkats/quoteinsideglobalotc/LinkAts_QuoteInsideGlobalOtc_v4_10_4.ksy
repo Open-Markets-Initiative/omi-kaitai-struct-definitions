@@ -123,8 +123,8 @@ types:
         enum: spin_type
         doc: 'Spin type'
       - id: spin_start_time_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
         doc: 'Last sequence number applied to this spin'
@@ -141,8 +141,8 @@ types:
         type: u4
         doc: 'Total number of messages in the spin'
       - id: spin_end_time_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
         doc: 'Last sequence number applied to this spin'
@@ -179,8 +179,8 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
         enum: security_action
@@ -260,8 +260,8 @@ types:
         type: u4
         doc: 'Number of shares at the ask'
       - id: ask_time_milli
-        type: u8
-        doc: 'Ask timestamp in milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Ask timestamp in milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: bid_price
         type: decimal_u8_6
         doc: 'Bid price with 6 decimal places assumed. Implied decimal with scale 1e-6'
@@ -269,8 +269,8 @@ types:
         type: u4
         doc: 'Number of shares at the bid'
       - id: bid_time_milli
-        type: u8
-        doc: 'Bid timestamp in milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Bid timestamp in milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: ask_num_priced_mp
         type: u1
         doc: 'Number of market participants at the ask inside price level'
@@ -323,8 +323,8 @@ types:
         type: u4
         doc: 'Number of shares at the inside price level'
       - id: inside_time_milli
-        type: u8
-        doc: 'Timestamp in milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Timestamp in milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: num_priced_mp
         type: u1
         doc: 'Number of market participants at the inside price level'

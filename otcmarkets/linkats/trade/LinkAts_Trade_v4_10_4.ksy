@@ -121,8 +121,8 @@ types:
         enum: spin_type
         doc: 'Spin type'
       - id: spin_start_time_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
         doc: 'Last sequence number applied to this spin'
@@ -139,8 +139,8 @@ types:
         type: u4
         doc: 'Total number of messages in the spin'
       - id: spin_end_time_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
         doc: 'Last sequence number applied to this spin'
@@ -204,8 +204,8 @@ types:
         type: u4
         doc: 'Number of shares'
       - id: trade_time_milli
-        type: u8
-        doc: 'Milliseconds from UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds from UTC epoch. Milliseconds since Unix epoch'
   trade_status:
     meta:
       bit-endian: le

@@ -83,9 +83,7 @@ types:
         encoding: ASCII
         doc: 'The two characters naming which message follows the header'
       - id: user_time
-        type: str
-        size: 6
-        encoding: ASCII
+        type: hhmmss_ascii_time
         doc: 'Time of day the participant states, HHMMSS'
       - id: trader_id
         type: str
@@ -286,7 +284,7 @@ types:
         doc: 'Type of cancellation A: All L: Locked O: OrdersOnly Q: QuotesOnly'
       - id: mm_cat_user_time
         type: str_8_nullable
-        doc: 'Time at which Market Maker sent their Bulk Quote message to BOX, represented in number of nanoseconds since midnight of the current day, use Eastern Time zone. Must be left blank if not used. BOX will not do any validation of the value provided. The Base62 character set is: “0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz” Any other character is evaluated as 0. Nullable, No Value = 0'
+        doc: 'Time at which Market Maker sent their Bulk Quote message to BOX, represented in number of nanoseconds since midnight of the current day, use Eastern Time zone. Must be left blank if not used. BOX will not do any validation of the value provided. The Base62 character set is: “0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz” Any other character is evaluated as 0. Nanoseconds since Midnight epoch. Nullable, No Value = 0'
   user_global_cancellation:
     seq:
       - id: group
@@ -304,7 +302,7 @@ types:
         doc: 'Stated inline as String (8). Nullable, No Value = 0'
       - id: mm_cat_user_time
         type: str_8_nullable
-        doc: 'Time at which Market Maker sent their Bulk Quote message to BOX, represented in number of nanoseconds since midnight of the current day, use Eastern Time zone. Must be left blank if not used. BOX will not do any validation of the value provided. The Base62 character set is: “0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz” Any other character is evaluated as 0. Nullable, No Value = 0'
+        doc: 'Time at which Market Maker sent their Bulk Quote message to BOX, represented in number of nanoseconds since midnight of the current day, use Eastern Time zone. Must be left blank if not used. BOX will not do any validation of the value provided. The Base62 character set is: “0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz” Any other character is evaluated as 0. Nanoseconds since Midnight epoch. Nullable, No Value = 0'
   directed_routed_order_rejection_and_quote:
     seq:
       - id: group
@@ -588,7 +586,7 @@ types:
         enum: duration_type
         doc: 'A: Auction or Kill D: Order is Valid until GTD date (GTD) E: Immediate order, cannot be booked (FAK) F: Valid until instrument expiration (GTC) J: Valid for the current Day only (Day) W: Valid for the current session order only'
       - id: gtd_date
-        type: str_8_nullable
+        type: yyyymmdd_ascii_date
         doc: 'Must be present if Duration Type is D. Represents the order''s last active day. Nullable, No Value = 0'
       - id: executing_participant
         type: str_4_nullable
@@ -700,7 +698,7 @@ types:
         enum: duration_type
         doc: 'A: Auction or Kill D: Order is Valid until GTD date (GTD) E: Immediate order, cannot be booked (FAK) F: Valid until instrument expiration (GTC) J: Valid for the current Day only (Day) W: Valid for the current session order only'
       - id: gtd_date
-        type: str_8_nullable
+        type: yyyymmdd_ascii_date
         doc: 'Must be present if Duration Type is D. Represents the order''s last active day. Nullable, No Value = 0'
       - id: firm_id
         type: str
@@ -869,7 +867,7 @@ types:
         doc: 'If entered by Participant Quote ID is validated against the Quote ID received in the KD “Sail Bulk Quote Acknowledgment message”, On failed validation the system returns an ER “Sail Error Notice” message with the expected Quote ID. An empty Quote ID is accepted and not validated by the system. An empty Quote ID is defined as follows: All ‘ ‘ (blank) spaces 00000000 On all outbound messages with Quote ID, the Quote ID corresponds to the Quote ID referenced in the KD message. Nullable, No Value = 0'
       - id: mm_cat_user_time
         type: str_8_nullable
-        doc: 'Time at which Market Maker sent their Bulk Quote message to BOX, represented in number of nanoseconds since midnight of the current day, use Eastern Time zone. Must be left blank if not used. BOX will not do any validation of the value provided. The Base62 character set is: “0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz” Any other character is evaluated as 0. Nullable, No Value = 0'
+        doc: 'Time at which Market Maker sent their Bulk Quote message to BOX, represented in number of nanoseconds since midnight of the current day, use Eastern Time zone. Must be left blank if not used. BOX will not do any validation of the value provided. The Base62 character set is: “0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz” Any other character is evaluated as 0. Nanoseconds since Midnight epoch. Nullable, No Value = 0'
       - id: num_bulk_quote_occurrence
         type: str
         size: 3
@@ -949,15 +947,6 @@ types:
         size: 8
         encoding: ASCII
         doc: 'Identifies an order. Associated with Group ID and Instrument ID; it is the Order Key identifier'
-  str_4_nullable:
-    seq:
-      - id: value
-        size: 4
-    instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: text == "0000"
   hhmmss_ascii_time:
     seq:
       - id: text
@@ -971,6 +960,15 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
+  str_4_nullable:
+    seq:
+      - id: value
+        size: 4
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: text == "0000"
   str_6_nullable:
     seq:
       - id: value
@@ -1043,6 +1041,19 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  yyyymmdd_ascii_date:
+    seq:
+      - id: text
+        type: str
+        size: 8
+        encoding: ASCII
+    instances:
+      year:
+        value: text.substring(0, 4).to_i
+      month:
+        value: text.substring(4, 6).to_i
+      day:
+        value: text.substring(6, 8).to_i
 
 enums:
   disconnection_instruction_note_cancel_quotes_only_q_quotes_only:

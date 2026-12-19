@@ -99,7 +99,6 @@ types:
             'message_type::trading_status_message': trading_status_message
             'message_type::operational_halt_status_message': operational_halt_status_message
             'message_type::short_sale_price_test_status_message': short_sale_price_test_status_message
-            'message_type::security_event_message': security_event_message
             'message_type::quote_update_message': quote_update_message
             'message_type::trade_report_message': trade_report_message
             'message_type::official_price_message': official_price_message
@@ -218,21 +217,6 @@ types:
         type: u1
         enum: detail
         doc: 'Detail of the Reg. SHO short sale price test restriction status'
-  security_event_message:
-    seq:
-      - id: security_event
-        type: u1
-        enum: security_event
-        doc: 'Security event identifier'
-      - id: timestamp
-        type: nanosecond_timestamp
-        doc: 'Time stamp of the system event. Nanoseconds since Unix epoch'
-      - id: symbol
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Security identifier'
   quote_update_message:
     seq:
       - id: quote_update_flags
@@ -456,9 +440,6 @@ enums:
     0x50:
       id: 'short_sale_price_test_status_message'
       doc: 'The Short Sale Price Test Message is used to indicate when a short sale price test restriction is in effect for a security.'
-    0x45:
-      id: 'security_event_message'
-      doc: 'The Security Event Message is used to indicate events that apply to a security'
     0x51:
       id: 'quote_update_message'
       doc: 'Tops broadcasts a real-time Quote Update Message each time IEX''s best bid or offer quotation is updated during the trading day'
@@ -540,13 +521,6 @@ enums:
     0x4e:
       id: 'detail_not_available'
       doc: 'Detail Not Available'
-  security_event:
-    0x4f:
-      id: 'opening_process_complete'
-      doc: 'Opening Process Complete'
-    0x43:
-      id: 'closing_process_complete'
-      doc: 'Closing Process Complete'
   price_type:
     0x51:
       id: 'iex_official_opening_price'

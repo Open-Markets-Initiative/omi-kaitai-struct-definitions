@@ -514,8 +514,8 @@ types:
         enum: trade_cond_4
         doc: 'SRO Required Detail'
       - id: exec_day_time
-        type: u4
-        doc: 'The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC'
+        type: second_timestamp
+        doc: 'The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC. Seconds since Unix epoch'
       - id: exec_day_time_ns
         type: u4
         doc: 'The nanosecond offset from the ExecutionDayTime'
@@ -630,8 +630,8 @@ types:
         enum: trade_cond_4
         doc: 'SRO Required Detail'
       - id: exec_day_time
-        type: u4
-        doc: 'The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC'
+        type: second_timestamp
+        doc: 'The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC. Seconds since Unix epoch'
       - id: exec_day_time_ns
         type: u4
         doc: 'The nanosecond offset from the ExecutionDayTime'
@@ -725,8 +725,8 @@ types:
         enum: trade_cond_4
         doc: 'SRO Required Detail'
       - id: prior_day_time
-        type: u4
-        doc: 'The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC'
+        type: second_timestamp
+        doc: 'The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC. Seconds since Unix epoch'
       - id: prior_day_time_ns
         type: u4
         doc: 'The nanosecond offset from the Prior Day Time'
@@ -754,8 +754,8 @@ types:
         type: u8
         doc: 'The volume of the trade in shares, inclusive of any fractional quantity. Implied scale is 6'
       - id: prior_day_time
-        type: u4
-        doc: 'The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC'
+        type: second_timestamp
+        doc: 'The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC. Seconds since Unix epoch'
       - id: prior_day_time_ns
         type: u4
         doc: 'The nanosecond offset from the Prior Day Time'
@@ -835,19 +835,6 @@ types:
         type: u1
         enum: complete
         doc: 'Data completeness indicator'
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   second_timestamp:
     seq:
       - id: time

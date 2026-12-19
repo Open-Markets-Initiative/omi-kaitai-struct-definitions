@@ -253,7 +253,7 @@ types:
         type: s4_nullable
         doc: 'Nullable, No Value = 0x80000000'
       - id: maturity_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: product_complex
         type: u1_nullable
@@ -1445,7 +1445,7 @@ types:
         type: s4_nullable
         doc: 'Nullable, No Value = 0x80000000'
       - id: expire_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: match_inst_cross_id
         type: u4_nullable
@@ -1651,7 +1651,7 @@ types:
         type: nanosecond_timestamp_nullable
         doc: 'Nanoseconds since Unix epoch. Nullable, No Value = 0xFFFFFFFFFFFFFFFF'
       - id: trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: requesting_party_id_executing_trader
         type: u4_nullable
@@ -1684,7 +1684,7 @@ types:
         type: nanosecond_timestamp_nullable
         doc: 'Nanoseconds since Unix epoch. Nullable, No Value = 0xFFFFFFFFFFFFFFFF'
       - id: trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: party_detail_id_executing_unit
         type: u4_nullable
@@ -1919,7 +1919,7 @@ types:
         type: nanosecond_timestamp_nullable
         doc: 'Nanoseconds since Unix epoch. Nullable, No Value = 0xFFFFFFFFFFFFFFFF'
       - id: trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: party_detail_id_executing_unit
         type: u4_nullable
@@ -2450,7 +2450,7 @@ types:
       - id: rbc_header_comp
         type: rbc_header_comp
       - id: trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: trad_ses_event
         type: u1_nullable
@@ -2464,19 +2464,19 @@ types:
       - id: nrbc_header_comp
         type: nrbc_header_comp
       - id: matching_engine_trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: trade_manager_trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: appl_seq_trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: t_7_entry_service_trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: t_7_entry_service_rtm_trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: partition_id
         type: u2_nullable
@@ -2521,7 +2521,7 @@ types:
       - id: nrbc_header_comp
         type: nrbc_header_comp
       - id: selective_request_for_quote_service_trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: selective_request_for_quote_service_status
         type: u1_nullable
@@ -2579,10 +2579,10 @@ types:
         type: u4_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: underlying_settlement_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: underlying_maturity_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: related_trade_id
         type: u4_nullable
@@ -2717,7 +2717,7 @@ types:
   instrument_event_grp_comp:
     seq:
       - id: event_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: event_type
         type: u1_nullable
@@ -2778,10 +2778,10 @@ types:
         type: u4_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: underlying_settlement_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: underlying_maturity_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: related_trade_id
         type: u4_nullable
@@ -3000,7 +3000,7 @@ types:
         type: u4_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: side_trade_id
         type: u4_nullable
@@ -3099,7 +3099,7 @@ types:
       - id: rbc_header_comp
         type: rbc_header_comp
       - id: trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: trad_ses_event
         type: u1_nullable
@@ -3140,10 +3140,10 @@ types:
         type: u4_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: underlying_settlement_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: underlying_maturity_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: related_trade_id
         type: u4_nullable
@@ -3384,7 +3384,7 @@ types:
         type: u4_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: match_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: trd_match_id
         type: u4_nullable
@@ -3474,7 +3474,7 @@ types:
         type: s4_nullable
         doc: 'Nullable, No Value = 0x80000000'
       - id: trade_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: trad_ses_event
         type: u1_nullable
@@ -3564,6 +3564,24 @@ types:
     instances:
       is_null:
         value: value == -2147483648
+  yyyymmdd_date:
+    seq:
+      - id: packed
+        type: s4
+    instances:
+      year:
+        value: packed / 10000
+      month:
+        value: packed / 100 % 100
+      day:
+        value: packed % 100
+  yyyymmdd_date_nullable:
+    seq:
+      - id: value
+        type: yyyymmdd_date
+    instances:
+      is_null:
+        value: value.packed == -1
   str_4_nullable:
     seq:
       - id: value

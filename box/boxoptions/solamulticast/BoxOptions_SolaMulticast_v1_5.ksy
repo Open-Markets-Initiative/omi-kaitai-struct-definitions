@@ -1336,7 +1336,7 @@ types:
         enum: initial_order_side
         doc: 'Indicates the dealer side of the Initial Order'
       - id: improvement_phase_expiry_time
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'Indicates the expiry time of the Improvement Phase (value is in HHMMSSCC)'
       - id: improvement_process_expiry_duration
         type: str
@@ -1405,7 +1405,7 @@ types:
         enum: initial_order_side
         doc: 'Indicates the dealer side of the Initial Order'
       - id: improvement_phase_expiry_time
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'Indicates the expiry time of the Improvement Phase (value is in HHMMSSCC)'
       - id: improvement_process_expiry_duration
         type: str
@@ -1479,7 +1479,7 @@ types:
         size: 1
         doc: 'Filler'
       - id: end_of_the_exposition
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'HHMMSSCC - ''0'' filled for PIP messages'
       - id: auction_type
         type: u1
@@ -1556,7 +1556,7 @@ types:
         size: 1
         doc: 'Filler'
       - id: end_of_the_exposition
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'HHMMSSCC - ''0'' filled for PIP messages'
       - id: auction_type
         type: u1
@@ -1670,7 +1670,7 @@ types:
         value: text.substring(4, 6).to_i
       millisecond:
         value: text.substring(6, 9).to_i
-  hhmmssmm_ascii_time:
+  hhmmsscc_ascii_time:
     seq:
       - id: text
         type: str

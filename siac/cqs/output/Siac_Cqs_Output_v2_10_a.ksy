@@ -995,19 +995,6 @@ types:
         type: national_best_bid_and_offer_short_appendage
         if: national_bbo_indicator == national_bbo_indicator::best_bid_short_appendage_best_offer_short_appendage
         doc: 'National Best Bid And Offer Short Appendage'
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   second_timestamp:
     seq:
       - id: time
@@ -1051,13 +1038,6 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
-  nanosecond_timestamp_nullable:
-    seq:
-      - id: value
-        type: nanosecond_timestamp
-    instances:
-      is_null:
-        value: value.time == 0
   decimal_u2_2:
     seq:
       - id: mantissa

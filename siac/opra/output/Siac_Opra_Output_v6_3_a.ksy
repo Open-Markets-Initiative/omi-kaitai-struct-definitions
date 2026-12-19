@@ -831,19 +831,6 @@ types:
       scaled_offer_index_value:
         value: 'index_value_denominator_code == index_value_denominator_code::ten ? offer_index_value / 10.0 : index_value_denominator_code == index_value_denominator_code::hundred ? offer_index_value / 100.0 : index_value_denominator_code == index_value_denominator_code::thousand ? offer_index_value / 1000.0 : index_value_denominator_code == index_value_denominator_code::ten_thousand ? offer_index_value / 10000.0 : index_value_denominator_code == index_value_denominator_code::hundred_thousand ? offer_index_value / 100000.0 : index_value_denominator_code == index_value_denominator_code::million ? offer_index_value / 1000000.0 : index_value_denominator_code == index_value_denominator_code::ten_million ? offer_index_value / 10000000.0 : index_value_denominator_code == index_value_denominator_code::no_fraction ? offer_index_value * 1.0 : offer_index_value * 1.0'
         doc: 'Offer Index Value scaled by the decimals Index Value Denominator Code states'
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   second_timestamp:
     seq:
       - id: time

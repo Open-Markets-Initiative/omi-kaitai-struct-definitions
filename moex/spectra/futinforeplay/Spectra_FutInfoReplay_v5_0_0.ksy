@@ -218,10 +218,10 @@ types:
         encoding: ASCII
         doc: 'UnderlyingCurrency'
       - id: maturity_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'MaturityDate. Nullable, No Value = 4294967295'
       - id: maturity_time
-        type: u4_nullable
+        type: hhmmssmmm_time_nullable
         doc: 'MaturityTime. Nullable, No Value = 4294967295'
       - id: flags
         type: flags
@@ -630,13 +630,6 @@ types:
     instances:
       is_null:
         value: value.mantissa == 9223372036854775807
-  u4_nullable:
-    seq:
-      - id: value
-        type: u4
-    instances:
-      is_null:
-        value: value == 4294967295
   yyyymmdd_date:
     seq:
       - id: packed
@@ -648,6 +641,40 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
+  yyyymmdd_date_nullable:
+    seq:
+      - id: value
+        type: yyyymmdd_date
+    instances:
+      is_null:
+        value: value.packed == -1
+  hhmmssmmm_time:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      hour:
+        value: time / 10000000 % 100
+      minute:
+        value: time / 100000 % 100
+      second:
+        value: time / 1000 % 100
+      millisecond:
+        value: time % 1000
+  hhmmssmmm_time_nullable:
+    seq:
+      - id: value
+        type: hhmmssmmm_time
+    instances:
+      is_null:
+        value: value.time == 4294967295
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 4294967295
   yyyymmddhhmmssmmm_timestamp:
     seq:
       - id: packed

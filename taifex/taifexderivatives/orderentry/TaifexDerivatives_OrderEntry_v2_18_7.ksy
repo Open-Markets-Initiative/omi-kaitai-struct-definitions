@@ -2011,19 +2011,6 @@ types:
       - id: check_sum
         type: u1
         doc: 'Check sum, the remainder of the sum of the binary values of every byte from the front-end field up to the field right before the CheckSum field divided by 256'
-  millisecond_timestamp_6:
-    seq:
-      - id: time
-        type: b48
-    instances:
-      hour:
-        value: time.as<s8> / 3600000 % 24
-      minute:
-        value: time.as<s8> / 60000 % 60
-      second:
-        value: time.as<s8> / 1000 % 60
-      millisecond:
-        value: time.as<s8> % 1000
   second_timestamp:
     seq:
       - id: time
@@ -2072,19 +2059,6 @@ types:
         value: text.substring(4, 6).to_i
       day:
         value: text.substring(6, 8).to_i
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
 
 enums:
   message_type:

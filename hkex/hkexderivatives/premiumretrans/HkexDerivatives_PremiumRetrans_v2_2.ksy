@@ -594,28 +594,16 @@ types:
         size: 8
         doc: 'Padding'
       - id: actual_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'UTC Start Date'
       - id: actual_start_time
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: hhmmss_ascii_time
         doc: 'Actual start time'
       - id: planned_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'UTC next planned Date'
       - id: planned_start_time
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: hhmmss_ascii_time
         doc: 'Next planned time'
       - id: trading_session
         type: u1
@@ -852,6 +840,32 @@ types:
     instances:
       is_null:
         value: value.packed == 0
+  yyyymmdd_ascii_date:
+    seq:
+      - id: text
+        type: str
+        size: 8
+        encoding: ASCII
+    instances:
+      year:
+        value: text.substring(0, 4).to_i
+      month:
+        value: text.substring(4, 6).to_i
+      day:
+        value: text.substring(6, 8).to_i
+  hhmmss_ascii_time:
+    seq:
+      - id: text
+        type: str
+        size: 6
+        encoding: ASCII
+    instances:
+      hour:
+        value: text.substring(0, 2).to_i
+      minute:
+        value: text.substring(2, 4).to_i
+      second:
+        value: text.substring(4, 6).to_i
 
 enums:
   compression_mode:

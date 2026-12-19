@@ -1010,16 +1010,10 @@ types:
         pad-right: 0x20
         doc: 'M: Market making L: Liquidity provider'
       - id: lp_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Start date of Liquidity Provide'
       - id: lp_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'End date of Liquidity Provide'
       - id: minimum_order_volume
         type: s8
@@ -1324,10 +1318,7 @@ types:
         type: s4
         doc: 'Total number of instruments per each Information Category'
       - id: business_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Business Date'
       - id: isin_code
         type: str
@@ -1513,10 +1504,7 @@ types:
         size: 8
         doc: 'Issuing price'
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: number_of_listed_shares
         type: s8
@@ -1528,16 +1516,10 @@ types:
         pad-right: 0x20
         doc: 'Liquidation Trade'
       - id: the_establishment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'The establishment date of an investment company, REITs, the ship investment corporation'
       - id: maturity_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Maturity date of Mutual Fund, REITs, Shipbuilding Company'
       - id: exercising_period
         type: str_8_nullable
@@ -1690,7 +1672,7 @@ types:
         pad-right: 0x20
         doc: 'Y/N to whether an issue to be an administrative issue or delisted (only for KOSDAQ)'
       - id: delisting_date
-        type: str_8_nullable
+        type: yyyymmdd_ascii_date
         doc: 'Delisting date for Issues (Spot: the next of a last trading date, Derv: the last payment date)'
       - id: short_term_overheat_issue_type_code
         type: str
@@ -1705,10 +1687,7 @@ types:
         pad-right: 0x20
         doc: 'ETF''s underlying assets replication methods type code P:Physical Replication S:Synthetic Replication A:Active'
       - id: expiration_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Expiration Date'
       - id: distribution_type_code
         type: str
@@ -1717,16 +1696,10 @@ types:
         pad-right: 0x20
         doc: 'Distribution Type Code 01: Unpaid 02: Paid(indicative value is applied) 03: Paid(indicative value is not applied) 04: Paid(reinvestment) 05: Paid(others)'
       - id: calculation_of_redemption_price_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Calculation of Redemption Price_Start Date'
       - id: calculation_of_redemption_price_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Calculation of Redemption Price_End Date'
       - id: etp_product_type_code
         type: str
@@ -1887,10 +1860,7 @@ types:
         type: s4
         doc: 'A message sequence number given by Market data team - Market data: seq number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq number is given by Information Ca'
       - id: business_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Business Date'
       - id: market_participant_number
         type: str
@@ -1943,16 +1913,10 @@ types:
         pad-right: 0x20
         doc: 'Event Reason Code'
       - id: event_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Event Start Date'
       - id: event_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Event End Date'
       - id: end_keyword
         type: s4
@@ -2133,6 +2097,19 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
+  yyyymmdd_ascii_date:
+    seq:
+      - id: text
+        type: str
+        size: 8
+        encoding: ASCII
+    instances:
+      year:
+        value: text.substring(0, 4).to_i
+      month:
+        value: text.substring(4, 6).to_i
+      day:
+        value: text.substring(6, 8).to_i
   str_12_nullable:
     seq:
       - id: value

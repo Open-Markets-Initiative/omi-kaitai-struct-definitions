@@ -1876,16 +1876,10 @@ types:
         pad-right: 0x20
         doc: 'The ID refers to a group of products that are traded with the same trading schedule control'
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: delisting_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Delisting date for Issues (Spot: the next of a last trading date, Derv: the last payment date)'
       - id: spread_type_code
         type: str
@@ -1979,10 +1973,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Last Trading Date'
       - id: last_payment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Last Payment Date'
       - id: sequence_number_for_delivery_month
         type: str
@@ -2171,10 +2162,7 @@ types:
         encoding: ASCII
         doc: 'Previous Day''s Low price'
       - id: the_first_trading_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'The First Trading Date'
       - id: the_last_trading_time
         type: str
@@ -2511,10 +2499,7 @@ types:
         type: str_8_nullable
         doc: 'A message sequence number given by Market data team - Market data: seq number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq number is given by Information Ca. Nullable, No Value = . Nullable, Unsequenced ='
       - id: application_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Application Date'
       - id: underlying_asset_id
         type: str
@@ -2820,10 +2805,7 @@ types:
   commodity_futures_spot_settlement_reference_message:
     seq:
       - id: bis_announcement_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'BIS_Announcement Date'
       - id: bis_announcement_time
         type: hhmmss_ascii_time

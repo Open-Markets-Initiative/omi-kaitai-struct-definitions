@@ -73,8 +73,8 @@ types:
         type: u4
         doc: 'The packet sequence number. Incremented by 1 for each packet published in this channel except heartbeat packets'
       - id: timestamp
-        type: u4
-        doc: 'The time this packet was published, in milliseconds since midnight'
+        type: millisecond_timestamp
+        doc: 'The time this packet was published, in milliseconds since midnight. Milliseconds since Midnight epoch'
       - id: product_id
         type: u1
         doc: 'Product identifier: 12 NYSE OpenBook Ultra, 62 NYSE American OpenBook Ultra'

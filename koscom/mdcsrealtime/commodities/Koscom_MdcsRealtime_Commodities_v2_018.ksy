@@ -309,7 +309,7 @@ types:
         encoding: ASCII
         doc: 'Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent'
       - id: transmission_time
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'Transmission time in HHMMSSMM format (8 ASCII digits)'
       - id: end_keyword
         type: u1
@@ -3230,16 +3230,10 @@ types:
         pad-right: 0x20
         doc: 'Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options etc.)'
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: delisting_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Delisting date for Issues (Spot: the next of a last trading date, Derv: the last payment date)'
       - id: market_id
         type: str
@@ -3377,16 +3371,10 @@ types:
         pad-right: 0x20
         doc: 'Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options etc.)'
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: delisting_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Delisting date for Issues (Spot: the next of a last trading date, Derv: the last payment date)'
       - id: market_id
         type: str
@@ -4059,7 +4047,7 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
-  hhmmssmm_ascii_time:
+  hhmmsscc_ascii_time:
     seq:
       - id: text
         type: str

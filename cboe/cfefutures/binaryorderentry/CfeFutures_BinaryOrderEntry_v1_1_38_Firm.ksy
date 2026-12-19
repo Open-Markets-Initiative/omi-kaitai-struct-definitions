@@ -654,15 +654,6 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 0
-  str_3_nullable:
-    seq:
-      - id: value
-        size: 3
-    instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: value[0] == 0
   str_1_nullable:
     seq:
       - id: value

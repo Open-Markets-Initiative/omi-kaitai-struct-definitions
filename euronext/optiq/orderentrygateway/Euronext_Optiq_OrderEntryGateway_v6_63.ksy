@@ -391,7 +391,7 @@ types:
         type: u8_nullable
         doc: 'quoteReqID. Nullable, No Value = 18446744073709551615'
       - id: order_expiration_time
-        type: u4_nullable
+        type: hhmmss_time_nullable
         doc: 'orderExpirationTime. Nullable, No Value = 4294967295'
       - id: order_expiration_date
         type: u2_nullable
@@ -1120,7 +1120,7 @@ types:
         type: u8_nullable
         doc: 'disclosedQty. Nullable, No Value = 18446744073709551615'
       - id: order_expiration_time
-        type: u4_nullable
+        type: hhmmss_time_nullable
         doc: 'orderExpirationTime. Nullable, No Value = 4294967295'
       - id: order_expiration_date
         type: u2_nullable
@@ -2619,7 +2619,7 @@ types:
         type: s8_nullable
         doc: 'legStrikePrice. Nullable, No Value = -9223372036854775808'
       - id: leg_last_trading_date
-        type: str_utf_8_8_nullable
+        type: yyyymmdd_ascii_date
         doc: 'legLastTradingDate. Nullable, No Value = 0'
       - id: leg_side
         type: u1
@@ -2930,7 +2930,7 @@ types:
         enum: leg_security_type
         doc: 'legSecurityType'
       - id: leg_last_trading_date
-        type: str_utf_8_8_nullable
+        type: yyyymmdd_ascii_date
         doc: 'legLastTradingDate. Nullable, No Value = 0'
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 51
@@ -3723,7 +3723,7 @@ types:
         type: str_utf_8_4_nullable
         doc: 'mICofSecondaryListing. Nullable, No Value = 0'
       - id: centralisation_date
-        type: str_utf_8_10_nullable
+        type: iso_date
         doc: 'centralisationDate. Nullable, No Value = 0'
       - id: clearing_firm_id
         type: str_utf_8_8_nullable
@@ -3920,7 +3920,7 @@ types:
         type: str_utf_8_4_nullable
         doc: 'mICofSecondaryListing. Nullable, No Value = 0'
       - id: centralisation_date
-        type: str_utf_8_10_nullable
+        type: iso_date
         doc: 'centralisationDate. Nullable, No Value = 0'
       - id: clearing_firm_id
         type: str_utf_8_8_nullable
@@ -4195,13 +4195,24 @@ types:
     instances:
       is_null:
         value: value == 18446744073709551615
-  u4_nullable:
+  hhmmss_time:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      hour:
+        value: time / 10000 % 100
+      minute:
+        value: time / 100 % 100
+      second:
+        value: time % 100
+  hhmmss_time_nullable:
     seq:
       - id: value
-        type: u4
+        type: hhmmss_time
     instances:
       is_null:
-        value: value == 4294967295
+        value: value.time == -1
   s1_nullable:
     seq:
       - id: value
@@ -4236,6 +4247,13 @@ types:
         value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 4294967295
   nanosecond_timestamp_nullable:
     seq:
       - id: value
@@ -4261,6 +4279,19 @@ types:
         value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
+  yyyymmdd_ascii_date:
+    seq:
+      - id: text
+        type: str
+        size: 8
+        encoding: ASCII
+    instances:
+      year:
+        value: text.substring(0, 4).to_i
+      month:
+        value: text.substring(4, 6).to_i
+      day:
+        value: text.substring(6, 8).to_i
   str_utf_8_4_nullable:
     seq:
       - id: value
@@ -4270,15 +4301,19 @@ types:
         value: value.to_s("UTF-8")
       is_null:
         value: value[0] == 0
-  str_utf_8_10_nullable:
+  iso_date:
     seq:
-      - id: value
+      - id: text
+        type: str
         size: 10
+        encoding: ASCII
     instances:
-      text:
-        value: value.to_s("UTF-8")
-      is_null:
-        value: value[0] == 0
+      year:
+        value: text.substring(0, 4).to_i
+      month:
+        value: text.substring(5, 7).to_i
+      day:
+        value: text.substring(8, 10).to_i
 
 enums:
   template_id:

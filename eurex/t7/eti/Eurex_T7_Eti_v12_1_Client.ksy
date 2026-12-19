@@ -212,10 +212,10 @@ types:
         type: s4_nullable
         doc: 'Nullable, No Value = 0x80000000'
       - id: maturity_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: contract_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: settl_method
         type: u1
@@ -1209,10 +1209,10 @@ types:
         type: s4_nullable
         doc: 'Nullable, No Value = 0x80000000'
       - id: underlying_settlement_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: underlying_maturity_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: related_trade_id
         type: u4_nullable
@@ -1324,7 +1324,7 @@ types:
   instrument_event_grp_comp:
     seq:
       - id: event_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: event_type
         type: u1_nullable
@@ -1836,7 +1836,7 @@ types:
         type: s4_nullable
         doc: 'Nullable, No Value = 0x80000000'
       - id: expire_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: match_inst_cross_id
         type: u4_nullable
@@ -2044,7 +2044,7 @@ types:
         type: u4_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: expire_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: target_party_id_session_id
         type: u4_nullable
@@ -2294,7 +2294,7 @@ types:
         type: u8_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFFFFFFFFFF'
       - id: expire_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: market_segment_id
         type: s4_nullable
@@ -2560,7 +2560,7 @@ types:
         type: s4_nullable
         doc: 'Nullable, No Value = 0x80000000'
       - id: expire_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: match_inst_cross_id
         type: u4_nullable
@@ -2749,7 +2749,7 @@ types:
         type: u4_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: expire_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: trading_session_sub_id
         type: u1_nullable
@@ -2985,7 +2985,7 @@ types:
         type: u8_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFFFFFFFFFF'
       - id: expire_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: market_segment_id
         type: s4_nullable
@@ -3974,10 +3974,10 @@ types:
         type: s4_nullable
         doc: 'Nullable, No Value = 0x80000000'
       - id: underlying_settlement_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: underlying_maturity_date
-        type: u4_nullable
+        type: yyyymmdd_date_nullable
         doc: 'Nullable, No Value = 0xFFFFFFFF'
       - id: related_trade_id
         type: u4_nullable
@@ -4253,6 +4253,24 @@ types:
     instances:
       is_null:
         value: value.mantissa == -9223372036854775808
+  yyyymmdd_date:
+    seq:
+      - id: packed
+        type: s4
+    instances:
+      year:
+        value: packed / 10000
+      month:
+        value: packed / 100 % 100
+      day:
+        value: packed % 100
+  yyyymmdd_date_nullable:
+    seq:
+      - id: value
+        type: yyyymmdd_date
+    instances:
+      is_null:
+        value: value.packed == -1
   u8_nullable:
     seq:
       - id: value

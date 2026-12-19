@@ -339,7 +339,7 @@ types:
         encoding: ASCII
         doc: 'Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent'
       - id: transmission_time
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'Transmission time in HHMMSSMM format (8 ASCII digits)'
       - id: end_keyword
         type: u1
@@ -1092,10 +1092,7 @@ types:
         encoding: ASCII
         doc: 'Issuing price'
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: number_of_listed_shares
         type: str
@@ -1109,16 +1106,10 @@ types:
         pad-right: 0x20
         doc: 'Liquidation Trade'
       - id: the_establishment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'The establishment date of an investment company, REITs, the ship investment corporation'
       - id: maturity_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Maturity date of Mutual Fund, REITs, Shipbuilding Company'
       - id: exercising_period
         type: str
@@ -1327,10 +1318,7 @@ types:
         pad-right: 0x20
         doc: 'Y/N to whether an issue to be an administrative issue or delisted (only for KOSDAQ)'
       - id: delisting_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Delisting date for Issues (Spot: the next of a last trading date, Derv: the last payment date)'
       - id: short_term_overheat_issue_type_code
         type: str
@@ -1354,16 +1342,10 @@ types:
         pad-right: 0x20
         doc: 'Distribution Type Code 01: Unpaid 02: Paid(indicative value is applied ) 03: Paid(indicative value is not applied) 04: Paid(reinvestment) 05: Paid(others)'
       - id: calculation_of_redemption_price_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Calculation of Redemption Price_Start Date'
       - id: calculation_of_redemption_price_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Calculation of Redemption Price_End Date'
       - id: etp_product_type_code
         type: str
@@ -1533,16 +1515,10 @@ types:
         pad-right: 0x20
         doc: 'Whether the contract is classified as market making or liquidity provision M: Market making L: Liquidity provider'
       - id: lp_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Start date of Liquidity Provide'
       - id: lp_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'End date of Liquidity Provide'
       - id: minimum_order_volume
         type: str
@@ -1659,22 +1635,13 @@ types:
         pad-right: 0x20
         doc: 'Ask/Bid_Type Code 1. Ask 2. Bid 3. Ask + Bid'
       - id: treasury_stock_application_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'A date to submit a bid price for treasury stock'
       - id: treasury_stock_trading_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Start date of buying treasury stock'
       - id: treasury_stock_trading_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'End date of buying treasury stock'
       - id: trearsury_stock_trading_method_type_code
         type: str
@@ -2001,28 +1968,16 @@ types:
         type: str_2_nullable
         doc: '11: Fixed Rate_Discount Bond 12: Fixed Rate_Compounding Interest Bond 13: Fixed Rate_Coupon Bond 14: Fixed Rate_Simple Interest Bond 15: Fixed Rate_Compound(5yrs)+Simple(2yrs) 19: Fixed Rate_Others 21. Nullable, No Value ='
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: issue_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Issue Date'
       - id: redemption_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Redemption Date'
       - id: sale_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Sale Date'
       - id: bond_issuance_rate
         type: str
@@ -2092,16 +2047,10 @@ types:
         pad-right: 0x20
         doc: 'Y/N to Trading Halt'
       - id: prior_coupon_payment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Prior Coupon Payment Date'
       - id: next_coupon_payment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Next Coupon Payment Date'
       - id: perpetual_bond_maturity_structure_status
         type: str
@@ -2202,16 +2151,10 @@ types:
         pad-right: 0x20
         doc: 'When Event Type Code is 01(Trading Halt), 02(Oversight Issues), 05(Backdoor Listing), please refer to the below for more details. "0000" is N/A. 01: (Designation Alert) Application for restoration pro'
       - id: event_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Start date of Issue Event'
       - id: event_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'End date of Issue Event'
       - id: end_keyword
         type: u1
@@ -2235,22 +2178,13 @@ types:
         pad-right: 0x20
         doc: 'Abbreviated issue Name'
       - id: issue_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Issue Date'
       - id: redemption_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Redemption Date'
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: coupon_payment_type_code
         type: str_2_nullable
@@ -2361,10 +2295,7 @@ types:
         pad-right: 0x20
         doc: 'ISIN Code'
       - id: installment_repayment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Redemption at maturity date with level/un-leveled payment'
       - id: end_keyword
         type: u1
@@ -2547,7 +2478,7 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
-  hhmmssmm_ascii_time:
+  hhmmsscc_ascii_time:
     seq:
       - id: text
         type: str

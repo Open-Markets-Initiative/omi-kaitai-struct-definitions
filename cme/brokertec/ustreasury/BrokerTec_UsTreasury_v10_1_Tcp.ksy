@@ -63,8 +63,8 @@ types:
         type: u4
         doc: 'Packet Sequence Number'
       - id: tcp_sending_time
-        type: u8
-        doc: 'Packet Sending Time'
+        type: nanosecond_timestamp
+        doc: 'Packet Sending Time, nanoseconds since the Unix epoch. Nanoseconds since Unix epoch'
   tcp_message:
     seq:
       - id: message_header
@@ -200,6 +200,19 @@ types:
     instances:
       real:
         value: 'mantissa_32 * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+  nanosecond_timestamp:
+    seq:
+      - id: time
+        type: s8
+    instances:
+      hour:
+        value: time / 3600000000000 % 24
+      minute:
+        value: time / 60000000000 % 60
+      second:
+        value: time / 1000000000 % 60
+      millisecond:
+        value: time / 1000000 % 1000
   epoch_date_u2:
     seq:
       - id: days
@@ -214,19 +227,6 @@ types:
     instances:
       is_null:
         value: value.days == 65535
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   u4_nullable:
     seq:
       - id: value

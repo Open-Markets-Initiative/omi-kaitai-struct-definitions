@@ -1027,8 +1027,8 @@ types:
         type: decimal_s8_9
         doc: 'Price per share or contract. Implied decimal with scale 1e-9'
       - id: trans_bkd_time
-        type: u8
-        doc: 'For derivatives a date and time stamp to indicate when this order was booked with the agent prior to submission to the exchange. Indicates the time at which the order was finalized between the buyer and seller prior to submission. Expressed as nanoseconds since epoch time'
+        type: nanosecond_timestamp
+        doc: 'For derivatives a date and time stamp to indicate when this order was booked with the agent prior to submission to the exchange. Indicates the time at which the order was finalized between the buyer and seller prior to submission. Expressed as nanoseconds since epoch time. Nanoseconds since Unix epoch'
       - id: sending_time_epoch
         type: nanosecond_timestamp
         doc: 'Time when the message is sent. 64-bit integer expressing the number of nano seconds since midnight January 1, 1970. Nanoseconds since Unix epoch'

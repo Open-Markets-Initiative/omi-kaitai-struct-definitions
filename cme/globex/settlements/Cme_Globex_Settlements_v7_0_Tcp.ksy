@@ -63,8 +63,8 @@ types:
         type: u4
         doc: 'Packet Sequence Number'
       - id: tcp_sending_time
-        type: u8
-        doc: 'Packet Sending Time'
+        type: nanosecond_timestamp
+        doc: 'Packet Sending Time, nanoseconds since the Unix epoch. Nanoseconds since Unix epoch'
   tcp_message:
     seq:
       - id: message_header

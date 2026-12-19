@@ -162,7 +162,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'YYYYMMDD(in case that data type is not 01, then "0"). Nullable, No Value = 0'
       - id: change_time
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'HHMMSSMM(in case that data type is not 01, then "0"). Nullable, No Value = 0'
       - id: basis_price_before_action
         type: str_9_nullable
@@ -1914,7 +1914,7 @@ types:
         value: text.substring(4, 6).to_i
       day:
         value: text.substring(6, 8).to_i
-  hhmmssmm_ascii_time:
+  hhmmsscc_ascii_time:
     seq:
       - id: text
         type: str

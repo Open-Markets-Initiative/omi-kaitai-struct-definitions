@@ -571,7 +571,7 @@ types:
         encoding: ASCII
         doc: 'Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent'
       - id: transmission_time
-        type: hhmmssmm_ascii_time
+        type: hhmmsscc_ascii_time
         doc: 'Transmission time in HHMMSSMM format (8 ASCII digits)'
       - id: end_keyword
         type: u1
@@ -3191,10 +3191,7 @@ types:
         encoding: ASCII
         doc: 'Issuing price'
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: number_of_listed_shares
         type: str
@@ -3208,16 +3205,10 @@ types:
         pad-right: 0x20
         doc: 'Liquidation Trade'
       - id: the_establishment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'The establishment date of an investment company, REITs, the ship investment corporation'
       - id: maturity_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Maturity date of Mutual Fund, REITs, Shipbuilding Company'
       - id: exercising_period
         type: str
@@ -3426,10 +3417,7 @@ types:
         pad-right: 0x20
         doc: 'Y/N to whether an issue to be an administrative issue or delisted (only for KOSDAQ)'
       - id: delisting_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Delisting date for Issues (Spot: the next of a last trading date, Derv: the last payment date)'
       - id: short_term_overheat_issue_type_code
         type: str
@@ -3453,16 +3441,10 @@ types:
         pad-right: 0x20
         doc: 'Distribution Type Code 01: Unpaid 02: Paid(indicative value is applied ) 03: Paid(indicative value is not applied) 04: Paid(reinvestment) 05: Paid(others)'
       - id: calculation_of_redemption_price_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Calculation of Redemption Price_Start Date'
       - id: calculation_of_redemption_price_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Calculation of Redemption Price_End Date'
       - id: etp_product_type_code
         type: str
@@ -3632,16 +3614,10 @@ types:
         pad-right: 0x20
         doc: 'Whether the contract is classified as market making or liquidity provision M: Market making L: Liquidity provision'
       - id: lp_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Start date of Liquidity Provide'
       - id: lp_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'End date of Liquidity Provide'
       - id: minimum_order_volume
         type: str
@@ -3758,22 +3734,13 @@ types:
         pad-right: 0x20
         doc: 'Ask/Bid_Type Code 1. Ask 2. Bid 3. Ask + Bid'
       - id: treasury_stock_application_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'A date to submit a bid price for treasury stock'
       - id: treasury_stock_trading_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Start date of buying treasury stock'
       - id: treasury_stock_trading_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'End date of buying treasury stock'
       - id: trearsury_stock_trading_method_type_code
         type: str
@@ -4260,10 +4227,7 @@ types:
         pad-right: 0x20
         doc: 'ISIN Code'
       - id: transmission_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Transmission Date'
       - id: buy_in_type_code
         type: str
@@ -4433,10 +4397,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Last Trading Date'
       - id: elw_payment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'The date when a payment is being made due to the execution of ELW rights'
       - id: base_price_of_underlying_asset
         type: str
@@ -4543,10 +4504,7 @@ types:
         type: yyyymmdd_ascii_date
         doc: 'Last Trading Date'
       - id: etn_payment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'The date when a payment is being made due to the execution of ETN rights'
       - id: etn_lp_holding_quantity
         type: str
@@ -4615,10 +4573,7 @@ types:
         pad-right: 0x20
         doc: 'To identify the period of early redemption for loss protection ETN Available to choose only if ETN Early Redemption Possibility is [Y] ▦▦Code Values▦▦ 01: Permanent(everyday) 02: Every three months 03'
       - id: early_redemption_appraisal_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Early Redemption Appraisal Date'
       - id: early_redemption_criteria_code
         type: str
@@ -4642,10 +4597,7 @@ types:
         encoding: ASCII
         doc: 'Early Redemption Price'
       - id: early_repemption_payment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Early Repemption Payment Date'
       - id: end_keyword
         type: u1
@@ -4761,10 +4713,7 @@ types:
         type: str_8_nullable
         doc: 'A message sequence number given by Market data team - Market data: seq number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq number is given by Information Ca. Nullable, No Value ='
       - id: transmission_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Transmission Date'
       - id: trading_date_of_underlying_asset
         type: str
@@ -5886,28 +5835,16 @@ types:
         type: str_2_nullable
         doc: '11: Fixed Rate_Discount Bond 12: Fixed Rate_Compounding Interest Bond 13: Fixed Rate_Coupon Bond 14: Fixed Rate_Simple Interest Bond 15: Fixed Rate_Compound(5yrs)+Simple(2yrs) 19: Fixed Rate_Others 21. Nullable, No Value ='
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: issue_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Issue Date'
       - id: redemption_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Redemption Date'
       - id: sale_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Sale Date'
       - id: bond_issuance_rate
         type: str
@@ -5977,16 +5914,10 @@ types:
         pad-right: 0x20
         doc: 'Y/N to Trading Halt'
       - id: prior_coupon_payment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Prior Coupon Payment Date'
       - id: next_coupon_payment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Next Coupon Payment Date'
       - id: perpetual_bond_maturity_structure_status
         type: str
@@ -6087,16 +6018,10 @@ types:
         pad-right: 0x20
         doc: 'When Event Type Code is 01(Trading Halt), 02(Oversight Issues), 05(Backdoor Listing), please refer to the below for more details. "0000" is N/A. 01: (Designation Alert) Application for restoration pro'
       - id: event_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Start date of Issue Event'
       - id: event_end_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'End date of Issue Event'
       - id: end_keyword
         type: u1
@@ -6120,22 +6045,13 @@ types:
         pad-right: 0x20
         doc: 'Abbreviated issue Name'
       - id: issue_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Issue Date'
       - id: redemption_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Redemption Date'
       - id: listing_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Listing Date of derivatives(CLASS) or issues'
       - id: coupon_payment_type_code
         type: str_2_nullable
@@ -6246,10 +6162,7 @@ types:
         pad-right: 0x20
         doc: 'ISIN Code'
       - id: installment_repayment_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'Redemption at maturity date with level/un-leveled payment'
       - id: end_keyword
         type: u1
@@ -6432,7 +6345,7 @@ types:
         value: text.substring(2, 4).to_i
       second:
         value: text.substring(4, 6).to_i
-  hhmmssmm_ascii_time:
+  hhmmsscc_ascii_time:
     seq:
       - id: text
         type: str

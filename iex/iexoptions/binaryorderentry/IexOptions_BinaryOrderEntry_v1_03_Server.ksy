@@ -975,9 +975,7 @@ types:
         encoding: ASCII
         doc: 'osiSymbol'
       - id: maturity_date
-        type: str
-        size: 8
-        encoding: ASCII
+        type: yyyymmdd_ascii_date
         doc: 'maturityDate'
       - id: option_type
         type: s1
@@ -1326,6 +1324,19 @@ types:
     instances:
       is_null:
         value: value.mantissa == -2147483648
+  yyyymmdd_ascii_date:
+    seq:
+      - id: text
+        type: str
+        size: 8
+        encoding: ASCII
+    instances:
+      year:
+        value: text.substring(0, 4).to_i
+      month:
+        value: text.substring(4, 6).to_i
+      day:
+        value: text.substring(6, 8).to_i
 
 enums:
   template_id:

@@ -277,19 +277,6 @@ types:
       - id: total_volume
         type: u4
         doc: 'The exchange cumulative volume for the stock throughout the day'
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   second_timestamp:
     seq:
       - id: time

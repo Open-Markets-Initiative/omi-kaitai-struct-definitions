@@ -621,28 +621,16 @@ types:
         size: 2
         doc: 'Padding'
       - id: actual_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'UTC Start Date'
       - id: actual_start_time
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: hhmmss_ascii_time
         doc: 'UTC Start Time If specified it is a'
       - id: planned_start_date
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
+        type: yyyymmdd_ascii_date
         doc: 'UTC next planned Date'
       - id: planned_start_time
-        type: str
-        size: 6
-        encoding: ASCII
-        pad-right: 0x20
+        type: hhmmss_ascii_time
         doc: 'UTC next planned time'
       - id: seconds_to_state_change
         type: u2
@@ -838,6 +826,19 @@ types:
     instances:
       is_null:
         value: value.time == 0
+  hhmmss_ascii_time:
+    seq:
+      - id: text
+        type: str
+        size: 6
+        encoding: ASCII
+    instances:
+      hour:
+        value: text.substring(0, 2).to_i
+      minute:
+        value: text.substring(2, 4).to_i
+      second:
+        value: text.substring(4, 6).to_i
 
 enums:
   compression_mode:

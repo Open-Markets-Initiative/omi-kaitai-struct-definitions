@@ -2339,8 +2339,8 @@ types:
         type: u8
         doc: 'Refers to the ID of the related PartyDetailsDefinitionRequest message which will logically be tied to this message'
       - id: request_time
-        type: u8
-        doc: 'Information carried on a response to convey the time (UTC) when the request was received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX epoch with microsecond precision'
+        type: nanosecond_timestamp
+        doc: 'Information carried on a response to convey the time (UTC) when the request was received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX epoch with microsecond precision. Nanoseconds since Unix epoch'
       - id: sending_time_epoch
         type: nanosecond_timestamp
         doc: 'Time when the message is sent. 64-bit integer expressing the number of nano seconds since midnight January 1, 1970. Nanoseconds since Unix epoch'
@@ -3148,8 +3148,8 @@ types:
         type: u8
         doc: 'Refers to the ID of the related PartyDetailsDefinitionRequest message which will logically be tied to this message'
       - id: request_time
-        type: u8
-        doc: 'Information carried on a response to convey the time (UTC) when the request was received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX epoch with microsecond precision'
+        type: nanosecond_timestamp
+        doc: 'Information carried on a response to convey the time (UTC) when the request was received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX epoch with microsecond precision. Nanoseconds since Unix epoch'
       - id: sending_time_epoch
         type: nanosecond_timestamp
         doc: 'Time when the message is sent. 64-bit integer expressing the number of nano seconds since midnight January 1, 1970. Nanoseconds since Unix epoch'

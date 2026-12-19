@@ -123,8 +123,8 @@ types:
         enum: spin_type
         doc: 'Spin type'
       - id: spin_start_time_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
         doc: 'Last sequence number applied to this spin'
@@ -141,8 +141,8 @@ types:
         type: u4
         doc: 'Total number of messages in the spin'
       - id: spin_end_time_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: spin_last_seq_num
         type: u4
         doc: 'Last sequence number applied to this spin'
@@ -179,8 +179,8 @@ types:
         encoding: UTF-8
         doc: 'Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier'
       - id: last_update_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: security_action
         type: u1
         enum: security_action
@@ -267,8 +267,8 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: ask_time_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: bid_price
         type: decimal_u8_6
         doc: 'Bid price, 6 decimal places assumed. Implied decimal with scale 1e-6'
@@ -279,8 +279,8 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: bid_time_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
         doc: 'Numeric value (0 to 64,999) assigned by the quote owner for correlation purposes (FIX Tag 9670)'
@@ -355,8 +355,8 @@ types:
         type: s1
         doc: 'Specifies the access fee or rebate for the bid/offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee'
       - id: quote_time_milli
-        type: u8
-        doc: 'Milliseconds since UTC epoch'
+        type: millisecond_timestamp_8
+        doc: 'Milliseconds since UTC epoch. Milliseconds since Unix epoch'
       - id: quote_reference_id
         type: u2
         doc: 'Numeric value (0 to 64,999) assigned by the quote owner for correlation purposes (FIX Tag 9670)'

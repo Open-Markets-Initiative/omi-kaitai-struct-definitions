@@ -145,7 +145,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: filler_binary_int_2
         size: 2
         doc: 'For future use'
@@ -202,7 +202,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: instrument_group_code
         type: str
         size: 3
@@ -237,7 +237,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: e_mail_msg_number
         type: u2
         doc: 'Helps in rebuilding a mail message that was sent in several messages'
@@ -303,7 +303,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: price_scale_code
         type: u1
         doc: 'To be combined with IMPrice'
@@ -335,7 +335,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: high_scale_code
         type: u1
         doc: 'To be combined with HighCollar'
@@ -362,7 +362,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: instrument_group_code
         type: str
         size: 3
@@ -438,7 +438,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: nb_trades
         type: u4
         doc: 'Number of Trades executed on the market since the beginning of the Trading Day'
@@ -499,7 +499,7 @@ types:
         doc: 'Indicates the amount of the fixed tick size, if it has been defined at the instrument level'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: stock_exchange_code
         type: u2
         doc: 'Indicates the Market Place'
@@ -801,7 +801,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: small_trade_indicator
         type: u1
         enum: small_trade_indicator
@@ -844,7 +844,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: filler_binary_int_2
         size: 2
         doc: 'For future use'
@@ -888,7 +888,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: filler_binary_int_2
         size: 2
         doc: 'For future use'
@@ -950,7 +950,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: type_of_price
         type: u2
         enum: type_of_price
@@ -998,7 +998,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: type_of_last_price
         type: u2
         enum: type_of_last_price
@@ -1095,7 +1095,7 @@ types:
         doc: 'Number of buy orders at the bid price'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: type_of_ask_price
         type: u1
         enum: type_of_ask_price
@@ -1146,7 +1146,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: number_orders
         type: u2
         doc: 'Number of orders in the Book at the price of the current order'
@@ -1236,7 +1236,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: num_of_securities_quoted
         type: u2
         doc: 'Number of instruments in the index that have actually traded (active instruments)'
@@ -1330,7 +1330,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: type_of_level
         type: str
         size: 1
@@ -1367,7 +1367,7 @@ types:
         doc: 'The ID of the originating Exchange/System of the message'
       - id: source_time_micro_secs
         type: u2
-        doc: 'Number of micro seconds to be combined with SourceTime'
+        doc: 'Number of micro seconds to be combined with SourceTime. Microseconds since Field epoch'
       - id: number_of_conponents
         type: u2
         doc: 'Total number of instruments in the index'

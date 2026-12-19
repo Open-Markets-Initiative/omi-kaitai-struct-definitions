@@ -85,8 +85,8 @@ types:
         type: u4
         doc: 'Directional session based sequence number'
       - id: timestamp
-        type: u4
-        doc: 'Time in milliseconds since midnight GMT'
+        type: millisecond_timestamp_4
+        doc: 'Time in milliseconds since midnight GMT. Milliseconds since Midnight epoch'
       - id: message_type
         type: u1
         enum: message_type
@@ -154,8 +154,8 @@ types:
         pad-right: 0x20
         doc: 'Instrument code string'
       - id: settlement_date
-        type: s8
-        doc: 'Epoch ms settlement date'
+        type: millisecond_timestamp_8
+        doc: 'Epoch ms settlement date. Milliseconds since Unix epoch'
   new_order_request:
     seq:
       - id: cl_order_id
@@ -311,14 +311,14 @@ types:
         enum: exec_type
         doc: 'Execution Type'
       - id: settle_date
-        type: s8
-        doc: 'Settlement timestamp ms'
+        type: millisecond_timestamp_8
+        doc: 'Settlement timestamp ms. Milliseconds since Unix epoch'
       - id: trade_date
-        type: s8
-        doc: 'Trade date timestamp ms'
+        type: millisecond_timestamp_8
+        doc: 'Trade date timestamp ms. Milliseconds since Unix epoch'
       - id: transact_time
-        type: s8
-        doc: 'Transaction timestamp ms'
+        type: millisecond_timestamp_8
+        doc: 'Transaction timestamp ms. Milliseconds since Unix epoch'
       - id: leaves_amt
         type: decimal_s8_2
         doc: 'Remaining amount. Implied decimal with scale 1e-2'
@@ -371,14 +371,14 @@ types:
         enum: exec_type
         doc: 'Execution Type'
       - id: settle_date
-        type: s8
-        doc: 'Settlement timestamp ms'
+        type: millisecond_timestamp_8
+        doc: 'Settlement timestamp ms. Milliseconds since Unix epoch'
       - id: trade_date
-        type: s8
-        doc: 'Trade date timestamp ms'
+        type: millisecond_timestamp_8
+        doc: 'Trade date timestamp ms. Milliseconds since Unix epoch'
       - id: transact_time
-        type: s8
-        doc: 'Transaction timestamp ms'
+        type: millisecond_timestamp_8
+        doc: 'Transaction timestamp ms. Milliseconds since Unix epoch'
       - id: leaves_amt
         type: decimal_s8_2
         doc: 'Remaining amount. Implied decimal with scale 1e-2'
@@ -400,6 +400,32 @@ types:
         type: u1
         enum: reason_code
         doc: 'Reason Code'
+  millisecond_timestamp_4:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
+  millisecond_timestamp_8:
+    seq:
+      - id: time
+        type: s8
+    instances:
+      hour:
+        value: time / 3600000 % 24
+      minute:
+        value: time / 60000 % 60
+      second:
+        value: time / 1000 % 60
+      millisecond:
+        value: time % 1000
   decimal_s8_2:
     seq:
       - id: mantissa

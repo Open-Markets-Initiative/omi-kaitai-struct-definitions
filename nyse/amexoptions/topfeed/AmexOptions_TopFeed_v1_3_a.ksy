@@ -605,9 +605,7 @@ types:
         type: u2
         doc: 'Contract quantity'
       - id: maturity_date
-        type: str
-        size: 6
-        encoding: ASCII
+        type: yymmdd_ascii_date
         doc: 'YY MM DD'
       - id: put_or_call
         type: u1
@@ -659,19 +657,6 @@ types:
       - id: reserved_2
         size: 2
         doc: 'Filler'
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   second_timestamp:
     seq:
       - id: time
@@ -703,6 +688,19 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  yymmdd_ascii_date:
+    seq:
+      - id: text
+        type: str
+        size: 6
+        encoding: ASCII
+    instances:
+      year:
+        value: text.substring(0, 2).to_i
+      month:
+        value: text.substring(2, 4).to_i
+      day:
+        value: text.substring(4, 6).to_i
 
 enums:
   delivery_flag:

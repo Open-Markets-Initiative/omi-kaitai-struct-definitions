@@ -95,9 +95,7 @@ types:
         encoding: ASCII
         doc: 'The two characters naming which message follows the header'
       - id: message_timestamp
-        type: str
-        size: 6
-        encoding: ASCII
+        type: hhmmss_ascii_time
         doc: 'Time of day the trading engine states, HHMMSS'
       - id: user_sequence_id
         type: str
@@ -1407,6 +1405,19 @@ types:
       - id: reserved_4
         size: 4
         doc: 'Stated inline as String (4)'
+  hhmmss_ascii_time:
+    seq:
+      - id: text
+        type: str
+        size: 6
+        encoding: ASCII
+    instances:
+      hour:
+        value: text.substring(0, 2).to_i
+      minute:
+        value: text.substring(2, 4).to_i
+      second:
+        value: text.substring(4, 6).to_i
   str_6_nullable:
     seq:
       - id: value
@@ -1425,19 +1436,6 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: text == "00000000"
-  hhmmss_ascii_time:
-    seq:
-      - id: text
-        type: str
-        size: 6
-        encoding: ASCII
-    instances:
-      hour:
-        value: text.substring(0, 2).to_i
-      minute:
-        value: text.substring(2, 4).to_i
-      second:
-        value: text.substring(4, 6).to_i
   str_2_nullable:
     seq:
       - id: value

@@ -1100,8 +1100,8 @@ types:
         encoding: ASCII
         doc: 'Identifies the Participant whose summary information is provided'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: previous_close_price
         type: decimal_u8_6
         doc: 'The Previous Close Price represents the last qualifying price paid for a security during the trading day. Implied decimal with scale 1e-6'
@@ -1154,8 +1154,8 @@ types:
         encoding: ASCII
         doc: 'Identifies the Participant whose summary information is provided'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: previous_close_price
         type: decimal_u8_6
         doc: 'The Previous Close Price represents the last qualifying price paid for a security during the trading day. Implied decimal with scale 1e-6'
@@ -1192,8 +1192,8 @@ types:
         enum: last_participant_id
         doc: 'Refer to Participant ID field description for Participant codes'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'The Last Price represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Implied decimal with scale 1e-6'
@@ -1254,8 +1254,8 @@ types:
         enum: last_participant_id
         doc: 'Refer to Participant ID field description for Participant codes'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'The Last Price represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Implied decimal with scale 1e-6'
@@ -1316,8 +1316,8 @@ types:
         enum: initiating_participant_id
         doc: 'Participant or Processor that generated the message'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'The Last Price represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Implied decimal with scale 1e-6'
@@ -1370,8 +1370,8 @@ types:
         enum: initiating_participant_id
         doc: 'Participant or Processor that generated the message'
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'The Last Price represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Implied decimal with scale 1e-6'
@@ -1590,8 +1590,8 @@ types:
   consolidated_data:
     seq:
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_participant_id
         type: u1
         enum: last_participant_id
@@ -1615,8 +1615,8 @@ types:
   participant_data:
     seq:
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'The Last Price represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Implied decimal with scale 1e-6'
@@ -1749,8 +1749,8 @@ types:
   fractional_consolidated_data:
     seq:
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_participant_id
         type: u1
         enum: last_participant_id
@@ -1774,8 +1774,8 @@ types:
   fractional_participant_data:
     seq:
       - id: previous_close_price_date
-        type: u4
-        doc: 'Represents the date the security last traded'
+        type: second_timestamp_nullable
+        doc: 'Represents the date the security last traded. Seconds since Unix epoch. Nullable, Not Provided = 0'
       - id: last_price
         type: decimal_u8_6
         doc: 'The Last Price represents the last price for that security either on a Consolidated or an individual Participant basis at the time it is disseminated. Implied decimal with scale 1e-6'
@@ -2280,19 +2280,6 @@ types:
       - id: fractional_participant_data
         type: fractional_participant_data
         doc: 'Fractional Participant Data'
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   second_timestamp:
     seq:
       - id: time
@@ -2329,10 +2316,10 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
-  nanosecond_timestamp_nullable:
+  second_timestamp_nullable:
     seq:
       - id: value
-        type: nanosecond_timestamp
+        type: second_timestamp
     instances:
       is_null:
         value: value.time == 0

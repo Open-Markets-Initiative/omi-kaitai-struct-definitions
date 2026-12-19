@@ -376,8 +376,8 @@ types:
         type: s2
         doc: 'Zero when the request succeeded'
       - id: timestamp_1_long_long
-        type: s8
-        doc: 'Time the message arrived at the host'
+        type: u8
+        doc: 'Time the message arrived at the host. Jiffies since Dos epoch'
       - id: timestamp_2_char
         type: str
         size: 1

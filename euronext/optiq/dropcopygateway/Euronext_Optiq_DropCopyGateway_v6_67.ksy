@@ -181,7 +181,7 @@ types:
         type: u1_nullable
         doc: 'instrumentOrderEntryQualifier. Nullable, No Value = 255'
       - id: phase_time
-        type: hhmmss_time_nullable
+        type: hhmmss_time_8_nullable
         doc: 'phaseTime. Nullable, No Value = 18446744073709551615'
       - id: contract_symbol_index
         type: u4_nullable
@@ -695,7 +695,7 @@ types:
         type: u8_nullable
         doc: 'disclosedQty. Nullable, No Value = 18446744073709551615'
       - id: order_expiration_time
-        type: u4_nullable
+        type: hhmmss_time_4_nullable
         doc: 'orderExpirationTime. Nullable, No Value = 4294967295'
       - id: order_expiration_date
         type: u2_nullable
@@ -1886,8 +1886,8 @@ types:
         type: nanosecond_timestamp
         doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
-        type: u8
-        doc: 'messageSendingTime'
+        type: nanosecond_timestamp
+        doc: 'messageSendingTime. Nanoseconds since Unix epoch'
       - id: book_in
         type: nanosecond_timestamp
         doc: 'bookIn. Nanoseconds since Unix epoch'
@@ -2002,8 +2002,8 @@ types:
         type: nanosecond_timestamp
         doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
-        type: u8
-        doc: 'messageSendingTime'
+        type: nanosecond_timestamp
+        doc: 'messageSendingTime. Nanoseconds since Unix epoch'
       - id: book_in
         type: nanosecond_timestamp
         doc: 'bookIn. Nanoseconds since Unix epoch'
@@ -2062,8 +2062,8 @@ types:
         type: nanosecond_timestamp
         doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
-        type: u8
-        doc: 'messageSendingTime'
+        type: nanosecond_timestamp
+        doc: 'messageSendingTime. Nanoseconds since Unix epoch'
       - id: book_in
         type: nanosecond_timestamp
         doc: 'bookIn. Nanoseconds since Unix epoch'
@@ -2142,8 +2142,8 @@ types:
         type: nanosecond_timestamp_nullable
         doc: 'tradeTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: publication_time
-        type: u8_nullable
-        doc: 'publicationTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'publicationTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: session_optional
         type: u1_nullable
         doc: 'session. Nullable, No Value = 255'
@@ -2284,8 +2284,8 @@ types:
         type: nanosecond_timestamp
         doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
-        type: u8
-        doc: 'messageSendingTime'
+        type: nanosecond_timestamp
+        doc: 'messageSendingTime. Nanoseconds since Unix epoch'
       - id: book_in
         type: nanosecond_timestamp
         doc: 'bookIn. Nanoseconds since Unix epoch'
@@ -2396,8 +2396,8 @@ types:
         type: nanosecond_timestamp_nullable
         doc: 'tradeTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: publication_time
-        type: u8_nullable
-        doc: 'publicationTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'publicationTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: session_optional
         type: u1_nullable
         doc: 'session. Nullable, No Value = 255'
@@ -2610,8 +2610,8 @@ types:
         type: nanosecond_timestamp
         doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: message_sending_time
-        type: u8
-        doc: 'messageSendingTime'
+        type: nanosecond_timestamp
+        doc: 'messageSendingTime. Nanoseconds since Unix epoch'
       - id: book_in
         type: nanosecond_timestamp
         doc: 'bookIn. Nanoseconds since Unix epoch'
@@ -2792,8 +2792,8 @@ types:
         type: u8_nullable
         doc: 'minOrderQty. Nullable, No Value = 18446744073709551615'
       - id: sequence_time
-        type: u8_nullable
-        doc: 'sequenceTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'sequenceTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: rfq_type
         type: u1_nullable
         doc: 'rFQType. Nullable, No Value = 255'
@@ -2893,8 +2893,8 @@ types:
         type: nanosecond_timestamp
         doc: 'consumeTime. Nanoseconds since Unix epoch'
       - id: sequence_time
-        type: u8_nullable
-        doc: 'sequenceTime. Nullable, No Value = 18446744073709551615'
+        type: nanosecond_timestamp_nullable
+        doc: 'sequenceTime. Nanoseconds since Unix epoch. Nullable, No Value = 18446744073709551615'
       - id: book_in_time
         type: nanosecond_timestamp
         doc: 'bookINTime. Nanoseconds since Unix epoch'
@@ -2938,7 +2938,7 @@ types:
     instances:
       is_null:
         value: value.time == -1
-  hhmmss_time:
+  hhmmss_time_8:
     seq:
       - id: time
         type: s8
@@ -2949,10 +2949,10 @@ types:
         value: time / 100 % 100
       second:
         value: time % 100
-  hhmmss_time_nullable:
+  hhmmss_time_8_nullable:
     seq:
       - id: value
-        type: hhmmss_time
+        type: hhmmss_time_8
     instances:
       is_null:
         value: value.time == -1
@@ -3018,6 +3018,24 @@ types:
     instances:
       is_null:
         value: value == -128
+  hhmmss_time_4:
+    seq:
+      - id: time
+        type: s4
+    instances:
+      hour:
+        value: time / 10000 % 100
+      minute:
+        value: time / 100 % 100
+      second:
+        value: time % 100
+  hhmmss_time_4_nullable:
+    seq:
+      - id: value
+        type: hhmmss_time_4
+    instances:
+      is_null:
+        value: value.time == -1
   str_utf_8_12_nullable:
     seq:
       - id: value

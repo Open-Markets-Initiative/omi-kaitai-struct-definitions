@@ -928,19 +928,6 @@ types:
       - id: trading_status_id
         type: u4
         doc: 'Unique identifier for each Trading Status Message; used to eliminate duplicate Trading Status messages received over CQS and CTS input lines'
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   second_timestamp:
     seq:
       - id: time
@@ -977,13 +964,6 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
-  nanosecond_timestamp_nullable:
-    seq:
-      - id: value
-        type: nanosecond_timestamp
-    instances:
-      is_null:
-        value: value.time == 0
 
 enums:
   message_category:

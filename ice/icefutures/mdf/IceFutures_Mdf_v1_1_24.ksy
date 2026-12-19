@@ -1130,7 +1130,7 @@ types:
         enum: hedge_side
         doc: 'Hedge Side'
       - id: hedge_price
-        type: u8
+        type: s8
         doc: 'Hedge Price'
       - id: hedge_price_denominator
         type: str

@@ -557,19 +557,6 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Use this sequence number to resume on the real time Mold Channel. ASCII representation of the sequence number'
-  nanosecond_timestamp:
-    seq:
-      - id: time
-        type: s8
-    instances:
-      hour:
-        value: time / 3600000000000 % 24
-      minute:
-        value: time / 60000000000 % 60
-      second:
-        value: time / 1000000000 % 60
-      millisecond:
-        value: time / 1000000 % 1000
   second_timestamp:
     seq:
       - id: time
