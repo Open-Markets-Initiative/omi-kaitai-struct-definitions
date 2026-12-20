@@ -4218,7 +4218,7 @@ enums:
       id: 'on_book_continuous_cumul_qty'
       doc: 'On_Book_Continuous_Cumul_Qty'
     23:
-      id: 'onand_off_book_cumul_qty'
+      id: 'on_and_off_book_cumul_qty'
       doc: 'On_and_Off_Book_Cumul_Qty'
   exchange_code:
     0x41:
