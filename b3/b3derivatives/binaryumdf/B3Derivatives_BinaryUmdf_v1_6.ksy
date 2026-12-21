@@ -78,32 +78,32 @@ types:
         type:
           switch-on: message_header.template_id
           cases:
-            'template_id::sequence_2_message': sequence_message
-            'template_id::security_status_3_message': security_status_3_message
-            'template_id::security_group_phase_10_message': security_group_phase_10_message
-            'template_id::deprecatedsecurity_definition_message': deprecated_security_definition_message
-            'template_id::news_5_message': news_5_message
-            'template_id::empty_book_9_message': empty_book_message
-            'template_id::channel_reset_11_message': channel_reset_11_message
-            'template_id::opening_price_15_message': opening_price_15_message
-            'template_id::theoretical_opening_price_16_message': theoretical_opening_price_16_message
-            'template_id::closing_price_17_message': closing_price_17_message
-            'template_id::auction_imbalance_19_message': auction_imbalance_19_message
-            'template_id::price_band_20_message': price_band_20_message
-            'template_id::quantity_band_21_message': quantity_band_21_message
-            'template_id::high_price_24_message': high_price_24_message
-            'template_id::low_price_25_message': low_price_25_message
-            'template_id::last_trade_price_27_message': last_trade_price_27_message
-            'template_id::snapshot_full_refresh_header_30_message': snapshot_full_refresh_header_30_message
-            'template_id::order_mb_o_50_message': order_mb_o_50_message
-            'template_id::delete_order_mb_o_51_message': delete_order_mb_o_51_message
-            'template_id::mass_delete_orders_mb_o_52_message': mass_delete_orders_mb_o_52_message
-            'template_id::trade_53_message': trade_53_message
-            'template_id::forward_trade_54_message': forward_trade_54_message
-            'template_id::execution_summary_55_message': execution_summary_55_message
-            'template_id::execution_statistics_56_message': execution_statistics_56_message
-            'template_id::trade_bust_57_message': trade_bust_57_message
-            'template_id::snapshot_full_refresh_orders_mb_o_71_message': snapshot_full_refresh_orders_mb_o_71_message
+            'template_id::sequence_message': sequence_message
+            'template_id::security_status_message': security_status_message
+            'template_id::security_group_phase_message': security_group_phase_message
+            'template_id::deprecated_security_definition_message': deprecated_security_definition_message
+            'template_id::news_message': news_message
+            'template_id::empty_book_message': empty_book_message
+            'template_id::channel_reset_message': channel_reset_message
+            'template_id::opening_price_message': opening_price_message
+            'template_id::theoretical_opening_price_message': theoretical_opening_price_message
+            'template_id::closing_price_message': closing_price_message
+            'template_id::auction_imbalance_message': auction_imbalance_message
+            'template_id::deprecated_price_band_message': deprecated_price_band_message
+            'template_id::quantity_band_message': quantity_band_message
+            'template_id::high_price_message': high_price_message
+            'template_id::low_price_message': low_price_message
+            'template_id::last_trade_price_message': last_trade_price_message
+            'template_id::snapshot_full_refresh_header_message': snapshot_full_refresh_header_message
+            'template_id::order_mbo_message': order_mbo_message
+            'template_id::delete_order_mbo_message': delete_order_mbo_message
+            'template_id::mass_delete_orders_mbo_message': mass_delete_orders_mbo_message
+            'template_id::trade_message': trade_message
+            'template_id::forward_trade_message': forward_trade_message
+            'template_id::execution_summary_message': execution_summary_message
+            'template_id::execution_statistics_message': execution_statistics_message
+            'template_id::trade_bust_message': trade_bust_message
+            'template_id::snapshot_full_refresh_orders_mbo_message': snapshot_full_refresh_orders_mbo_message
   framing_header:
     seq:
       - id: message_length
@@ -135,7 +135,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 4
         doc: 'Bytes the stated block holds beyond the 4 this version reads'
-  security_status_3_message:
+  security_status_message:
     seq:
       - id: security_id
         type: u8
@@ -200,7 +200,7 @@ types:
       - id: end_of_event
         type: b1
         doc: 'EndOfEvent'
-  security_group_phase_10_message:
+  security_group_phase_message:
     seq:
       - id: security_group
         type: str
@@ -416,11 +416,11 @@ types:
       - id: deprecated_underlyings_groups
         type: deprecated_underlyings_groups
         doc: 'noUnderlyings Block'
-      - id: deprecated_legs_groups
-        type: deprecated_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'noLegs Block'
-      - id: deprecated_instr_attribs_groups
-        type: deprecated_instr_attribs_groups
+      - id: instr_attribs_groups
+        type: instr_attribs_groups
         doc: 'noInstrAttribs Block'
       - id: security_desc
         type: security_desc
@@ -490,17 +490,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 44
         doc: 'Bytes the stated block holds beyond the 44 this version reads'
-  deprecated_legs_groups:
+  legs_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: deprecated_legs_group
-        type: deprecated_legs_group
+      - id: legs_group
+        type: legs_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noLegs'
-  deprecated_legs_group:
+  legs_group:
     seq:
       - id: leg_security_id
         type: u8
@@ -524,17 +524,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 38
         doc: 'Bytes the stated block holds beyond the 38 this version reads'
-  deprecated_instr_attribs_groups:
+  instr_attribs_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: deprecated_instr_attribs_group
-        type: deprecated_instr_attribs_group
+      - id: instr_attribs_group
+        type: instr_attribs_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noInstrAttribs'
-  deprecated_instr_attribs_group:
+  instr_attribs_group:
     seq:
       - id: instr_attrib_type
         type: u1
@@ -558,7 +558,7 @@ types:
         encoding: UTF-8
         if: len_security_desc_data > 0
         doc: 'textual description for the financial instrument'
-  news_5_message:
+  news_message:
     seq:
       - id: security_id_optional
         type: u8_nullable
@@ -650,7 +650,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 20
         doc: 'Bytes the stated block holds beyond the 20 this version reads'
-  channel_reset_11_message:
+  channel_reset_message:
     seq:
       - id: match_event_indicator
         type: match_event_indicator
@@ -664,7 +664,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 12
         doc: 'Bytes the stated block holds beyond the 12 this version reads'
-  opening_price_15_message:
+  opening_price_message:
     seq:
       - id: security_id
         type: u8
@@ -704,7 +704,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 44
         doc: 'Bytes the stated block holds beyond the 44 this version reads'
-  theoretical_opening_price_16_message:
+  theoretical_opening_price_message:
     seq:
       - id: security_id
         type: u8
@@ -734,7 +734,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 40
         doc: 'Bytes the stated block holds beyond the 40 this version reads'
-  closing_price_17_message:
+  closing_price_message:
     seq:
       - id: security_id
         type: u8
@@ -767,7 +767,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 36
         doc: 'Bytes the stated block holds beyond the 36 this version reads'
-  auction_imbalance_19_message:
+  auction_imbalance_message:
     seq:
       - id: security_id
         type: u8
@@ -810,7 +810,7 @@ types:
       - id: reserved_11_to_16
         type: b6
         doc: '6 reserved bits'
-  price_band_20_message:
+  deprecated_price_band_message:
     seq:
       - id: security_id
         type: u8
@@ -845,7 +845,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 48
         doc: 'Bytes the stated block holds beyond the 48 this version reads'
-  quantity_band_21_message:
+  quantity_band_message:
     seq:
       - id: security_id
         type: u8
@@ -871,7 +871,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 40
         doc: 'Bytes the stated block holds beyond the 40 this version reads'
-  high_price_24_message:
+  high_price_message:
     seq:
       - id: security_id
         type: u8
@@ -898,7 +898,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 32
         doc: 'Bytes the stated block holds beyond the 32 this version reads'
-  low_price_25_message:
+  low_price_message:
     seq:
       - id: security_id
         type: u8
@@ -925,7 +925,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 32
         doc: 'Bytes the stated block holds beyond the 32 this version reads'
-  last_trade_price_27_message:
+  last_trade_price_message:
     seq:
       - id: security_id
         type: u8
@@ -1013,7 +1013,7 @@ types:
       - id: reserved_16
         type: b1
         doc: '1 reserved bit'
-  snapshot_full_refresh_header_30_message:
+  snapshot_full_refresh_header_message:
     seq:
       - id: security_id
         type: u8
@@ -1042,7 +1042,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 32
         doc: 'Bytes the stated block holds beyond the 32 this version reads'
-  order_mb_o_50_message:
+  order_mbo_message:
     seq:
       - id: security_id
         type: u8
@@ -1088,7 +1088,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 64
         doc: 'Bytes the stated block holds beyond the 64 this version reads'
-  delete_order_mb_o_51_message:
+  delete_order_mbo_message:
     seq:
       - id: security_id
         type: u8
@@ -1124,7 +1124,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 44
         doc: 'Bytes the stated block holds beyond the 44 this version reads'
-  mass_delete_orders_mb_o_52_message:
+  mass_delete_orders_mbo_message:
     seq:
       - id: security_id
         type: u8
@@ -1155,7 +1155,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 28
         doc: 'Bytes the stated block holds beyond the 28 this version reads'
-  trade_53_message:
+  trade_message:
     seq:
       - id: security_id
         type: u8
@@ -1203,7 +1203,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 56
         doc: 'Bytes the stated block holds beyond the 56 this version reads'
-  forward_trade_54_message:
+  forward_trade_message:
     seq:
       - id: security_id
         type: u8
@@ -1257,7 +1257,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 68
         doc: 'Bytes the stated block holds beyond the 68 this version reads'
-  execution_summary_55_message:
+  execution_summary_message:
     seq:
       - id: security_id
         type: u8
@@ -1296,7 +1296,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 64
         doc: 'Bytes the stated block holds beyond the 64 this version reads'
-  execution_statistics_56_message:
+  execution_statistics_message:
     seq:
       - id: security_id
         type: u8
@@ -1332,7 +1332,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 52
         doc: 'Bytes the stated block holds beyond the 52 this version reads'
-  trade_bust_57_message:
+  trade_bust_message:
     seq:
       - id: security_id
         type: u8
@@ -1371,7 +1371,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 48
         doc: 'Bytes the stated block holds beyond the 48 this version reads'
-  snapshot_full_refresh_orders_mb_o_71_message:
+  snapshot_full_refresh_orders_mbo_message:
     seq:
       - id: security_id
         type: u8
@@ -1379,20 +1379,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 8
         doc: 'Bytes the stated block holds beyond the 8 this version reads'
-      - id: snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups
-        type: snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups
+      - id: md_entries_groups
+        type: md_entries_groups
         doc: 'noMDEntries Block'
-  snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups:
+  md_entries_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group
-        type: snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group
+      - id: md_entries_group
+        type: md_entries_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noMDEntries'
-  snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group:
+  md_entries_group:
     seq:
       - id: md_corporate_offset_price_optional
         type: decimal_s8_4_x8000000000000000_nullable
@@ -1628,85 +1628,85 @@ types:
 enums:
   template_id:
     1:
-      id: 'sequence_reset_1_message'
+      id: 'sequence_reset_message'
       doc: 'SequenceReset_1Message'
     2:
-      id: 'sequence_2_message'
+      id: 'sequence_message'
       doc: 'Sequence_2Message'
     3:
-      id: 'security_status_3_message'
+      id: 'security_status_message'
       doc: 'SecurityStatus_3Message'
     10:
-      id: 'security_group_phase_10_message'
+      id: 'security_group_phase_message'
       doc: 'SecurityGroupPhase_10Message'
     4:
-      id: 'deprecatedsecurity_definition_message'
+      id: 'deprecated_security_definition_message'
       doc: 'SecurityDefinition_4Message'
     5:
-      id: 'news_5_message'
+      id: 'news_message'
       doc: 'News_5Message'
     9:
-      id: 'empty_book_9_message'
+      id: 'empty_book_message'
       doc: 'EmptyBook_9Message'
     11:
-      id: 'channel_reset_11_message'
+      id: 'channel_reset_message'
       doc: 'ChannelReset_11Message'
     15:
-      id: 'opening_price_15_message'
+      id: 'opening_price_message'
       doc: 'OpeningPrice_15Message'
     16:
-      id: 'theoretical_opening_price_16_message'
+      id: 'theoretical_opening_price_message'
       doc: 'TheoreticalOpeningPrice_16Message'
     17:
-      id: 'closing_price_17_message'
+      id: 'closing_price_message'
       doc: 'ClosingPrice_17Message'
     19:
-      id: 'auction_imbalance_19_message'
+      id: 'auction_imbalance_message'
       doc: 'AuctionImbalance_19Message'
     20:
-      id: 'price_band_20_message'
+      id: 'deprecated_price_band_message'
       doc: 'PriceBand_20Message'
     21:
-      id: 'quantity_band_21_message'
+      id: 'quantity_band_message'
       doc: 'QuantityBand_21Message'
     24:
-      id: 'high_price_24_message'
+      id: 'high_price_message'
       doc: 'HighPrice_24Message'
     25:
-      id: 'low_price_25_message'
+      id: 'low_price_message'
       doc: 'LowPrice_25Message'
     27:
-      id: 'last_trade_price_27_message'
+      id: 'last_trade_price_message'
       doc: 'LastTradePrice_27Message'
     30:
-      id: 'snapshot_full_refresh_header_30_message'
+      id: 'snapshot_full_refresh_header_message'
       doc: 'SnapshotFullRefresh_Header_30Message'
     50:
-      id: 'order_mb_o_50_message'
+      id: 'order_mbo_message'
       doc: 'Order_MBO_50Message'
     51:
-      id: 'delete_order_mb_o_51_message'
+      id: 'delete_order_mbo_message'
       doc: 'DeleteOrder_MBO_51Message'
     52:
-      id: 'mass_delete_orders_mb_o_52_message'
+      id: 'mass_delete_orders_mbo_message'
       doc: 'MassDeleteOrders_MBO_52Message'
     53:
-      id: 'trade_53_message'
+      id: 'trade_message'
       doc: 'Trade_53Message'
     54:
-      id: 'forward_trade_54_message'
+      id: 'forward_trade_message'
       doc: 'ForwardTrade_54Message'
     55:
-      id: 'execution_summary_55_message'
+      id: 'execution_summary_message'
       doc: 'ExecutionSummary_55Message'
     56:
-      id: 'execution_statistics_56_message'
+      id: 'execution_statistics_message'
       doc: 'ExecutionStatistics_56Message'
     57:
-      id: 'trade_bust_57_message'
+      id: 'trade_bust_message'
       doc: 'TradeBust_57Message'
     71:
-      id: 'snapshot_full_refresh_orders_mb_o_71_message'
+      id: 'snapshot_full_refresh_orders_mbo_message'
       doc: 'SnapshotFullRefresh_Orders_MBO_71Message'
   trading_session_id:
     1:

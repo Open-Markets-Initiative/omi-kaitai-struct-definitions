@@ -402,8 +402,8 @@ types:
       - id: flags_mass_quote_flags
         type: flags_mass_quote_flags
         doc: 'MassQuoteFlags bit set'
-      - id: mass_quote_request_message_quotes_groups
-        type: mass_quote_request_message_quotes_groups
+      - id: quote_request_groups
+        type: quote_request_groups
         doc: 'quotes Block'
   flags_mass_quote_flags:
     meta:
@@ -415,13 +415,13 @@ types:
       - id: reserved_2_to_8
         type: b7
         doc: '7 reserved bits'
-  mass_quote_request_message_quotes_groups:
+  quote_request_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: mass_quote_request_message_quotes_group
-        type: mass_quote_request_message_quotes_group
+      - id: quote_request_group
+        type: quote_request_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'quotes'
@@ -433,7 +433,7 @@ types:
       - id: num_in_group
         type: u2
         doc: 'numInGroup'
-  mass_quote_request_message_quotes_group:
+  quote_request_group:
     seq:
       - id: instrument_id
         type: s8
@@ -632,11 +632,11 @@ types:
         type: message_flags
         if: _parent.message_header.schema_version > 23
         doc: 'MultiPartEventFlags bit set'
-      - id: new_order_response_message_fills_groups
-        type: new_order_response_message_fills_groups
+      - id: fills_groups
+        type: fills_groups
         doc: 'fills Block'
-      - id: new_order_response_message_legs_groups
-        type: new_order_response_message_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'legs Block'
   total_filled:
     seq:
@@ -670,17 +670,17 @@ types:
       - id: reserved_2_to_8
         type: b7
         doc: '7 reserved bits'
-  new_order_response_message_fills_groups:
+  fills_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: new_order_response_message_fills_group
-        type: new_order_response_message_fills_group
+      - id: fills_group
+        type: fills_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'fills'
-  new_order_response_message_fills_group:
+  fills_group:
     seq:
       - id: match_id
         type: s8
@@ -705,17 +705,17 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
-  new_order_response_message_legs_groups:
+  legs_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: new_order_response_message_legs_group
-        type: new_order_response_message_legs_group
+      - id: legs_group
+        type: legs_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'legs'
-  new_order_response_message_legs_group:
+  legs_group:
     seq:
       - id: match_id
         type: s8
@@ -809,67 +809,12 @@ types:
         type: message_flags
         if: _parent.message_header.schema_version > 23
         doc: 'MultiPartEventFlags bit set'
-      - id: amend_order_response_message_fills_groups
-        type: amend_order_response_message_fills_groups
+      - id: fills_groups
+        type: fills_groups
         doc: 'fills Block'
-      - id: amend_order_response_message_legs_groups
-        type: amend_order_response_message_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'legs Block'
-  amend_order_response_message_fills_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: amend_order_response_message_fills_group
-        type: amend_order_response_message_fills_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'fills'
-  amend_order_response_message_fills_group:
-    seq:
-      - id: match_id
-        type: s8
-        doc: 'matchId'
-      - id: fill_price
-        type: decimal_s8_9
-        doc: 'fillPrice. Implied decimal with scale 1e-9'
-      - id: fill_qty
-        type: fill_qty
-        doc: 'fills'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 25
-        doc: 'Bytes the stated block holds beyond the 25 this version reads'
-  amend_order_response_message_legs_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: amend_order_response_message_legs_group
-        type: amend_order_response_message_legs_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'legs'
-  amend_order_response_message_legs_group:
-    seq:
-      - id: match_id
-        type: s8
-        doc: 'matchId'
-      - id: fill_id
-        type: s8
-        doc: 'instrumentId'
-      - id: fill_price
-        type: decimal_s8_9
-        doc: 'fillPrice. Implied decimal with scale 1e-9'
-      - id: fill_qty
-        type: fill_qty
-        doc: 'fills'
-      - id: leg_side
-        type: s1
-        enum: leg_side
-        doc: 'legSide'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 34
-        doc: 'Bytes the stated block holds beyond the 34 this version reads'
   amend_order_reject_message:
     seq:
       - id: timestamp
@@ -979,29 +924,29 @@ types:
         type: message_flags
         if: _parent.message_header.schema_version > 23
         doc: 'MultiPartEventFlags bit set'
-      - id: mass_quote_response_message_quotes_groups
-        type: mass_quote_response_message_quotes_groups
+      - id: quote_response_groups
+        type: quote_response_groups
         doc: 'quotes Block'
-      - id: mass_quote_response_message_bid_fills_groups
-        type: mass_quote_response_message_bid_fills_groups
+      - id: bid_fills_groups
+        type: bid_fills_groups
         doc: 'bidFills Block'
-      - id: mass_quote_response_message_ask_fills_groups
-        type: mass_quote_response_message_ask_fills_groups
+      - id: ask_fills_groups
+        type: ask_fills_groups
         doc: 'askFills Block'
-      - id: mass_quote_response_message_legs_groups
-        type: mass_quote_response_message_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'legs Block'
-  mass_quote_response_message_quotes_groups:
+  quote_response_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: mass_quote_response_message_quotes_group
-        type: mass_quote_response_message_quotes_group
+      - id: quote_response_group
+        type: quote_response_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'quotes'
-  mass_quote_response_message_quotes_group:
+  quote_response_group:
     seq:
       - id: instrument_id
         type: s8
@@ -1071,17 +1016,17 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
-  mass_quote_response_message_bid_fills_groups:
+  bid_fills_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: mass_quote_response_message_bid_fills_group
-        type: mass_quote_response_message_bid_fills_group
+      - id: bid_fills_group
+        type: bid_fills_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'bidFills'
-  mass_quote_response_message_bid_fills_group:
+  bid_fills_group:
     seq:
       - id: match_id
         type: s8
@@ -1098,17 +1043,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 33
         doc: 'Bytes the stated block holds beyond the 33 this version reads'
-  mass_quote_response_message_ask_fills_groups:
+  ask_fills_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: mass_quote_response_message_ask_fills_group
-        type: mass_quote_response_message_ask_fills_group
+      - id: ask_fills_group
+        type: ask_fills_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'askFills'
-  mass_quote_response_message_ask_fills_group:
+  ask_fills_group:
     seq:
       - id: match_id
         type: s8
@@ -1125,37 +1070,6 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 33
         doc: 'Bytes the stated block holds beyond the 33 this version reads'
-  mass_quote_response_message_legs_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: mass_quote_response_message_legs_group
-        type: mass_quote_response_message_legs_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'legs'
-  mass_quote_response_message_legs_group:
-    seq:
-      - id: match_id
-        type: s8
-        doc: 'matchId'
-      - id: fill_id
-        type: s8
-        doc: 'instrumentId'
-      - id: fill_price
-        type: decimal_s8_9
-        doc: 'fillPrice. Implied decimal with scale 1e-9'
-      - id: fill_qty
-        type: fill_qty
-        doc: 'fills'
-      - id: leg_side
-        type: s1
-        enum: leg_side
-        doc: 'legSide'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 34
-        doc: 'Bytes the stated block holds beyond the 34 this version reads'
   mass_quote_reject_message:
     seq:
       - id: timestamp
@@ -1275,23 +1189,23 @@ types:
       - id: exec_id
         type: s8_nullable
         doc: 'execId. Nullable, No Value = -9223372036854775808'
-      - id: order_filled_message_fills_groups
-        type: order_filled_message_fills_groups
+      - id: order_filled_fills_groups
+        type: order_filled_fills_groups
         doc: 'fills Block'
-      - id: order_filled_message_legs_groups
-        type: order_filled_message_legs_groups
+      - id: order_filled_legs_groups
+        type: order_filled_legs_groups
         doc: 'legs Block'
-  order_filled_message_fills_groups:
+  order_filled_fills_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: order_filled_message_fills_group
-        type: order_filled_message_fills_group
+      - id: order_filled_fills_group
+        type: order_filled_fills_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'fills'
-  order_filled_message_fills_group:
+  order_filled_fills_group:
     seq:
       - id: client_order_id
         type: s8
@@ -1340,17 +1254,17 @@ types:
       - id: reserved_4_to_8
         type: b5
         doc: '5 reserved bits'
-  order_filled_message_legs_groups:
+  order_filled_legs_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: order_filled_message_legs_group
-        type: order_filled_message_legs_group
+      - id: order_filled_legs_group
+        type: order_filled_legs_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'legs'
-  order_filled_message_legs_group:
+  order_filled_legs_group:
     seq:
       - id: match_id
         type: s8
@@ -1390,8 +1304,8 @@ types:
         type: s4_nullable
         if: _parent.message_header.schema_version > 24
         doc: 'cancelApiKeyId. Nullable, No Value = -2147483648'
-      - id: orders_canceled_message_orders_groups
-        type: orders_canceled_message_orders_groups
+      - id: orders_canceled_groups
+        type: orders_canceled_groups
         doc: 'orders Block'
   flags_multi_part_event_flags:
     meta:
@@ -1403,17 +1317,17 @@ types:
       - id: reserved_2_to_8
         type: b7
         doc: '7 reserved bits'
-  orders_canceled_message_orders_groups:
+  orders_canceled_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: orders_canceled_message_orders_group
-        type: orders_canceled_message_orders_group
+      - id: orders_canceled_group
+        type: orders_canceled_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'orders'
-  orders_canceled_message_orders_group:
+  orders_canceled_group:
     seq:
       - id: client_order_id
         type: s8
@@ -1492,67 +1406,12 @@ types:
         type: message_flags
         if: _parent.message_header.schema_version > 23
         doc: 'MultiPartEventFlags bit set'
-      - id: order_placed_message_fills_groups
-        type: order_placed_message_fills_groups
+      - id: fills_groups
+        type: fills_groups
         doc: 'fills Block'
-      - id: order_placed_message_legs_groups
-        type: order_placed_message_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'legs Block'
-  order_placed_message_fills_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: order_placed_message_fills_group
-        type: order_placed_message_fills_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'fills'
-  order_placed_message_fills_group:
-    seq:
-      - id: match_id
-        type: s8
-        doc: 'matchId'
-      - id: fill_price
-        type: decimal_s8_9
-        doc: 'fillPrice. Implied decimal with scale 1e-9'
-      - id: fill_qty
-        type: fill_qty
-        doc: 'fills'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 25
-        doc: 'Bytes the stated block holds beyond the 25 this version reads'
-  order_placed_message_legs_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: order_placed_message_legs_group
-        type: order_placed_message_legs_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'legs'
-  order_placed_message_legs_group:
-    seq:
-      - id: match_id
-        type: s8
-        doc: 'matchId'
-      - id: fill_id
-        type: s8
-        doc: 'instrumentId'
-      - id: fill_price
-        type: decimal_s8_9
-        doc: 'fillPrice. Implied decimal with scale 1e-9'
-      - id: fill_qty
-        type: fill_qty
-        doc: 'fills'
-      - id: leg_side
-        type: s1
-        enum: leg_side
-        doc: 'legSide'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 34
-        doc: 'Bytes the stated block holds beyond the 34 this version reads'
   mass_quote_orders_placed_message:
     seq:
       - id: timestamp
@@ -1568,26 +1427,26 @@ types:
         type: message_flags
         if: _parent.message_header.schema_version > 23
         doc: 'MultiPartEventFlags bit set'
-      - id: mass_quote_orders_placed_message_orders_groups
-        type: mass_quote_orders_placed_message_orders_groups
+      - id: orders_placed_groups
+        type: orders_placed_groups
         doc: 'orders Block'
-      - id: mass_quote_orders_placed_message_fills_groups
-        type: mass_quote_orders_placed_message_fills_groups
+      - id: orders_placed_fills_groups
+        type: orders_placed_fills_groups
         doc: 'fills Block'
-      - id: mass_quote_orders_placed_message_legs_groups
-        type: mass_quote_orders_placed_message_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'legs Block'
-  mass_quote_orders_placed_message_orders_groups:
+  orders_placed_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: mass_quote_orders_placed_message_orders_group
-        type: mass_quote_orders_placed_message_orders_group
+      - id: orders_placed_group
+        type: orders_placed_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'orders'
-  mass_quote_orders_placed_message_orders_group:
+  orders_placed_group:
     seq:
       - id: client_order_id
         type: s8
@@ -1624,17 +1483,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 62
         doc: 'Bytes the stated block holds beyond the 62 this version reads'
-  mass_quote_orders_placed_message_fills_groups:
+  orders_placed_fills_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: mass_quote_orders_placed_message_fills_group
-        type: mass_quote_orders_placed_message_fills_group
+      - id: orders_placed_fills_group
+        type: orders_placed_fills_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'fills'
-  mass_quote_orders_placed_message_fills_group:
+  orders_placed_fills_group:
     seq:
       - id: match_id
         type: s8
@@ -1651,37 +1510,6 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 33
         doc: 'Bytes the stated block holds beyond the 33 this version reads'
-  mass_quote_orders_placed_message_legs_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: mass_quote_orders_placed_message_legs_group
-        type: mass_quote_orders_placed_message_legs_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'legs'
-  mass_quote_orders_placed_message_legs_group:
-    seq:
-      - id: match_id
-        type: s8
-        doc: 'matchId'
-      - id: fill_id
-        type: s8
-        doc: 'instrumentId'
-      - id: fill_price
-        type: decimal_s8_9
-        doc: 'fillPrice. Implied decimal with scale 1e-9'
-      - id: fill_qty
-        type: fill_qty
-        doc: 'fills'
-      - id: leg_side
-        type: s1
-        enum: leg_side
-        doc: 'legSide'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 34
-        doc: 'Bytes the stated block holds beyond the 34 this version reads'
   order_fills_continued_message:
     seq:
       - id: timestamp
@@ -1705,67 +1533,12 @@ types:
       - id: message_flags
         type: message_flags
         doc: 'MultiPartEventFlags bit set'
-      - id: order_fills_continued_message_fills_groups
-        type: order_fills_continued_message_fills_groups
+      - id: fills_groups
+        type: fills_groups
         doc: 'fills Block'
-      - id: order_fills_continued_message_legs_groups
-        type: order_fills_continued_message_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'legs Block'
-  order_fills_continued_message_fills_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: order_fills_continued_message_fills_group
-        type: order_fills_continued_message_fills_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'fills'
-  order_fills_continued_message_fills_group:
-    seq:
-      - id: match_id
-        type: s8
-        doc: 'matchId'
-      - id: fill_price
-        type: decimal_s8_9
-        doc: 'fillPrice. Implied decimal with scale 1e-9'
-      - id: fill_qty
-        type: fill_qty
-        doc: 'fills'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 25
-        doc: 'Bytes the stated block holds beyond the 25 this version reads'
-  order_fills_continued_message_legs_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: order_fills_continued_message_legs_group
-        type: order_fills_continued_message_legs_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'legs'
-  order_fills_continued_message_legs_group:
-    seq:
-      - id: match_id
-        type: s8
-        doc: 'matchId'
-      - id: fill_id
-        type: s8
-        doc: 'instrumentId'
-      - id: fill_price
-        type: decimal_s8_9
-        doc: 'fillPrice. Implied decimal with scale 1e-9'
-      - id: fill_qty
-        type: fill_qty
-        doc: 'fills'
-      - id: leg_side
-        type: s1
-        enum: leg_side
-        doc: 'legSide'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 34
-        doc: 'Bytes the stated block holds beyond the 34 this version reads'
   mass_quote_fills_continued_message:
     seq:
       - id: timestamp
@@ -1783,26 +1556,26 @@ types:
       - id: message_flags
         type: message_flags
         doc: 'MultiPartEventFlags bit set'
-      - id: mass_quote_fills_continued_message_bid_fills_groups
-        type: mass_quote_fills_continued_message_bid_fills_groups
+      - id: continued_bid_fills_groups
+        type: continued_bid_fills_groups
         doc: 'bidFills Block'
-      - id: mass_quote_fills_continued_message_ask_fills_groups
-        type: mass_quote_fills_continued_message_ask_fills_groups
+      - id: continued_ask_fills_groups
+        type: continued_ask_fills_groups
         doc: 'askFills Block'
-      - id: mass_quote_fills_continued_message_legs_groups
-        type: mass_quote_fills_continued_message_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'legs Block'
-  mass_quote_fills_continued_message_bid_fills_groups:
+  continued_bid_fills_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: mass_quote_fills_continued_message_bid_fills_group
-        type: mass_quote_fills_continued_message_bid_fills_group
+      - id: continued_bid_fills_group
+        type: continued_bid_fills_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'bidFills'
-  mass_quote_fills_continued_message_bid_fills_group:
+  continued_bid_fills_group:
     seq:
       - id: match_id
         type: s8
@@ -1822,17 +1595,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 41
         doc: 'Bytes the stated block holds beyond the 41 this version reads'
-  mass_quote_fills_continued_message_ask_fills_groups:
+  continued_ask_fills_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: mass_quote_fills_continued_message_ask_fills_group
-        type: mass_quote_fills_continued_message_ask_fills_group
+      - id: continued_ask_fills_group
+        type: continued_ask_fills_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'askFills'
-  mass_quote_fills_continued_message_ask_fills_group:
+  continued_ask_fills_group:
     seq:
       - id: match_id
         type: s8
@@ -1852,37 +1625,6 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 41
         doc: 'Bytes the stated block holds beyond the 41 this version reads'
-  mass_quote_fills_continued_message_legs_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: mass_quote_fills_continued_message_legs_group
-        type: mass_quote_fills_continued_message_legs_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'legs'
-  mass_quote_fills_continued_message_legs_group:
-    seq:
-      - id: match_id
-        type: s8
-        doc: 'matchId'
-      - id: fill_id
-        type: s8
-        doc: 'instrumentId'
-      - id: fill_price
-        type: decimal_s8_9
-        doc: 'fillPrice. Implied decimal with scale 1e-9'
-      - id: fill_qty
-        type: fill_qty
-        doc: 'fills'
-      - id: leg_side
-        type: s1
-        enum: leg_side
-        doc: 'legSide'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 34
-        doc: 'Bytes the stated block holds beyond the 34 this version reads'
   mass_quote_mmp_triggered_message:
     seq:
       - id: timestamp

@@ -226,16 +226,16 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 44
         doc: 'Bytes the stated block holds beyond the 44 this version reads'
-      - id: discrete_auction_message_no_underlyings_groups
-        type: discrete_auction_message_no_underlyings_groups
+      - id: discrete_auction_underlyings_groups
+        type: discrete_auction_underlyings_groups
         doc: 'NoUnderlyings Block'
-  discrete_auction_message_no_underlyings_groups:
+  discrete_auction_underlyings_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: discrete_auction_message_no_underlyings_group
-        type: discrete_auction_message_no_underlyings_group
+      - id: discrete_auction_underlyings_group
+        type: discrete_auction_underlyings_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'NoUnderlyings'
@@ -247,7 +247,7 @@ types:
       - id: num_in_group
         type: u1
         doc: 'numInGroup'
-  discrete_auction_message_no_underlyings_group:
+  discrete_auction_underlyings_group:
     seq:
       - id: underlying_symbol_text
         type: underlying_symbol_text

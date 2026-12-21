@@ -600,16 +600,16 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 20
         doc: 'Bytes the stated block holds beyond the 20 this version reads'
-      - id: sequenced_packet_message_messages_groups
-        type: sequenced_packet_message_messages_groups
+      - id: messages_groups
+        type: messages_groups
         doc: 'messages Block'
-  sequenced_packet_message_messages_groups:
+  messages_groups:
     seq:
       - id: message_list_group_encoding
         type: message_list_group_encoding
         doc: 'messageListGroupEncoding'
-      - id: sequenced_packet_message_messages_group
-        type: sequenced_packet_message_messages_group
+      - id: messages_group
+        type: messages_group
         repeat: expr
         repeat-expr: message_list_group_encoding.num_in_group
         doc: 'messages'
@@ -621,7 +621,7 @@ types:
       - id: num_in_group
         type: u1
         doc: 'numInGroup'
-  sequenced_packet_message_messages_group:
+  messages_group:
     seq:
       - id: message
         type: message

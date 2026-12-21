@@ -136,16 +136,16 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 16
         doc: 'Bytes the stated block holds beyond the 16 this version reads'
-      - id: order_book_snapshot_message_no_md_entries_groups
-        type: order_book_snapshot_message_no_md_entries_groups
+      - id: order_book_snapshot_md_entries_groups
+        type: order_book_snapshot_md_entries_groups
         doc: 'NoMDEntries Block'
-  order_book_snapshot_message_no_md_entries_groups:
+  order_book_snapshot_md_entries_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: order_book_snapshot_message_no_md_entries_group
-        type: order_book_snapshot_message_no_md_entries_group
+      - id: order_book_snapshot_md_entries_group
+        type: order_book_snapshot_md_entries_group
         repeat: expr
         repeat-expr: group_size.num_in_group_uint_8
         doc: 'NoMDEntries'
@@ -157,7 +157,7 @@ types:
       - id: num_in_group_uint_8
         type: u1
         doc: 'numInGroup'
-  order_book_snapshot_message_no_md_entries_group:
+  order_book_snapshot_md_entries_group:
     seq:
       - id: md_entry_id_optional
         type: s8_nullable

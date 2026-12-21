@@ -397,16 +397,16 @@ types:
       - id: block_extension
         size: _parent._parent.message_header.block_length - 31
         doc: 'Bytes the stated block holds beyond the 31 this version reads'
-      - id: new_bulk_quote_message_quote_updates_groups
-        type: new_bulk_quote_message_quote_updates_groups
+      - id: quote_updates_groups
+        type: quote_updates_groups
         doc: 'quoteUpdates Block'
-  new_bulk_quote_message_quote_updates_groups:
+  quote_updates_groups:
     seq:
       - id: quote_updates_group_encoding
         type: quote_updates_group_encoding
         doc: 'quoteUpdatesGroupEncoding'
-      - id: new_bulk_quote_message_quote_updates_group
-        type: new_bulk_quote_message_quote_updates_group
+      - id: quote_updates_group
+        type: quote_updates_group
         repeat: expr
         repeat-expr: quote_updates_group_encoding.num_in_group
         doc: 'quoteUpdates'
@@ -418,7 +418,7 @@ types:
       - id: num_in_group
         type: u1
         doc: 'numInGroup'
-  new_bulk_quote_message_quote_updates_group:
+  quote_updates_group:
     seq:
       - id: instrument_id
         type: u4
@@ -501,16 +501,16 @@ types:
       - id: block_extension
         size: _parent._parent.message_header.block_length - 26
         doc: 'Bytes the stated block holds beyond the 26 this version reads'
-      - id: purge_request_message_custom_group_ids_groups
-        type: purge_request_message_custom_group_ids_groups
+      - id: custom_group_ids_groups
+        type: custom_group_ids_groups
         doc: 'customGroupIds Block'
-  purge_request_message_custom_group_ids_groups:
+  custom_group_ids_groups:
     seq:
       - id: custom_group_ids_group_encoding
         type: custom_group_ids_group_encoding
         doc: 'customGroupIdsGroupEncoding'
-      - id: purge_request_message_custom_group_ids_group
-        type: purge_request_message_custom_group_ids_group
+      - id: custom_group_ids_group
+        type: custom_group_ids_group
         repeat: expr
         repeat-expr: custom_group_ids_group_encoding.num_in_group
         doc: 'customGroupIds'
@@ -522,7 +522,7 @@ types:
       - id: num_in_group
         type: u1
         doc: 'numInGroup'
-  purge_request_message_custom_group_ids_group:
+  custom_group_ids_group:
     seq:
       - id: custom_group_id
         type: u2

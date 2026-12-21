@@ -420,14 +420,14 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 146
         doc: 'Bytes the stated block holds beyond the 146 this version reads'
-      - id: security_definition_report_strategy_message_no_block_details_groups
-        type: security_definition_report_strategy_message_no_block_details_groups
+      - id: block_details_groups
+        type: block_details_groups
         doc: 'noBlockDetails Block'
-      - id: security_definition_report_strategy_message_no_security_alt_i_d_groups
-        type: security_definition_report_strategy_message_no_security_alt_i_d_groups
+      - id: security_alt_id_groups
+        type: security_alt_id_groups
         doc: 'noSecurityAltID Block'
-      - id: security_definition_report_strategy_message_no_legs_groups
-        type: security_definition_report_strategy_message_no_legs_groups
+      - id: report_strategy_legs_groups
+        type: report_strategy_legs_groups
         doc: 'noLegs Block'
       - id: security_id
         type: security_id
@@ -465,13 +465,13 @@ types:
       - id: physical_code
         type: physical_code
         doc: 'physicalCode data struct'
-  security_definition_report_strategy_message_no_block_details_groups:
+  block_details_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: security_definition_report_strategy_message_no_block_details_group
-        type: security_definition_report_strategy_message_no_block_details_group
+      - id: block_details_group
+        type: block_details_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noBlockDetails'
@@ -483,7 +483,7 @@ types:
       - id: num_in_group
         type: u2
         doc: 'numInGroup'
-  security_definition_report_strategy_message_no_block_details_group:
+  block_details_group:
     seq:
       - id: block_details_block_type
         type: u1
@@ -498,17 +498,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 12
         doc: 'Bytes the stated block holds beyond the 12 this version reads'
-  security_definition_report_strategy_message_no_security_alt_i_d_groups:
+  security_alt_id_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: security_definition_report_strategy_message_no_security_alt_i_d_group
-        type: security_definition_report_strategy_message_no_security_alt_i_d_group
+      - id: security_alt_id_group
+        type: security_alt_id_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noSecurityAltID'
-  security_definition_report_strategy_message_no_security_alt_i_d_group:
+  security_alt_id_group:
     seq:
       - id: security_alt_id
         type: str_30_nullable
@@ -519,17 +519,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 33
         doc: 'Bytes the stated block holds beyond the 33 this version reads'
-  security_definition_report_strategy_message_no_legs_groups:
+  report_strategy_legs_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: security_definition_report_strategy_message_no_legs_group
-        type: security_definition_report_strategy_message_no_legs_group
+      - id: report_strategy_legs_group
+        type: report_strategy_legs_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noLegs'
-  security_definition_report_strategy_message_no_legs_group:
+  report_strategy_legs_group:
     seq:
       - id: leg_symbol
         type: s4
@@ -877,11 +877,11 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 237
         doc: 'Bytes the stated block holds beyond the 237 this version reads'
-      - id: security_definition_report_message_no_block_details_groups
-        type: security_definition_report_message_no_block_details_groups
+      - id: block_details_groups
+        type: block_details_groups
         doc: 'noBlockDetails Block'
-      - id: security_definition_report_message_no_security_alt_i_d_groups
-        type: security_definition_report_message_no_security_alt_i_d_groups
+      - id: security_alt_id_groups
+        type: security_alt_id_groups
         doc: 'noSecurityAltID Block'
       - id: security_id
         type: security_id
@@ -919,52 +919,6 @@ types:
       - id: home_exchange
         type: home_exchange
         doc: 'homeExchange data struct'
-  security_definition_report_message_no_block_details_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'GroupSizeEncoding'
-      - id: security_definition_report_message_no_block_details_group
-        type: security_definition_report_message_no_block_details_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'noBlockDetails'
-  security_definition_report_message_no_block_details_group:
-    seq:
-      - id: block_details_block_type
-        type: u1
-        enum: block_details_block_type
-        doc: 'blockDetailsBlockType'
-      - id: block_details_trade_type
-        type: str_3_nullable
-        doc: 'blockDetailsTradeType. Nullable, No Value = 0'
-      - id: block_details_min_qty
-        type: decimal_s8_9
-        doc: 'blockDetailsMinQty. Implied decimal with scale 1e-9'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 12
-        doc: 'Bytes the stated block holds beyond the 12 this version reads'
-  security_definition_report_message_no_security_alt_i_d_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'GroupSizeEncoding'
-      - id: security_definition_report_message_no_security_alt_i_d_group
-        type: security_definition_report_message_no_security_alt_i_d_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'noSecurityAltID'
-  security_definition_report_message_no_security_alt_i_d_group:
-    seq:
-      - id: security_alt_id
-        type: str_30_nullable
-        doc: 'ISIN of equity related market if securityAltIDSource is 4 or as required by MiFID if securityAltIDSource is U4. Nullable, No Value = 0'
-      - id: security_alt_id_source
-        type: str_3_nullable
-        doc: 'securityAltIDSource. Nullable, No Value = 0'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 33
-        doc: 'Bytes the stated block holds beyond the 33 this version reads'
   home_exchange:
     seq:
       - id: len_home_exchange_data
@@ -1129,20 +1083,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 4
         doc: 'Bytes the stated block holds beyond the 4 this version reads'
-      - id: i_p_request_message_no_users_groups
-        type: i_p_request_message_no_users_groups
+      - id: ip_request_users_groups
+        type: ip_request_users_groups
         doc: 'noUsers Block'
-  i_p_request_message_no_users_groups:
+  ip_request_users_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: i_p_request_message_no_users_group
-        type: i_p_request_message_no_users_group
+      - id: ip_request_users_group
+        type: ip_request_users_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noUsers'
-  i_p_request_message_no_users_group:
+  ip_request_users_group:
     seq:
       - id: user_id
         type: str
@@ -1163,20 +1117,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 104
         doc: 'Bytes the stated block holds beyond the 104 this version reads'
-      - id: i_p_report_message_no_users_groups
-        type: i_p_report_message_no_users_groups
+      - id: ip_report_users_groups
+        type: ip_report_users_groups
         doc: 'noUsers Block'
-  i_p_report_message_no_users_groups:
+  ip_report_users_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: i_p_report_message_no_users_group
-        type: i_p_report_message_no_users_group
+      - id: ip_report_users_group
+        type: ip_report_users_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noUsers'
-  i_p_report_message_no_users_group:
+  ip_report_users_group:
     seq:
       - id: user_id
         type: str
@@ -1661,23 +1615,23 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 175
         doc: 'Bytes the stated block holds beyond the 175 this version reads'
-      - id: new_order_cross_request_message_no_sides_groups
-        type: new_order_cross_request_message_no_sides_groups
+      - id: cross_sides_groups
+        type: cross_sides_groups
         doc: 'noSides Block'
-      - id: new_order_cross_request_message_no_legs_groups
-        type: new_order_cross_request_message_no_legs_groups
+      - id: cross_legs_groups
+        type: cross_legs_groups
         doc: 'noLegs Block'
-  new_order_cross_request_message_no_sides_groups:
+  cross_sides_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: new_order_cross_request_message_no_sides_group
-        type: new_order_cross_request_message_no_sides_group
+      - id: cross_sides_group
+        type: cross_sides_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noSides'
-  new_order_cross_request_message_no_sides_group:
+  cross_sides_group:
     seq:
       - id: side
         type: u1
@@ -1768,17 +1722,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 265
         doc: 'Bytes the stated block holds beyond the 265 this version reads'
-  new_order_cross_request_message_no_legs_groups:
+  cross_legs_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: new_order_cross_request_message_no_legs_group
-        type: new_order_cross_request_message_no_legs_group
+      - id: cross_legs_group
+        type: cross_legs_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noLegs'
-  new_order_cross_request_message_no_legs_group:
+  cross_legs_group:
     seq:
       - id: leg_symbol_optional
         type: s4_nullable
@@ -1827,7 +1781,7 @@ types:
       - id: cl_ord_id
         type: s8
         doc: 'clOrdID'
-      - id: market_type_i_d_optional
+      - id: market_type_id_optional
         type: s4_nullable
         doc: 'marketTypeID. Nullable, No Value = -2147483648'
       - id: price_optional
@@ -1840,7 +1794,7 @@ types:
       - id: time_in_force_optional
         type: u1_nullable
         doc: 'timeInForce. Nullable, No Value = 255'
-      - id: on_behalf_of_sub_i_d_optional
+      - id: on_behalf_of_sub_id_optional
         type: str_41_nullable
         doc: 'onBehalfOfSubID. Nullable, No Value = 0'
       - id: block_extension
@@ -1893,20 +1847,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 74
         doc: 'Bytes the stated block holds beyond the 74 this version reads'
-      - id: mass_quote_request_message_no_quote_sets_groups
-        type: mass_quote_request_message_no_quote_sets_groups
+      - id: request_quote_sets_groups
+        type: request_quote_sets_groups
         doc: 'noQuoteSets Block'
-  mass_quote_request_message_no_quote_sets_groups:
+  request_quote_sets_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: mass_quote_request_message_no_quote_sets_group
-        type: mass_quote_request_message_no_quote_sets_group
+      - id: request_quote_sets_group
+        type: request_quote_sets_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noQuoteSets'
-  mass_quote_request_message_no_quote_sets_group:
+  request_quote_sets_group:
     seq:
       - id: quote_set_id
         type: s4
@@ -1952,20 +1906,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 29
         doc: 'Bytes the stated block holds beyond the 29 this version reads'
-      - id: quote_cancel_request_message_no_quote_entries_groups
-        type: quote_cancel_request_message_no_quote_entries_groups
+      - id: quote_entries_groups
+        type: quote_entries_groups
         doc: 'noQuoteEntries Block'
-  quote_cancel_request_message_no_quote_entries_groups:
+  quote_entries_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: quote_cancel_request_message_no_quote_entries_group
-        type: quote_cancel_request_message_no_quote_entries_group
+      - id: quote_entries_group
+        type: quote_entries_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noQuoteEntries'
-  quote_cancel_request_message_no_quote_entries_group:
+  quote_entries_group:
     seq:
       - id: underlying_symbol_optional
         type: s4_nullable
@@ -1994,7 +1948,7 @@ types:
       - id: security_sub_type_optional
         type: s2_nullable
         doc: 'securitySubType. Nullable, No Value = -32768'
-      - id: product_i_d_optional
+      - id: product_id_optional
         type: s4_nullable
         doc: 'productID. Nullable, No Value = -2147483648'
       - id: start_date
@@ -2010,20 +1964,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 20
         doc: 'Bytes the stated block holds beyond the 20 this version reads'
-      - id: security_definition_request_create_strategy_message_no_legs_groups
-        type: security_definition_request_create_strategy_message_no_legs_groups
+      - id: create_strategy_legs_groups
+        type: create_strategy_legs_groups
         doc: 'noLegs Block'
-  security_definition_request_create_strategy_message_no_legs_groups:
+  create_strategy_legs_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: security_definition_request_create_strategy_message_no_legs_group
-        type: security_definition_request_create_strategy_message_no_legs_group
+      - id: create_strategy_legs_group
+        type: create_strategy_legs_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noLegs'
-  security_definition_request_create_strategy_message_no_legs_group:
+  create_strategy_legs_group:
     seq:
       - id: leg_symbol
         type: s4
@@ -2070,7 +2024,7 @@ types:
       - id: maturity_date
         type: epoch_date_u2_nullable
         doc: 'maturityDate. Days since Unix epoch. Nullable, No Value = 0'
-      - id: product_i_d_optional
+      - id: product_id_optional
         type: s4_nullable
         doc: 'productID. Nullable, No Value = -2147483648'
       - id: symbol_optional
@@ -2089,8 +2043,8 @@ types:
         size: 20
         encoding: ASCII
         doc: 'originatorUserID'
-      - id: exec_i_d_order_exec_id
-        type: exec_i_d_order_exec_id
+      - id: exec_id_order_exec_id
+        type: exec_id_order_exec_id
         doc: 'ExecutionReport_NewMessage'
       - id: cl_ord_id
         type: s8
@@ -2130,7 +2084,7 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 133
         doc: 'Bytes the stated block holds beyond the 133 this version reads'
-  exec_i_d_order_exec_id:
+  exec_id_order_exec_id:
     seq:
       - id: system_id
         type: s8
@@ -2156,8 +2110,8 @@ types:
         size: 20
         encoding: ASCII
         doc: 'originatorUserID'
-      - id: exec_i_d_order_exec_id
-        type: exec_i_d_order_exec_id
+      - id: exec_id_order_exec_id
+        type: exec_id_order_exec_id
         doc: 'ExecutionReport_NewMessage'
       - id: cl_ord_id
         type: s8
@@ -2176,7 +2130,7 @@ types:
       - id: orig_order_id
         type: orig_order_id
         doc: 'ExecutionReport_NewMessage'
-      - id: orig_cl_ord_i_d_optional
+      - id: orig_cl_ord_id_optional
         type: s8_nullable
         doc: 'origClOrdID. Nullable, No Value = -9223372036854775808'
       - id: leaves_qty
@@ -2236,8 +2190,8 @@ types:
         size: 20
         encoding: ASCII
         doc: 'originatorUserID'
-      - id: exec_i_d_order_exec_id
-        type: exec_i_d_order_exec_id
+      - id: exec_id_order_exec_id
+        type: exec_id_order_exec_id
         doc: 'ExecutionReport_NewMessage'
       - id: cl_ord_id
         type: s8
@@ -2256,7 +2210,7 @@ types:
       - id: orig_order_id
         type: orig_order_id
         doc: 'ExecutionReport_NewMessage'
-      - id: orig_cl_ord_i_d_optional
+      - id: orig_cl_ord_id_optional
         type: s8_nullable
         doc: 'origClOrdID. Nullable, No Value = -9223372036854775808'
       - id: me_acceptance_time
@@ -2268,7 +2222,7 @@ types:
       - id: cancel_reason
         type: u1_nullable
         doc: 'cancelReason. Nullable, No Value = 255'
-      - id: cross_i_d_optional
+      - id: cross_id_optional
         type: s8_nullable
         doc: 'crossID. Nullable, No Value = -9223372036854775808'
       - id: text
@@ -2284,8 +2238,8 @@ types:
         size: 20
         encoding: ASCII
         doc: 'originatorUserID'
-      - id: exec_i_d_order_exec_id
-        type: exec_i_d_order_exec_id
+      - id: exec_id_order_exec_id
+        type: exec_id_order_exec_id
         doc: 'ExecutionReport_NewMessage'
       - id: cl_ord_id
         type: s8
@@ -2303,7 +2257,7 @@ types:
       - id: orig_order_id
         type: orig_order_id
         doc: 'ExecutionReport_NewMessage'
-      - id: orig_cl_ord_i_d_optional
+      - id: orig_cl_ord_id_optional
         type: s8_nullable
         doc: 'origClOrdID. Nullable, No Value = -9223372036854775808'
       - id: order_status
@@ -2335,8 +2289,8 @@ types:
         size: 20
         encoding: ASCII
         doc: 'originatorUserID'
-      - id: exec_i_d_order_exec_id
-        type: exec_i_d_order_exec_id
+      - id: exec_id_order_exec_id
+        type: exec_id_order_exec_id
         doc: 'ExecutionReport_NewMessage'
       - id: cl_ord_id
         type: s8
@@ -2457,10 +2411,10 @@ types:
       - id: on_behalf_of_comp_id
         type: str_41_nullable
         doc: 'onBehalfOfCompId. Nullable, No Value = 0'
-      - id: on_behalf_of_sub_i_d_optional
+      - id: on_behalf_of_sub_id_optional
         type: str_41_nullable
         doc: 'onBehalfOfSubID. Nullable, No Value = 0'
-      - id: on_behalf_of_location_i_d_optional
+      - id: on_behalf_of_location_id_optional
         type: str_41_nullable
         doc: 'onBehalfOfLocationID. Nullable, No Value = 0'
       - id: block_extension
@@ -2473,7 +2427,7 @@ types:
         size: 20
         encoding: ASCII
         doc: 'originatorUserID'
-      - id: exec_i_d_int_64
+      - id: exec_id_int_64
         type: s8
         doc: 'execID'
       - id: cl_ord_id
@@ -2551,7 +2505,7 @@ types:
       - id: delivery_end_date
         type: nanosecond_timestamp_nullable
         doc: 'deliveryEndDate. Nanoseconds since Unix epoch. Nullable, No Value = 0'
-      - id: cross_i_d_optional
+      - id: cross_id_optional
         type: s8_nullable
         doc: 'crossID. Nullable, No Value = -9223372036854775808'
       - id: cross_type_optional
@@ -2660,7 +2614,7 @@ types:
       - id: transact_time
         type: nanosecond_timestamp
         doc: 'transactTime. Nanoseconds since Unix epoch'
-      - id: market_type_i_d_optional
+      - id: market_type_id_optional
         type: s4_nullable
         doc: 'marketTypeID. Nullable, No Value = -2147483648'
       - id: mass_cancel_request_type
@@ -2718,20 +2672,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 152
         doc: 'Bytes the stated block holds beyond the 152 this version reads'
-      - id: mass_quote_report_message_no_quote_sets_groups
-        type: mass_quote_report_message_no_quote_sets_groups
+      - id: report_quote_sets_groups
+        type: report_quote_sets_groups
         doc: 'noQuoteSets Block'
-  mass_quote_report_message_no_quote_sets_groups:
+  report_quote_sets_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'GroupSizeEncoding'
-      - id: mass_quote_report_message_no_quote_sets_group
-        type: mass_quote_report_message_no_quote_sets_group
+      - id: report_quote_sets_group
+        type: report_quote_sets_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'noQuoteSets'
-  mass_quote_report_message_no_quote_sets_group:
+  report_quote_sets_group:
     seq:
       - id: quote_set_id
         type: s4

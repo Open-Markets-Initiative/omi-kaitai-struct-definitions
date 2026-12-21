@@ -118,16 +118,16 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 33
         doc: 'Bytes the stated block holds beyond the 33 this version reads'
-      - id: m_d_full_refresh_no_m_d_entries_groups
-        type: m_d_full_refresh_no_m_d_entries_groups
+      - id: full_refresh_groups
+        type: full_refresh_groups
         doc: 'NoMDEntries Block'
-  m_d_full_refresh_no_m_d_entries_groups:
+  full_refresh_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'Repeating group dimensions'
-      - id: m_d_full_refresh_no_m_d_entries_group
-        type: m_d_full_refresh_no_m_d_entries_group
+      - id: full_refresh_group
+        type: full_refresh_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'Number of entries in Market Data message'
@@ -137,7 +137,7 @@ types:
         type: u2
       - id: num_in_group
         type: u2
-  m_d_full_refresh_no_m_d_entries_group:
+  full_refresh_group:
     seq:
       - id: md_entry_type
         type: u1
@@ -172,20 +172,20 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 24
         doc: 'Bytes the stated block holds beyond the 24 this version reads'
-      - id: m_d_incremental_refresh_no_m_d_entries_groups
-        type: m_d_incremental_refresh_no_m_d_entries_groups
+      - id: incremental_refresh_groups
+        type: incremental_refresh_groups
         doc: 'NoMDEntries Block'
-  m_d_incremental_refresh_no_m_d_entries_groups:
+  incremental_refresh_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'Repeating group dimensions'
-      - id: m_d_incremental_refresh_no_m_d_entries_group
-        type: m_d_incremental_refresh_no_m_d_entries_group
+      - id: incremental_refresh_group
+        type: incremental_refresh_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'Number of entries in Market Data message'
-  m_d_incremental_refresh_no_m_d_entries_group:
+  incremental_refresh_group:
     seq:
       - id: md_update_action
         type: s1
@@ -221,8 +221,8 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 12
         doc: 'Bytes the stated block holds beyond the 12 this version reads'
-      - id: m_d_incremental_refresh_trades_no_m_d_entries_groups
-        type: m_d_incremental_refresh_trades_no_m_d_entries_groups
+      - id: incremental_refresh_trades_groups
+        type: incremental_refresh_trades_groups
         doc: 'NoMDEntries Block'
   trade_date:
     seq:
@@ -235,17 +235,17 @@ types:
       - id: day
         type: u1
         doc: 'DD'
-  m_d_incremental_refresh_trades_no_m_d_entries_groups:
+  incremental_refresh_trades_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'Repeating group dimensions'
-      - id: m_d_incremental_refresh_trades_no_m_d_entries_group
-        type: m_d_incremental_refresh_trades_no_m_d_entries_group
+      - id: incremental_refresh_trades_group
+        type: incremental_refresh_trades_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'Number of entries in Market Data message'
-  m_d_incremental_refresh_trades_no_m_d_entries_group:
+  incremental_refresh_trades_group:
     seq:
       - id: transact_time
         type: nanosecond_timestamp
@@ -426,20 +426,20 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 36
         doc: 'Bytes the stated block holds beyond the 36 this version reads'
-      - id: m_d_statistic_no_m_d_entries_groups
-        type: m_d_statistic_no_m_d_entries_groups
+      - id: statistic_groups
+        type: statistic_groups
         doc: 'NoMDEntries Block'
-  m_d_statistic_no_m_d_entries_groups:
+  statistic_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'Repeating group dimensions'
-      - id: m_d_statistic_no_m_d_entries_group
-        type: m_d_statistic_no_m_d_entries_group
+      - id: statistic_group
+        type: statistic_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'Number of entries in Market Data message'
-  m_d_statistic_no_m_d_entries_group:
+  statistic_group:
     seq:
       - id: md_entry_type
         type: u1
@@ -526,49 +526,49 @@ enums:
       id: 'trade'
       doc: 'Trade'
     0x34:
-      id: 'openingprice'
+      id: 'opening_price'
       doc: 'Opening Price'
     0x36:
-      id: 'settlementprice'
+      id: 'settlement_price'
       doc: 'Settlement Price'
     0x37:
-      id: 'tradingsessionhighprice'
+      id: 'trading_session_high_price'
       doc: 'Trading Session High Price'
     0x38:
-      id: 'tradingsessionlowprice'
+      id: 'trading_session_low_price'
       doc: 'Trading Session Low Price'
     0x39:
-      id: 'tradingsessionvwap'
+      id: 'trading_session_vwap'
       doc: 'Trading Session VWAP'
     0x42:
-      id: 'tradevolume'
+      id: 'trade_volume'
       doc: 'Trade Volume'
     0x43:
-      id: 'openinterest'
+      id: 'open_interest'
       doc: 'Open Interest'
     0x45:
-      id: 'impliedbid'
+      id: 'implied_bid'
       doc: 'Implied Bid'
     0x46:
-      id: 'impliedoffer'
+      id: 'implied_offer'
       doc: 'Implied Offer'
     0x4a:
-      id: 'emptybook'
+      id: 'empty_book'
       doc: 'Empty Book'
     0x4e:
-      id: 'sessionhighbid'
+      id: 'session_high_bid'
       doc: 'Session High Bid'
     0x4f:
-      id: 'sessionlowoffer'
+      id: 'session_low_offer'
       doc: 'Session Low Offer'
     0x57:
-      id: 'fixingprice'
+      id: 'fixing_price'
       doc: 'Fixing Price'
     0x65:
-      id: 'electronicvolume'
+      id: 'electronic_volume'
       doc: 'Electronic Volume'
     0x67:
-      id: 'thresholdlimitsandpricebandvariation'
+      id: 'threshold_limits_and_price_band_variation'
       doc: 'Threshold Limits and Price Band Variation'
   md_update_action:
     0:

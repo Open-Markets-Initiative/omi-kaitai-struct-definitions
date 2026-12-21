@@ -2881,7 +2881,7 @@ enums:
       id: 'intraday_vwap'
       doc: 'Latest update to VWAP'
     101:
-      id: 'repo_average_830_am'
+      id: 'repo_average_8_30_am'
       doc: 'Repo Average 8-30 AM'
     102:
       id: 'repo_average_10_am'

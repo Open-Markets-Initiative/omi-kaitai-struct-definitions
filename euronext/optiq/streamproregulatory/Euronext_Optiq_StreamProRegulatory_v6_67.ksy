@@ -480,10 +480,10 @@ enums:
       id: 'fixed_income'
       doc: 'Fixed_Income'
     4:
-      id: 'warrantsand_certificates'
+      id: 'warrants_and_certificates'
       doc: 'Warrants_and_Certificates'
     5:
-      id: 'boursede_luxembourg'
+      id: 'bourse_de_luxembourg'
       doc: 'Bourse_de_Luxembourg'
     6:
       id: 'options'
@@ -498,7 +498,7 @@ enums:
       id: 'indices'
       doc: 'Indices'
     10:
-      id: 'trade_reportingand_publication'
+      id: 'trade_reporting_and_publication'
       doc: 'Trade_Reporting_and_Publication'
     14:
       id: 'block'
@@ -671,31 +671,31 @@ enums:
       doc: 'EquitiesSSE'
   channel_type:
     1:
-      id: 'full_order_book_order_updatemessage'
+      id: 'full_order_book_order_update_message'
       doc: 'Full_Order_Book_Order_Update_message'
     2:
-      id: 'full_order_book_market_updatemessage'
+      id: 'full_order_book_market_update_message'
       doc: 'Full_Order_Book_Market_Update_message'
     3:
-      id: 'indicesandreferentialchannel'
+      id: 'indices_and_referential_channel'
       doc: 'Indices_and_referential_channel'
     4:
-      id: 'tradesandreferentialchannel'
+      id: 'trades_and_referential_channel'
       doc: 'Trades_and_referential_channel'
     5:
-      id: 'best_bidand_best_offerchannel'
+      id: 'best_bid_and_best_offer_channel'
       doc: 'Best_Bid_and_Best_Offer_channel'
     6:
-      id: 'apasi_quoteschannel'
+      id: 'apa_si_quotes_channel'
       doc: 'APA_SI_Quotes_channel'
     7:
-      id: 'apa_trade_publicationchannel'
+      id: 'apa_trade_publication_channel'
       doc: 'APA_Trade_Publication_channel'
     8:
-      id: 'synapse_tradeschannel'
+      id: 'synapse_trades_channel'
       doc: 'Synapse_Trades_channel'
     9:
-      id: 'blockchannel'
+      id: 'block_channel'
       doc: 'Block_channel'
   emitter_type:
     1:

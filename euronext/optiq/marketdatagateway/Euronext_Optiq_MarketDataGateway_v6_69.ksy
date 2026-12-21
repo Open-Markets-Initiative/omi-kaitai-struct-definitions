@@ -2873,7 +2873,7 @@ enums:
       doc: 'Trade_Retransmission_End'
   emm:
     1:
-      id: 'cashand_derivative_central_order_book'
+      id: 'cash_and_derivative_central_order_book'
       doc: 'Cash_and_Derivative_Central_Order_Book'
     2:
       id: 'nav_trading_facility'
@@ -2882,19 +2882,19 @@ enums:
       id: 'derivatives_wholesales'
       doc: 'Derivatives_Wholesales'
     5:
-      id: 'cash_on_exchange_offbook'
+      id: 'cash_on_exchange_off_book'
       doc: 'Cash_On_Exchange_Off_book'
     6:
-      id: 'euronextoffexchangetradereports'
+      id: 'euronext_off_exchange_trade_reports'
       doc: 'Euronext_off_exchange_trade_reports'
     7:
-      id: 'derivatives_on_exchange_offbook'
+      id: 'derivatives_on_exchange_off_book'
       doc: 'Derivatives_On_Exchange_Off_book'
     8:
-      id: 'etfmtfnav_central_order_book'
+      id: 'etf_mtf_nav_central_order_book'
       doc: 'ETF_MTF_NAV_Central_Order_Book'
     9:
-      id: 'listednottraded'
+      id: 'listed_not_traded'
       doc: 'Listed_not_traded'
     15:
       id: 'delta_neutral_contingency_leg'
@@ -2931,16 +2931,16 @@ enums:
       id: 'implied_offer'
       doc: 'Implied_Offer'
     10:
-      id: 'requestfor_quote'
+      id: 'request_for_quote'
       doc: 'Request_for_Quote'
     11:
-      id: 'requestfor_quote_bid'
+      id: 'request_for_quote_bid'
       doc: 'Request_for_Quote_Bid'
     12:
-      id: 'requestfor_size'
+      id: 'request_for_size'
       doc: 'Request_for_Size'
     13:
-      id: 'requestfor_quote_offer'
+      id: 'request_for_quote_offer'
       doc: 'Request_for_Quote_Offer'
     14:
       id: 'high_dynamic_collar'
@@ -2967,19 +2967,19 @@ enums:
       id: 'conventional_trade'
       doc: 'Conventional_Trade'
     25:
-      id: 'requestfor_cross_rfc_queued'
+      id: 'request_for_cross_rfc_queued'
       doc: 'Request_for_Cross_RFC_Queued'
     26:
-      id: 'requestfor_cross_rfc'
+      id: 'request_for_cross_rfc'
       doc: 'Request_for_Cross_RFC'
     27:
-      id: 'largein_scale_li_s_trade'
+      id: 'large_in_scale_lis_trade'
       doc: 'Large_in_Scale_LiS_Trade'
     28:
       id: 'basis_trade'
       doc: 'Basis_Trade'
     29:
-      id: 'largein_scale_li_s_package_trade'
+      id: 'large_in_scale_lis_package_trade'
       doc: 'Large_in_Scale_LiS_Package_Trade'
     30:
       id: 'guaranteed_cross_trade'
@@ -2991,19 +2991,19 @@ enums:
       id: 'asset_allocation_trade'
       doc: 'Asset_Allocation_Trade'
     34:
-      id: 'exchangefor_swap_trade'
+      id: 'exchange_for_swap_trade'
       doc: 'Exchange_for_Swap_Trade'
     35:
       id: 'dark_trade'
       doc: 'Dark_Trade'
     36:
-      id: 'exchangefor_physical_trade_cash_leg'
+      id: 'exchange_for_physical_trade_cash_leg'
       doc: 'Exchange_for_Physical_Trade_Cash_Leg'
     37:
       id: 'strategy_leg_conventional_trade'
       doc: 'Strategy_Leg_Conventional_Trade'
     38:
-      id: 'strategy_leg_largein_scale_li_s_trade'
+      id: 'strategy_leg_large_in_scale_lis_trade'
       doc: 'Strategy_Leg_Large_in_Scale_LiS_Trade'
     39:
       id: 'strategy_leg_basis_trade'
@@ -3033,7 +3033,7 @@ enums:
       id: 'trade_cancellation'
       doc: 'Trade_Cancellation'
     51:
-      id: 'outof_market_trade'
+      id: 'out_of_market_trade'
       doc: 'Out_of_Market_Trade'
     52:
       id: 'delta_neutral_trade_underlying_cash_leg'
@@ -3048,10 +3048,10 @@ enums:
       id: 'secondary_listing_trade'
       doc: 'Secondary_Listing_Trade'
     56:
-      id: 'requestfor_cross_trade'
+      id: 'request_for_cross_trade'
       doc: 'Request_for_Cross_Trade'
     57:
-      id: 'requestfor_cross_strategy_leg_trade'
+      id: 'request_for_cross_strategy_leg_trade'
       doc: 'Request_for_Cross_Strategy_Leg_Trade'
     58:
       id: 'new_bid_with_liquidity_provider'
@@ -3075,10 +3075,10 @@ enums:
       id: 'market_vwap_operation_trade'
       doc: 'Market_VWAP_Operation_Trade'
     66:
-      id: 'requestfor_size_bid'
+      id: 'request_for_size_bid'
       doc: 'Request_for_Size_Bid'
     67:
-      id: 'requestfor_size_offer'
+      id: 'request_for_size_offer'
       doc: 'Request_for_Size_Offer'
     70:
       id: 'low_lp_collar'
@@ -3087,43 +3087,43 @@ enums:
       id: 'high_lp_collar'
       doc: 'High_LP_Collar'
     72:
-      id: 'etfmtfnav_tradepriceinbp'
+      id: 'etf_mtf_nav_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Trade_price_in_bp'
     73:
-      id: 'etfmtfnav_dark_tradepriceinbp'
+      id: 'etf_mtf_nav_dark_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Dark_Trade_price_in_bp'
     74:
-      id: 'new_bidon_wholesale_rfc'
+      id: 'new_bid_on_wholesale_rfc'
       doc: 'New_Bid_on_Wholesale_RFC'
     75:
-      id: 'new_offeron_wholesale_rfc'
+      id: 'new_offer_on_wholesale_rfc'
       doc: 'New_Offer_on_Wholesale_RFC'
     76:
-      id: 'updated_bidon_wholesale_rfc'
+      id: 'updated_bid_on_wholesale_rfc'
       doc: 'Updated_Bid_on_Wholesale_RFC'
     77:
-      id: 'updated_offeron_wholesale_rfc'
+      id: 'updated_offer_on_wholesale_rfc'
       doc: 'Updated_Offer_on_Wholesale_RFC'
     78:
       id: 'clear_wholesale_rfc'
       doc: 'Clear_Wholesale_RFC'
     79:
-      id: 'guaranteed_cross_negotiateddeal_nliq'
+      id: 'guaranteed_cross_negotiated_deal_nliq'
       doc: 'Guaranteed_Cross_Negotiated_deal_NLIQ'
     80:
-      id: 'guaranteed_cross_negotiateddeal_oilq'
+      id: 'guaranteed_cross_negotiated_deal_oilq'
       doc: 'Guaranteed_Cross_Negotiated_deal_OILQ'
     81:
-      id: 'largein_scale_trade'
+      id: 'large_in_scale_trade'
       doc: 'Large_in_Scale_Trade'
     82:
-      id: 'largein_scale_tradeinbasispoints'
+      id: 'large_in_scale_trade_in_basis_points'
       doc: 'Large_in_Scale_Trade_in_basis_points'
     83:
-      id: 'largein_scale_package_tradeinbasispoints'
+      id: 'large_in_scale_package_trade_in_basis_points'
       doc: 'Large_in_Scale_Package_Trade_in_basis_points'
     84:
-      id: 'strategy_leg_largein_scale_tradeinbasispoints'
+      id: 'strategy_leg_large_in_scale_trade_in_basis_points'
       doc: 'Strategy_Leg_Large_in_Scale_Trade_in_basis_points'
     86:
       id: 'new_bid_rfq_answer'
@@ -3168,7 +3168,7 @@ enums:
       id: 'mid_point_bbo'
       doc: 'MidPoint_BBO'
     100:
-      id: 'conventional_trade_provisionalprice'
+      id: 'conventional_trade_provisional_price'
       doc: 'Conventional_Trade___Provisional_price'
     101:
       id: 'high_order_price_control_collar'
@@ -3192,7 +3192,7 @@ enums:
       id: 'flip_reference_price'
       doc: 'FLIP_Reference_Price'
     108:
-      id: 'strategy_leg_conventional_trade_provisionalprice'
+      id: 'strategy_leg_conventional_trade_provisional_price'
       doc: 'Strategy_Leg_Conventional_Trade___Provisional_price'
     109:
       id: 'block_standard_trade'
@@ -3204,7 +3204,7 @@ enums:
       id: 'block_historical_trade'
       doc: 'Block_Historical_Trade'
     112:
-      id: 'largein_scale_package_trade'
+      id: 'large_in_scale_package_trade'
       doc: 'Large_in_Scale_Package_Trade'
     254:
       id: 'clear_book'
@@ -3229,10 +3229,10 @@ enums:
       id: 'modification_of_existing_order_with_loss_of_priority'
       doc: 'ModificationOfExistingOrderWithLossOfPriority'
     7:
-      id: 'rfq_answercreation'
+      id: 'rfq_answer_creation'
       doc: 'RFQ_Answer_creation'
     8:
-      id: 'rfq_answerdeletion'
+      id: 'rfq_answer_deletion'
       doc: 'RFQ_Answer_deletion_'
   order_type:
     1:
@@ -3242,16 +3242,16 @@ enums:
       id: 'limit'
       doc: 'Limit'
     3:
-      id: 'stopmarketor_stopmarketonquote'
+      id: 'stop_market_or_stop_market_on_quote'
       doc: 'Stop_market_or_Stop_market_on_quote'
     4:
-      id: 'stoplimitor_stoplimitonquote'
+      id: 'stop_limit_or_stop_limit_on_quote'
       doc: 'Stop_limit_or_Stop_limit_on_quote'
     5:
       id: 'primary_peg'
       doc: 'Primary_Peg'
     6:
-      id: 'markettolimit'
+      id: 'market_to_limit'
       doc: 'Market_to_limit'
     7:
       id: 'market_peg'
@@ -3298,7 +3298,7 @@ enums:
       id: 'official_ydsp'
       doc: 'Official_YDSP'
     10:
-      id: 'na_vfortheinstrumentseligibletothe_nav_trading_facility'
+      id: 'nav_for_the_instruments_eligible_to_the_nav_trading_facility'
       doc: 'NAV_for_the_instruments_eligible_to_the_NAV_Trading_Facility'
     12:
       id: 'adjusted_closing_price'
@@ -3310,16 +3310,16 @@ enums:
       id: 'indicative_matching_price'
       doc: 'Indicative_Matching_Price'
     19:
-      id: 'min_price_outof_session_trades'
+      id: 'min_price_out_of_session_trades'
       doc: 'Min_Price_Out_of_Session_Trades'
     20:
-      id: 'max_price_outof_session_trades'
+      id: 'max_price_out_of_session_trades'
       doc: 'Max_Price_Out_of_Session_Trades'
     21:
-      id: 'min_price_outof_session_block_trades'
+      id: 'min_price_out_of_session_block_trades'
       doc: 'Min_Price_Out_of_Session_Block_Trades'
     22:
-      id: 'max_price_outof_session_block_trades'
+      id: 'max_price_out_of_session_block_trades'
       doc: 'Max_Price_Out_of_Session_Block_Trades'
     23:
       id: 'valuation_price'
@@ -3356,7 +3356,7 @@ enums:
       doc: 'Life_Time_Contract_Lowest_Price'
   imbalance_qty_side:
     0:
-      id: 'noimbalance'
+      id: 'no_imbalance'
       doc: 'No_imbalance'
     1:
       id: 'buy'
@@ -3381,29 +3381,29 @@ enums:
       id: 'valuation_price'
       doc: 'Valuation_Price'
     6:
-      id: 'averageof_bbo'
+      id: 'average_of_bbo'
       doc: 'Average_of_BBO'
     7:
-      id: 'averageof_best_bid'
+      id: 'average_of_best_bid'
       doc: 'Average_of_Best_Bid'
     8:
-      id: 'updatedby_market_operations'
+      id: 'updated_by_market_operations'
       doc: 'Updated_by_Market_Operations'
     9:
-      id: 'closing_priceof_reference_market'
+      id: 'closing_price_of_reference_market'
       doc: 'Closing_Price_of_Reference_Market'
   trade_type:
     1:
       id: 'conventional_trade'
       doc: 'Conventional_Trade'
     2:
-      id: 'largein_scale_li_s_trade'
+      id: 'large_in_scale_lis_trade'
       doc: 'Large_in_Scale_LiS_Trade'
     3:
       id: 'basis_trade'
       doc: 'Basis_Trade'
     4:
-      id: 'largein_scale_li_s_package_trade'
+      id: 'large_in_scale_lis_package_trade'
       doc: 'Large_in_Scale_LiS_Package_Trade'
     5:
       id: 'guaranteed_cross_trade'
@@ -3415,16 +3415,16 @@ enums:
       id: 'asset_allocation_trade'
       doc: 'Asset_Allocation_Trade'
     9:
-      id: 'exchangefor_swap_trade'
+      id: 'exchange_for_swap_trade'
       doc: 'Exchange_for_Swap_Trade'
     10:
-      id: 'exchangefor_physical_trade_cash_leg'
+      id: 'exchange_for_physical_trade_cash_leg'
       doc: 'Exchange_for_Physical_Trade_Cash_Leg'
     11:
       id: 'strategy_leg_conventional_trade'
       doc: 'Strategy_Leg_Conventional_Trade'
     12:
-      id: 'strategy_leg_largein_scale_li_s_trade'
+      id: 'strategy_leg_large_in_scale_lis_trade'
       doc: 'Strategy_Leg_Large_in_Scale_LiS_Trade'
     13:
       id: 'strategy_leg_basis_trade'
@@ -3454,7 +3454,7 @@ enums:
       id: 'trade_cancellation'
       doc: 'Trade_Cancellation'
     25:
-      id: 'outof_market_trade'
+      id: 'out_of_market_trade'
       doc: 'Out_of_Market_Trade'
     26:
       id: 'delta_neutral_trade_underlying_cash_leg'
@@ -3469,10 +3469,10 @@ enums:
       id: 'secondary_listing_trade'
       doc: 'Secondary_Listing_Trade'
     30:
-      id: 'requestfor_cross_trade'
+      id: 'request_for_cross_trade'
       doc: 'Request_for_Cross_Trade'
     31:
-      id: 'requestforcrossstrategy_leg_trade'
+      id: 'request_for_cross_strategy_leg_trade'
       doc: 'Request_for_cross_strategy_Leg_Trade'
     32:
       id: 'trade_publication'
@@ -3487,28 +3487,28 @@ enums:
       id: 'total_traded_volume'
       doc: 'Total_Traded_Volume'
     37:
-      id: 'etfmtfnav_tradepriceinbp'
+      id: 'etf_mtf_nav_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Trade_price_in_bp'
     38:
-      id: 'etfmtfnav_dark_tradepriceinbp'
+      id: 'etf_mtf_nav_dark_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Dark_Trade_price_in_bp'
     39:
-      id: 'guaranteed_cross_negotiateddeal_nliq'
+      id: 'guaranteed_cross_negotiated_deal_nliq'
       doc: 'Guaranteed_Cross_Negotiated_deal_NLIQ'
     40:
-      id: 'guaranteed_cross_negotiateddeal_oilq'
+      id: 'guaranteed_cross_negotiated_deal_oilq'
       doc: 'Guaranteed_Cross_Negotiated_deal_OILQ'
     41:
-      id: 'largein_scale_trade'
+      id: 'large_in_scale_trade'
       doc: 'Large_in_Scale_Trade'
     42:
-      id: 'largein_scale_tradeinbasispoints'
+      id: 'large_in_scale_trade_in_basis_points'
       doc: 'Large_in_Scale_Trade_in_basis_points'
     43:
-      id: 'largein_scale_package_tradeinbasispoints'
+      id: 'large_in_scale_package_trade_in_basis_points'
       doc: 'Large_in_Scale_Package_Trade_in_basis_points'
     44:
-      id: 'strategy_leg_largein_scale_tradeinbasispoints'
+      id: 'strategy_leg_large_in_scale_trade_in_basis_points'
       doc: 'Strategy_Leg_Large_in_Scale_Trade_in_basis_points'
     45:
       id: 'trade_reversal'
@@ -3529,13 +3529,13 @@ enums:
       id: 'odd_lot'
       doc: 'Odd_Lot'
     100:
-      id: 'conventional_trade_provisionalprice'
+      id: 'conventional_trade_provisional_price'
       doc: 'Conventional_Trade___Provisional_price'
     101:
-      id: 'largein_scale_li_s_trade_provisionalprice'
+      id: 'large_in_scale_lis_trade_provisional_price'
       doc: 'Large_in_Scale__LiS__Trade___Provisional_price'
     102:
-      id: 'largein_scale_li_s_package_trade_provisionalprice'
+      id: 'large_in_scale_lis_package_trade_provisional_price'
       doc: 'Large_in_Scale__LiS__Package_Trade___Provisional_price'
     103:
       id: 'issuing_or_tender_offer_trade'
@@ -3547,7 +3547,7 @@ enums:
       id: 'avd_trade'
       doc: 'AVD_Trade'
     106:
-      id: 'strategy_leg_conventional_trade_provisionalprice'
+      id: 'strategy_leg_conventional_trade_provisional_price'
       doc: 'Strategy_Leg_Conventional_Trade___Provisional_price'
     107:
       id: 'block_standard_trade'
@@ -3569,13 +3569,13 @@ enums:
       id: 'dark_order_book'
       doc: 'Dark_Order_Book'
     4:
-      id: 'off_bookincluding_voiceor_messaging_trading'
+      id: 'off_book_including_voice_or_messaging_trading'
       doc: 'Off_Book_including_Voice_or_Messaging_Trading'
     5:
-      id: 'periodic_auctionequal_uncrossing'
+      id: 'periodic_auction_equal_uncrossing'
       doc: 'Periodic_Auction_equal_Uncrossing'
     6:
-      id: 'requestfor_quotes'
+      id: 'request_for_quotes'
       doc: 'Request_for_Quotes'
     8:
       id: 'hybrid_system'
@@ -3585,7 +3585,7 @@ enums:
       doc: 'Any_Other_Excluding_Hybrid'
   mmt_trading_mode:
     0x31:
-      id: 'undefined_auctionequal_uncrossing'
+      id: 'undefined_auction_equal_uncrossing'
       doc: 'Undefined_Auction_equal_Uncrossing'
     0x32:
       id: 'continuous_trading'
@@ -3594,7 +3594,7 @@ enums:
       id: 'at_market_close_trading'
       doc: 'At_Market_Close_Trading'
     0x34:
-      id: 'outof_main_session_trading'
+      id: 'out_of_main_session_trading'
       doc: 'Out_of_Main_Session_Trading'
     0x35:
       id: 'trade_reporting_on_exchange'
@@ -3606,19 +3606,19 @@ enums:
       id: 'trade_reporting_systematic_internaliser'
       doc: 'Trade_Reporting_Systematic_Internaliser'
     0x49:
-      id: 'scheduled_intraday_auctionequal_uncrossing'
+      id: 'scheduled_intraday_auction_equal_uncrossing'
       doc: 'Scheduled_Intraday_Auction_equal_Uncrossing'
     0x4b:
-      id: 'scheduled_closing_auctionequal_uncrossing'
+      id: 'scheduled_closing_auction_equal_uncrossing'
       doc: 'Scheduled_Closing_Auction_equal_Uncrossing'
     0x4f:
-      id: 'scheduled_opening_auctionequal_uncrossing'
+      id: 'scheduled_opening_auction_equal_uncrossing'
       doc: 'Scheduled_Opening_Auction_equal_Uncrossing'
     0x55:
-      id: 'unscheduled_auctionequal_uncrossing'
+      id: 'unscheduled_auction_equal_uncrossing'
       doc: 'Unscheduled_Auction_equal_Uncrossing'
     0x50:
-      id: 'on_demand_auctionequal_frequent_batched_auction'
+      id: 'on_demand_auction_equal_frequent_batched_auction'
       doc: 'On_Demand_Auction_equal_Frequent_Batched_Auction'
   mmt_off_book_automated_indicator:
     0x4d:
@@ -3628,7 +3628,7 @@ enums:
       id: 'off_book_automated'
       doc: 'Off_Book_Automated'
     0x2d:
-      id: 'unspecifiedordoesnotapply'
+      id: 'unspecified_or_does_not_apply'
       doc: 'Unspecified_or_does_not_apply'
   transaction_type:
     1:
@@ -3647,7 +3647,7 @@ enums:
       id: 'giveup_givein_trade'
       doc: 'Giveup_Givein_Trade'
     6:
-      id: 'ex_cumdividend_trade'
+      id: 'ex_cum_dividend_trade'
       doc: 'Ex_Cum_dividend_Trade'
     7:
       id: 'trade_with_condition'
@@ -3657,17 +3657,17 @@ enums:
       doc: 'Summary_Report'
   effective_date_indicator:
     0:
-      id: 'sellerdeclarationisreceivedonthecurtradingsessionday'
+      id: 'seller_declaration_is_received_on_the_cur_trading_session_day'
       doc: 'Seller_declaration_is_received_on_the_cur_trading_session_day'
     1:
-      id: 'sellerdeclarationreceivedbeforethecurtradingsessionday'
+      id: 'seller_declaration_received_before_the_cur_trading_session_day'
       doc: 'Seller_declaration_received_before_the_cur_trading_session_day'
   block_trade_code:
     0x42:
       id: 'block_trade'
       doc: 'Block_Trade'
     0x4e:
-      id: 'regulartradeor_negotiateddeal'
+      id: 'regular_trade_or_negotiated_deal'
       doc: 'Regular_trade_or_Negotiated_deal'
     0x2d:
       id: 'undefined'
@@ -3677,17 +3677,17 @@ enums:
       id: 'lit_regular_trade'
       doc: 'LitRegular_Trade'
     1:
-      id: 'dark_tradeand_immediate_publication'
+      id: 'dark_trade_and_immediate_publication'
       doc: 'Dark_Trade_and_Immediate_Publication'
     2:
-      id: 'dark_tradeand_deferred_publication'
+      id: 'dark_trade_and_deferred_publication'
       doc: 'Dark_Trade_and_Deferred_Publication'
   message_price_notation:
     1:
       id: 'price'
       doc: 'Price'
     2:
-      id: 'spreadinbasispoints'
+      id: 'spread_in_basis_points'
       doc: 'Spread_in_basis_points'
     3:
       id: 'spread'
@@ -3700,7 +3700,7 @@ enums:
       id: 'scheduled_event_notification'
       doc: 'Scheduled_Event_Notification'
     2:
-      id: 'status_changeand_scheduled_event_notification'
+      id: 'status_change_and_scheduled_event_notification'
       doc: 'Status_Change_and_Scheduled_Event_Notification'
   book_state:
     1:
@@ -3744,37 +3744,37 @@ enums:
       id: 'no_liquidity_provider'
       doc: 'No_Liquidity_Provider'
     11:
-      id: 'knock_inby_issuer'
+      id: 'knock_in_by_issuer'
       doc: 'KnockIn_by_Issuer'
     12:
-      id: 'knock_outby_exchange'
+      id: 'knock_out_by_exchange'
       doc: 'KnockOut_by_Exchange'
     13:
-      id: 'knock_outby_issuer'
+      id: 'knock_out_by_issuer'
       doc: 'KnockOut_by_Issuer'
     15:
-      id: 'actionby_market_operations'
+      id: 'action_by_market_operations'
       doc: 'Action_by_Market_Operations'
     16:
-      id: 'waitingfor_tradable_state'
+      id: 'waiting_for_tradable_state'
       doc: 'Waiting_for_Tradable_State'
     20:
       id: 'new_listing'
       doc: 'New_Listing'
     21:
-      id: 'dueto_underlying'
+      id: 'due_to_underlying'
       doc: 'Due_to_Underlying'
     22:
-      id: 'outsideof_l_pquotes'
+      id: 'outside_of_lp_quotes'
       doc: 'Outside_of_LP_quotes'
     23:
       id: 'technical'
       doc: 'Technical'
     24:
-      id: 'dueto_leg'
+      id: 'due_to_leg'
       doc: 'Due_to_Leg'
     25:
-      id: 'dueto_main_market'
+      id: 'due_to_main_market'
       doc: 'Due_to_Main_Market'
   trading_period_optional:
     1:
@@ -3830,7 +3830,7 @@ enums:
       id: 'order_entry_cancel_modify_enabled'
       doc: 'Order_EntryCancelModify_Enabled'
     2:
-      id: 'canceland_modify_only'
+      id: 'cancel_and_modify_only'
       doc: 'Cancel_and_Modify_Only'
     3:
       id: 'cancel_only'
@@ -3874,7 +3874,7 @@ enums:
       id: 'reopening'
       doc: 'Reopening'
     3:
-      id: 'resumptionoftrading'
+      id: 'resumption_of_trading'
       doc: 'Resumption_of_trading'
     4:
       id: 'closed'
@@ -3883,19 +3883,19 @@ enums:
       id: 'expiry'
       doc: 'Expiry'
     6:
-      id: 'wholesale_largein_scale_li_stradesopenextension'
+      id: 'wholesale_large_in_scale_lis_trades_open_extension'
       doc: 'Wholesale_Large_in_Scale_LiS_trades_open_extension'
     7:
-      id: 'wholesale_basistradesopenextension'
+      id: 'wholesale_basis_trades_open_extension'
       doc: 'Wholesale_Basis_trades_open_extension'
     8:
-      id: 'wholesale_against_actualstradesopenextension'
+      id: 'wholesale_against_actuals_trades_open_extension'
       doc: 'Wholesale_Against_Actuals_trades_open_extension'
     9:
-      id: 'wholesale_largein_scale_li_s_packagetradesopenextension'
+      id: 'wholesale_large_in_scale_lis_package_trades_open_extension'
       doc: 'Wholesale_Large_in_Scale_LiS_Package_trades_open_extension'
     10:
-      id: 'wholesale_exchange_for_swapstradesopenextension'
+      id: 'wholesale_exchange_for_swaps_trades_open_extension'
       doc: 'Wholesale_Exchange_For_Swaps_trades_open_extension'
     11:
       id: 'wholesale_trades_open_extension'
@@ -3916,7 +3916,7 @@ enums:
       id: 'closing_price'
       doc: 'Closing_Price'
     17:
-      id: 'endof_trading'
+      id: 'end_of_trading'
       doc: 'End_of_Trading'
     18:
       id: 'order_entry_cancel_modify_enabled'
@@ -3935,7 +3935,7 @@ enums:
       id: 'scheduled'
       doc: 'Scheduled'
     2:
-      id: 'suspendeddueto_underlying'
+      id: 'suspended_due_to_underlying'
       doc: 'Suspended_due_to_Underlying'
     3:
       id: 'suspended_kobi'
@@ -3947,7 +3947,7 @@ enums:
       id: 'suspended_new_listing'
       doc: 'Suspended_New_Listing'
     6:
-      id: 'suspendedby_mo'
+      id: 'suspended_by_mo'
       doc: 'Suspended_by_MO'
     7:
       id: 'suspended_technical'
@@ -3968,10 +3968,10 @@ enums:
       id: 'instrument_deletion'
       doc: 'Instrument_Deletion'
     13:
-      id: 'suspended_waitingfor_bbo'
+      id: 'suspended_waiting_for_bbo'
       doc: 'Suspended_Waiting_for_BBO'
     14:
-      id: 'suspended_waitingfor_tradable_state'
+      id: 'suspended_waiting_for_tradable_state'
       doc: 'Suspended_Waiting_for_Tradable_State'
     15:
       id: 'random_uncrossing_period'
@@ -3983,13 +3983,13 @@ enums:
       id: 'uncrossing'
       doc: 'Uncrossing'
     18:
-      id: 'reserveddueto_leg'
+      id: 'reserved_due_to_leg'
       doc: 'Reserved_due_to_Leg'
     19:
-      id: 'suspendeddueto_leg'
+      id: 'suspended_due_to_leg'
       doc: 'Suspended_due_to_Leg'
     20:
-      id: 'reserved_waitingfor_valid_assigned_broker_price'
+      id: 'reserved_waiting_for_valid_assigned_broker_price'
       doc: 'Reserved_Waiting_for_Valid_Assigned_Broker_Price'
     21:
       id: 'reserved_future_limit_interruption_protection'
@@ -4001,20 +4001,20 @@ enums:
       id: 'trading_ended'
       doc: 'Trading_Ended'
     24:
-      id: 'reserved_waitingfor_assigned_broker'
+      id: 'reserved_waiting_for_assigned_broker'
       doc: 'Reserved_Waiting_for_Assigned_Broker'
     25:
-      id: 'reserved_waiting_numberof_securitiesis_fulfilled'
+      id: 'reserved_waiting_number_of_securities_is_fulfilled'
       doc: 'Reserved_Waiting_Number_of_Securities_is_Fulfilled'
     26:
-      id: 'suspendeddueto_failover'
+      id: 'suspended_due_to_failover'
       doc: 'Suspended_due_to_Failover'
     27:
-      id: 'closeddueto_restricted_session'
+      id: 'closed_due_to_restricted_session'
       doc: 'Closed_due_to_Restricted_Session'
   emm_optional:
     1:
-      id: 'cashand_derivative_central_order_book'
+      id: 'cash_and_derivative_central_order_book'
       doc: 'Cash_and_Derivative_Central_Order_Book'
     2:
       id: 'nav_trading_facility'
@@ -4023,19 +4023,19 @@ enums:
       id: 'derivatives_wholesales'
       doc: 'Derivatives_Wholesales'
     5:
-      id: 'cash_on_exchange_offbook'
+      id: 'cash_on_exchange_off_book'
       doc: 'Cash_On_Exchange_Off_book'
     6:
-      id: 'euronextoffexchangetradereports'
+      id: 'euronext_off_exchange_trade_reports'
       doc: 'Euronext_off_exchange_trade_reports'
     7:
-      id: 'derivatives_on_exchange_offbook'
+      id: 'derivatives_on_exchange_off_book'
       doc: 'Derivatives_On_Exchange_Off_book'
     8:
-      id: 'etfmtfnav_central_order_book'
+      id: 'etf_mtf_nav_central_order_book'
       doc: 'ETF_MTF_NAV_Central_Order_Book'
     9:
-      id: 'listednottraded'
+      id: 'listed_not_traded'
       doc: 'Listed_not_traded'
     15:
       id: 'delta_neutral_contingency_leg'
@@ -4083,10 +4083,10 @@ enums:
       id: 'fixed_income'
       doc: 'Fixed_Income'
     4:
-      id: 'warrantsand_certificates'
+      id: 'warrants_and_certificates'
       doc: 'Warrants_and_Certificates'
     5:
-      id: 'boursede_luxembourg'
+      id: 'bourse_de_luxembourg'
       doc: 'Bourse_de_Luxembourg'
     6:
       id: 'options'
@@ -4101,7 +4101,7 @@ enums:
       id: 'indices'
       doc: 'Indices'
     10:
-      id: 'trade_reportingand_publication'
+      id: 'trade_reporting_and_publication'
       doc: 'Trade_Reporting_and_Publication'
     14:
       id: 'block'
@@ -4123,37 +4123,37 @@ enums:
       doc: 'IBF'
   guarantee_indicator:
     0:
-      id: 'thisinstrumentisnotguaranteed'
+      id: 'this_instrument_is_not_guaranteed'
       doc: 'This_instrument_is_not_guaranteed'
     1:
-      id: 'thisinstrumentisguaranteed'
+      id: 'this_instrument_is_guaranteed'
       doc: 'This_instrument_is_guaranteed'
     2:
-      id: 'thisinstrumentisnotclearable'
+      id: 'this_instrument_is_not_clearable'
       doc: 'This_instrument_is_not_clearable'
     8:
       id: 'guaranteed_cleared_borrowing_lending_service'
       doc: 'Guaranteed_Cleared_Borrowing_Lending_Service'
   trading_currency_indicator:
     0:
-      id: 'changeratenotappliedtothetradedprice'
+      id: 'change_rate_not_applied_to_the_traded_price'
       doc: 'Change_rate_not_applied_to_the_traded_price'
     1:
-      id: 'changerateappliedtothetradedprice'
+      id: 'change_rate_applied_to_the_traded_price'
       doc: 'Change_rate_applied_to_the_traded_price'
   strike_currency_indicator:
     0:
-      id: 'changeratenotappliedtothestrikeprice'
+      id: 'change_rate_not_applied_to_the_strike_price'
       doc: 'Change_rate_not_applied_to_the_strike_price'
     1:
-      id: 'changerateappliedtothestrikeprice'
+      id: 'change_rate_applied_to_the_strike_price'
       doc: 'Change_rate_applied_to_the_strike_price'
   inst_unit_exp:
     1:
       id: 'units'
       doc: 'Units'
     2:
-      id: 'percentageof_nominal_excluding_accrued_interest_clean'
+      id: 'percentage_of_nominal_excluding_accrued_interest_clean'
       doc: 'Percentage_of_Nominal_Excluding_Accrued_Interest_Clean'
     3:
       id: 'basis_points'
@@ -4162,10 +4162,10 @@ enums:
       id: 'percentage_mixed'
       doc: 'Percentage_Mixed'
     5:
-      id: 'percentageof_nominal_including_accrued_interest_dirty'
+      id: 'percentage_of_nominal_including_accrued_interest_dirty'
       doc: 'Percentage_of_Nominal_Including_Accrued_Interest_Dirty'
     6:
-      id: 'percentageof_par_value'
+      id: 'percentage_of_par_value'
       doc: 'Percentage_of_Par_Value'
     7:
       id: 'yield_field'
@@ -4178,35 +4178,35 @@ enums:
       doc: 'Ounces'
   tax_code:
     0:
-      id: 'noteligibleto_pea_thestockhasneverbeena_monorystock'
+      id: 'not_eligible_to_pea_the_stock_has_never_been_a_monory_stock'
       doc: 'Not_eligible_to_PEA___The_stock_has_never_been_a_Monory_stock'
     3:
-      id: 'eligibleto_pea'
+      id: 'eligible_to_pea'
       doc: 'Eligible_to_PEA'
     9:
-      id: 'notprovided'
+      id: 'not_provided'
       doc: 'Not_provided'
   type_of_market_admission:
     0x41:
-      id: 'instrumentstradedontheprimarymarket'
+      id: 'instruments_traded_on_the_primary_market'
       doc: 'Instruments_traded_on_the_primary_market'
     0x42:
-      id: 'instrumentstradedonthesecondarymarket'
+      id: 'instruments_traded_on_the_secondary_market'
       doc: 'Instruments_traded_on_the_secondary_market'
     0x43:
-      id: 'instrumentstradedonthe_new_market'
+      id: 'instruments_traded_on_the_new_market'
       doc: 'Instruments_traded_on_the_New_Market'
     0x44:
-      id: 'nonregulatedmarketinstrumentstradedonthefreemarket'
+      id: 'non_regulated_market_instruments_traded_on_the_free_market'
       doc: 'Non_regulated_market_instruments_traded_on_the_free_market'
     0x45:
-      id: 'nonregulatedmarket_alternext'
+      id: 'non_regulated_market_alternext'
       doc: 'Non_regulated_market_Alternext'
     0x46:
-      id: 'nonlisted'
+      id: 'non_listed'
       doc: 'Non_listed'
     0x47:
-      id: 'regulated_market_nonequities'
+      id: 'regulated_market_non_equities'
       doc: 'Regulated_Market_Non_equities'
     0x48:
       id: 'regulated_market_equities_segment_a'
@@ -4218,44 +4218,44 @@ enums:
       id: 'regulated_market_equities_segment_c'
       doc: 'Regulated_Market_Equities_Segment_C'
     0x4b:
-      id: 'regulated_market_allsecurities_special_segment'
+      id: 'regulated_market_all_securities_special_segment'
       doc: 'Regulated_Market_All_securities_Special_Segment'
     0x4c:
-      id: 'regulated_market_equities_otherinstruments'
+      id: 'regulated_market_equities_other_instruments'
       doc: 'Regulated_Market_Equities_Other_instruments'
     0x53:
-      id: 'opcvmsicom_inonlisted_french_investment_funds'
+      id: 'opcvm_sicomi_non_listed_french_investment_funds'
       doc: 'OPCVM_SICOMI_non_listed_French_Investment_Funds'
     0x36:
       id: 'off_market'
       doc: 'Off_Market'
     0x37:
-      id: 'gold_currenciesand_indices'
+      id: 'gold_currencies_and_indices'
       doc: 'Gold_Currencies_and_Indices'
     0x39:
       id: 'foreign'
       doc: 'Foreign'
   repo_indicator:
     0:
-      id: 'instrneithereligiblefor_sr_dor_loanand_lending_mkt'
+      id: 'instr_neither_eligible_for_srd_or_loan_and_lending_mkt'
       doc: 'Instr_neither_eligible_for_SRD_or_Loan_and_Lending_Mkt'
     1:
-      id: 'instreligiblefor_sr_dandfor_loanand_lending_market'
+      id: 'instr_eligible_for_srd_and_for_loan_and_lending_market'
       doc: 'Instr_eligible_for_SRD_and_for_Loan_and_Lending_Market'
     2:
-      id: 'instreligibleforthe_sr_dlongonly'
+      id: 'instr_eligible_for_the_srd_long_only'
       doc: 'Instr_eligible_for_the_SRD_long_only'
     3:
-      id: 'instreligiblefor_loanand_lending_mktandfor_sr_dlongonly'
+      id: 'instr_eligible_for_loan_and_lending_mkt_and_for_srd_long_only'
       doc: 'Instr_eligible_for_Loan_and_Lending_Mkt_and_for_SRD_long_only'
     4:
-      id: 'easytoborrow_instreligiblefor_sr_dandfor_loanand_lending_mkt'
+      id: 'easy_to_borrow_instr_eligible_for_srd_and_for_loan_and_lending_mkt'
       doc: 'Easytoborrow_Instr_eligible_for_SRD_and_for_Loan_and_Lending_Mkt'
     5:
-      id: 'instreligibleforthe_loanand_lending_market'
+      id: 'instr_eligible_for_the_loan_and_lending_market'
       doc: 'Instr_eligible_for_the_Loan_and_Lending_Market'
     8:
-      id: 'nonsignificant'
+      id: 'non_significant'
       doc: 'Non_significant'
   market_model:
     1:
@@ -4313,13 +4313,13 @@ enums:
       id: 'only_index'
       doc: 'Only_Index'
     1:
-      id: 'indexand_session_high'
+      id: 'index_and_session_high'
       doc: 'Index_and_Session_High'
     2:
-      id: 'indexand_session_low'
+      id: 'index_and_session_low'
       doc: 'Index_and_Session_Low'
     3:
-      id: 'indexand_session_highand_lowtypicallyfirstprice'
+      id: 'index_and_session_high_and_low_typically_first_price'
       doc: 'Index_and_Session_High_and_Low__typically_first_price_'
     4:
       id: 'only_session_high'
@@ -4469,7 +4469,7 @@ enums:
       id: 'butterfly'
       doc: 'Butterfly'
     0x43:
-      id: 'callor_put_cabinet'
+      id: 'call_or_put_cabinet'
       doc: 'Call_or_Put_Cabinet'
     0x44:
       id: 'spread'
@@ -4484,7 +4484,7 @@ enums:
       id: 'guts'
       doc: 'Guts'
     0x48:
-      id: 'twoby_one_ratio_spread'
+      id: 'two_by_one_ratio_spread'
       doc: 'Two_by_One_Ratio_Spread'
     0x49:
       id: 'iron_butterfly'
@@ -4535,88 +4535,88 @@ enums:
       id: 'reduced_tick_spread'
       doc: 'Reduced_Tick_Spread'
     0x61:
-      id: 'ladderversus_underlying'
+      id: 'ladder_versus_underlying'
       doc: 'Ladder_versus_Underlying'
     0x62:
-      id: 'butterflyversus_underlying'
+      id: 'butterfly_versus_underlying'
       doc: 'Butterfly_versus_Underlying'
     0x63:
-      id: 'call_spreadversus_putversus_underlying'
+      id: 'call_spread_versus_put_versus_underlying'
       doc: 'Call_Spread_versus_Put_versus_Underlying'
     0x64:
-      id: 'callor_put_spreadversus_underlying'
+      id: 'call_or_put_spread_versus_underlying'
       doc: 'Call_or_Put_Spread_versus_Underlying'
     0x65:
-      id: 'callor_put_calendar_spreadversus_underlying'
+      id: 'call_or_put_calendar_spread_versus_underlying'
       doc: 'Call_or_Put_Calendar_Spread_versus_Underlying'
     0x66:
-      id: 'call_put_diagonal_calendar_spreadversus_underlying'
+      id: 'call_put_diagonal_calendar_spread_versus_underlying'
       doc: 'CallPut_Diagonal_Calendar_Spread_versus_Underlying'
     0x67:
-      id: 'gutsversus_underlying'
+      id: 'guts_versus_underlying'
       doc: 'Guts_versus_Underlying'
     0x68:
-      id: 'twoby_one_callor_put_ratio_spreadversus_underlying'
+      id: 'two_by_one_call_or_put_ratio_spread_versus_underlying'
       doc: 'Two_by_One_Call_or_Put_Ratio_Spread_versus_Underlying'
     0x69:
-      id: 'iron_butterflyversus_underlying'
+      id: 'iron_butterfly_versus_underlying'
       doc: 'Iron_Butterfly_versus_Underlying'
     0x6a:
-      id: 'comboversus_underlying'
+      id: 'combo_versus_underlying'
       doc: 'Combo_versus_Underlying'
     0x6b:
-      id: 'strangleversus_underlying'
+      id: 'strangle_versus_underlying'
       doc: 'Strangle_versus_Underlying'
     0x6d:
-      id: 'exchangefor_physical'
+      id: 'exchange_for_physical'
       doc: 'Exchange_for_Physical'
     0x6e:
-      id: 'straddle_calendar_spreadversus_underlying'
+      id: 'straddle_calendar_spread_versus_underlying'
       doc: 'Straddle_Calendar_Spread_versus_Underlying'
     0x70:
-      id: 'put_spreadversus_callversus_underlying'
+      id: 'put_spread_versus_call_versus_underlying'
       doc: 'Put_Spread_versus_Call_versus_Underlying'
     0x71:
-      id: 'diagonal_straddle_calendar_spreadversus_underlying'
+      id: 'diagonal_straddle_calendar_spread_versus_underlying'
       doc: 'Diagonal_Straddle_Calendar_Spread_versus_Underlying'
     0x72:
       id: 'synthetic'
       doc: 'Synthetic'
     0x73:
-      id: 'straddleversus_underlying'
+      id: 'straddle_versus_underlying'
       doc: 'Straddle_versus_Underlying'
     0x74:
-      id: 'condorversus_underlying'
+      id: 'condor_versus_underlying'
       doc: 'Condor_versus_Underlying'
     0x75:
       id: 'buy_write'
       doc: 'Buy_Write'
     0x76:
-      id: 'iron_condorversus_underlying'
+      id: 'iron_condor_versus_underlying'
       doc: 'Iron_Condor_versus_Underlying'
     0x77:
       id: 'iron_condor'
       doc: 'Iron_Condor'
     0x78:
-      id: 'call_spreadversus_sella_put'
+      id: 'call_spread_versus_sell_a_put'
       doc: 'Call_Spread_versus_Sell_a_Put'
     0x79:
-      id: 'put_spreadversus_sella_call'
+      id: 'put_spread_versus_sell_a_call'
       doc: 'Put_Spread_versus_Sell_a_Call'
     0x7a:
-      id: 'put_straddleversus_sella_callora_put'
+      id: 'put_straddle_versus_sell_a_call_or_a_put'
       doc: 'Put_Straddle_versus_Sell_a_Call_or_a_Put'
     0x54:
-      id: 'ic_sonesidedcombinationsameexpiry'
+      id: 'ics_one_sided_combination_same_expiry'
       doc: 'ICS_one_sided_combination_same_expiry'
     0x55:
-      id: 'ic_stwosidedcombinationsameexpiry'
+      id: 'ics_two_sided_combination_same_expiry'
       doc: 'ICS_two_sided_combination_same_expiry'
     0x6c:
       id: 'ratio_inter_contract_spread'
       doc: 'Ratio_Inter_Contract_Spread'
     0x31:
-      id: 'call_spreadversus_put_or_put_spreadversus_call'
+      id: 'call_spread_versus_put_or_put_spread_versus_call'
       doc: 'Call_Spread_versus_Put_Or_Put_Spread_versus_Call'
     0x32:
       id: 'ratio_spread_option'
@@ -4659,7 +4659,7 @@ enums:
       doc: 'Underlying'
   underlying_type:
     0x41:
-      id: 'basketwith_commodity'
+      id: 'basket_with_commodity'
       doc: 'Basket_with_Commodity'
     0x42:
       id: 'basket'
@@ -4732,16 +4732,16 @@ enums:
       id: 'not_applicable'
       doc: 'Not_Applicable'
     1:
-      id: 'tradedasanoutright'
+      id: 'traded_as_an_outright'
       doc: 'Traded_as_an_outright'
     2:
-      id: 'nottradedbutlistedincontractdata_tradersmaysubscribeto'
+      id: 'not_traded_but_listed_in_contract_data_traders_may_subscribe_to'
       doc: 'Not_traded_but_listed_in_contract_data_Traders_may_subscribe_to'
     3:
-      id: 'tradedasasimpleintercommodityspread'
+      id: 'traded_as_a_simple_intercommodity_spread'
       doc: 'Traded_as_a_simple_intercommodity_spread'
     4:
-      id: 'tradedasanintercommodityspread'
+      id: 'traded_as_an_intercommodity_spread'
       doc: 'Traded_as_an_intercommodity_spread'
   underlying_subtype:
     0:
@@ -4793,7 +4793,7 @@ enums:
       id: 'fertilizer'
       doc: 'Fertilizer'
     16:
-      id: 'industrialproducts'
+      id: 'industrial_products'
       doc: 'Industrial_products'
     17:
       id: 'inflation'
@@ -4808,7 +4808,7 @@ enums:
       id: 'energy'
       doc: 'Energy'
     21:
-      id: 'officialeconomicstatistics'
+      id: 'official_economic_statistics'
       doc: 'Official_economic_statistics'
     22:
       id: 'other_c_10'
@@ -4856,7 +4856,7 @@ enums:
       id: 'opening_call_price'
       doc: 'Opening_Call_Price'
     5:
-      id: 'mid_bb_oor_fair_value'
+      id: 'mid_bbo_or_fair_value'
       doc: 'Mid_BBO_or_Fair_Value'
     6:
       id: 'fair_value'
@@ -4878,7 +4878,7 @@ enums:
       id: 'opening_call_price'
       doc: 'Opening_Call_Price'
     5:
-      id: 'mid_bb_oor_fair_value'
+      id: 'mid_bbo_or_fair_value'
       doc: 'Mid_BBO_or_Fair_Value'
     6:
       id: 'fair_value'
@@ -4900,7 +4900,7 @@ enums:
       id: 'opening_call_price'
       doc: 'Opening_Call_Price'
     5:
-      id: 'mid_bb_oor_fair_value'
+      id: 'mid_bbo_or_fair_value'
       doc: 'Mid_BBO_or_Fair_Value'
     6:
       id: 'fair_value'
@@ -4919,7 +4919,7 @@ enums:
       id: 'market_on_close'
       doc: 'Market_On_Close'
     3:
-      id: 'standardwith_negative_prices'
+      id: 'standard_with_negative_prices'
       doc: 'Standard_with_Negative_Prices'
     4:
       id: 'trading_at_settlement'
@@ -4929,10 +4929,10 @@ enums:
       id: 'not_active'
       doc: 'Not_Active'
     2:
-      id: 'no_haltwith_reject'
+      id: 'no_halt_with_reject'
       doc: 'No_Halt_with_Reject'
     3:
-      id: 'haltwith_acceptation'
+      id: 'halt_with_acceptation'
       doc: 'Halt_with_Acceptation'
   derivatives_instrument_type:
     0:
@@ -5031,20 +5031,20 @@ enums:
       id: 'dark_order_book'
       doc: 'Dark_Order_Book'
     4:
-      id: 'off_bookincluding_voiceor_messaging_trading'
+      id: 'off_book_including_voice_or_messaging_trading'
       doc: 'Off_Book_including_Voice_or_Messaging_Trading'
     5:
-      id: 'periodic_auctionequal_uncrossing'
+      id: 'periodic_auction_equal_uncrossing'
       doc: 'Periodic_Auction_equal_Uncrossing'
     6:
-      id: 'requestfor_quotes'
+      id: 'request_for_quotes'
       doc: 'Request_for_Quotes'
     7:
       id: 'other'
       doc: 'Other'
   efficient_mmt_trading_mode:
     0x31:
-      id: 'undefined_auctionequal_uncrossing'
+      id: 'undefined_auction_equal_uncrossing'
       doc: 'Undefined_Auction_equal_Uncrossing'
     0x32:
       id: 'continuous_trading'
@@ -5053,7 +5053,7 @@ enums:
       id: 'at_market_close_trading'
       doc: 'At_Market_Close_Trading'
     0x34:
-      id: 'outof_main_session_trading'
+      id: 'out_of_main_session_trading'
       doc: 'Out_of_Main_Session_Trading'
     0x35:
       id: 'trade_reporting_on_exchange'
@@ -5065,19 +5065,19 @@ enums:
       id: 'trade_reporting_systematic_internaliser'
       doc: 'Trade_Reporting_Systematic_Internaliser'
     0x49:
-      id: 'scheduled_intraday_auctionequal_uncrossing'
+      id: 'scheduled_intraday_auction_equal_uncrossing'
       doc: 'Scheduled_Intraday_Auction_equal_Uncrossing'
     0x4b:
-      id: 'scheduled_closing_auctionequal_uncrossing'
+      id: 'scheduled_closing_auction_equal_uncrossing'
       doc: 'Scheduled_Closing_Auction_equal_Uncrossing'
     0x4f:
-      id: 'scheduled_opening_auctionequal_uncrossing'
+      id: 'scheduled_opening_auction_equal_uncrossing'
       doc: 'Scheduled_Opening_Auction_equal_Uncrossing'
     0x55:
-      id: 'unscheduled_auctionequal_uncrossing'
+      id: 'unscheduled_auction_equal_uncrossing'
       doc: 'Unscheduled_Auction_equal_Uncrossing'
     0x50:
-      id: 'on_demand_auctionequal_frequent_batched_auction'
+      id: 'on_demand_auction_equal_frequent_batched_auction'
       doc: 'On_Demand_Auction_equal_Frequent_Batched_Auction'
   efficient_mmt_transaction_category:
     0x44:
@@ -5093,7 +5093,7 @@ enums:
       id: 'tpac'
       doc: 'TPAC'
     0x2d:
-      id: 'noneapply'
+      id: 'none_apply'
       doc: 'None_apply'
   efficient_mmt_negotiation_indicator:
     0x31:
@@ -5145,7 +5145,7 @@ enums:
       id: 'rfpt'
       doc: 'RFPT'
     0x2d:
-      id: 'no_benchmarkor_reference_price_trade'
+      id: 'no_benchmark_or_reference_price_trade'
       doc: 'No_Benchmark_or_Reference_Price_Trade'
   efficient_mmt_special_dividend_indicator:
     0x45:
@@ -5162,7 +5162,7 @@ enums:
       id: 'off_book_automated'
       doc: 'Off_Book_Automated'
     0x2d:
-      id: 'unspecifiedordoesnotapply'
+      id: 'unspecified_or_does_not_apply'
       doc: 'Unspecified_or_does_not_apply'
   efficient_mmt_contributionto_price:
     0x4a:
@@ -5266,7 +5266,7 @@ enums:
       doc: 'Yes'
   tax_description_attaching_to_a_dividend:
     0x44:
-      id: 'deducedat_source'
+      id: 'deduced_at_source'
       doc: 'Deduced_at_Source'
   payment_frequency:
     1:
@@ -5368,7 +5368,7 @@ enums:
       id: 'ex_entitlement'
       doc: 'Ex_Entitlement'
     0x53:
-      id: 'dealingstemporarilysuspended'
+      id: 'dealings_temporarily_suspended'
       doc: 'Dealings_temporarily_suspended'
     0x4e:
       id: 'not_listed'

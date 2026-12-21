@@ -273,8 +273,8 @@ types:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: new_order_message_free_text_section_group
-        type: new_order_message_free_text_section_group
+      - id: free_text_group
+        type: free_text_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'FreeTextSection'
@@ -286,7 +286,7 @@ types:
       - id: num_in_group
         type: u1
         doc: 'numInGroup'
-  new_order_message_free_text_section_group:
+  free_text_group:
     seq:
       - id: free_text
         type: str_18_nullable
@@ -2708,7 +2708,7 @@ enums:
       doc: 'TechnicalRejectMessage'
   emm:
     1:
-      id: 'cashand_derivative_central_order_book'
+      id: 'cash_and_derivative_central_order_book'
       doc: 'Cash_and_Derivative_Central_Order_Book'
     2:
       id: 'nav_trading_facility'
@@ -2717,16 +2717,16 @@ enums:
       id: 'derivatives_wholesales'
       doc: 'Derivatives_Wholesales'
     5:
-      id: 'cash_on_exchange_offbook'
+      id: 'cash_on_exchange_off_book'
       doc: 'Cash_On_Exchange_Off_book'
     6:
-      id: 'euronextoffexchangetradereports'
+      id: 'euronext_off_exchange_trade_reports'
       doc: 'Euronext_off_exchange_trade_reports'
     7:
-      id: 'derivatives_on_exchange_offbook'
+      id: 'derivatives_on_exchange_off_book'
       doc: 'Derivatives_On_Exchange_Off_book'
     8:
-      id: 'etfmtfnav_central_order_book'
+      id: 'etf_mtf_nav_central_order_book'
       doc: 'ETF_MTF_NAV_Central_Order_Book'
     99:
       id: 'not_applicable'
@@ -2749,16 +2749,16 @@ enums:
       id: 'limit'
       doc: 'Limit'
     3:
-      id: 'stopmarketor_stopmarketonquote'
+      id: 'stop_market_or_stop_market_on_quote'
       doc: 'Stop_market_or_Stop_market_on_quote'
     4:
-      id: 'stoplimitor_stoplimitonquote'
+      id: 'stop_limit_or_stop_limit_on_quote'
       doc: 'Stop_limit_or_Stop_limit_on_quote'
     5:
       id: 'primary_peg'
       doc: 'Primary_Peg'
     6:
-      id: 'markettolimit'
+      id: 'market_to_limit'
       doc: 'Market_to_limit'
     7:
       id: 'market_peg'
@@ -2780,35 +2780,35 @@ enums:
       id: 'good_till_cancel'
       doc: 'Good_Till_Cancel'
     2:
-      id: 'validfor_uncrossing'
+      id: 'valid_for_uncrossing'
       doc: 'Valid_for_Uncrossing'
     3:
-      id: 'immediateor_cancel'
+      id: 'immediate_or_cancel'
       doc: 'Immediate_or_Cancel'
     4:
-      id: 'fillor_kill'
+      id: 'fill_or_kill'
       doc: 'Fill_or_Kill'
     5:
-      id: 'goodtill_time'
+      id: 'good_till_time'
       doc: 'Good_till_Time'
     6:
-      id: 'goodtill_date'
+      id: 'good_till_date'
       doc: 'Good_till_Date'
     7:
-      id: 'validfor_closing_uncrossing'
+      id: 'valid_for_closing_uncrossing'
       doc: 'Valid_for_Closing_Uncrossing'
     8:
-      id: 'validfor_session'
+      id: 'valid_for_session'
       doc: 'Valid_for_Session'
   trading_capacity:
     1:
-      id: 'dealingonownaccount'
+      id: 'dealing_on_own_account'
       doc: 'Dealing_on_own_account'
     2:
-      id: 'matchedprincipal'
+      id: 'matched_principal'
       doc: 'Matched_principal'
     3:
-      id: 'anyothercapacity'
+      id: 'any_other_capacity'
       doc: 'Any_other_capacity'
   account_type:
     1:
@@ -2831,7 +2831,7 @@ enums:
       doc: 'Structured_Product_Market_Maker'
   lp_role_optional:
     1:
-      id: 'liquidity_provideror_market_maker'
+      id: 'liquidity_provider_or_market_maker'
       doc: 'Liquidity_Provider_or_Market_Maker'
     3:
       id: 'retail_liquidity_provider'
@@ -2857,45 +2857,45 @@ enums:
       id: 'good_till_cancel'
       doc: 'Good_Till_Cancel'
     6:
-      id: 'goodtill_date'
+      id: 'good_till_date'
       doc: 'Good_till_Date'
   technical_origin:
     1:
-      id: 'indextradingarbitrage'
+      id: 'index_trading_arbitrage'
       doc: 'Index_trading_arbitrage'
     2:
-      id: 'portfoliostrategy'
+      id: 'portfolio_strategy'
       doc: 'Portfolio_strategy'
     3:
-      id: 'unwindorder'
+      id: 'unwind_order'
       doc: 'Unwind_order'
     4:
-      id: 'otherordersdefault'
+      id: 'other_orders_default'
       doc: 'Other_orders__default'
     5:
-      id: 'crossmargining'
+      id: 'cross_margining'
       doc: 'Cross_margining'
   clearing_instruction:
     0:
-      id: 'processnormallyformerly_systematicposting'
+      id: 'process_normally_formerly_systematic_posting'
       doc: 'Process_normally__formerly_Systematic_posting_'
     8:
-      id: 'manualmode'
+      id: 'manual_mode'
       doc: 'Manual_mode'
     9:
-      id: 'automaticpostingmode'
+      id: 'automatic_posting_mode'
       doc: 'Automatic_posting_mode'
     10:
-      id: 'automaticgiveupmode'
+      id: 'automatic_give_up_mode'
       doc: 'Automatic_give_up_mode'
     4008:
-      id: 'automaticandaccountauthorization'
+      id: 'automatic_and_account_authorization'
       doc: 'Automatic_and_account_authorization'
     4009:
-      id: 'manualandaccountauthorization'
+      id: 'manual_and_account_authorization'
       doc: 'Manual_and_account_authorization'
     4010:
-      id: 'giveuptosinglefirm'
+      id: 'give_up_to_single_firm'
       doc: 'Give_up_to_single_firm'
   account_type_cross:
     1:
@@ -2970,13 +2970,13 @@ enums:
       id: 'offer_only_ack'
       doc: 'Offer_Only_Ack'
     14:
-      id: 'iceberg_transformedto_limit'
+      id: 'iceberg_transformed_to_limit'
       doc: 'Iceberg_Transformed_to_Limit'
     15:
       id: 'ownership_request_ack'
       doc: 'Ownership_Request_Ack'
     16:
-      id: 'vfuvfc_triggered_ack'
+      id: 'vfu_vfc_triggered_ack'
       doc: 'VFU_VFC_Triggered_Ack'
     17:
       id: 'open_order_request_ack'
@@ -3008,13 +3008,13 @@ enums:
       id: 'conventional_trade'
       doc: 'Conventional_Trade'
     2:
-      id: 'largein_scale_li_s_trade'
+      id: 'large_in_scale_lis_trade'
       doc: 'Large_in_Scale_LiS_Trade'
     3:
       id: 'basis_trade'
       doc: 'Basis_Trade'
     4:
-      id: 'largein_scale_li_s_package_trade'
+      id: 'large_in_scale_lis_package_trade'
       doc: 'Large_in_Scale_LiS_Package_Trade'
     5:
       id: 'guaranteed_cross_trade'
@@ -3026,16 +3026,16 @@ enums:
       id: 'asset_allocation_trade'
       doc: 'Asset_Allocation_Trade'
     9:
-      id: 'exchangefor_swap_trade'
+      id: 'exchange_for_swap_trade'
       doc: 'Exchange_for_Swap_Trade'
     10:
-      id: 'exchangefor_physical_trade_cash_leg'
+      id: 'exchange_for_physical_trade_cash_leg'
       doc: 'Exchange_for_Physical_Trade_Cash_Leg'
     11:
       id: 'strategy_leg_conventional_trade'
       doc: 'Strategy_Leg_Conventional_Trade'
     12:
-      id: 'strategy_leg_largein_scale_li_s_trade'
+      id: 'strategy_leg_large_in_scale_lis_trade'
       doc: 'Strategy_Leg_Large_in_Scale_LiS_Trade'
     13:
       id: 'strategy_leg_basis_trade'
@@ -3065,7 +3065,7 @@ enums:
       id: 'trade_cancellation'
       doc: 'Trade_Cancellation'
     25:
-      id: 'outof_market_trade'
+      id: 'out_of_market_trade'
       doc: 'Out_of_Market_Trade'
     26:
       id: 'delta_neutral_trade_underlying_cash_leg'
@@ -3080,10 +3080,10 @@ enums:
       id: 'secondary_listing_trade'
       doc: 'Secondary_Listing_Trade'
     30:
-      id: 'requestfor_cross_trade'
+      id: 'request_for_cross_trade'
       doc: 'Request_for_Cross_Trade'
     31:
-      id: 'requestforcrossstrategy_leg_trade'
+      id: 'request_for_cross_strategy_leg_trade'
       doc: 'Request_for_cross_strategy_Leg_Trade'
     32:
       id: 'trade_publication'
@@ -3098,19 +3098,19 @@ enums:
       id: 'total_traded_volume'
       doc: 'Total_Traded_Volume'
     37:
-      id: 'etfmtfnav_tradepriceinbp'
+      id: 'etf_mtf_nav_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Trade_price_in_bp'
     38:
-      id: 'etfmtfnav_dark_tradepriceinbp'
+      id: 'etf_mtf_nav_dark_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Dark_Trade_price_in_bp'
     39:
-      id: 'guaranteed_cross_negotiateddeal_nliq'
+      id: 'guaranteed_cross_negotiated_deal_nliq'
       doc: 'Guaranteed_Cross_Negotiated_deal_NLIQ'
     40:
-      id: 'guaranteed_cross_negotiateddeal_oilq'
+      id: 'guaranteed_cross_negotiated_deal_oilq'
       doc: 'Guaranteed_Cross_Negotiated_deal_OILQ'
     41:
-      id: 'largein_scale_trade'
+      id: 'large_in_scale_trade'
       doc: 'Large_in_Scale_Trade'
   execution_phase:
     1:
@@ -3137,52 +3137,52 @@ enums:
       doc: 'Sell'
   kill_reason:
     1:
-      id: 'order_cancelledby_client'
+      id: 'order_cancelled_by_client'
       doc: 'Order_Cancelled_by_Client'
     2:
       id: 'order_expired'
       doc: 'Order_Expired'
     3:
-      id: 'order_cancelledby_market_operations'
+      id: 'order_cancelled_by_market_operations'
       doc: 'Order_Cancelled_by_Market_Operations'
     4:
-      id: 'order_eliminateddueto_corporate_event'
+      id: 'order_eliminated_due_to_corporate_event'
       doc: 'Order_Eliminated_due_to_Corporate_Event'
     5:
-      id: 'doneforday'
+      id: 'done_for_day'
       doc: 'Done_for_day'
     6:
-      id: 'cancelled_mt_linanempty_order_book'
+      id: 'cancelled_mtl_in_an_empty_order_book'
       doc: 'Cancelled_MTL_in_an_empty_Order_Book'
     7:
-      id: 'cancelledby_stp'
+      id: 'cancelled_by_stp'
       doc: 'Cancelled_by_STP'
     8:
-      id: 'remainingquantitykilled_ioc'
+      id: 'remaining_quantity_killed_ioc'
       doc: 'Remaining_quantity_killed_IOC'
     9:
-      id: 'beginningof_pako_period'
+      id: 'beginning_of_pako_period'
       doc: 'Beginning_of_PAKO_Period'
     11:
-      id: 'order_cancelleddueto_cancel_on_disconnect_mechanism'
+      id: 'order_cancelled_due_to_cancel_on_disconnect_mechanism'
       doc: 'Order_Cancelled_due_to_Cancel_On_Disconnect_Mechanism'
     12:
-      id: 'rf_qexpired'
+      id: 'rfq_expired'
       doc: 'RFQ_expired_'
     13:
-      id: 'rf_qpartiallyorfullymatchedwithothercounterparts'
+      id: 'rfq_partially_or_fully_matched_with_other_counterparts'
       doc: 'RFQ_partially_or_fully_matched_with_other_counterparts'
     14:
-      id: 'rf_qcancelledbytheissuer'
+      id: 'rfq_cancelled_by_the_issuer'
       doc: 'RFQ_cancelled_by_the_issuer'
     15:
-      id: 'rfq_notmatchedduetoissuerordersfeatures'
+      id: 'rfq_not_matched_due_to_issuer_orders_features'
       doc: 'RFQ_Not_matched_due_to_issuer_orders_features'
     16:
-      id: 'quotecancelleddueto_knock_out'
+      id: 'quote_cancelled_due_to_knock_out'
       doc: 'Quote_cancelled_due_to_Knock_Out'
     17:
-      id: 'ordercancelledduetoa_killcommand'
+      id: 'order_cancelled_due_to_a_kill_command'
       doc: 'Order_cancelled_due_to_a_Kill_command'
   account_type_optional:
     1:
@@ -3205,7 +3205,7 @@ enums:
       doc: 'Structured_Product_Market_Maker'
   emm_optional:
     1:
-      id: 'cashand_derivative_central_order_book'
+      id: 'cash_and_derivative_central_order_book'
       doc: 'Cash_and_Derivative_Central_Order_Book'
     2:
       id: 'nav_trading_facility'
@@ -3214,30 +3214,30 @@ enums:
       id: 'derivatives_wholesales'
       doc: 'Derivatives_Wholesales'
     5:
-      id: 'cash_on_exchange_offbook'
+      id: 'cash_on_exchange_off_book'
       doc: 'Cash_On_Exchange_Off_book'
     6:
-      id: 'euronextoffexchangetradereports'
+      id: 'euronext_off_exchange_trade_reports'
       doc: 'Euronext_off_exchange_trade_reports'
     7:
-      id: 'derivatives_on_exchange_offbook'
+      id: 'derivatives_on_exchange_off_book'
       doc: 'Derivatives_On_Exchange_Off_book'
     8:
-      id: 'etfmtfnav_central_order_book'
+      id: 'etf_mtf_nav_central_order_book'
       doc: 'ETF_MTF_NAV_Central_Order_Book'
     99:
       id: 'not_applicable'
       doc: 'Not_Applicable'
   collar_rej_type:
     1:
-      id: 'lowdynamiccollar'
+      id: 'low_dynamic_collar'
       doc: 'Low_dynamic_collar'
     2:
-      id: 'highdynamiccollar'
+      id: 'high_dynamic_collar'
       doc: 'High_dynamic_collar'
   lp_role:
     1:
-      id: 'liquidity_provideror_market_maker'
+      id: 'liquidity_provider_or_market_maker'
       doc: 'Liquidity_Provider_or_Market_Maker'
     3:
       id: 'retail_liquidity_provider'
@@ -3294,39 +3294,39 @@ enums:
       doc: 'Offer_Only'
   afq_reason:
     1:
-      id: 'quotecancelledbythe_liquidity_provider'
+      id: 'quote_cancelled_by_the_liquidity_provider'
       doc: 'Quote_cancelled_by_the_Liquidity_Provider'
     2:
-      id: 'quotecancelledby_market_control'
+      id: 'quote_cancelled_by_market_control'
       doc: 'Quote_cancelled_by_Market_Control'
     3:
-      id: 'noquote_mminutesbeforeanuncrossing'
+      id: 'no_quote_m_minutes_before_an_uncrossing'
       doc: 'No_quote_M_minutes_before_an_uncrossing'
     4:
-      id: 'noquote_ssecondsbeforeanuncrossing'
+      id: 'no_quote_s_seconds_before_an_uncrossing'
       doc: 'No_quote_S_seconds_before_an_uncrossing'
     5:
-      id: 'quotecompletelymatched'
+      id: 'quote_completely_matched'
       doc: 'Quote_completely_matched'
   rfq_update_type:
     1:
       id: 'new_field'
       doc: 'New'
     2:
-      id: 'cancelledbythe_rf_qissuer'
+      id: 'cancelled_by_the_rfq_issuer'
       doc: 'Cancelled_by_the_RFQ_issuer'
     3:
       id: 'expired'
       doc: 'Expired'
     4:
-      id: 'partiallyor_fully_matched'
+      id: 'partially_or_fully_matched'
       doc: 'Partially_or_Fully_Matched'
   recipient_type:
     1:
       id: 'rfq_issuer'
       doc: 'RFQ_Issuer'
     2:
-      id: 'rf_qrecipient_lp'
+      id: 'rfq_recipient_lp'
       doc: 'RFQ_recipient__LP_'
   user_status:
     1:
@@ -3367,36 +3367,36 @@ enums:
       doc: 'DEA_Kill_Cleared'
   operation_type:
     1:
-      id: 'declarationofatradeoutsidethebook'
+      id: 'declaration_of_a_trade_outside_the_book'
       doc: 'Declaration_of_a_trade_outside_the_book'
     4:
-      id: 'fundorderquantity'
+      id: 'fund_order_quantity'
       doc: 'Fund_order__quantity_'
     5:
-      id: 'declarationofa_vwa_ptransaction'
+      id: 'declaration_of_a_vwap_transaction'
       doc: 'Declaration_of_a_VWAP_transaction'
     6:
-      id: 'fundordercashamount'
+      id: 'fund_order_cash_amount'
       doc: 'Fund_order__cash_amount_'
     7:
-      id: 'declarationofatradeona_secondarylistingplace'
+      id: 'declaration_of_a_trade_on_a_secondary_listing_place'
       doc: 'Declaration_of_a_trade_on_a_Secondary_listing_place'
   trading_capacity_cross:
     1:
-      id: 'dealingonownaccount'
+      id: 'dealing_on_own_account'
       doc: 'Dealing_on_own_account'
     2:
-      id: 'matchedprincipal'
+      id: 'matched_principal'
       doc: 'Matched_principal'
     3:
-      id: 'anyothercapacity'
+      id: 'any_other_capacity'
       doc: 'Any_other_capacity'
   guarantee_flag:
     1:
-      id: 'clearedbutnot_guaranteed'
+      id: 'cleared_but_not_guaranteed'
       doc: 'Cleared_but_not_Guaranteed'
     2:
-      id: 'clearedand_guaranteed'
+      id: 'cleared_and_guaranteed'
       doc: 'Cleared_and_Guaranteed'
   transaction_price_type:
     1:
@@ -3406,39 +3406,39 @@ enums:
       id: 'non_price_forming_trade'
       doc: 'Non_Price_Forming_Trade'
     3:
-      id: 'trade_not_contributingto_price_discovery_process'
+      id: 'trade_not_contributing_to_price_discovery_process'
       doc: 'Trade_Not_Contributing_to_Price_Discovery_Process'
     4:
       id: 'dark_trade'
       doc: 'Dark_Trade'
   pre_matching_type:
     1:
-      id: 'notprematched'
+      id: 'not_prematched'
       doc: 'Not_prematched'
     2:
-      id: 'prematchedforthenextfixing'
+      id: 'prematched_for_the_next_fixing'
       doc: 'Prematched_for_the_next_fixing'
     3:
-      id: 'prematchedforthesecondnextfixing'
+      id: 'prematched_for_the_second_next_fixing'
       doc: 'Prematched_for_the_second_next_fixing'
     4:
-      id: 'prematchedforthethirdnextfixing'
+      id: 'prematched_for_the_third_next_fixing'
       doc: 'Prematched_for_the_third_next_fixing'
     5:
-      id: 'prematchedforthefourthnextfixing'
+      id: 'prematched_for_the_fourth_next_fixing'
       doc: 'Prematched_for_the_fourth_next_fixing'
     6:
-      id: 'prematchedforthefifthnextfixing'
+      id: 'prematched_for_the_fifth_next_fixing'
       doc: 'Prematched_for_the_fifth_next_fixing'
   declaration_status:
     1:
-      id: 'new_waitingfor_counterparty_confirmation'
+      id: 'new_waiting_for_counterparty_confirmation'
       doc: 'New_Waiting_for_Counterparty_Confirmation'
     2:
-      id: 'confirmedby_counterparty'
+      id: 'confirmed_by_counterparty'
       doc: 'Confirmed_by_Counterparty'
     3:
-      id: 'refusedby_counterparty'
+      id: 'refused_by_counterparty'
       doc: 'Refused_by_Counterparty'
     4:
       id: 'pending_cancellation'
@@ -3456,36 +3456,36 @@ enums:
       id: 'restated'
       doc: 'Restated'
     9:
-      id: 'expirationofapendingdeclaration'
+      id: 'expiration_of_a_pending_declaration'
       doc: 'Expiration_of_a_pending_declaration'
     10:
-      id: 'eliminationofapendingdeclaration'
+      id: 'elimination_of_a_pending_declaration'
       doc: 'Elimination_of_a_pending_declaration'
     11:
-      id: 'eliminationofaprematcheddeclarationfollowinga_ce'
+      id: 'elimination_of_a_prematched_declaration_following_a_ce'
       doc: 'Elimination_of_a_prematched_declaration_following_a_CE'
     12:
-      id: 'eliminationofaprematcheddeclarationby_moc'
+      id: 'elimination_of_a_prematched_declaration_by_moc'
       doc: 'Elimination_of_a_prematched_declaration_by_MOC'
     13:
       id: 'pre_matched'
       doc: 'Pre_Matched'
   trading_capacity_optional:
     1:
-      id: 'dealingonownaccount'
+      id: 'dealing_on_own_account'
       doc: 'Dealing_on_own_account'
     2:
-      id: 'matchedprincipal'
+      id: 'matched_principal'
       doc: 'Matched_principal'
     3:
-      id: 'anyothercapacity'
+      id: 'any_other_capacity'
       doc: 'Any_other_capacity'
   guarantee_flag_optional:
     1:
-      id: 'clearedbutnot_guaranteed'
+      id: 'cleared_but_not_guaranteed'
       doc: 'Cleared_but_not_Guaranteed'
     2:
-      id: 'clearedand_guaranteed'
+      id: 'cleared_and_guaranteed'
       doc: 'Cleared_and_Guaranteed'
   action_type:
     1:
@@ -3502,22 +3502,22 @@ enums:
       id: 'unknown_connection_identifier'
       doc: 'Unknown_Connection_Identifier'
     2:
-      id: 'systemunavailable'
+      id: 'system_unavailable'
       doc: 'System_unavailable'
     3:
-      id: 'invalidsequencenumber'
+      id: 'invalid_sequence_number'
       doc: 'Invalid_sequence_number'
     4:
-      id: 'clientsessionalreadyloggedon'
+      id: 'client_session_already_logged_on'
       doc: 'Client_session_already_logged_on'
     5:
-      id: 'clientsessiondisabled'
+      id: 'client_session_disabled'
       doc: 'Client_session_disabled'
     6:
       id: 'invalid_queueing_indicator'
       doc: 'Invalid_Queueing_Indicator'
     7:
-      id: 'invalid_logonformat'
+      id: 'invalid_logon_format'
       doc: 'Invalid_Logon_format'
   log_out_reason_code:
     0:
@@ -3527,15 +3527,15 @@ enums:
       id: 'end_of_day'
       doc: 'End_Of_Day'
     2:
-      id: 'toomanyunknownmessages'
+      id: 'too_many_unknown_messages'
       doc: 'Too_many_unknown_messages'
     3:
-      id: 'excessive_numberof_messages'
+      id: 'excessive_number_of_messages'
       doc: 'Excessive_Number_of_Messages'
     4:
-      id: 'excessive_amountof_datain_bytes'
+      id: 'excessive_amount_of_data_in_bytes'
       doc: 'Excessive_Amount_of_Data_in_Bytes'
     5:
-      id: 'excessive_numberof_messages_amountof_datain_bytes'
+      id: 'excessive_number_of_messages_amount_of_data_in_bytes'
       doc: 'Excessive_Number_of_Messages_Amount_of_Data_in_Bytes'
 

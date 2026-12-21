@@ -1089,20 +1089,20 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 76
         doc: 'Bytes the stated block holds beyond the 76 this version reads'
-      - id: allocation_report_message_allocations_groups
-        type: allocation_report_message_allocations_groups
+      - id: reported_allocations_groups
+        type: reported_allocations_groups
         doc: 'Allocations Block'
-  allocation_report_message_allocations_groups:
+  reported_allocations_groups:
     seq:
       - id: repeating_group_dimensions
         type: repeating_group_dimensions
         doc: 'RepeatingGroupDimensions'
-      - id: allocation_report_message_allocations_group
-        type: allocation_report_message_allocations_group
+      - id: reported_allocations_group
+        type: reported_allocations_group
         repeat: expr
         repeat-expr: repeating_group_dimensions.num_in_group
         doc: 'Allocations'
-  allocation_report_message_allocations_group:
+  reported_allocations_group:
     seq:
       - id: alloc_qty
         type: u4
@@ -1118,20 +1118,20 @@ types:
       - id: block_extension
         size: _parent.repeating_group_dimensions.block_length_short - 6
         doc: 'Bytes the stated block holds beyond the 6 this version reads'
-      - id: allocation_report_message_parties_groups
-        type: allocation_report_message_parties_groups
+      - id: nested_parties_groups
+        type: nested_parties_groups
         doc: 'Parties Block'
-  allocation_report_message_parties_groups:
+  nested_parties_groups:
     seq:
       - id: repeating_group_dimensions
         type: repeating_group_dimensions
         doc: 'RepeatingGroupDimensions'
-      - id: allocation_report_message_parties_group
-        type: allocation_report_message_parties_group
+      - id: nested_parties_group
+        type: nested_parties_group
         repeat: expr
         repeat-expr: repeating_group_dimensions.num_in_group
         doc: 'Parties'
-  allocation_report_message_parties_group:
+  nested_parties_group:
     seq:
       - id: party_id
         type: str

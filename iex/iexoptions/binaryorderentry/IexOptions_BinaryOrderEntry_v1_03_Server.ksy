@@ -495,16 +495,16 @@ types:
       - id: block_extension
         size: _parent._parent.message_header.block_length - 30
         doc: 'Bytes the stated block holds beyond the 30 this version reads'
-      - id: bulk_quote_ack_message_quote_acks_groups
-        type: bulk_quote_ack_message_quote_acks_groups
+      - id: quote_acks_groups
+        type: quote_acks_groups
         doc: 'quoteAcks Block'
-  bulk_quote_ack_message_quote_acks_groups:
+  quote_acks_groups:
     seq:
       - id: quote_acks_group_encoding
         type: quote_acks_group_encoding
         doc: 'quoteAcksGroupEncoding'
-      - id: bulk_quote_ack_message_quote_acks_group
-        type: bulk_quote_ack_message_quote_acks_group
+      - id: quote_acks_group
+        type: quote_acks_group
         repeat: expr
         repeat-expr: quote_acks_group_encoding.num_in_group
         doc: 'quoteAcks'
@@ -516,7 +516,7 @@ types:
       - id: num_in_group
         type: u1
         doc: 'numInGroup'
-  bulk_quote_ack_message_quote_acks_group:
+  quote_acks_group:
     seq:
       - id: instrument_id
         type: u4
@@ -705,16 +705,16 @@ types:
       - id: block_extension
         size: _parent._parent.message_header.block_length - 31
         doc: 'Bytes the stated block holds beyond the 31 this version reads'
-      - id: purge_ack_message_custom_group_ids_groups
-        type: purge_ack_message_custom_group_ids_groups
+      - id: custom_group_ids_groups
+        type: custom_group_ids_groups
         doc: 'customGroupIds Block'
-  purge_ack_message_custom_group_ids_groups:
+  custom_group_ids_groups:
     seq:
       - id: custom_group_ids_group_encoding
         type: custom_group_ids_group_encoding
         doc: 'customGroupIdsGroupEncoding'
-      - id: purge_ack_message_custom_group_ids_group
-        type: purge_ack_message_custom_group_ids_group
+      - id: custom_group_ids_group
+        type: custom_group_ids_group
         repeat: expr
         repeat-expr: custom_group_ids_group_encoding.num_in_group
         doc: 'customGroupIds'
@@ -726,7 +726,7 @@ types:
       - id: num_in_group
         type: u1
         doc: 'numInGroup'
-  purge_ack_message_custom_group_ids_group:
+  custom_group_ids_group:
     seq:
       - id: custom_group_id
         type: u2

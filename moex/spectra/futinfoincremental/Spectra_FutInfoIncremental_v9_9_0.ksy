@@ -240,16 +240,16 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 52
         doc: 'Bytes the stated block holds beyond the 52 this version reads'
-      - id: discrete_auction_message_no_underlyings_groups
-        type: discrete_auction_message_no_underlyings_groups
+      - id: discrete_auction_underlyings_groups
+        type: discrete_auction_underlyings_groups
         doc: 'NoUnderlyings Block'
-  discrete_auction_message_no_underlyings_groups:
+  discrete_auction_underlyings_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: discrete_auction_message_no_underlyings_group
-        type: discrete_auction_message_no_underlyings_group
+      - id: discrete_auction_underlyings_group
+        type: discrete_auction_underlyings_group
         repeat: expr
         repeat-expr: group_size.num_in_group_uint_8
         doc: 'NoUnderlyings'
@@ -261,7 +261,7 @@ types:
       - id: num_in_group_uint_8
         type: u1
         doc: 'numInGroup'
-  discrete_auction_message_no_underlyings_group:
+  discrete_auction_underlyings_group:
     seq:
       - id: underlying_symbol_text
         type: underlying_symbol_text
@@ -277,16 +277,16 @@ types:
         if: len_underlying_symbol_text_data > 0
   security_mass_status_message:
     seq:
-      - id: security_mass_status_message_no_related_sym_groups
-        type: security_mass_status_message_no_related_sym_groups
+      - id: related_sym_groups
+        type: related_sym_groups
         doc: 'NoRelatedSym Block'
-  security_mass_status_message_no_related_sym_groups:
+  related_sym_groups:
     seq:
       - id: group_size_2
         type: group_size_2
         doc: 'groupSize2'
-      - id: security_mass_status_message_no_related_sym_group
-        type: security_mass_status_message_no_related_sym_group
+      - id: related_sym_group
+        type: related_sym_group
         repeat: expr
         repeat-expr: group_size_2.num_in_group_uint_16
         doc: 'NoRelatedSym'
@@ -298,7 +298,7 @@ types:
       - id: num_in_group_uint_16
         type: u2
         doc: 'numInGroup'
-  security_mass_status_message_no_related_sym_group:
+  related_sym_group:
     seq:
       - id: security_id
         type: s4

@@ -90,19 +90,19 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 18
         doc: 'Bytes the stated block holds beyond the 18 this version reads'
-      - id: trades_stream_event_message_trades_groups
-        type: trades_stream_event_message_trades_groups
+      - id: trades_groups
+        type: trades_groups
         doc: 'trades Block'
       - id: symbol
         type: symbol
         doc: 'symbol data struct'
-  trades_stream_event_message_trades_groups:
+  trades_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: trades_stream_event_message_trades_group
-        type: trades_stream_event_message_trades_group
+      - id: trades_group
+        type: trades_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group_uint_32
         doc: 'trades'
@@ -114,7 +114,7 @@ types:
       - id: num_in_group_uint_32
         type: u4
         doc: 'numInGroup'
-  trades_stream_event_message_trades_group:
+  trades_group:
     seq:
       - id: id
         type: s8
@@ -190,22 +190,22 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 18
         doc: 'Bytes the stated block holds beyond the 18 this version reads'
-      - id: depth_snapshot_stream_event_message_bids_groups
-        type: depth_snapshot_stream_event_message_bids_groups
+      - id: bids_groups
+        type: bids_groups
         doc: 'bids Block'
-      - id: depth_snapshot_stream_event_message_asks_groups
-        type: depth_snapshot_stream_event_message_asks_groups
+      - id: asks_groups
+        type: asks_groups
         doc: 'asks Block'
       - id: symbol
         type: symbol
         doc: 'symbol data struct'
-  depth_snapshot_stream_event_message_bids_groups:
+  bids_groups:
     seq:
       - id: group_size_16_encoding
         type: group_size_16_encoding
         doc: 'groupSize16Encoding'
-      - id: depth_snapshot_stream_event_message_bids_group
-        type: depth_snapshot_stream_event_message_bids_group
+      - id: bids_group
+        type: bids_group
         repeat: expr
         repeat-expr: group_size_16_encoding.num_in_group_uint_16
         doc: 'bids'
@@ -217,7 +217,7 @@ types:
       - id: num_in_group_uint_16
         type: u2
         doc: 'numInGroup'
-  depth_snapshot_stream_event_message_bids_group:
+  bids_group:
     seq:
       - id: price
         type: s8
@@ -228,17 +228,17 @@ types:
       - id: block_extension
         size: _parent.group_size_16_encoding.block_length - 16
         doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  depth_snapshot_stream_event_message_asks_groups:
+  asks_groups:
     seq:
       - id: group_size_16_encoding
         type: group_size_16_encoding
         doc: 'groupSize16Encoding'
-      - id: depth_snapshot_stream_event_message_asks_group
-        type: depth_snapshot_stream_event_message_asks_group
+      - id: asks_group
+        type: asks_group
         repeat: expr
         repeat-expr: group_size_16_encoding.num_in_group_uint_16
         doc: 'asks'
-  depth_snapshot_stream_event_message_asks_group:
+  asks_group:
     seq:
       - id: price
         type: s8
@@ -269,57 +269,15 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 26
         doc: 'Bytes the stated block holds beyond the 26 this version reads'
-      - id: depth_diff_stream_event_message_bids_groups
-        type: depth_diff_stream_event_message_bids_groups
+      - id: bids_groups
+        type: bids_groups
         doc: 'bids Block'
-      - id: depth_diff_stream_event_message_asks_groups
-        type: depth_diff_stream_event_message_asks_groups
+      - id: asks_groups
+        type: asks_groups
         doc: 'asks Block'
       - id: symbol
         type: symbol
         doc: 'symbol data struct'
-  depth_diff_stream_event_message_bids_groups:
-    seq:
-      - id: group_size_16_encoding
-        type: group_size_16_encoding
-        doc: 'groupSize16Encoding'
-      - id: depth_diff_stream_event_message_bids_group
-        type: depth_diff_stream_event_message_bids_group
-        repeat: expr
-        repeat-expr: group_size_16_encoding.num_in_group_uint_16
-        doc: 'bids'
-  depth_diff_stream_event_message_bids_group:
-    seq:
-      - id: price
-        type: s8
-        doc: 'price'
-      - id: qty
-        type: s8
-        doc: 'qty'
-      - id: block_extension
-        size: _parent.group_size_16_encoding.block_length - 16
-        doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  depth_diff_stream_event_message_asks_groups:
-    seq:
-      - id: group_size_16_encoding
-        type: group_size_16_encoding
-        doc: 'groupSize16Encoding'
-      - id: depth_diff_stream_event_message_asks_group
-        type: depth_diff_stream_event_message_asks_group
-        repeat: expr
-        repeat-expr: group_size_16_encoding.num_in_group_uint_16
-        doc: 'asks'
-  depth_diff_stream_event_message_asks_group:
-    seq:
-      - id: price
-        type: s8
-        doc: 'price'
-      - id: qty
-        type: s8
-        doc: 'qty'
-      - id: block_extension
-        size: _parent.group_size_16_encoding.block_length - 16
-        doc: 'Bytes the stated block holds beyond the 16 this version reads'
   microsecond_timestamp:
     seq:
       - id: time

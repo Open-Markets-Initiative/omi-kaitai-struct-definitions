@@ -261,20 +261,20 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 250
         doc: 'Bytes the stated block holds beyond the 250 this version reads'
-      - id: security_definition_message_no_md_feed_types_groups
-        type: security_definition_message_no_md_feed_types_groups
+      - id: md_feed_types_groups
+        type: md_feed_types_groups
         doc: 'NoMDFeedTypes Block'
-      - id: security_definition_message_no_underlyings_groups
-        type: security_definition_message_no_underlyings_groups
+      - id: underlyings_groups
+        type: underlyings_groups
         doc: 'NoUnderlyings Block'
-      - id: security_definition_message_no_legs_groups
-        type: security_definition_message_no_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'NoLegs Block'
-      - id: security_definition_message_no_instr_attrib_groups
-        type: security_definition_message_no_instr_attrib_groups
+      - id: instr_attrib_groups
+        type: instr_attrib_groups
         doc: 'NoInstrAttrib Block'
-      - id: security_definition_message_no_events_groups
-        type: security_definition_message_no_events_groups
+      - id: events_groups
+        type: events_groups
         doc: 'NoEvents Block'
       - id: security_desc
         type: security_desc
@@ -319,13 +319,13 @@ types:
       - id: reserved_21_to_64
         type: b44
         doc: '44 reserved bits'
-  security_definition_message_no_md_feed_types_groups:
+  md_feed_types_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: security_definition_message_no_md_feed_types_group
-        type: security_definition_message_no_md_feed_types_group
+      - id: md_feed_types_group
+        type: md_feed_types_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'NoMDFeedTypes'
@@ -337,7 +337,7 @@ types:
       - id: num_in_group
         type: u1
         doc: 'numInGroup'
-  security_definition_message_no_md_feed_types_group:
+  md_feed_types_group:
     seq:
       - id: md_feed_type
         type: str
@@ -353,17 +353,17 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 33
         doc: 'Bytes the stated block holds beyond the 33 this version reads'
-  security_definition_message_no_underlyings_groups:
+  underlyings_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: security_definition_message_no_underlyings_group
-        type: security_definition_message_no_underlyings_group
+      - id: underlyings_group
+        type: underlyings_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'NoUnderlyings'
-  security_definition_message_no_underlyings_group:
+  underlyings_group:
     seq:
       - id: underlying_symbol
         type: str
@@ -384,17 +384,17 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 37
         doc: 'Bytes the stated block holds beyond the 37 this version reads'
-  security_definition_message_no_legs_groups:
+  legs_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: security_definition_message_no_legs_group
-        type: security_definition_message_no_legs_group
+      - id: legs_group
+        type: legs_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'NoLegs'
-  security_definition_message_no_legs_group:
+  legs_group:
     seq:
       - id: leg_symbol
         type: str
@@ -410,17 +410,17 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 33
         doc: 'Bytes the stated block holds beyond the 33 this version reads'
-  security_definition_message_no_instr_attrib_groups:
+  instr_attrib_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: security_definition_message_no_instr_attrib_group
-        type: security_definition_message_no_instr_attrib_group
+      - id: instr_attrib_group
+        type: instr_attrib_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'NoInstrAttrib'
-  security_definition_message_no_instr_attrib_group:
+  instr_attrib_group:
     seq:
       - id: instr_attrib_type
         type: s4
@@ -433,17 +433,17 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 35
         doc: 'Bytes the stated block holds beyond the 35 this version reads'
-  security_definition_message_no_events_groups:
+  events_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: security_definition_message_no_events_group
-        type: security_definition_message_no_events_group
+      - id: events_group
+        type: events_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'NoEvents'
-  security_definition_message_no_events_group:
+  events_group:
     seq:
       - id: event_type
         type: s4
@@ -537,20 +537,20 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 44
         doc: 'Bytes the stated block holds beyond the 44 this version reads'
-      - id: discrete_auction_message_no_underlyings_groups
-        type: discrete_auction_message_no_underlyings_groups
+      - id: discrete_auction_underlyings_groups
+        type: discrete_auction_underlyings_groups
         doc: 'NoUnderlyings Block'
-  discrete_auction_message_no_underlyings_groups:
+  discrete_auction_underlyings_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: discrete_auction_message_no_underlyings_group
-        type: discrete_auction_message_no_underlyings_group
+      - id: discrete_auction_underlyings_group
+        type: discrete_auction_underlyings_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'NoUnderlyings'
-  discrete_auction_message_no_underlyings_group:
+  discrete_auction_underlyings_group:
     seq:
       - id: underlying_symbol_text
         type: underlying_symbol_text

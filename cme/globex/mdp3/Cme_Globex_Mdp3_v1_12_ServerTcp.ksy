@@ -2724,8 +2724,8 @@ types:
       - id: incremental_refresh_book_long_groups
         type: incremental_refresh_book_long_groups
         doc: 'NoMDEntries Block'
-      - id: incremental_refresh_book_long_order_id_groups
-        type: incremental_refresh_book_long_order_id_groups
+      - id: incremental_refresh_book_order_id_groups
+        type: incremental_refresh_book_order_id_groups
         doc: 'NoOrderIDEntries Block'
   incremental_refresh_book_long_groups:
     seq:
@@ -2771,40 +2771,6 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 32
         doc: 'Bytes the stated block holds beyond the 32 this version reads'
-  incremental_refresh_book_long_order_id_groups:
-    seq:
-      - id: group_size_8_byte
-        type: group_size_8_byte
-        doc: '8 Byte aligned repeating group dimensions'
-      - id: incremental_refresh_book_long_order_id_group
-        type: incremental_refresh_book_long_order_id_group
-        repeat: expr
-        repeat-expr: group_size_8_byte.num_in_group
-        doc: 'Number of OrderID entries'
-  incremental_refresh_book_long_order_id_group:
-    seq:
-      - id: order_id
-        type: u8
-        doc: 'Unique Order ID'
-      - id: md_order_priority_optional
-        type: u8_nullable
-        doc: 'Order priority for execution on the order book. Nullable, No Value = 18446744073709551615'
-      - id: md_display_qty_optional
-        type: s4_nullable
-        doc: 'Visible qty of order. Nullable, No Value = 2147483647'
-      - id: reference_id
-        type: u1_nullable
-        doc: 'Reference to corresponding Price and Security ID, sequence of MD entry in the message. Nullable, No Value = 255'
-      - id: order_update_action
-        type: u1
-        enum: order_update_action
-        doc: 'Order book update action to be applied to the order referenced by OrderID'
-      - id: padding_2
-        size: 2
-        doc: '2 bytes padding'
-      - id: block_extension
-        size: _parent.group_size_8_byte.block_length - 24
-        doc: 'Bytes the stated block holds beyond the 24 this version reads'
   md_incremental_refresh_trade_summary_long_qty:
     seq:
       - id: transact_time
@@ -2822,8 +2788,8 @@ types:
       - id: incremental_refresh_trade_summary_long_groups
         type: incremental_refresh_trade_summary_long_groups
         doc: 'NoMDEntries Block'
-      - id: incremental_refresh_trade_summary_long_order_id_groups
-        type: incremental_refresh_trade_summary_long_order_id_groups
+      - id: incremental_refresh_trade_summary_order_id_groups
+        type: incremental_refresh_trade_summary_order_id_groups
         doc: 'NoOrderIDEntries Block'
   incremental_refresh_trade_summary_long_groups:
     seq:
@@ -2868,30 +2834,6 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 40
         doc: 'Bytes the stated block holds beyond the 40 this version reads'
-  incremental_refresh_trade_summary_long_order_id_groups:
-    seq:
-      - id: group_size_8_byte
-        type: group_size_8_byte
-        doc: '8 Byte aligned repeating group dimensions'
-      - id: incremental_refresh_trade_summary_long_order_id_group
-        type: incremental_refresh_trade_summary_long_order_id_group
-        repeat: expr
-        repeat-expr: group_size_8_byte.num_in_group
-        doc: 'Number of OrderID and LastQty entries in Trade Summary message'
-  incremental_refresh_trade_summary_long_order_id_group:
-    seq:
-      - id: order_id
-        type: u8
-        doc: 'Unique Order ID'
-      - id: last_qty
-        type: s4
-        doc: 'Quantity bought or sold on this last fill'
-      - id: padding_4
-        size: 4
-        doc: '4 bytes padding'
-      - id: block_extension
-        size: _parent.group_size_8_byte.block_length - 16
-        doc: 'Bytes the stated block holds beyond the 16 this version reads'
   md_incremental_refresh_volume_long_qty:
     seq:
       - id: transact_time
@@ -3021,20 +2963,20 @@ types:
       - id: block_extension
         size: _parent.message_header.simple_binary_header.block_length - 37
         doc: 'Bytes the stated block holds beyond the 37 this version reads'
-      - id: snapshotfull_refresh_tcp_long_groups
-        type: snapshotfull_refresh_tcp_long_groups
+      - id: snapshot_full_refresh_long_groups
+        type: snapshot_full_refresh_long_groups
         doc: 'NoMDEntries Block'
-  snapshotfull_refresh_tcp_long_groups:
+  snapshot_full_refresh_long_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'Repeating group dimensions'
-      - id: snapshotfull_refresh_tcp_long_group
-        type: snapshotfull_refresh_tcp_long_group
+      - id: snapshot_full_refresh_long_group
+        type: snapshot_full_refresh_long_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'Number of entries in Market Data message'
-  snapshotfull_refresh_tcp_long_group:
+  snapshot_full_refresh_long_group:
     seq:
       - id: md_entry_px_optional_ex
         type: decimal_s8_9_nullable
@@ -3099,40 +3041,6 @@ types:
       - id: snapshot_full_refresh_long_groups
         type: snapshot_full_refresh_long_groups
         doc: 'NoMDEntries Block'
-  snapshot_full_refresh_long_groups:
-    seq:
-      - id: group_size
-        type: group_size
-        doc: 'Repeating group dimensions'
-      - id: snapshot_full_refresh_long_group
-        type: snapshot_full_refresh_long_group
-        repeat: expr
-        repeat-expr: group_size.num_in_group
-        doc: 'Number of entries in Market Data message'
-  snapshot_full_refresh_long_group:
-    seq:
-      - id: md_entry_px_optional_ex
-        type: decimal_s8_9_nullable
-        doc: 'Workup price. Implied decimal with scale 1e-9. Nullable, No Value = 9223372036854775807'
-      - id: md_entry_size_optional
-        type: u8_nullable
-        doc: 'Aggregate booked qty at price level, notional. Nullable, No Value = 18446744073709551615'
-      - id: number_of_orders_optional
-        type: s4_nullable
-        doc: 'In Book entry - aggregate number of orders at given price level. Nullable, No Value = 2147483647'
-      - id: md_price_level_unsigned_optional
-        type: u1_nullable
-        doc: 'Aggregate book level. Nullable, No Value = 255'
-      - id: open_close_settl_flag
-        type: u1_nullable
-        doc: 'Flag describing IOP and Open Price entries. Nullable, No Value = 255'
-      - id: md_entry_type
-        type: u1
-        enum: md_entry_type
-        doc: 'Market Data entry type'
-      - id: block_extension
-        size: _parent.group_size.block_length - 23
-        doc: 'Bytes the stated block holds beyond the 23 this version reads'
   negotiation_reject:
     seq:
       - id: reason
@@ -3672,7 +3580,7 @@ enums:
       id: 'intraday_vwap'
       doc: 'Latest update to VWAP'
     101:
-      id: 'repo_average_830_am'
+      id: 'repo_average_8_30_am'
       doc: 'Repo Average 8-30 AM'
     102:
       id: 'repo_average_10_am'

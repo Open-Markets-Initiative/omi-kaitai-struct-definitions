@@ -321,19 +321,19 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 9
         doc: 'Bytes the stated block holds beyond the 9 this version reads'
-      - id: market_data_request_message_m_d_entry_type_grp_groups
-        type: market_data_request_message_m_d_entry_type_grp_groups
+      - id: md_entry_type_groups
+        type: md_entry_type_groups
         doc: 'MDEntryTypeGrp Block'
-      - id: market_data_request_message_related_sym_grp_groups
-        type: market_data_request_message_related_sym_grp_groups
+      - id: related_sym_groups
+        type: related_sym_groups
         doc: 'RelatedSymGrp Block'
-  market_data_request_message_m_d_entry_type_grp_groups:
+  md_entry_type_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: market_data_request_message_m_d_entry_type_grp_group
-        type: market_data_request_message_m_d_entry_type_grp_group
+      - id: md_entry_type_group
+        type: md_entry_type_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'MDEntryTypeGrp'
@@ -351,7 +351,7 @@ types:
       - id: num_var_data_fields
         type: u2
         doc: 'numVarDataFields'
-  market_data_request_message_m_d_entry_type_grp_group:
+  md_entry_type_group:
     seq:
       - id: md_entry_type_optional
         type: u1
@@ -360,17 +360,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 1
         doc: 'Bytes the stated block holds beyond the 1 this version reads'
-  market_data_request_message_related_sym_grp_groups:
+  related_sym_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: market_data_request_message_related_sym_grp_group
-        type: market_data_request_message_related_sym_grp_group
+      - id: related_sym_group
+        type: related_sym_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'RelatedSymGrp'
-  market_data_request_message_related_sym_grp_group:
+  related_sym_group:
     seq:
       - id: security_id_optional
         type: str_10_nullable
@@ -496,29 +496,29 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 112
         doc: 'Bytes the stated block holds beyond the 112 this version reads'
-      - id: security_definition_message_rate_precision_grp_groups
-        type: security_definition_message_rate_precision_grp_groups
+      - id: rate_precision_groups
+        type: rate_precision_groups
         doc: 'RatePrecisionGrp Block'
-      - id: security_definition_message_sec_alt_i_d_grp_groups
-        type: security_definition_message_sec_alt_i_d_grp_groups
+      - id: sec_alt_id_groups
+        type: sec_alt_id_groups
         doc: 'SecAltIDGrp Block'
-      - id: security_definition_message_legs_grp_groups
-        type: security_definition_message_legs_grp_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'LegsGrp Block'
-      - id: security_definition_message_iceberg_tip_delay_grp_groups
-        type: security_definition_message_iceberg_tip_delay_grp_groups
+      - id: iceberg_tip_delay_groups
+        type: iceberg_tip_delay_groups
         doc: 'IcebergTipDelayGrp Block'
-  security_definition_message_rate_precision_grp_groups:
+  rate_precision_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: security_definition_message_rate_precision_grp_group
-        type: security_definition_message_rate_precision_grp_group
+      - id: rate_precision_group
+        type: rate_precision_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'RatePrecisionGrp'
-  security_definition_message_rate_precision_grp_group:
+  rate_precision_group:
     seq:
       - id: minimum_value
         type: decimal_s8_8_nullable
@@ -535,17 +535,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 25
         doc: 'Bytes the stated block holds beyond the 25 this version reads'
-  security_definition_message_sec_alt_i_d_grp_groups:
+  sec_alt_id_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: security_definition_message_sec_alt_i_d_grp_group
-        type: security_definition_message_sec_alt_i_d_grp_group
+      - id: sec_alt_id_group
+        type: sec_alt_id_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'SecAltIDGrp'
-  security_definition_message_sec_alt_i_d_grp_group:
+  sec_alt_id_group:
     seq:
       - id: security_alt_id
         type: str_12_nullable
@@ -557,17 +557,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 13
         doc: 'Bytes the stated block holds beyond the 13 this version reads'
-  security_definition_message_legs_grp_groups:
+  legs_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: security_definition_message_legs_grp_group
-        type: security_definition_message_legs_grp_group
+      - id: legs_group
+        type: legs_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'LegsGrp'
-  security_definition_message_legs_grp_group:
+  legs_group:
     seq:
       - id: leg_id
         type: u1_nullable
@@ -588,17 +588,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 20
         doc: 'Bytes the stated block holds beyond the 20 this version reads'
-  security_definition_message_iceberg_tip_delay_grp_groups:
+  iceberg_tip_delay_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: security_definition_message_iceberg_tip_delay_grp_group
-        type: security_definition_message_iceberg_tip_delay_grp_group
+      - id: iceberg_tip_delay_group
+        type: iceberg_tip_delay_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'IcebergTipDelayGrp'
-  security_definition_message_iceberg_tip_delay_grp_group:
+  iceberg_tip_delay_group:
     seq:
       - id: iceberg_tip_delay_id
         type: str_10_nullable
@@ -652,20 +652,20 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 55
         doc: 'Bytes the stated block holds beyond the 55 this version reads'
-      - id: market_data_snapshot_full_refresh_message_m_d_entries_groups
-        type: market_data_snapshot_full_refresh_message_m_d_entries_groups
+      - id: md_entries_groups
+        type: md_entries_groups
         doc: 'MDEntries Block'
-  market_data_snapshot_full_refresh_message_m_d_entries_groups:
+  md_entries_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: market_data_snapshot_full_refresh_message_m_d_entries_group
-        type: market_data_snapshot_full_refresh_message_m_d_entries_group
+      - id: md_entries_group
+        type: md_entries_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'MDEntries'
-  market_data_snapshot_full_refresh_message_m_d_entries_group:
+  md_entries_group:
     seq:
       - id: md_entry_type
         type: u1
@@ -714,20 +714,20 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 76
         doc: 'Bytes the stated block holds beyond the 76 this version reads'
-      - id: market_data_snapshot_full_refresh_message_parties_groups
-        type: market_data_snapshot_full_refresh_message_parties_groups
+      - id: parties_groups
+        type: parties_groups
         doc: 'Parties Block'
-  market_data_snapshot_full_refresh_message_parties_groups:
+  parties_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: market_data_snapshot_full_refresh_message_parties_group
-        type: market_data_snapshot_full_refresh_message_parties_group
+      - id: parties_group
+        type: parties_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'Parties'
-  market_data_snapshot_full_refresh_message_parties_group:
+  parties_group:
     seq:
       - id: party_id
         type: str_8_nullable
@@ -764,20 +764,20 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 33
         doc: 'Bytes the stated block holds beyond the 33 this version reads'
-      - id: market_data_incremental_refresh_message_m_d_inc_grp_groups
-        type: market_data_incremental_refresh_message_m_d_inc_grp_groups
+      - id: md_inc_groups
+        type: md_inc_groups
         doc: 'MDIncGrp Block'
-  market_data_incremental_refresh_message_m_d_inc_grp_groups:
+  md_inc_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: market_data_incremental_refresh_message_m_d_inc_grp_group
-        type: market_data_incremental_refresh_message_m_d_inc_grp_group
+      - id: md_inc_group
+        type: md_inc_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'MDIncGrp'
-  market_data_incremental_refresh_message_m_d_inc_grp_group:
+  md_inc_group:
     seq:
       - id: md_update_action
         type: u1
@@ -838,34 +838,9 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 88
         doc: 'Bytes the stated block holds beyond the 88 this version reads'
-      - id: market_data_incremental_refresh_message_parties_groups
-        type: market_data_incremental_refresh_message_parties_groups
+      - id: parties_groups
+        type: parties_groups
         doc: 'Parties Block'
-  market_data_incremental_refresh_message_parties_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: market_data_incremental_refresh_message_parties_group
-        type: market_data_incremental_refresh_message_parties_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'Parties'
-  market_data_incremental_refresh_message_parties_group:
-    seq:
-      - id: party_id
-        type: str_8_nullable
-        doc: 'PartyID. Nullable, No Value = 0'
-      - id: party_id_source
-        type: u1
-        enum: party_id_source
-        doc: 'PartyIDSource. Nullable, No Value = 0'
-      - id: party_role
-        type: u1_nullable
-        doc: 'PartyRole. Nullable, No Value = 255'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length - 10
-        doc: 'Bytes the stated block holds beyond the 10 this version reads'
   security_status_message:
     seq:
       - id: transact_time
@@ -1286,7 +1261,7 @@ enums:
       doc: 'Unsubscribe'
   security_request_type:
     0x38:
-      id: 'allsecurities'
+      id: 'all_securities'
       doc: 'All_securities'
   subscription_request_type_subscription_request_type_enum:
     0x30:
@@ -1418,7 +1393,7 @@ enums:
       id: 'isin'
       doc: 'ISIN'
     0x38:
-      id: 'instrumentidentifier'
+      id: 'instrument_identifier'
       doc: 'Instrument_identifier'
   leg_id:
     1:

@@ -747,20 +747,20 @@ types:
       - id: block_extension
         size: _parent.sbe_header.block_length - 75
         doc: 'Bytes the stated block holds beyond the 75 this version reads'
-      - id: allocation_instruction_message_allocations_groups
-        type: allocation_instruction_message_allocations_groups
+      - id: requested_allocations_groups
+        type: requested_allocations_groups
         doc: 'Allocations Block'
-  allocation_instruction_message_allocations_groups:
+  requested_allocations_groups:
     seq:
       - id: repeating_group_dimensions
         type: repeating_group_dimensions
         doc: 'RepeatingGroupDimensions'
-      - id: allocation_instruction_message_allocations_group
-        type: allocation_instruction_message_allocations_group
+      - id: requested_allocations_group
+        type: requested_allocations_group
         repeat: expr
         repeat-expr: repeating_group_dimensions.num_in_group
         doc: 'Allocations'
-  allocation_instruction_message_allocations_group:
+  requested_allocations_group:
     seq:
       - id: alloc_qty
         type: u4

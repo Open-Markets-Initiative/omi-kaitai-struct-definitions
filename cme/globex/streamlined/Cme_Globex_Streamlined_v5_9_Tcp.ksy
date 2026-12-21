@@ -78,17 +78,17 @@ types:
             'template_id::admin_logout': admin_logout
             'template_id::md_incremental_refresh_eris_reference_data_and_daily_statistics': md_incremental_refresh_eris_reference_data_and_daily_statistics
             'template_id::md_news_indices': md_news_indices
-            'template_id::md_incremental_refresh_trade_blocks_340': md_incremental_refresh_trade_blocks_340
+            'template_id::md_incremental_refresh_trade_blocks_original': md_incremental_refresh_trade_blocks_original
             'template_id::quote_request': quote_request
             'template_id::md_instrument_definition_indices': md_instrument_definition_indices
             'template_id::md_incremental_refresh_indices': md_incremental_refresh_indices
-            'template_id::md_incremental_refresh_trade_blocks_349': md_incremental_refresh_trade_blocks_349
-            'template_id::md_incremental_refresh_eris_351': md_incremental_refresh_eris_351
-            'template_id::md_incremental_refresh_eris_353': md_incremental_refresh_eris_353
-            'template_id::md_incremental_refresh_ot_c_356': md_incremental_refresh_ot_c_356
+            'template_id::md_incremental_refresh_trade_blocks_legacy': md_incremental_refresh_trade_blocks_legacy
+            'template_id::md_incremental_refresh_eris_original': md_incremental_refresh_eris_original
+            'template_id::md_incremental_refresh_eris': md_incremental_refresh_eris
+            'template_id::md_incremental_refresh_otc_original': md_incremental_refresh_otc_original
             'template_id::md_instrument_definition_eris': md_instrument_definition_eris
-            'template_id::md_incremental_refresh_trade_blocks_365': md_incremental_refresh_trade_blocks_365
-            'template_id::md_incremental_refresh_ot_c_366': md_incremental_refresh_ot_c_366
+            'template_id::md_incremental_refresh_trade_blocks': md_incremental_refresh_trade_blocks
+            'template_id::md_incremental_refresh_otc': md_incremental_refresh_otc
   message_header:
     seq:
       - id: message_size
@@ -325,11 +325,11 @@ types:
       - id: next_floating_payment_date
         type: epoch_date_u2_nullable
         doc: 'The date the next floating payment will be made. Days since Unix epoch. Nullable, No Value = 65535'
-      - id: p_v_01
-        type: p_v_01
+      - id: pv_01
+        type: pv_01
         doc: 'Number of entries in Market Data message'
-      - id: d_v_01
-        type: d_v_01
+      - id: dv_01
+        type: dv_01
         doc: 'Number of entries in Market Data message'
       - id: settlement_npv
         type: settlement_npv
@@ -582,7 +582,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
-  p_v_01:
+  pv_01:
     seq:
       - id: mantissa
         type: s8
@@ -593,7 +593,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
-  d_v_01:
+  dv_01:
     seq:
       - id: mantissa
         type: s8
@@ -762,7 +762,7 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 500
         doc: 'Bytes the stated block holds beyond the 500 this version reads'
-  md_incremental_refresh_trade_blocks_340:
+  md_incremental_refresh_trade_blocks_original:
     seq:
       - id: transact_time
         type: nanosecond_timestamp
@@ -908,8 +908,8 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 327
         doc: 'Bytes the stated block holds beyond the 327 this version reads'
-      - id: trade_blocks_underlyings_groups
-        type: trade_blocks_underlyings_groups
+      - id: block_underlyings_groups
+        type: block_underlyings_groups
         doc: 'NoUnderlyings Block'
       - id: trade_blocks_party_ids_groups
         type: trade_blocks_party_ids_groups
@@ -931,17 +931,17 @@ types:
       - id: week
         type: u1_nullable
         doc: 'WW. Nullable, No Value = 255'
-  trade_blocks_underlyings_groups:
+  block_underlyings_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'Repeating group dimensions'
-      - id: trade_blocks_underlyings_group
-        type: trade_blocks_underlyings_group
+      - id: block_underlyings_group
+        type: block_underlyings_group
         repeat: expr
         repeat-expr: group_size.num_in_group_8
         doc: 'Number of underlying legs that make up the security'
-  trade_blocks_underlyings_group:
+  block_underlyings_group:
     seq:
       - id: underlying_symbol
         type: str
@@ -1399,7 +1399,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
-  md_incremental_refresh_trade_blocks_349:
+  md_incremental_refresh_trade_blocks_legacy:
     seq:
       - id: transact_time_optional
         type: nanosecond_timestamp_nullable
@@ -1548,8 +1548,8 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 328
         doc: 'Bytes the stated block holds beyond the 328 this version reads'
-      - id: trade_blocks_underlyings_groups
-        type: trade_blocks_underlyings_groups
+      - id: block_underlyings_groups
+        type: block_underlyings_groups
         doc: 'NoUnderlyings Block'
       - id: trade_blocks_party_ids_groups
         type: trade_blocks_party_ids_groups
@@ -1568,7 +1568,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
-  md_incremental_refresh_eris_351:
+  md_incremental_refresh_eris_original:
     seq:
       - id: transact_time
         type: nanosecond_timestamp
@@ -1728,7 +1728,7 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 9
         doc: 'Bytes the stated block holds beyond the 9 this version reads'
-  md_incremental_refresh_eris_353:
+  md_incremental_refresh_eris:
     seq:
       - id: transact_time
         type: nanosecond_timestamp
@@ -1834,7 +1834,7 @@ types:
       - id: incremental_refresh_eris_events_groups
         type: incremental_refresh_eris_events_groups
         doc: 'NoEvents Block'
-  md_incremental_refresh_ot_c_356:
+  md_incremental_refresh_otc_original:
     seq:
       - id: transact_time
         type: nanosecond_timestamp
@@ -1997,8 +1997,8 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 338
         doc: 'Bytes the stated block holds beyond the 338 this version reads'
-      - id: otc_underlyings_groups
-        type: otc_underlyings_groups
+      - id: block_underlyings_groups
+        type: block_underlyings_groups
         doc: 'NoUnderlyings Block'
       - id: otc_security_alt_id_groups
         type: otc_security_alt_id_groups
@@ -2025,39 +2025,6 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
-  otc_underlyings_groups:
-    seq:
-      - id: group_size
-        type: group_size
-        doc: 'Repeating group dimensions'
-      - id: otc_underlyings_group
-        type: otc_underlyings_group
-        repeat: expr
-        repeat-expr: group_size.num_in_group_8
-        doc: 'Number of underlying legs that make up the security'
-  otc_underlyings_group:
-    seq:
-      - id: underlying_symbol
-        type: str
-        size: 50
-        encoding: ASCII
-        doc: 'Underlying Security''s symbol'
-      - id: underlying_maturity_month_year
-        type: underlying_maturity_month_year
-        doc: 'Number of underlying legs that make up the security'
-      - id: underlying_security_type
-        type: str
-        size: 9
-        encoding: ASCII
-        doc: 'Underlying Security''s SecurityType'
-      - id: underlying_security_exchange
-        type: str
-        size: 4
-        encoding: ASCII
-        doc: 'Underlying Security''s SecurityExchange'
-      - id: block_extension
-        size: _parent.group_size.block_length - 68
-        doc: 'Bytes the stated block holds beyond the 68 this version reads'
   otc_security_alt_id_groups:
     seq:
       - id: group_size
@@ -2304,7 +2271,7 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 27
         doc: 'Bytes the stated block holds beyond the 27 this version reads'
-  md_incremental_refresh_trade_blocks_365:
+  md_incremental_refresh_trade_blocks:
     seq:
       - id: transact_time_optional
         type: nanosecond_timestamp_nullable
@@ -2453,8 +2420,8 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 330
         doc: 'Bytes the stated block holds beyond the 330 this version reads'
-      - id: trade_blocks_underlyings_groups
-        type: trade_blocks_underlyings_groups
+      - id: block_underlyings_groups
+        type: block_underlyings_groups
         doc: 'NoUnderlyings Block'
       - id: trade_blocks_party_ids_groups
         type: trade_blocks_party_ids_groups
@@ -2580,7 +2547,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
-  md_incremental_refresh_ot_c_366:
+  md_incremental_refresh_otc:
     seq:
       - id: transact_time
         type: nanosecond_timestamp
@@ -2743,8 +2710,8 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 338
         doc: 'Bytes the stated block holds beyond the 338 this version reads'
-      - id: otc_underlyings_groups
-        type: otc_underlyings_groups
+      - id: block_underlyings_groups
+        type: block_underlyings_groups
         doc: 'NoUnderlyings Block'
       - id: otc_security_alt_id_groups
         type: otc_security_alt_id_groups
@@ -2895,7 +2862,7 @@ enums:
       id: 'md_news_indices'
       doc: 'MDNewsIndices'
     340:
-      id: 'md_incremental_refresh_trade_blocks_340'
+      id: 'md_incremental_refresh_trade_blocks_original'
       doc: 'MDIncrementalRefreshTradeBlocks'
     345:
       id: 'quote_request'
@@ -2907,25 +2874,25 @@ enums:
       id: 'md_incremental_refresh_indices'
       doc: 'MDIncrementalRefreshIndices'
     349:
-      id: 'md_incremental_refresh_trade_blocks_349'
+      id: 'md_incremental_refresh_trade_blocks_legacy'
       doc: 'MDIncrementalRefreshTradeBlocks'
     351:
-      id: 'md_incremental_refresh_eris_351'
+      id: 'md_incremental_refresh_eris_original'
       doc: 'MDIncrementalRefreshEris'
     353:
-      id: 'md_incremental_refresh_eris_353'
+      id: 'md_incremental_refresh_eris'
       doc: 'MDIncrementalRefreshEris'
     356:
-      id: 'md_incremental_refresh_ot_c_356'
+      id: 'md_incremental_refresh_otc_original'
       doc: 'MDIncrementalRefreshOTC'
     363:
       id: 'md_instrument_definition_eris'
       doc: 'MDInstrumentDefinitionEris'
     365:
-      id: 'md_incremental_refresh_trade_blocks_365'
+      id: 'md_incremental_refresh_trade_blocks'
       doc: 'MDIncrementalRefreshTradeBlocks'
     366:
-      id: 'md_incremental_refresh_ot_c_366'
+      id: 'md_incremental_refresh_otc'
       doc: 'MDIncrementalRefreshOTC'
   md_update_action:
     0:

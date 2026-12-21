@@ -4015,14 +4015,14 @@ enums:
       doc: 'Sell'
   value_check_type_value:
     0:
-      id: 'donotcheck'
+      id: 'do_not_check'
       doc: 'Do not check'
     1:
       id: 'check'
       doc: 'Check'
   value_check_type_quantity:
     0:
-      id: 'donotcheck'
+      id: 'do_not_check'
       doc: 'Do not check'
     1:
       id: 'check'
@@ -4050,20 +4050,20 @@ enums:
       doc: 'Human/Natural person'
   security_status:
     6:
-      id: 'knockedout'
+      id: 'knocked_out'
       doc: 'Knocked-out'
     7:
-      id: 'knockoutrevoked'
+      id: 'knock_out_revoked'
       doc: 'Knocked-out revoked'
     12:
-      id: 'knockedoutandsuspend'
+      id: 'knocked_out_and_suspend'
       doc: 'Knocked-out and suspended'
   sold_out_indicator:
     0:
-      id: 'revertsoldout'
+      id: 'revert_sold_out'
       doc: 'Revert Sold-out'
     1:
-      id: 'soldout'
+      id: 'sold_out'
       doc: 'Sold-out'
   event_type:
     26:
@@ -4182,10 +4182,10 @@ enums:
       doc: 'Non-persistent and Book or Cancel order (FIX value ''Q 6'')'
   trading_session_sub_id:
     2:
-      id: 'openingauction'
+      id: 'opening_auction'
       doc: 'Opening or opening auction'
     4:
-      id: 'closingauction'
+      id: 'closing_auction'
       doc: 'Closing or closing auction'
     6:
       id: 'intraday_auction'
@@ -4195,28 +4195,28 @@ enums:
       doc: 'Any auction'
   stop_px_indicator:
     0:
-      id: 'donotoverwrite'
+      id: 'do_not_overwrite'
       doc: 'Do not overwrite'
     1:
       id: 'overwrite'
       doc: 'Overwrite'
   ex_destination_type:
     3:
-      id: 'tradeonexchangeor_si'
+      id: 'trade_on_exchange_or_si'
       doc: 'Can be traded on a trading venue or SI'
   ownership_indicator:
     0:
-      id: 'no_changeof_ownership'
+      id: 'no_change_of_ownership'
       doc: 'Do not change ownership'
     1:
-      id: 'changeto_executing_trader'
+      id: 'change_to_executing_trader'
       doc: 'Change ownership to executing party (User ID)'
   mass_action_type:
     1:
-      id: 'suspendquotes'
+      id: 'suspend_quotes'
       doc: 'Suspend quotes'
     2:
-      id: 'releasequotes'
+      id: 'release_quotes'
       doc: 'Release quotes from suspension'
   rfq_publish_indicator:
     1:
@@ -4226,13 +4226,13 @@ enums:
       id: 'designated_sponsor'
       doc: 'Designated Sponsor(private)'
     3:
-      id: 'market_dataand_designated_sponsor'
+      id: 'market_data_and_designated_sponsor'
       doc: 'Market Data(public) and Designated Sponsor(private)'
     4:
-      id: 'market_makerand_designated_sponsor'
+      id: 'market_maker_and_designated_sponsor'
       doc: 'Market Maker(private) and Designated Sponsor(private)'
     5:
-      id: 'market_dataand_market_makerand_designated_sponsor'
+      id: 'market_data_and_market_maker_and_designated_sponsor'
       doc: 'Market Data(public) and Market Maker(private) and Designated Sponsor(private)'
   rfq_requester_disclosure_instruction:
     0:
@@ -4249,13 +4249,13 @@ enums:
       id: 'news'
       doc: 'News'
     3:
-      id: 'serviceavailability'
+      id: 'service_availability'
       doc: 'Service Availability'
     4:
-      id: 'sessiondata'
+      id: 'session_data'
       doc: 'Session Data'
     5:
-      id: 'listenerdata'
+      id: 'listener_data'
       doc: 'Listener Data'
     6:
       id: 'risk_control'
@@ -4288,13 +4288,13 @@ enums:
       doc: 'Yes'
   respondent_type:
     2:
-      id: 'specifiedmarketparticipants'
+      id: 'specified_market_participants'
       doc: 'Respondents specified by requestor'
     100:
-      id: 'specifiedand_smart_rf_qselectedparticipants'
+      id: 'specified_and_smart_rfq_selected_participants'
       doc: 'Respondents specified by requestor and SmartRfQ processing'
     101:
-      id: 'smart_rf_qselectedparticipants'
+      id: 'smart_rfq_selected_participants'
       doc: 'Respondents specified by SmartRfQ processing'
   quoting_status:
     1:
@@ -4321,13 +4321,13 @@ enums:
       id: 'news'
       doc: 'News'
     3:
-      id: 'serviceavailability'
+      id: 'service_availability'
       doc: 'Service Availability'
     4:
-      id: 'sessiondata'
+      id: 'session_data'
       doc: 'Session Data'
     5:
-      id: 'listenerdata'
+      id: 'listener_data'
       doc: 'Listener Data'
     6:
       id: 'risk_control'
@@ -4360,10 +4360,10 @@ enums:
       doc: 'Last Message'
   quote_event_type:
     2:
-      id: 'modifiedquoteside'
+      id: 'modified_quote_side'
       doc: 'Modified side'
-    3: 'removedquoteside'
-    4: 'partiallyfilled'
+    3: 'removed_quote_side'
+    4: 'partially_filled'
     5:
       id: 'filled'
       doc: 'Filled'
@@ -4376,7 +4376,7 @@ enums:
       doc: 'Sell'
   appl_id_status:
     105:
-      id: 'outboundconversionerror'
+      id: 'outbound_conversion_error'
       doc: 'Error converting response or broadcast'
   session_status:
     0:
@@ -4424,7 +4424,7 @@ enums:
       id: 'volatility_interruption'
       doc: 'Volatility Interruption'
     111:
-      id: 'producttemporarilynottradeable'
+      id: 'product_temporarily_not_tradeable'
       doc: 'Product temporarily not tradeable'
     113:
       id: 'instrument_stopped'
@@ -4464,7 +4464,7 @@ enums:
       id: 'book_order_executed'
       doc: 'Book Order executed'
     114:
-      id: 'changedto_ioc'
+      id: 'changed_to_ioc'
       doc: 'Order has been changed to IOC'
     122:
       id: 'instrument_state_change'
@@ -4573,7 +4573,7 @@ enums:
       id: 'new_field'
       doc: 'New'
     0x31:
-      id: 'partiallyfilled'
+      id: 'partially_filled'
       doc: 'Partially filled'
     0x32:
       id: 'filled'
@@ -4598,7 +4598,7 @@ enums:
       id: 'replaced'
       doc: 'Replaced'
     0x36:
-      id: 'pending_cancele'
+      id: 'pending_cancel'
       doc: 'Pending Cancel (e.g. result of Order Cancel Request)'
     0x39:
       id: 'suspended'
@@ -4614,24 +4614,24 @@ enums:
       doc: 'Trade'
   transaction_delay_indicator:
     0:
-      id: 'notdelayed'
+      id: 'not_delayed'
       doc: 'Transaction not delayed'
     1:
       id: 'delayed'
       doc: 'Transaction delayed'
   triggered:
-    0: 'nottriggered'
+    0: 'not_triggered'
     1: 'triggered_stop'
     2: 'triggered_oco'
   user_status:
     7:
-      id: 'userforcedlogout'
+      id: 'user_forced_logout'
       doc: 'Forced user logout by exchange'
     10:
-      id: 'userstopped'
+      id: 'user_stopped'
       doc: 'Admission to trading suspended'
     11:
-      id: 'userreleased'
+      id: 'user_released'
       doc: 'Suspension revoked'
   session_mode:
     1:
@@ -4645,13 +4645,13 @@ enums:
       doc: 'GUI'
   session_sub_mode:
     0:
-      id: 'regulartradingsession'
+      id: 'regular_trading_session'
       doc: 'Regular Trading Session'
     1:
-      id: 'fi_xtradingsession'
+      id: 'fix_trading_session'
       doc: 'FIX Trading Session'
     2:
-      id: 'regular_back_officesession'
+      id: 'regular_back_office_session'
       doc: 'Regular Back Office Session'
   party_detail_role_qualifier:
     10:
@@ -4786,37 +4786,37 @@ enums:
       id: 'cant_proc_in_curr_instr_state'
       doc: 'Instrument state does not allow processing'
     135:
-      id: 'pwt_quotenotallowedincurrentstate'
+      id: 'pwt_quote_not_allowed_in_current_state'
       doc: 'PWT Quote not allowed in current state'
     136:
-      id: 'standard_quotenotallowedincurrentstate'
+      id: 'standard_quote_not_allowed_in_current_state'
       doc: 'Standard Quote not allowed with crossed book'
     137:
-      id: 'pwt_quotenotallowedwithcrossedbook'
+      id: 'pwt_quote_not_allowed_with_crossed_book'
       doc: 'PWT Quote not allowed with crossed book'
     138:
-      id: 'asksidequotenotallowed'
+      id: 'ask_side_quote_not_allowed'
       doc: 'Ask side quote not allowed'
     139:
-      id: 'asksidequotewithqtynotallowed'
+      id: 'ask_side_quote_with_qty_not_allowed'
       doc: 'Ask side quote with qty not allowed'
     140:
-      id: 'invalidchange_l_psession'
+      id: 'invalid_change_lp_session'
       doc: 'Invalid change liquidity provision session'
     144:
-      id: 'on_book_tradingdisabledfor_instrument_type'
+      id: 'on_book_trading_disabled_for_instrument_type'
       doc: 'On-Book trading disabled for instrument type'
     145:
-      id: 'l_plicencenotassigned'
+      id: 'lp_licence_not_assigned'
       doc: 'LP licence not assigned'
     146:
-      id: 's_plicencenotassigned'
+      id: 'sp_licence_not_assigned'
       doc: 'SP licence not assigned'
     147:
-      id: 'liquidityproviderprotectionbidsidecancelled'
+      id: 'liquidity_provider_protection_bid_side_cancelled'
       doc: 'Liquidity provider protection bid side cancelled'
     148:
-      id: 'liquidityproviderprotectionasksidecancelled'
+      id: 'liquidity_provider_protection_ask_side_cancelled'
       doc: 'Liquidity provider protection ask side cancelled'
     149:
       id: 'quantity_limit_exceeded_instrument'
@@ -4832,24 +4832,24 @@ enums:
       id: 'rejected'
       doc: 'Rejected'
     6:
-      id: 'removedand_rejected'
+      id: 'removed_and_rejected'
       doc: 'Removed from Market'
     10:
       id: 'pending'
       doc: 'Pending'
   crossed_indicator:
     0:
-      id: 'nocrossing'
+      id: 'no_crossing'
       doc: 'No crossing (Order not subject to crossing)'
     1:
-      id: 'crossrejected'
+      id: 'cross_rejected'
       doc: 'Cross rejected (Order subject to crossing and match prevented)'
   match_type:
     3:
       id: 'confirmed_trade_report'
       doc: 'Confirmed Trade Report (reporting from recognized markets)'
     4:
-      id: 'automatchincoming'
+      id: 'auto_match_incoming'
       doc: 'Auto-match incoming order'
     5:
       id: 'cross_auction'
@@ -4861,10 +4861,10 @@ enums:
       id: 'systematic_internaliser'
       doc: 'Systematic Internaliser'
     11:
-      id: 'automatchresting'
+      id: 'auto_match_resting'
       doc: 'Auto match resting order'
     12:
-      id: 'automatchatmidpoint'
+      id: 'auto_match_at_mid_point'
       doc: 'Auto match at midpoint'
     14:
       id: 'continous_auction'
@@ -4924,16 +4924,16 @@ enums:
       id: 'auction'
       doc: 'Auction'
   quote_event_reason:
-    14: 'pendingcancellationexecuted'
-    15: 'invalidprice'
+    14: 'pending_cancellation_executed'
+    15: 'invalid_price'
     16:
-      id: 'crossrejected'
+      id: 'cross_rejected'
       doc: 'Quote subject to crossing and match prevented'
     18:
       id: 'plp'
       doc: 'Quote deleted due to passive liquidity protection'
     19:
-      id: 'pricenot_topof_book'
+      id: 'price_not_top_of_book'
       doc: 'Price was not top of quote book.'
     20:
       id: 'random_selection'
@@ -4946,16 +4946,16 @@ enums:
       id: 'required_tag_missing'
       doc: 'Required Tag Missing'
     5:
-      id: 'valueisincorrect'
+      id: 'value_is_incorrect'
       doc: 'Value is incorrect (out of range) for this tag'
     7:
-      id: 'decryptionproblem'
+      id: 'decryption_problem'
       doc: 'Decryption problem'
     11:
       id: 'invalid_msg_id'
       doc: 'Invalid TemplateID'
     16:
-      id: 'incorrect_num_in_groupcount'
+      id: 'incorrect_num_in_group_count'
       doc: 'Incorrect NumInGroup count for repeating group'
     99:
       id: 'other'
@@ -4973,13 +4973,13 @@ enums:
       id: 'service_not_available'
       doc: 'Service not available'
     105:
-      id: 'outboundconversionerror'
+      id: 'outbound_conversion_error'
       doc: 'Error converting response or broadcast'
     152:
       id: 'heartbeat_violation'
       doc: 'Heartbeat violation error'
     200:
-      id: 'internaltechnicalerror'
+      id: 'internal_technical_error'
       doc: 'Internal technical error'
     210:
       id: 'validation_error'
@@ -5101,20 +5101,20 @@ enums:
       doc: 'Canceled'
   message_event_source:
     0x49:
-      id: 'broadcastto_initiator'
+      id: 'broadcast_to_initiator'
       doc: 'Broadcast to initiator'
     0x41:
-      id: 'broadcastto_approver'
+      id: 'broadcast_to_approver'
       doc: 'Broadcast to approver'
     0x52:
-      id: 'broadcastto_requester'
+      id: 'broadcast_to_requester'
       doc: 'Broadcast to requestor'
     0x51:
-      id: 'broadcastto_quote_submitter'
+      id: 'broadcast_to_quote_submitter'
       doc: 'Broadcast to quote submitter'
   delete_reason:
     100:
-      id: 'nospecialreason'
+      id: 'no_special_reason'
       doc: 'Deletion via the TES Delete Request'
     101:
       id: 'tas_change'
@@ -5172,19 +5172,19 @@ enums:
       id: 'none'
       doc: 'None'
     1:
-      id: 'shortperiod'
+      id: 'short_period'
       doc: 'Short period'
     2:
-      id: 'longperiod'
+      id: 'long_period'
       doc: 'Long period'
     3:
-      id: 'onlyonecoupon'
+      id: 'only_one_coupon'
       doc: 'Only one coupon'
     4:
-      id: 'shorttwointerestpaymentsdue'
+      id: 'short_two_interest_payments_due'
       doc: 'Short - two interest payments due'
     5:
-      id: 'longtwointerestpaymentsdue'
+      id: 'long_two_interest_payments_due'
       doc: 'Long - two interest payments due'
   refinancing_eligibility_indicator:
     0:
@@ -5202,16 +5202,16 @@ enums:
       doc: 'Human/Natural person'
   trad_ses_event:
     101:
-      id: 'startof_service'
+      id: 'start_of_service'
       doc: 'Start of Service'
     102:
       id: 'market_reset'
       doc: 'Market Reset'
     103:
-      id: 'endof_restatement'
+      id: 'end_of_restatement'
       doc: 'End of Restatement'
     104:
-      id: 'endof_day_service'
+      id: 'end_of_day_service'
       doc: 'End of Service'
     105:
       id: 'service_resumed'

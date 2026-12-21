@@ -230,16 +230,16 @@ types:
         doc: 'Bytes the stated block holds beyond the 48 this version reads'
   security_mass_status_message:
     seq:
-      - id: security_mass_status_message_no_related_sym_groups
-        type: security_mass_status_message_no_related_sym_groups
+      - id: related_sym_groups
+        type: related_sym_groups
         doc: 'NoRelatedSym Block'
-  security_mass_status_message_no_related_sym_groups:
+  related_sym_groups:
     seq:
       - id: group_size_2
         type: group_size_2
         doc: 'groupSize2'
-      - id: security_mass_status_message_no_related_sym_group
-        type: security_mass_status_message_no_related_sym_group
+      - id: related_sym_group
+        type: related_sym_group
         repeat: expr
         repeat-expr: group_size_2.num_in_group_uint_16
         doc: 'NoRelatedSym'
@@ -251,7 +251,7 @@ types:
       - id: num_in_group_uint_16
         type: u2
         doc: 'numInGroup'
-  security_mass_status_message_no_related_sym_group:
+  related_sym_group:
     seq:
       - id: security_id
         type: s4

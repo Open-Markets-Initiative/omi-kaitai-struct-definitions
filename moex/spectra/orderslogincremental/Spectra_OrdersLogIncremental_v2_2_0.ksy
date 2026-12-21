@@ -135,16 +135,16 @@ types:
         doc: 'Bytes the stated block holds beyond the 4 this version reads'
   best_prices_message:
     seq:
-      - id: best_prices_message_no_md_entries_groups
-        type: best_prices_message_no_md_entries_groups
+      - id: best_prices_md_entries_groups
+        type: best_prices_md_entries_groups
         doc: 'NoMDEntries Block'
-  best_prices_message_no_md_entries_groups:
+  best_prices_md_entries_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'groupSize'
-      - id: best_prices_message_no_md_entries_group
-        type: best_prices_message_no_md_entries_group
+      - id: best_prices_md_entries_group
+        type: best_prices_md_entries_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'NoMDEntries'
@@ -156,7 +156,7 @@ types:
       - id: num_in_group
         type: u1
         doc: 'numInGroup'
-  best_prices_message_no_md_entries_group:
+  best_prices_md_entries_group:
     seq:
       - id: mkt_bid_px
         type: decimal_s8_5_nullable

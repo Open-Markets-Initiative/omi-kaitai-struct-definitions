@@ -186,7 +186,7 @@ enums:
       id: 'new_field'
       doc: 'New'
     0x31:
-      id: 'partiallyfilled'
+      id: 'partially_filled'
       doc: 'Partially filled'
     0x32:
       id: 'filled'
@@ -211,7 +211,7 @@ enums:
       id: 'replaced'
       doc: 'Replaced'
     0x36:
-      id: 'pending_cancele'
+      id: 'pending_cancel'
       doc: 'Pending Cancel (e.g. result of Order Cancel Request)'
     0x39:
       id: 'suspended'
@@ -250,37 +250,37 @@ enums:
       doc: 'Disaster Recovery'
   product_complex:
     1:
-      id: 'simpleinstrument'
+      id: 'simple_instrument'
       doc: 'Simple instrument'
     2:
-      id: 'standardoptionstrategy'
+      id: 'standard_option_strategy'
       doc: 'Standard Option Strategy'
     3:
-      id: 'nonstandardoptionstrategy'
+      id: 'non_standard_option_strategy'
       doc: 'Non-Standard Option Strategy'
     4:
-      id: 'volatilitystrategy'
+      id: 'volatility_strategy'
       doc: 'Volatility Strategy'
     5:
       id: 'futures_spread'
       doc: 'Futures Spread'
     6:
-      id: 'interproductspread'
+      id: 'inter_product_spread'
       doc: 'Inter-Product Spread'
     7:
-      id: 'standardfuturestrategy'
+      id: 'standard_future_strategy'
       doc: 'Standard Future Strategy'
     8:
-      id: 'packandbundle'
+      id: 'pack_and_bundle'
       doc: 'Pack and Bundle'
     9:
       id: 'strip'
       doc: 'Strip'
     13:
-      id: 'nonstandardvolatilitystrategy'
+      id: 'non_standard_volatility_strategy'
       doc: 'Non-Standard Volatility Strategy'
     14:
-      id: 'totalreturnfuturestrategy'
+      id: 'total_return_future_strategy'
       doc: 'Total Return Future Strategy'
   side:
     1:
@@ -304,7 +304,7 @@ enums:
       doc: 'Stop Limit'
   match_type:
     4:
-      id: 'automatchincoming'
+      id: 'auto_match_incoming'
       doc: 'Auto-match incoming order'
     5:
       id: 'cross_auction'
@@ -313,7 +313,7 @@ enums:
       id: 'call_auction'
       doc: 'Call Auction'
     11:
-      id: 'automatchresting'
+      id: 'auto_match_resting'
       doc: 'Auto match resting order'
     13:
       id: 'liquidity_improvement_cross'
@@ -361,15 +361,15 @@ enums:
       id: 'q_6'
       doc: 'Non-persistent and Book or Cancel order (FIX value ''Q 6'')'
   triggered:
-    0: 'nottriggered'
+    0: 'not_triggered'
     1: 'triggered_stop'
     2: 'triggered_oco'
   trading_session_sub_id:
     2:
-      id: 'openingauction'
+      id: 'opening_auction'
       doc: 'Opening or opening auction'
     4:
-      id: 'closingauction'
+      id: 'closing_auction'
       doc: 'Closing or closing auction'
     8:
       id: 'any_auction'
@@ -393,10 +393,10 @@ enums:
       doc: 'Human/Natural person'
   crossed_indicator:
     0:
-      id: 'nocrossing'
+      id: 'no_crossing'
       doc: 'No crossing (Order not subject to crossing)'
     1:
-      id: 'crossrejected'
+      id: 'cross_rejected'
       doc: 'Cross rejected (Order subject to crossing and match prevented)'
   cust_order_handling_inst:
     0x57:
@@ -422,16 +422,16 @@ enums:
       id: 'required_tag_missing'
       doc: 'Required Tag Missing'
     5:
-      id: 'valueisincorrect'
+      id: 'value_is_incorrect'
       doc: 'Value is incorrect (out of range) for this tag'
     7:
-      id: 'decryptionproblem'
+      id: 'decryption_problem'
       doc: 'Decoding problem'
     11:
       id: 'invalid_msg_id'
       doc: 'Invalid TemplateID'
     16:
-      id: 'incorrect_num_in_groupcount'
+      id: 'incorrect_num_in_group_count'
       doc: 'Incorrect NumInGroup count for repeating group'
     99:
       id: 'other'
@@ -443,13 +443,13 @@ enums:
       id: 'service_not_available'
       doc: 'Service not available'
     105:
-      id: 'outboundconversionerror'
+      id: 'outbound_conversion_error'
       doc: 'Error converting response or broadcast'
     152:
       id: 'heartbeat_violation'
       doc: 'Heartbeat violation error'
     200:
-      id: 'internaltechnicalerror'
+      id: 'internal_technical_error'
       doc: 'Internal technical error'
     210:
       id: 'validation_error'
@@ -472,31 +472,31 @@ enums:
       doc: 'Session logout complete'
   session_mode:
     1:
-      id: 'etihf'
+      id: 'eti_hf'
       doc: 'ETI HF'
     2:
-      id: 'etilf'
+      id: 'eti_lf'
       doc: 'ETI LF'
     3:
       id: 'gui'
       doc: 'GUI'
     4:
-      id: 'fixlf'
+      id: 'fix_lf'
       doc: 'FIX LF'
   trad_ses_event:
     103:
-      id: 'endof_restatement'
+      id: 'end_of_restatement'
       doc: 'End of Restatement'
     104:
-      id: 'endof_day_service'
+      id: 'end_of_day_service'
       doc: 'End of Service'
     107:
-      id: 'endof_orderbooksynch'
+      id: 'end_of_order_book_synch'
       doc: 'End of Order book synchronization'
     108:
-      id: 'startof_orderbooksynch'
+      id: 'start_of_order_book_synch'
       doc: 'Start of Order book synchronization'
     109:
-      id: 'orderbookreset'
+      id: 'order_book_reset'
       doc: 'Order book reset'
 

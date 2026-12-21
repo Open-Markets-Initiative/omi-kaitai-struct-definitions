@@ -447,8 +447,8 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 290
         doc: 'Bytes the stated block holds beyond the 290 this version reads'
-      - id: execution_report_message_misc_fees_groups
-        type: execution_report_message_misc_fees_groups
+      - id: misc_fees_groups
+        type: misc_fees_groups
         doc: 'MiscFees Block'
       - id: cl_ord_id
         type: cl_ord_id
@@ -468,13 +468,13 @@ types:
       - id: error_text
         type: error_text
         doc: 'ErrorText data struct'
-  execution_report_message_misc_fees_groups:
+  misc_fees_groups:
     seq:
       - id: small_group_size_16_encoding
         type: small_group_size_16_encoding
         doc: 'smallGroupSize16Encoding'
-      - id: execution_report_message_misc_fees_group
-        type: execution_report_message_misc_fees_group
+      - id: misc_fees_group
+        type: misc_fees_group
         repeat: expr
         repeat-expr: small_group_size_16_encoding.num_in_group_uint_16
         doc: 'MiscFees'
@@ -486,7 +486,7 @@ types:
       - id: num_in_group_uint_16
         type: u2
         doc: 'numInGroup'
-  execution_report_message_misc_fees_group:
+  misc_fees_group:
     seq:
       - id: exponent
         type: s1
@@ -920,19 +920,19 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 2
         doc: 'Bytes the stated block holds beyond the 2 this version reads'
-      - id: new_order_list_message_orders_groups
-        type: new_order_list_message_orders_groups
+      - id: new_order_list_orders_groups
+        type: new_order_list_orders_groups
         doc: 'Orders Block'
       - id: cl_list_id
         type: cl_list_id
         doc: 'ClListID data struct'
-  new_order_list_message_orders_groups:
+  new_order_list_orders_groups:
     seq:
       - id: group_size_8_encoding
         type: group_size_8_encoding
         doc: 'groupSize8Encoding'
-      - id: new_order_list_message_orders_group
-        type: new_order_list_message_orders_group
+      - id: new_order_list_orders_group
+        type: new_order_list_orders_group
         repeat: expr
         repeat-expr: group_size_8_encoding.num_in_group_uint_8
         doc: 'Orders'
@@ -944,7 +944,7 @@ types:
       - id: num_in_group_uint_8
         type: u1
         doc: 'numInGroup'
-  new_order_list_message_orders_group:
+  new_order_list_orders_group:
     seq:
       - id: price_exponent
         type: s1
@@ -1032,8 +1032,8 @@ types:
       - id: block_extension
         size: _parent.group_size_8_encoding.block_length_uint_16 - 83
         doc: 'Bytes the stated block holds beyond the 83 this version reads'
-      - id: new_order_list_message_list_triggering_instructions_groups
-        type: new_order_list_message_list_triggering_instructions_groups
+      - id: list_triggering_instructions_groups
+        type: list_triggering_instructions_groups
         doc: 'ListTriggeringInstructions Block'
       - id: cl_ord_id
         type: cl_ord_id
@@ -1041,13 +1041,13 @@ types:
       - id: symbol
         type: symbol
         doc: 'Symbol data struct'
-  new_order_list_message_list_triggering_instructions_groups:
+  list_triggering_instructions_groups:
     seq:
       - id: small_group_size_8_encoding
         type: small_group_size_8_encoding
         doc: 'smallGroupSize8Encoding'
-      - id: new_order_list_message_list_triggering_instructions_group
-        type: new_order_list_message_list_triggering_instructions_group
+      - id: list_triggering_instructions_group
+        type: list_triggering_instructions_group
         repeat: expr
         repeat-expr: small_group_size_8_encoding.num_in_group_uint_8
         doc: 'ListTriggeringInstructions'
@@ -1059,7 +1059,7 @@ types:
       - id: num_in_group_uint_8
         type: u1
         doc: 'numInGroup'
-  new_order_list_message_list_triggering_instructions_group:
+  list_triggering_instructions_group:
     seq:
       - id: list_trigger_type
         type: u1
@@ -1135,8 +1135,8 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 20
         doc: 'Bytes the stated block holds beyond the 20 this version reads'
-      - id: list_status_message_orders_groups
-        type: list_status_message_orders_groups
+      - id: list_status_orders_groups
+        type: list_status_orders_groups
         doc: 'Orders Block'
       - id: cl_list_id
         type: cl_list_id
@@ -1144,17 +1144,17 @@ types:
       - id: orig_cl_list_id
         type: orig_cl_list_id
         doc: 'OrigClListID data struct'
-  list_status_message_orders_groups:
+  list_status_orders_groups:
     seq:
       - id: small_group_size_8_encoding
         type: small_group_size_8_encoding
         doc: 'smallGroupSize8Encoding'
-      - id: list_status_message_orders_group
-        type: list_status_message_orders_group
+      - id: list_status_orders_group
+        type: list_status_orders_group
         repeat: expr
         repeat-expr: small_group_size_8_encoding.num_in_group_uint_8
         doc: 'Orders'
-  list_status_message_orders_group:
+  list_status_orders_group:
     seq:
       - id: order_id
         type: s8_nullable
@@ -1168,8 +1168,8 @@ types:
       - id: block_extension
         size: _parent.small_group_size_8_encoding.block_length_uint_8 - 13
         doc: 'Bytes the stated block holds beyond the 13 this version reads'
-      - id: list_status_message_list_triggering_instructions_groups
-        type: list_status_message_list_triggering_instructions_groups
+      - id: list_triggering_instructions_groups
+        type: list_triggering_instructions_groups
         doc: 'ListTriggeringInstructions Block'
       - id: cl_ord_id
         type: cl_ord_id
@@ -1180,32 +1180,6 @@ types:
       - id: error_text
         type: error_text
         doc: 'ErrorText data struct'
-  list_status_message_list_triggering_instructions_groups:
-    seq:
-      - id: small_group_size_8_encoding
-        type: small_group_size_8_encoding
-        doc: 'smallGroupSize8Encoding'
-      - id: list_status_message_list_triggering_instructions_group
-        type: list_status_message_list_triggering_instructions_group
-        repeat: expr
-        repeat-expr: small_group_size_8_encoding.num_in_group_uint_8
-        doc: 'ListTriggeringInstructions'
-  list_status_message_list_triggering_instructions_group:
-    seq:
-      - id: list_trigger_type
-        type: u1
-        enum: list_trigger_type
-        doc: 'ListTriggerType'
-      - id: list_trigger_trigger_index
-        type: u1
-        doc: 'ListTriggerTriggerIndex'
-      - id: list_trigger_action
-        type: u1
-        enum: list_trigger_action
-        doc: 'ListTriggerAction'
-      - id: block_extension
-        size: _parent.small_group_size_8_encoding.block_length_uint_8 - 3
-        doc: 'Bytes the stated block holds beyond the 3 this version reads'
   order_mass_cancel_request_message:
     seq:
       - id: mass_cancel_request_type
@@ -1320,23 +1294,23 @@ types:
         if: len_req_id_data > 0
   limit_response_message:
     seq:
-      - id: limit_response_message_limit_indicators_groups
-        type: limit_response_message_limit_indicators_groups
+      - id: limit_indicators_groups
+        type: limit_indicators_groups
         doc: 'LimitIndicators Block'
       - id: req_id
         type: req_id
         doc: 'ReqID data struct'
-  limit_response_message_limit_indicators_groups:
+  limit_indicators_groups:
     seq:
       - id: small_group_size_8_encoding
         type: small_group_size_8_encoding
         doc: 'smallGroupSize8Encoding'
-      - id: limit_response_message_limit_indicators_group
-        type: limit_response_message_limit_indicators_group
+      - id: limit_indicators_group
+        type: limit_indicators_group
         repeat: expr
         repeat-expr: small_group_size_8_encoding.num_in_group_uint_8
         doc: 'LimitIndicators'
-  limit_response_message_limit_indicators_group:
+  limit_indicators_group:
     seq:
       - id: limit_type
         type: u1
@@ -1384,19 +1358,19 @@ types:
         if: len_instrument_req_id_data > 0
   instrument_list_message:
     seq:
-      - id: instrument_list_message_related_sym_groups
-        type: instrument_list_message_related_sym_groups
+      - id: instrument_list_related_sym_groups
+        type: instrument_list_related_sym_groups
         doc: 'RelatedSym Block'
       - id: instrument_req_id
         type: instrument_req_id
         doc: 'InstrumentReqID data struct'
-  instrument_list_message_related_sym_groups:
+  instrument_list_related_sym_groups:
     seq:
       - id: group_size_16_encoding
         type: group_size_16_encoding
         doc: 'groupSize16Encoding'
-      - id: instrument_list_message_related_sym_group
-        type: instrument_list_message_related_sym_group
+      - id: instrument_list_related_sym_group
+        type: instrument_list_related_sym_group
         repeat: expr
         repeat-expr: group_size_16_encoding.num_in_group_uint_16
         doc: 'RelatedSym'
@@ -1408,7 +1382,7 @@ types:
       - id: num_in_group_uint_16
         type: u2
         doc: 'numInGroup'
-  instrument_list_message_related_sym_group:
+  instrument_list_related_sym_group:
     seq:
       - id: price_exponent
         type: s1
@@ -1476,41 +1450,41 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 4
         doc: 'Bytes the stated block holds beyond the 4 this version reads'
-      - id: market_data_request_message_related_sym_groups
-        type: market_data_request_message_related_sym_groups
+      - id: market_data_request_related_sym_groups
+        type: market_data_request_related_sym_groups
         doc: 'RelatedSym Block'
-      - id: market_data_request_message_m_d_entry_types_groups
-        type: market_data_request_message_m_d_entry_types_groups
+      - id: md_entry_types_groups
+        type: md_entry_types_groups
         doc: 'MDEntryTypes Block'
       - id: md_req_id
         type: md_req_id
         doc: 'MDReqID data struct'
-  market_data_request_message_related_sym_groups:
+  market_data_request_related_sym_groups:
     seq:
       - id: group_size_16_encoding
         type: group_size_16_encoding
         doc: 'groupSize16Encoding'
-      - id: market_data_request_message_related_sym_group
-        type: market_data_request_message_related_sym_group
+      - id: market_data_request_related_sym_group
+        type: market_data_request_related_sym_group
         repeat: expr
         repeat-expr: group_size_16_encoding.num_in_group_uint_16
         doc: 'RelatedSym'
-  market_data_request_message_related_sym_group:
+  market_data_request_related_sym_group:
     seq:
       - id: symbol
         type: symbol
         doc: 'Symbol data struct'
-  market_data_request_message_m_d_entry_types_groups:
+  md_entry_types_groups:
     seq:
       - id: small_group_size_8_encoding
         type: small_group_size_8_encoding
         doc: 'smallGroupSize8Encoding'
-      - id: market_data_request_message_m_d_entry_types_group
-        type: market_data_request_message_m_d_entry_types_group
+      - id: md_entry_types_group
+        type: md_entry_types_group
         repeat: expr
         repeat-expr: small_group_size_8_encoding.num_in_group_uint_8
         doc: 'MDEntryTypes'
-  market_data_request_message_m_d_entry_types_group:
+  md_entry_types_group:
     seq:
       - id: md_entry_type
         type: u1
@@ -1560,26 +1534,26 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 10
         doc: 'Bytes the stated block holds beyond the 10 this version reads'
-      - id: market_data_snapshot_message_m_d_entries_bids_groups
-        type: market_data_snapshot_message_m_d_entries_bids_groups
+      - id: snapshot_md_entries_bids_groups
+        type: snapshot_md_entries_bids_groups
         doc: 'MDEntriesBids Block'
-      - id: market_data_snapshot_message_m_d_entries_asks_groups
-        type: market_data_snapshot_message_m_d_entries_asks_groups
+      - id: snapshot_md_entries_asks_groups
+        type: snapshot_md_entries_asks_groups
         doc: 'MDEntriesAsks Block'
       - id: symbol
         type: symbol
         doc: 'Symbol data struct'
-  market_data_snapshot_message_m_d_entries_bids_groups:
+  snapshot_md_entries_bids_groups:
     seq:
       - id: small_group_size_16_encoding
         type: small_group_size_16_encoding
         doc: 'smallGroupSize16Encoding'
-      - id: market_data_snapshot_message_m_d_entries_bids_group
-        type: market_data_snapshot_message_m_d_entries_bids_group
+      - id: snapshot_md_entries_bids_group
+        type: snapshot_md_entries_bids_group
         repeat: expr
         repeat-expr: small_group_size_16_encoding.num_in_group_uint_16
         doc: 'MDEntriesBids'
-  market_data_snapshot_message_m_d_entries_bids_group:
+  snapshot_md_entries_bids_group:
     seq:
       - id: md_entry_px
         type: s8
@@ -1590,17 +1564,17 @@ types:
       - id: block_extension
         size: _parent.small_group_size_16_encoding.block_length_uint_8 - 16
         doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  market_data_snapshot_message_m_d_entries_asks_groups:
+  snapshot_md_entries_asks_groups:
     seq:
       - id: small_group_size_16_encoding
         type: small_group_size_16_encoding
         doc: 'smallGroupSize16Encoding'
-      - id: market_data_snapshot_message_m_d_entries_asks_group
-        type: market_data_snapshot_message_m_d_entries_asks_group
+      - id: snapshot_md_entries_asks_group
+        type: snapshot_md_entries_asks_group
         repeat: expr
         repeat-expr: small_group_size_16_encoding.num_in_group_uint_16
         doc: 'MDEntriesAsks'
-  market_data_snapshot_message_m_d_entries_asks_group:
+  snapshot_md_entries_asks_group:
     seq:
       - id: md_entry_px
         type: s8
@@ -1625,19 +1599,19 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 10
         doc: 'Bytes the stated block holds beyond the 10 this version reads'
-      - id: market_data_incremental_trade_message_m_d_entries_groups
-        type: market_data_incremental_trade_message_m_d_entries_groups
+      - id: trade_md_entries_groups
+        type: trade_md_entries_groups
         doc: 'MDEntries Block'
       - id: symbol
         type: symbol
         doc: 'Symbol data struct'
-  market_data_incremental_trade_message_m_d_entries_groups:
+  trade_md_entries_groups:
     seq:
       - id: group_size_32_encoding
         type: group_size_32_encoding
         doc: 'groupSize32Encoding'
-      - id: market_data_incremental_trade_message_m_d_entries_group
-        type: market_data_incremental_trade_message_m_d_entries_group
+      - id: trade_md_entries_group
+        type: trade_md_entries_group
         repeat: expr
         repeat-expr: group_size_32_encoding.num_in_group_uint_32
         doc: 'MDEntries'
@@ -1649,7 +1623,7 @@ types:
       - id: num_in_group_uint_32
         type: u4
         doc: 'numInGroup'
-  market_data_incremental_trade_message_m_d_entries_group:
+  trade_md_entries_group:
     seq:
       - id: trade_id
         type: s8
@@ -1681,26 +1655,26 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 10
         doc: 'Bytes the stated block holds beyond the 10 this version reads'
-      - id: market_data_incremental_book_ticker_message_m_d_entries_bids_groups
-        type: market_data_incremental_book_ticker_message_m_d_entries_bids_groups
+      - id: book_ticker_md_entries_bids_groups
+        type: book_ticker_md_entries_bids_groups
         doc: 'MDEntriesBids Block'
-      - id: market_data_incremental_book_ticker_message_m_d_entries_asks_groups
-        type: market_data_incremental_book_ticker_message_m_d_entries_asks_groups
+      - id: book_ticker_md_entries_asks_groups
+        type: book_ticker_md_entries_asks_groups
         doc: 'MDEntriesAsks Block'
       - id: symbol
         type: symbol
         doc: 'Symbol data struct'
-  market_data_incremental_book_ticker_message_m_d_entries_bids_groups:
+  book_ticker_md_entries_bids_groups:
     seq:
       - id: small_group_size_8_encoding
         type: small_group_size_8_encoding
         doc: 'smallGroupSize8Encoding'
-      - id: market_data_incremental_book_ticker_message_m_d_entries_bids_group
-        type: market_data_incremental_book_ticker_message_m_d_entries_bids_group
+      - id: book_ticker_md_entries_bids_group
+        type: book_ticker_md_entries_bids_group
         repeat: expr
         repeat-expr: small_group_size_8_encoding.num_in_group_uint_8
         doc: 'MDEntriesBids'
-  market_data_incremental_book_ticker_message_m_d_entries_bids_group:
+  book_ticker_md_entries_bids_group:
     seq:
       - id: md_entry_px
         type: s8
@@ -1711,17 +1685,17 @@ types:
       - id: block_extension
         size: _parent.small_group_size_8_encoding.block_length_uint_8 - 16
         doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  market_data_incremental_book_ticker_message_m_d_entries_asks_groups:
+  book_ticker_md_entries_asks_groups:
     seq:
       - id: small_group_size_8_encoding
         type: small_group_size_8_encoding
         doc: 'smallGroupSize8Encoding'
-      - id: market_data_incremental_book_ticker_message_m_d_entries_asks_group
-        type: market_data_incremental_book_ticker_message_m_d_entries_asks_group
+      - id: book_ticker_md_entries_asks_group
+        type: book_ticker_md_entries_asks_group
         repeat: expr
         repeat-expr: small_group_size_8_encoding.num_in_group_uint_8
         doc: 'MDEntriesAsks'
-  market_data_incremental_book_ticker_message_m_d_entries_asks_group:
+  book_ticker_md_entries_asks_group:
     seq:
       - id: md_entry_px
         type: s8
@@ -1749,26 +1723,26 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 18
         doc: 'Bytes the stated block holds beyond the 18 this version reads'
-      - id: market_data_incremental_depth_message_m_d_entries_bids_groups
-        type: market_data_incremental_depth_message_m_d_entries_bids_groups
+      - id: depth_md_entries_bids_groups
+        type: depth_md_entries_bids_groups
         doc: 'MDEntriesBids Block'
-      - id: market_data_incremental_depth_message_m_d_entries_asks_groups
-        type: market_data_incremental_depth_message_m_d_entries_asks_groups
+      - id: depth_md_entries_asks_groups
+        type: depth_md_entries_asks_groups
         doc: 'MDEntriesAsks Block'
       - id: symbol
         type: symbol
         doc: 'Symbol data struct'
-  market_data_incremental_depth_message_m_d_entries_bids_groups:
+  depth_md_entries_bids_groups:
     seq:
       - id: small_group_size_16_encoding
         type: small_group_size_16_encoding
         doc: 'smallGroupSize16Encoding'
-      - id: market_data_incremental_depth_message_m_d_entries_bids_group
-        type: market_data_incremental_depth_message_m_d_entries_bids_group
+      - id: depth_md_entries_bids_group
+        type: depth_md_entries_bids_group
         repeat: expr
         repeat-expr: small_group_size_16_encoding.num_in_group_uint_16
         doc: 'MDEntriesBids'
-  market_data_incremental_depth_message_m_d_entries_bids_group:
+  depth_md_entries_bids_group:
     seq:
       - id: md_entry_px
         type: s8
@@ -1779,17 +1753,17 @@ types:
       - id: block_extension
         size: _parent.small_group_size_16_encoding.block_length_uint_8 - 16
         doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  market_data_incremental_depth_message_m_d_entries_asks_groups:
+  depth_md_entries_asks_groups:
     seq:
       - id: small_group_size_16_encoding
         type: small_group_size_16_encoding
         doc: 'smallGroupSize16Encoding'
-      - id: market_data_incremental_depth_message_m_d_entries_asks_group
-        type: market_data_incremental_depth_message_m_d_entries_asks_group
+      - id: depth_md_entries_asks_group
+        type: depth_md_entries_asks_group
         repeat: expr
         repeat-expr: small_group_size_16_encoding.num_in_group_uint_16
         doc: 'MDEntriesAsks'
-  market_data_incremental_depth_message_m_d_entries_asks_group:
+  depth_md_entries_asks_group:
     seq:
       - id: md_entry_px
         type: s8

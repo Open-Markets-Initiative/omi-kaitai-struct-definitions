@@ -474,11 +474,11 @@ types:
       - id: long_order_non_modifiable_opt_fields_groups
         type: long_order_non_modifiable_opt_fields_groups
         doc: 'NonModifiableOptFields Block'
-      - id: long_order_non_modifiable_short_codes_groups
-        type: long_order_non_modifiable_short_codes_groups
+      - id: non_modifiable_short_codes_groups
+        type: non_modifiable_short_codes_groups
         doc: 'NonModifiableShortCodes Block'
-      - id: long_order_modifiable_short_codes_groups
-        type: long_order_modifiable_short_codes_groups
+      - id: modifiable_short_codes_groups
+        type: modifiable_short_codes_groups
         doc: 'ModifiableShortCodes Block'
       - id: long_order_commercial_fields_groups
         type: long_order_commercial_fields_groups
@@ -501,11 +501,11 @@ types:
       - id: long_order_additional_infos_groups
         type: long_order_additional_infos_groups
         doc: 'AdditionalInfos Block'
-      - id: long_order_short_codes_details_non_modifiable_groups
-        type: long_order_short_codes_details_non_modifiable_groups
+      - id: short_codes_details_non_modifiable_groups
+        type: short_codes_details_non_modifiable_groups
         doc: 'ShortCodesDetailsNonModifiable Block'
-      - id: long_order_short_codes_details_modifiable_groups
-        type: long_order_short_codes_details_modifiable_groups
+      - id: short_codes_details_modifiable_groups
+        type: short_codes_details_modifiable_groups
         doc: 'ShortCodesDetailsModifiable Block'
   ack_qualifiers:
     meta:
@@ -822,17 +822,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 10
         doc: 'Bytes the stated block holds beyond the 10 this version reads'
-  long_order_non_modifiable_short_codes_groups:
+  non_modifiable_short_codes_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: long_order_non_modifiable_short_codes_group
-        type: long_order_non_modifiable_short_codes_group
+      - id: non_modifiable_short_codes_group
+        type: non_modifiable_short_codes_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'NonModifiableShortCodes'
-  long_order_non_modifiable_short_codes_group:
+  non_modifiable_short_codes_group:
     seq:
       - id: original_client_id_short_code
         type: s4_nullable
@@ -849,17 +849,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 16
         doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  long_order_modifiable_short_codes_groups:
+  modifiable_short_codes_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: long_order_modifiable_short_codes_group
-        type: long_order_modifiable_short_codes_group
+      - id: modifiable_short_codes_group
+        type: modifiable_short_codes_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'ModifiableShortCodes'
-  long_order_modifiable_short_codes_group:
+  modifiable_short_codes_group:
     seq:
       - id: event_client_id_short_code
         type: s4_nullable
@@ -1035,17 +1035,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 16
         doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  long_order_short_codes_details_non_modifiable_groups:
+  short_codes_details_non_modifiable_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: long_order_short_codes_details_non_modifiable_group
-        type: long_order_short_codes_details_non_modifiable_group
+      - id: short_codes_details_non_modifiable_group
+        type: short_codes_details_non_modifiable_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'ShortCodesDetailsNonModifiable'
-  long_order_short_codes_details_non_modifiable_group:
+  short_codes_details_non_modifiable_group:
     seq:
       - id: original_short_code_type
         type: u1_nullable
@@ -1059,17 +1059,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 3
         doc: 'Bytes the stated block holds beyond the 3 this version reads'
-  long_order_short_codes_details_modifiable_groups:
+  short_codes_details_modifiable_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: long_order_short_codes_details_modifiable_group
-        type: long_order_short_codes_details_modifiable_group
+      - id: short_codes_details_modifiable_group
+        type: short_codes_details_modifiable_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'ShortCodesDetailsModifiable'
-  long_order_short_codes_details_modifiable_group:
+  short_codes_details_modifiable_group:
     seq:
       - id: event_short_code_type
         type: u1_nullable
@@ -1158,11 +1158,11 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 113
         doc: 'Bytes the stated block holds beyond the 113 this version reads'
-      - id: d_c_short_order_reject_message_modifiable_short_codes_groups
-        type: d_c_short_order_reject_message_modifiable_short_codes_groups
+      - id: modifiable_short_codes_groups
+        type: modifiable_short_codes_groups
         doc: 'ModifiableShortCodes Block'
-      - id: d_c_short_order_reject_message_short_codes_details_modifiable_groups
-        type: d_c_short_order_reject_message_short_codes_details_modifiable_groups
+      - id: short_codes_details_modifiable_groups
+        type: short_codes_details_modifiable_groups
         doc: 'ShortCodesDetailsModifiable Block'
   mi_fid_indicators_optional:
     meta:
@@ -1189,51 +1189,6 @@ types:
       - id: reserved_7_to_8
         type: b2
         doc: '2 reserved bits'
-  d_c_short_order_reject_message_modifiable_short_codes_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: d_c_short_order_reject_message_modifiable_short_codes_group
-        type: d_c_short_order_reject_message_modifiable_short_codes_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'ModifiableShortCodes'
-  d_c_short_order_reject_message_modifiable_short_codes_group:
-    seq:
-      - id: event_client_id_short_code
-        type: s4_nullable
-        doc: 'eventClientIDShortCode. Nullable, No Value = -2147483648'
-      - id: event_exec_w_firm_short_code
-        type: s4_nullable
-        doc: 'eventExecWFirmShortCode. Nullable, No Value = -2147483648'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length_short - 8
-        doc: 'Bytes the stated block holds beyond the 8 this version reads'
-  d_c_short_order_reject_message_short_codes_details_modifiable_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: d_c_short_order_reject_message_short_codes_details_modifiable_group
-        type: d_c_short_order_reject_message_short_codes_details_modifiable_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'ShortCodesDetailsModifiable'
-  d_c_short_order_reject_message_short_codes_details_modifiable_group:
-    seq:
-      - id: event_short_code_type
-        type: u1_nullable
-        doc: 'eventShortCodeType. Nullable, No Value = 255'
-      - id: short_code_role
-        type: u1_nullable
-        doc: 'shortCodeRole. Nullable, No Value = 255'
-      - id: short_code_role_qualifier
-        type: u1_nullable
-        doc: 'shortCodeRoleQualifier. Nullable, No Value = 255'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length_short - 3
-        doc: 'Bytes the stated block holds beyond the 3 this version reads'
   dc_short_trade_cancellation_message:
     seq:
       - id: msg_seq_num
@@ -1294,20 +1249,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 25
         doc: 'Bytes the stated block holds beyond the 25 this version reads'
-      - id: d_c_static_collars_message_static_collarsrep_groups
-        type: d_c_static_collars_message_static_collarsrep_groups
+      - id: static_collars_rep_groups
+        type: static_collars_rep_groups
         doc: 'StaticCollarsrep Block'
-  d_c_static_collars_message_static_collarsrep_groups:
+  static_collars_rep_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: d_c_static_collars_message_static_collarsrep_group
-        type: d_c_static_collars_message_static_collarsrep_group
+      - id: static_collars_rep_group
+        type: static_collars_rep_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'StaticCollarsrep'
-  d_c_static_collars_message_static_collarsrep_group:
+  static_collars_rep_group:
     seq:
       - id: update_type
         type: u1
@@ -1460,11 +1415,11 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 237
         doc: 'Bytes the stated block holds beyond the 237 this version reads'
-      - id: trade_bust_notification_short_codes_details_non_modifiable_groups
-        type: trade_bust_notification_short_codes_details_non_modifiable_groups
+      - id: short_codes_details_non_modifiable_groups
+        type: short_codes_details_non_modifiable_groups
         doc: 'ShortCodesDetailsNonModifiable Block'
-      - id: trade_bust_notification_short_codes_details_modifiable_groups
-        type: trade_bust_notification_short_codes_details_modifiable_groups
+      - id: short_codes_details_modifiable_groups
+        type: short_codes_details_modifiable_groups
         doc: 'ShortCodesDetailsModifiable Block'
   trade_qualifier:
     meta:
@@ -1494,54 +1449,6 @@ types:
       - id: deferred_publication
         type: b1
         doc: 'DeferredPublication'
-  trade_bust_notification_short_codes_details_non_modifiable_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: trade_bust_notification_short_codes_details_non_modifiable_group
-        type: trade_bust_notification_short_codes_details_non_modifiable_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'ShortCodesDetailsNonModifiable'
-  trade_bust_notification_short_codes_details_non_modifiable_group:
-    seq:
-      - id: original_short_code_type
-        type: u1_nullable
-        doc: 'originalShortCodeType. Nullable, No Value = 255'
-      - id: short_code_role
-        type: u1_nullable
-        doc: 'shortCodeRole. Nullable, No Value = 255'
-      - id: short_code_role_qualifier
-        type: u1_nullable
-        doc: 'shortCodeRoleQualifier. Nullable, No Value = 255'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length_short - 3
-        doc: 'Bytes the stated block holds beyond the 3 this version reads'
-  trade_bust_notification_short_codes_details_modifiable_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: trade_bust_notification_short_codes_details_modifiable_group
-        type: trade_bust_notification_short_codes_details_modifiable_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'ShortCodesDetailsModifiable'
-  trade_bust_notification_short_codes_details_modifiable_group:
-    seq:
-      - id: event_short_code_type
-        type: u1_nullable
-        doc: 'eventShortCodeType. Nullable, No Value = 255'
-      - id: short_code_role
-        type: u1_nullable
-        doc: 'shortCodeRole. Nullable, No Value = 255'
-      - id: short_code_role_qualifier
-        type: u1_nullable
-        doc: 'shortCodeRoleQualifier. Nullable, No Value = 255'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length_short - 3
-        doc: 'Bytes the stated block holds beyond the 3 this version reads'
   dc_quote_message:
     seq:
       - id: msg_seq_num
@@ -1604,20 +1511,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 73
         doc: 'Bytes the stated block holds beyond the 73 this version reads'
-      - id: d_c_quote_message_bid_quoterep_groups
-        type: d_c_quote_message_bid_quoterep_groups
+      - id: bid_quote_rep_groups
+        type: bid_quote_rep_groups
         doc: 'BidQuoterep Block'
-      - id: d_c_quote_message_offer_quoterep_groups
-        type: d_c_quote_message_offer_quoterep_groups
+      - id: offer_quote_rep_groups
+        type: offer_quote_rep_groups
         doc: 'OfferQuoterep Block'
-      - id: d_c_quote_message_clearing_dataset_groups
-        type: d_c_quote_message_clearing_dataset_groups
+      - id: clearing_dataset_groups
+        type: clearing_dataset_groups
         doc: 'ClearingDataset Block'
-      - id: d_c_quote_message_non_modifiable_short_codes_groups
-        type: d_c_quote_message_non_modifiable_short_codes_groups
+      - id: non_modifiable_short_codes_groups
+        type: non_modifiable_short_codes_groups
         doc: 'NonModifiableShortCodes Block'
-      - id: d_c_quote_message_modifiable_short_codes_groups
-        type: d_c_quote_message_modifiable_short_codes_groups
+      - id: modifiable_short_codes_groups
+        type: modifiable_short_codes_groups
         doc: 'ModifiableShortCodes Block'
   execution_instruction_optional:
     meta:
@@ -1647,17 +1554,17 @@ types:
       - id: stp_both_orders
         type: b1
         doc: 'STPBothOrders'
-  d_c_quote_message_bid_quoterep_groups:
+  bid_quote_rep_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: d_c_quote_message_bid_quoterep_group
-        type: d_c_quote_message_bid_quoterep_group
+      - id: bid_quote_rep_group
+        type: bid_quote_rep_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'BidQuoterep'
-  d_c_quote_message_bid_quoterep_group:
+  bid_quote_rep_group:
     seq:
       - id: bid_size
         type: u8_nullable
@@ -1695,17 +1602,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 68
         doc: 'Bytes the stated block holds beyond the 68 this version reads'
-  d_c_quote_message_offer_quoterep_groups:
+  offer_quote_rep_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: d_c_quote_message_offer_quoterep_group
-        type: d_c_quote_message_offer_quoterep_group
+      - id: offer_quote_rep_group
+        type: offer_quote_rep_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'OfferQuoterep'
-  d_c_quote_message_offer_quoterep_group:
+  offer_quote_rep_group:
     seq:
       - id: offer_size
         type: u8_nullable
@@ -1743,17 +1650,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 68
         doc: 'Bytes the stated block holds beyond the 68 this version reads'
-  d_c_quote_message_clearing_dataset_groups:
+  clearing_dataset_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: d_c_quote_message_clearing_dataset_group
-        type: d_c_quote_message_clearing_dataset_group
+      - id: clearing_dataset_group
+        type: clearing_dataset_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'ClearingDataset'
-  d_c_quote_message_clearing_dataset_group:
+  clearing_dataset_group:
     seq:
       - id: clearing_firm_id_optional
         type: str_utf_8_8_nullable
@@ -1779,54 +1686,6 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 51
         doc: 'Bytes the stated block holds beyond the 51 this version reads'
-  d_c_quote_message_non_modifiable_short_codes_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: d_c_quote_message_non_modifiable_short_codes_group
-        type: d_c_quote_message_non_modifiable_short_codes_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'NonModifiableShortCodes'
-  d_c_quote_message_non_modifiable_short_codes_group:
-    seq:
-      - id: original_client_id_short_code
-        type: s4_nullable
-        doc: 'originalClientIDShortCode. Nullable, No Value = -2147483648'
-      - id: original_exec_w_firm_short_code
-        type: s4_nullable
-        doc: 'originalExecWFirmShortCode. Nullable, No Value = -2147483648'
-      - id: original_invest_decis_w_firm_short_code
-        type: s4_nullable
-        doc: 'originalInvestDecisWFirmShortCode. Nullable, No Value = -2147483648'
-      - id: original_non_exec_broker_short_code
-        type: s4_nullable
-        doc: 'originalNonExecBrokerShortCode. Nullable, No Value = -2147483648'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length_short - 16
-        doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  d_c_quote_message_modifiable_short_codes_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: d_c_quote_message_modifiable_short_codes_group
-        type: d_c_quote_message_modifiable_short_codes_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'ModifiableShortCodes'
-  d_c_quote_message_modifiable_short_codes_group:
-    seq:
-      - id: event_client_id_short_code
-        type: s4_nullable
-        doc: 'eventClientIDShortCode. Nullable, No Value = -2147483648'
-      - id: event_exec_w_firm_short_code
-        type: s4_nullable
-        doc: 'eventExecWFirmShortCode. Nullable, No Value = -2147483648'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length_short - 8
-        doc: 'Bytes the stated block holds beyond the 8 this version reads'
   dcafqrfe_message:
     seq:
       - id: msg_seq_num
@@ -2156,20 +2015,20 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 59
         doc: 'Bytes the stated block holds beyond the 59 this version reads'
-      - id: d_c_short_trade_declaration_message_short_trade_declarations_groups
-        type: d_c_short_trade_declaration_message_short_trade_declarations_groups
+      - id: short_trade_declarations_groups
+        type: short_trade_declarations_groups
         doc: 'ShortTradeDeclarations Block'
-  d_c_short_trade_declaration_message_short_trade_declarations_groups:
+  short_trade_declarations_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: d_c_short_trade_declaration_message_short_trade_declarations_group
-        type: d_c_short_trade_declaration_message_short_trade_declarations_group
+      - id: short_trade_declarations_group
+        type: short_trade_declarations_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'ShortTradeDeclarations'
-  d_c_short_trade_declaration_message_short_trade_declarations_group:
+  short_trade_declarations_group:
     seq:
       - id: declaration_id
         type: u8
@@ -2429,23 +2288,23 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 78
         doc: 'Bytes the stated block holds beyond the 78 this version reads'
-      - id: d_c_trade_message_matched_orders_groups
-        type: d_c_trade_message_matched_orders_groups
+      - id: matched_orders_groups
+        type: matched_orders_groups
         doc: 'MatchedOrders Block'
-      - id: d_c_trade_message_matched_declarations_groups
-        type: d_c_trade_message_matched_declarations_groups
+      - id: matched_declarations_groups
+        type: matched_declarations_groups
         doc: 'MatchedDeclarations Block'
-  d_c_trade_message_matched_orders_groups:
+  matched_orders_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: d_c_trade_message_matched_orders_group
-        type: d_c_trade_message_matched_orders_group
+      - id: matched_orders_group
+        type: matched_orders_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'MatchedOrders'
-  d_c_trade_message_matched_orders_group:
+  matched_orders_group:
     seq:
       - id: order_id
         type: u8
@@ -2525,17 +2384,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length_short - 140
         doc: 'Bytes the stated block holds beyond the 140 this version reads'
-  d_c_trade_message_matched_declarations_groups:
+  matched_declarations_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: d_c_trade_message_matched_declarations_group
-        type: d_c_trade_message_matched_declarations_group
+      - id: matched_declarations_group
+        type: matched_declarations_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'MatchedDeclarations'
-  d_c_trade_message_matched_declarations_group:
+  matched_declarations_group:
     seq:
       - id: declaration_id
         type: u8
@@ -2791,63 +2650,12 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 136
         doc: 'Bytes the stated block holds beyond the 136 this version reads'
-      - id: d_c_quote_request_message_non_modifiable_short_codes_groups
-        type: d_c_quote_request_message_non_modifiable_short_codes_groups
+      - id: non_modifiable_short_codes_groups
+        type: non_modifiable_short_codes_groups
         doc: 'NonModifiableShortCodes Block'
-      - id: d_c_quote_request_message_short_codes_details_non_modifiable_groups
-        type: d_c_quote_request_message_short_codes_details_non_modifiable_groups
+      - id: short_codes_details_non_modifiable_groups
+        type: short_codes_details_non_modifiable_groups
         doc: 'ShortCodesDetailsNonModifiable Block'
-  d_c_quote_request_message_non_modifiable_short_codes_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: d_c_quote_request_message_non_modifiable_short_codes_group
-        type: d_c_quote_request_message_non_modifiable_short_codes_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'NonModifiableShortCodes'
-  d_c_quote_request_message_non_modifiable_short_codes_group:
-    seq:
-      - id: original_client_id_short_code
-        type: s4_nullable
-        doc: 'originalClientIDShortCode. Nullable, No Value = -2147483648'
-      - id: original_exec_w_firm_short_code
-        type: s4_nullable
-        doc: 'originalExecWFirmShortCode. Nullable, No Value = -2147483648'
-      - id: original_invest_decis_w_firm_short_code
-        type: s4_nullable
-        doc: 'originalInvestDecisWFirmShortCode. Nullable, No Value = -2147483648'
-      - id: original_non_exec_broker_short_code
-        type: s4_nullable
-        doc: 'originalNonExecBrokerShortCode. Nullable, No Value = -2147483648'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length_short - 16
-        doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  d_c_quote_request_message_short_codes_details_non_modifiable_groups:
-    seq:
-      - id: group_size_encoding
-        type: group_size_encoding
-        doc: 'groupSizeEncoding'
-      - id: d_c_quote_request_message_short_codes_details_non_modifiable_group
-        type: d_c_quote_request_message_short_codes_details_non_modifiable_group
-        repeat: expr
-        repeat-expr: group_size_encoding.num_in_group
-        doc: 'ShortCodesDetailsNonModifiable'
-  d_c_quote_request_message_short_codes_details_non_modifiable_group:
-    seq:
-      - id: original_short_code_type
-        type: u1_nullable
-        doc: 'originalShortCodeType. Nullable, No Value = 255'
-      - id: short_code_role
-        type: u1_nullable
-        doc: 'shortCodeRole. Nullable, No Value = 255'
-      - id: short_code_role_qualifier
-        type: u1_nullable
-        doc: 'shortCodeRoleQualifier. Nullable, No Value = 255'
-      - id: block_extension
-        size: _parent.group_size_encoding.block_length_short - 3
-        doc: 'Bytes the stated block holds beyond the 3 this version reads'
   dc_clear_book_message:
     seq:
       - id: produce_time
@@ -3084,7 +2892,7 @@ enums:
       doc: 'DCClearBookMessage'
   emm:
     1:
-      id: 'cashand_derivative_central_order_book'
+      id: 'cash_and_derivative_central_order_book'
       doc: 'Cash_and_Derivative_Central_Order_Book'
     2:
       id: 'nav_trading_facility'
@@ -3093,19 +2901,19 @@ enums:
       id: 'derivatives_wholesales'
       doc: 'Derivatives_Wholesales'
     5:
-      id: 'cash_on_exchange_offbook'
+      id: 'cash_on_exchange_off_book'
       doc: 'Cash_On_Exchange_Off_book'
     6:
-      id: 'euronextoffexchangetradereports'
+      id: 'euronext_off_exchange_trade_reports'
       doc: 'Euronext_off_exchange_trade_reports'
     7:
-      id: 'derivatives_on_exchange_offbook'
+      id: 'derivatives_on_exchange_off_book'
       doc: 'Derivatives_On_Exchange_Off_book'
     8:
-      id: 'etfmtfnav_central_order_book'
+      id: 'etf_mtf_nav_central_order_book'
       doc: 'ETF_MTF_NAV_Central_Order_Book'
     9:
-      id: 'listednottraded'
+      id: 'listed_not_traded'
       doc: 'Listed_not_traded'
     14:
       id: 'quote_advertisement'
@@ -3150,7 +2958,7 @@ enums:
       id: 'scheduled'
       doc: 'Scheduled'
     2:
-      id: 'suspendeddueto_underlying'
+      id: 'suspended_due_to_underlying'
       doc: 'Suspended_due_to_Underlying'
     3:
       id: 'suspended_kobi'
@@ -3162,7 +2970,7 @@ enums:
       id: 'suspended_new_listing'
       doc: 'Suspended_New_Listing'
     6:
-      id: 'suspendedby_mo'
+      id: 'suspended_by_mo'
       doc: 'Suspended_by_MO'
     7:
       id: 'suspended_technical'
@@ -3183,10 +2991,10 @@ enums:
       id: 'instrument_deletion'
       doc: 'Instrument_Deletion'
     13:
-      id: 'suspended_waitingfor_bbo'
+      id: 'suspended_waiting_for_bbo'
       doc: 'Suspended_Waiting_for_BBO'
     14:
-      id: 'suspended_waitingfor_tradable_state'
+      id: 'suspended_waiting_for_tradable_state'
       doc: 'Suspended_Waiting_for_Tradable_State'
     15:
       id: 'random_uncrossing_period'
@@ -3198,13 +3006,13 @@ enums:
       id: 'uncrossing'
       doc: 'Uncrossing'
     18:
-      id: 'reserveddueto_leg'
+      id: 'reserved_due_to_leg'
       doc: 'Reserved_due_to_Leg'
     19:
-      id: 'suspendeddueto_leg'
+      id: 'suspended_due_to_leg'
       doc: 'Suspended_due_to_Leg'
     20:
-      id: 'reserved_waitingfor_valid_assigned_broker_price'
+      id: 'reserved_waiting_for_valid_assigned_broker_price'
       doc: 'Reserved_Waiting_for_Valid_Assigned_Broker_Price'
     21:
       id: 'reserved_future_limit_interruption_protection'
@@ -3220,7 +3028,7 @@ enums:
       id: 'scheduled_event_notification'
       doc: 'Scheduled_Event_Notification'
     2:
-      id: 'status_changeand_scheduled_event_notification'
+      id: 'status_change_and_scheduled_event_notification'
       doc: 'Status_Change_and_Scheduled_Event_Notification'
   book_state:
     1:
@@ -3267,37 +3075,37 @@ enums:
       id: 'no_liquidity_provider'
       doc: 'No_Liquidity_Provider'
     11:
-      id: 'knock_inby_issuer'
+      id: 'knock_in_by_issuer'
       doc: 'KnockIn_by_Issuer'
     12:
-      id: 'knock_outby_exchange'
+      id: 'knock_out_by_exchange'
       doc: 'KnockOut_by_Exchange'
     13:
-      id: 'knock_outby_issuer'
+      id: 'knock_out_by_issuer'
       doc: 'KnockOut_by_Issuer'
     15:
-      id: 'actionby_market_operations'
+      id: 'action_by_market_operations'
       doc: 'Action_by_Market_Operations'
     16:
-      id: 'waitingfor_tradable_state'
+      id: 'waiting_for_tradable_state'
       doc: 'Waiting_for_Tradable_State'
     20:
       id: 'new_listing'
       doc: 'New_Listing'
     21:
-      id: 'dueto_underlying'
+      id: 'due_to_underlying'
       doc: 'Due_to_Underlying'
     22:
-      id: 'outsideof_l_pquotes'
+      id: 'outside_of_lp_quotes'
       doc: 'Outside_of_LP_quotes'
     23:
       id: 'technical'
       doc: 'Technical'
     24:
-      id: 'dueto_leg'
+      id: 'due_to_leg'
       doc: 'Due_to_Leg'
     25:
-      id: 'dueto_main_market'
+      id: 'due_to_main_market'
       doc: 'Due_to_Main_Market'
   trading_period:
     1:
@@ -3353,7 +3161,7 @@ enums:
       id: 'order_entry_cancel_modify_enabled'
       doc: 'Order_EntryCancelModify_Enabled'
     2:
-      id: 'canceland_modify_only'
+      id: 'cancel_and_modify_only'
       doc: 'Cancel_and_Modify_Only'
     3:
       id: 'cancel_only'
@@ -3397,7 +3205,7 @@ enums:
       id: 'reopening'
       doc: 'Reopening'
     3:
-      id: 'resumptionoftrading'
+      id: 'resumption_of_trading'
       doc: 'Resumption_of_trading'
     4:
       id: 'closed'
@@ -3406,19 +3214,19 @@ enums:
       id: 'expiry'
       doc: 'Expiry'
     6:
-      id: 'wholesale_largein_scale_li_stradesopenextension'
+      id: 'wholesale_large_in_scale_lis_trades_open_extension'
       doc: 'Wholesale_Large_in_Scale_LiS_trades_open_extension'
     7:
-      id: 'wholesale_basistradesopenextension'
+      id: 'wholesale_basis_trades_open_extension'
       doc: 'Wholesale_Basis_trades_open_extension'
     8:
-      id: 'wholesale_against_actualstradesopenextension'
+      id: 'wholesale_against_actuals_trades_open_extension'
       doc: 'Wholesale_Against_Actuals_trades_open_extension'
     9:
-      id: 'wholesale_largein_scale_li_s_packagetradesopenextension'
+      id: 'wholesale_large_in_scale_lis_package_trades_open_extension'
       doc: 'Wholesale_Large_in_Scale_LiS_Package_trades_open_extension'
     10:
-      id: 'wholesale_exchange_for_swapstradesopenextension'
+      id: 'wholesale_exchange_for_swaps_trades_open_extension'
       doc: 'Wholesale_Exchange_For_Swaps_trades_open_extension'
     11:
       id: 'wholesale_trades_open_extension'
@@ -3446,7 +3254,7 @@ enums:
       id: 'order_entry_cancel_modify_enabled'
       doc: 'Order_EntryCancelModify_Enabled'
     2:
-      id: 'canceland_modify_only'
+      id: 'cancel_and_modify_only'
       doc: 'Cancel_and_Modify_Only'
     3:
       id: 'cancel_only'
@@ -3459,7 +3267,7 @@ enums:
       id: 'order_entry_cancel_modify_enabled'
       doc: 'Order_EntryCancelModify_Enabled'
     2:
-      id: 'canceland_modify_only'
+      id: 'cancel_and_modify_only'
       doc: 'Cancel_and_Modify_Only'
     3:
       id: 'cancel_only'
@@ -3497,7 +3305,7 @@ enums:
       id: 'official_ydsp'
       doc: 'Official_YDSP'
     10:
-      id: 'na_vfortheinstrumentseligibletothe_nav_trading_facility'
+      id: 'nav_for_the_instruments_eligible_to_the_nav_trading_facility'
       doc: 'NAV_for_the_instruments_eligible_to_the_NAV_Trading_Facility'
     12:
       id: 'adjusted_closing_price'
@@ -3509,16 +3317,16 @@ enums:
       id: 'indicative_matching_price'
       doc: 'Indicative_Matching_Price'
     19:
-      id: 'min_price_outof_session_trades'
+      id: 'min_price_out_of_session_trades'
       doc: 'Min_Price_Out_of_Session_Trades'
     20:
-      id: 'max_price_outof_session_trades'
+      id: 'max_price_out_of_session_trades'
       doc: 'Max_Price_Out_of_Session_Trades'
     21:
-      id: 'min_price_outof_session_block_trades'
+      id: 'min_price_out_of_session_block_trades'
       doc: 'Min_Price_Out_of_Session_Block_Trades'
     22:
-      id: 'max_price_outof_session_block_trades'
+      id: 'max_price_out_of_session_block_trades'
       doc: 'Max_Price_Out_of_Session_Block_Trades'
     23:
       id: 'valuation_price'
@@ -3567,7 +3375,7 @@ enums:
       doc: 'Breached_Static_Collar'
   imbalance_qty_side:
     0:
-      id: 'noimbalance'
+      id: 'no_imbalance'
       doc: 'No_imbalance'
     1:
       id: 'buy'
@@ -3607,7 +3415,7 @@ enums:
       id: 'collar_breach'
       doc: 'CollarBreach'
     11:
-      id: 'gtcgtd_reload'
+      id: 'gtc_gtd_reload'
       doc: 'GTC_GTD_Reload'
     12:
       id: 'open_order_request'
@@ -3616,7 +3424,7 @@ enums:
       id: 'expired_reload'
       doc: 'Expired_Reload'
     14:
-      id: 'killedby_corporate_event_reload'
+      id: 'killed_by_corporate_event_reload'
       doc: 'Killed_by_Corporate_Event_Reload'
     15:
       id: 'ownership_request'
@@ -3637,7 +3445,7 @@ enums:
       id: 'routed_cancel'
       doc: 'Routed_Cancel'
     23:
-      id: 'move_darkto_cob'
+      id: 'move_dark_to_cob'
       doc: 'Move_Dark_to_COB'
   account_type_internal:
     1:
@@ -3677,7 +3485,7 @@ enums:
       id: 'liquidity_contract'
       doc: 'Liquidity_Contract'
     13:
-      id: 'undertakingfor_collective_investment'
+      id: 'undertaking_for_collective_investment'
       doc: 'Undertaking_for_Collective_Investment'
     14:
       id: 'omega_client'
@@ -3754,13 +3562,13 @@ enums:
       id: 'offer_only_ack'
       doc: 'Offer_Only_Ack'
     14:
-      id: 'iceberg_transformedto_limit'
+      id: 'iceberg_transformed_to_limit'
       doc: 'Iceberg_Transformed_to_Limit'
     15:
       id: 'ownership_request_ack'
       doc: 'Ownership_Request_Ack'
     16:
-      id: 'vfuvfc_triggered_ack'
+      id: 'vfu_vfc_triggered_ack'
       doc: 'VFU_VFC_Triggered_Ack'
     17:
       id: 'open_order_request_ack'
@@ -3775,14 +3583,14 @@ enums:
       id: 'cross_order_ack'
       doc: 'Cross_Order_Ack'
     23:
-      id: 'move_darkto_co_bas_limit'
+      id: 'move_dark_to_cob_as_limit'
       doc: 'Move_Dark_to_COB_as_Limit'
     24:
-      id: 'move_darkto_co_bas_market'
+      id: 'move_dark_to_cob_as_market'
       doc: 'Move_Dark_to_COB_as_Market'
   lp_role_optional:
     1:
-      id: 'liquidity_provideror_market_maker'
+      id: 'liquidity_provider_or_market_maker'
       doc: 'Liquidity_Provider_or_Market_Maker'
     3:
       id: 'retail_liquidity_provider'
@@ -3808,16 +3616,16 @@ enums:
       id: 'limit'
       doc: 'Limit'
     3:
-      id: 'stopmarketor_stopmarketonquote'
+      id: 'stop_market_or_stop_market_on_quote'
       doc: 'Stop_market_or_Stop_market_on_quote'
     4:
-      id: 'stoplimitor_stoplimitonquote'
+      id: 'stop_limit_or_stop_limit_on_quote'
       doc: 'Stop_limit_or_Stop_limit_on_quote'
     5:
       id: 'primary_peg'
       doc: 'Primary_Peg'
     6:
-      id: 'markettolimit'
+      id: 'market_to_limit'
       doc: 'Market_to_limit'
     7:
       id: 'market_peg'
@@ -3835,7 +3643,7 @@ enums:
       id: 'implied'
       doc: 'Implied'
     13:
-      id: 'posttrade_implied'
+      id: 'post_trade_implied'
       doc: 'Post_trade_Implied'
   time_in_force:
     0:
@@ -3845,25 +3653,25 @@ enums:
       id: 'good_till_cancel'
       doc: 'Good_Till_Cancel'
     2:
-      id: 'validfor_uncrossing'
+      id: 'valid_for_uncrossing'
       doc: 'Valid_for_Uncrossing'
     3:
-      id: 'immediateor_cancel'
+      id: 'immediate_or_cancel'
       doc: 'Immediate_or_Cancel'
     4:
-      id: 'fillor_kill'
+      id: 'fill_or_kill'
       doc: 'Fill_or_Kill'
     5:
-      id: 'goodtill_time'
+      id: 'good_till_time'
       doc: 'Good_till_Time'
     6:
-      id: 'goodtill_date'
+      id: 'good_till_date'
       doc: 'Good_till_Date'
     7:
-      id: 'validfor_closing_uncrossing'
+      id: 'valid_for_closing_uncrossing'
       doc: 'Valid_for_Closing_Uncrossing'
     8:
-      id: 'validfor_session'
+      id: 'valid_for_session'
       doc: 'Valid_for_Session'
     10:
       id: 'good_till_month_gtm'
@@ -3889,13 +3697,13 @@ enums:
       id: 'conventional_trade'
       doc: 'Conventional_Trade'
     2:
-      id: 'largein_scale_li_s_trade'
+      id: 'large_in_scale_lis_trade'
       doc: 'Large_in_Scale_LiS_Trade'
     3:
       id: 'basis_trade'
       doc: 'Basis_Trade'
     4:
-      id: 'largein_scale_li_s_package_trade'
+      id: 'large_in_scale_lis_package_trade'
       doc: 'Large_in_Scale_LiS_Package_Trade'
     5:
       id: 'guaranteed_cross_trade'
@@ -3907,16 +3715,16 @@ enums:
       id: 'asset_allocation_trade'
       doc: 'Asset_Allocation_Trade'
     9:
-      id: 'exchangefor_swap_trade'
+      id: 'exchange_for_swap_trade'
       doc: 'Exchange_for_Swap_Trade'
     10:
-      id: 'exchangefor_physical_trade_cash_leg'
+      id: 'exchange_for_physical_trade_cash_leg'
       doc: 'Exchange_for_Physical_Trade_Cash_Leg'
     11:
       id: 'strategy_leg_conventional_trade'
       doc: 'Strategy_Leg_Conventional_Trade'
     12:
-      id: 'strategy_leg_largein_scale_li_s_trade'
+      id: 'strategy_leg_large_in_scale_lis_trade'
       doc: 'Strategy_Leg_Large_in_Scale_LiS_Trade'
     13:
       id: 'strategy_leg_basis_trade'
@@ -3946,7 +3754,7 @@ enums:
       id: 'trade_cancellation'
       doc: 'Trade_Cancellation'
     25:
-      id: 'outof_market_trade'
+      id: 'out_of_market_trade'
       doc: 'Out_of_Market_Trade'
     26:
       id: 'delta_neutral_trade_underlying_cash_leg'
@@ -3961,10 +3769,10 @@ enums:
       id: 'secondary_listing_trade'
       doc: 'Secondary_Listing_Trade'
     30:
-      id: 'requestfor_cross_trade'
+      id: 'request_for_cross_trade'
       doc: 'Request_for_Cross_Trade'
     31:
-      id: 'requestforcrossstrategy_leg_trade'
+      id: 'request_for_cross_strategy_leg_trade'
       doc: 'Request_for_cross_strategy_Leg_Trade'
     32:
       id: 'trade_publication'
@@ -3979,28 +3787,28 @@ enums:
       id: 'total_traded_volume'
       doc: 'Total_Traded_Volume'
     37:
-      id: 'etfmtfnav_tradepriceinbp'
+      id: 'etf_mtf_nav_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Trade_price_in_bp'
     38:
-      id: 'etfmtfnav_dark_tradepriceinbp'
+      id: 'etf_mtf_nav_dark_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Dark_Trade_price_in_bp'
     39:
-      id: 'guaranteed_cross_negotiateddeal_nliq'
+      id: 'guaranteed_cross_negotiated_deal_nliq'
       doc: 'Guaranteed_Cross_Negotiated_deal_NLIQ'
     40:
-      id: 'guaranteed_cross_negotiateddeal_oilq'
+      id: 'guaranteed_cross_negotiated_deal_oilq'
       doc: 'Guaranteed_Cross_Negotiated_deal_OILQ'
     41:
-      id: 'largein_scale_trade'
+      id: 'large_in_scale_trade'
       doc: 'Large_in_Scale_Trade'
     42:
-      id: 'largein_scale_tradeinbasispoints'
+      id: 'large_in_scale_trade_in_basis_points'
       doc: 'Large_in_Scale_Trade_in_basis_points'
     43:
-      id: 'largein_scale_package_tradeinbasispoints'
+      id: 'large_in_scale_package_trade_in_basis_points'
       doc: 'Large_in_Scale_Package_Trade_in_basis_points'
     44:
-      id: 'strategy_leg_largein_scale_tradeinbasispoints'
+      id: 'strategy_leg_large_in_scale_trade_in_basis_points'
       doc: 'Strategy_Leg_Large_in_Scale_Trade_in_basis_points'
     45:
       id: 'trade_reversal'
@@ -4021,13 +3829,13 @@ enums:
       id: 'odd_lot'
       doc: 'Odd_Lot'
     100:
-      id: 'conventional_trade_provisionalprice'
+      id: 'conventional_trade_provisional_price'
       doc: 'Conventional_Trade___Provisional_price'
     101:
-      id: 'largein_scale_li_s_trade_provisionalprice'
+      id: 'large_in_scale_lis_trade_provisional_price'
       doc: 'Large_in_Scale__LiS__Trade___Provisional_price'
     102:
-      id: 'largein_scale_li_s_package_trade_provisionalprice'
+      id: 'large_in_scale_lis_package_trade_provisional_price'
       doc: 'Large_in_Scale__LiS__Package_Trade___Provisional_price'
     103:
       id: 'issuing_or_tender_offer_trade'
@@ -4037,131 +3845,131 @@ enums:
       doc: 'RFQ_Trade'
   kill_reason:
     1:
-      id: 'order_cancelledby_client'
+      id: 'order_cancelled_by_client'
       doc: 'Order_Cancelled_by_Client'
     2:
       id: 'order_expired'
       doc: 'Order_Expired'
     3:
-      id: 'order_cancelledby_market_operations'
+      id: 'order_cancelled_by_market_operations'
       doc: 'Order_Cancelled_by_Market_Operations'
     4:
-      id: 'order_eliminateddueto_corporate_event'
+      id: 'order_eliminated_due_to_corporate_event'
       doc: 'Order_Eliminated_due_to_Corporate_Event'
     5:
-      id: 'doneforday'
+      id: 'done_for_day'
       doc: 'Done_for_day'
     6:
-      id: 'cancelled_mt_linanempty_order_book'
+      id: 'cancelled_mtl_in_an_empty_order_book'
       doc: 'Cancelled_MTL_in_an_empty_Order_Book'
     7:
-      id: 'cancelledby_stp'
+      id: 'cancelled_by_stp'
       doc: 'Cancelled_by_STP'
     8:
-      id: 'remainingquantitykilled_ioc'
+      id: 'remaining_quantity_killed_ioc'
       doc: 'Remaining_quantity_killed_IOC'
     9:
-      id: 'beginningof_pako_period'
+      id: 'beginning_of_pako_period'
       doc: 'Beginning_of_PAKO_Period'
     11:
-      id: 'order_cancelleddueto_cancel_on_disconnect_mechanism'
+      id: 'order_cancelled_due_to_cancel_on_disconnect_mechanism'
       doc: 'Order_Cancelled_due_to_Cancel_On_Disconnect_Mechanism'
     12:
-      id: 'rf_qexpired'
+      id: 'rfq_expired'
       doc: 'RFQ_expired_'
     13:
-      id: 'rf_qpartiallyorfullymatchedwithothercounterparts'
+      id: 'rfq_partially_or_fully_matched_with_other_counterparts'
       doc: 'RFQ_partially_or_fully_matched_with_other_counterparts'
     14:
-      id: 'rf_qcancelledbytheissuer'
+      id: 'rfq_cancelled_by_the_issuer'
       doc: 'RFQ_cancelled_by_the_issuer'
     15:
-      id: 'rfq_notmatchedduetoissuerordersfeatures'
+      id: 'rfq_not_matched_due_to_issuer_orders_features'
       doc: 'RFQ_Not_matched_due_to_issuer_orders_features'
     16:
-      id: 'quotecancelleddueto_knock_out'
+      id: 'quote_cancelled_due_to_knock_out'
       doc: 'Quote_cancelled_due_to_Knock_Out'
     17:
-      id: 'ordercancelledduetoa_killcommand'
+      id: 'order_cancelled_due_to_a_kill_command'
       doc: 'Order_cancelled_due_to_a_Kill_command'
     18:
-      id: 'ordercancelleddueto_static_collars'
+      id: 'order_cancelled_due_to_static_collars'
       doc: 'Order_cancelled_due_to_Static_Collars'
     19:
-      id: 'lp_ordercancelleddueto_rf_qexpiration'
+      id: 'lp_order_cancelled_due_to_rfq_expiration'
       doc: 'LP_Order_cancelled_due_to_RFQ_expiration'
     20:
-      id: 'lp_ordercancelleddueto_rf_qcancellation'
+      id: 'lp_order_cancelled_due_to_rfq_cancellation'
       doc: 'LP_Order_cancelled_due_to_RFQ_cancellation'
     21:
-      id: 'rfq_remainingquantitykilled'
+      id: 'rfq_remaining_quantity_killed'
       doc: 'RFQ_Remaining_quantity_killed'
     22:
-      id: 'lp_ordercancelleddueto_rf_qconfirmation'
+      id: 'lp_order_cancelled_due_to_rfq_confirmation'
       doc: 'LP_Order_cancelled_due_to_RFQ_confirmation'
     23:
-      id: 'ordercancelleddueto_market_maker_protection'
+      id: 'order_cancelled_due_to_market_maker_protection'
       doc: 'Order_cancelled_due_to_Market_Maker_Protection'
     24:
-      id: 'ordercancelledbyclearingriskmanager'
+      id: 'order_cancelled_by_clearing_risk_manager'
       doc: 'Order_cancelled_by_clearing_risk_manager'
     25:
-      id: 'ordercancelledbymemberriskmanager'
+      id: 'order_cancelled_by_member_risk_manager'
       doc: 'Order_cancelled_by_member_risk_manager'
     26:
-      id: 'ordercancelleddueto_trade_price_validation'
+      id: 'order_cancelled_due_to_trade_price_validation'
       doc: 'Order_cancelled_due_to_Trade_Price_Validation'
     30:
-      id: 'conditional_ordercancelleddueto_potential_matching'
+      id: 'conditional_order_cancelled_due_to_potential_matching'
       doc: 'Conditional_Order_cancelled_due_to_Potential_Matching'
     31:
-      id: 'order_cancelledduetobreachof_ownership_limit'
+      id: 'order_cancelled_due_to_breach_of_ownership_limit'
       doc: 'Order_Cancelled_due_to_breach_of_Ownership_Limit'
     32:
-      id: 'order_cancelledduetobreachof_credit_limit'
+      id: 'order_cancelled_due_to_breach_of_credit_limit'
       doc: 'Order_Cancelled_due_to_breach_of_Credit_Limit'
     33:
-      id: 'order_cancelledupon_cs_drequest'
+      id: 'order_cancelled_upon_csd_request'
       doc: 'Order_Cancelled_upon_CSD_request'
     34:
-      id: 'order_cancelledduetobreachof_short_selling_limit'
+      id: 'order_cancelled_due_to_breach_of_short_selling_limit'
       doc: 'Order_Cancelled_due_to_breach_of_Short_Selling_Limit'
     35:
-      id: 'order_cancelleddueto_instrumentnotbeing_eligiblefor_margin'
+      id: 'order_cancelled_due_to_instrument_not_being_eligible_for_margin'
       doc: 'Order_Cancelled_due_to_Instrument_not_being_Eligible_for_Margin'
     36:
-      id: 'order_cancelledduetoapotentialtradeoutside_fs_plimits'
+      id: 'order_cancelled_due_to_a_potential_trade_outside_fsp_limits'
       doc: 'Order_Cancelled_due_to_a_potential_trade_outside_FSP_limits'
     37:
       id: 'remaining_rfc_quantity_cancelled'
       doc: 'Remaining_RFC_Quantity_Cancelled'
     38:
-      id: 'order_cancelledduetoanincorrect_reactor_response'
+      id: 'order_cancelled_due_to_an_incorrect_reactor_response'
       doc: 'Order_Cancelled_due_to_an_incorrect_Reactor_Response'
     39:
-      id: 'order_cancelleddueto_instrumentnot_eligiblefor_short_selling'
+      id: 'order_cancelled_due_to_instrument_not_eligible_for_short_selling'
       doc: 'Order_Cancelled_due_to_Instrument_not_Eligible_for_ShortSelling'
     40:
-      id: 'order_cancelledduetobreachof_short_sell_price_check'
+      id: 'order_cancelled_due_to_breach_of_short_sell_price_check'
       doc: 'Order_Cancelled_due_to_breach_of_ShortSell_Price_Check'
     41:
-      id: 'ordercancelleddueto_order_price_control_collarbreach'
+      id: 'order_cancelled_due_to_order_price_control_collar_breach'
       doc: 'Order_cancelled_due_to_Order_Price_Control_Collar_breach'
     42:
-      id: 'ordercancelleddueto_execution_prevention_across_all_firms'
+      id: 'order_cancelled_due_to_execution_prevention_across_all_firms'
       doc: 'Order_cancelled_due_to_Execution_Prevention_Across_All_Firms'
     43:
-      id: 'cancelleddueto_breachof_me_psetbyaclearingriskmanager'
+      id: 'cancelled_due_to_breach_of_mep_set_by_a_clearing_risk_manager'
       doc: 'Cancelled_due_to_Breach_of_MEP_set_by_a_clearing_risk_manager'
     44:
-      id: 'cancelleddueto_breachof_me_psetbyamemberriskmanager'
+      id: 'cancelled_due_to_breach_of_mep_set_by_a_member_risk_manager'
       doc: 'Cancelled_due_to_Breach_of_MEP_set_by_a_member_risk_manager'
   collar_rej_type:
     1:
-      id: 'lowdynamiccollar'
+      id: 'low_dynamic_collar'
       doc: 'Low_dynamic_collar'
     2:
-      id: 'highdynamiccollar'
+      id: 'high_dynamic_collar'
       doc: 'High_dynamic_collar'
   counterparty_reason_type:
     1:
@@ -4171,13 +3979,13 @@ enums:
       id: 'internal_clearing_service'
       doc: 'Internal_Clearing_Service'
     3:
-      id: 'primary_market_modelandnotbroadcasttothe_clearing_house'
+      id: 'primary_market_model_and_not_broadcast_to_the_clearing_house'
       doc: 'Primary_Market_Model_and_not_broadcast_to_the_Clearing_House'
     4:
       id: 'public_auctions_market_vpu'
       doc: 'Public_Auctions_Market_VPU'
     5:
-      id: 'nonclearableinstrument'
+      id: 'non_clearable_instrument'
       doc: 'Non_clearable_instrument'
     6:
       id: 'firm_id_publication_rfq'
@@ -4187,7 +3995,7 @@ enums:
       doc: 'Bilateral_Settlement_'
   wholesale_trade_type:
     0:
-      id: 'largein_scale_trade_formerly_block_trade'
+      id: 'large_in_scale_trade_formerly_block_trade'
       doc: 'Large_in_Scale_Trade_Formerly_Block_Trade'
     1:
       id: 'against_actual'
@@ -4207,10 +4015,10 @@ enums:
       id: 'good_till_cancel'
       doc: 'Good_Till_Cancel'
     3:
-      id: 'immediateor_cancel'
+      id: 'immediate_or_cancel'
       doc: 'Immediate_or_Cancel'
     6:
-      id: 'goodtill_date'
+      id: 'good_till_date'
       doc: 'Good_till_Date'
     10:
       id: 'good_till_month_gtm'
@@ -4230,51 +4038,51 @@ enums:
       doc: 'Peg_Market'
   technical_origin:
     1:
-      id: 'indextradingarbitrage'
+      id: 'index_trading_arbitrage'
       doc: 'Index_trading_arbitrage'
     2:
-      id: 'portfoliostrategy'
+      id: 'portfolio_strategy'
       doc: 'Portfolio_strategy'
     3:
-      id: 'unwindorder'
+      id: 'unwind_order'
       doc: 'Unwind_order'
     4:
-      id: 'otherordersdefault'
+      id: 'other_orders_default'
       doc: 'Other_orders__default'
     5:
-      id: 'crossmargining'
+      id: 'cross_margining'
       doc: 'Cross_margining'
   clearing_instruction_optional:
     0:
-      id: 'processnormallyformerly_systematicposting'
+      id: 'process_normally_formerly_systematic_posting'
       doc: 'Process_normally__formerly_Systematic_posting_'
     8:
-      id: 'manualmode'
+      id: 'manual_mode'
       doc: 'Manual_mode'
     9:
-      id: 'automaticpostingmode'
+      id: 'automatic_posting_mode'
       doc: 'Automatic_posting_mode'
     10:
-      id: 'automaticgiveupmode'
+      id: 'automatic_give_up_mode'
       doc: 'Automatic_give_up_mode'
     4008:
-      id: 'automaticandaccountauthorization'
+      id: 'automatic_and_account_authorization'
       doc: 'Automatic_and_account_authorization'
     4009:
-      id: 'manualandaccountauthorization'
+      id: 'manual_and_account_authorization'
       doc: 'Manual_and_account_authorization'
     4010:
-      id: 'giveuptosinglefirm'
+      id: 'give_up_to_single_firm'
       doc: 'Give_up_to_single_firm'
   trading_capacity_optional:
     1:
-      id: 'dealingonownaccount'
+      id: 'dealing_on_own_account'
       doc: 'Dealing_on_own_account'
     2:
-      id: 'matchedprincipal'
+      id: 'matched_principal'
       doc: 'Matched_principal'
     3:
-      id: 'anyothercapacity'
+      id: 'any_other_capacity'
       doc: 'Any_other_capacity'
   account_type_cross:
     1:
@@ -4311,7 +4119,7 @@ enums:
       id: 'liquidity_contract'
       doc: 'Liquidity_Contract'
     13:
-      id: 'undertakingfor_collective_investment'
+      id: 'undertaking_for_collective_investment'
       doc: 'Undertaking_for_Collective_Investment'
     14:
       id: 'omega_client'
@@ -4321,10 +4129,10 @@ enums:
       doc: 'Ceres_Client'
   market_phase_flag:
     1:
-      id: 'continuoustradingonlydefault'
+      id: 'continuous_trading_only_default'
       doc: 'Continuous_trading_only__default_'
     2:
-      id: 'trading_at_last_ta_ltradingonly'
+      id: 'trading_at_last_tal_trading_only'
       doc: 'Trading_At_Last__TAL__trading_only'
     3:
       id: 'both'
@@ -4348,7 +4156,7 @@ enums:
       id: 'price'
       doc: 'Price'
     2:
-      id: 'spreadinbasispoints'
+      id: 'spread_in_basis_points'
       doc: 'Spread_in_basis_points'
     3:
       id: 'spread'
@@ -4390,7 +4198,7 @@ enums:
       id: 'algorithm'
       doc: 'Algorithm'
     23:
-      id: 'firmor_legal_entity'
+      id: 'firm_or_legal_entity'
       doc: 'Firm_or_Legal_Entity'
     24:
       id: 'natural_person'
@@ -4420,25 +4228,25 @@ enums:
       id: 'good_till_cancel'
       doc: 'Good_Till_Cancel'
     2:
-      id: 'validfor_uncrossing'
+      id: 'valid_for_uncrossing'
       doc: 'Valid_for_Uncrossing'
     3:
-      id: 'immediateor_cancel'
+      id: 'immediate_or_cancel'
       doc: 'Immediate_or_Cancel'
     4:
-      id: 'fillor_kill'
+      id: 'fill_or_kill'
       doc: 'Fill_or_Kill'
     5:
-      id: 'goodtill_time'
+      id: 'good_till_time'
       doc: 'Good_till_Time'
     6:
-      id: 'goodtill_date'
+      id: 'good_till_date'
       doc: 'Good_till_Date'
     7:
-      id: 'validfor_closing_uncrossing'
+      id: 'valid_for_closing_uncrossing'
       doc: 'Valid_for_Closing_Uncrossing'
     8:
-      id: 'validfor_session'
+      id: 'valid_for_session'
       doc: 'Valid_for_Session'
     10:
       id: 'good_till_month_gtm'
@@ -4472,16 +4280,16 @@ enums:
       id: 'implied_offer'
       doc: 'Implied_Offer'
     10:
-      id: 'requestfor_quote'
+      id: 'request_for_quote'
       doc: 'Request_for_Quote'
     11:
-      id: 'requestfor_quote_bid'
+      id: 'request_for_quote_bid'
       doc: 'Request_for_Quote_Bid'
     12:
-      id: 'requestfor_size'
+      id: 'request_for_size'
       doc: 'Request_for_Size'
     13:
-      id: 'requestfor_quote_offer'
+      id: 'request_for_quote_offer'
       doc: 'Request_for_Quote_Offer'
     14:
       id: 'high_dynamic_collar'
@@ -4505,19 +4313,19 @@ enums:
       id: 'conventional_trade'
       doc: 'Conventional_Trade'
     25:
-      id: 'requestfor_cross_rfc_queued'
+      id: 'request_for_cross_rfc_queued'
       doc: 'Request_for_Cross_RFC_Queued'
     26:
-      id: 'requestfor_cross_rfc'
+      id: 'request_for_cross_rfc'
       doc: 'Request_for_Cross_RFC'
     27:
-      id: 'largein_scale_li_s_trade'
+      id: 'large_in_scale_lis_trade'
       doc: 'Large_in_Scale_LiS_Trade'
     28:
       id: 'basis_trade'
       doc: 'Basis_Trade'
     29:
-      id: 'largein_scale_li_s_package_trade'
+      id: 'large_in_scale_lis_package_trade'
       doc: 'Large_in_Scale_LiS_Package_Trade'
     30:
       id: 'guaranteed_cross_trade'
@@ -4529,19 +4337,19 @@ enums:
       id: 'asset_allocation_trade'
       doc: 'Asset_Allocation_Trade'
     34:
-      id: 'exchangefor_swap_trade'
+      id: 'exchange_for_swap_trade'
       doc: 'Exchange_for_Swap_Trade'
     35:
       id: 'dark_trade'
       doc: 'Dark_Trade'
     36:
-      id: 'exchangefor_physical_trade_cash_leg'
+      id: 'exchange_for_physical_trade_cash_leg'
       doc: 'Exchange_for_Physical_Trade_Cash_Leg'
     37:
       id: 'strategy_leg_conventional_trade'
       doc: 'Strategy_Leg_Conventional_Trade'
     38:
-      id: 'strategy_leg_largein_scale_li_s_trade'
+      id: 'strategy_leg_large_in_scale_lis_trade'
       doc: 'Strategy_Leg_Large_in_Scale_LiS_Trade'
     39:
       id: 'strategy_leg_basis_trade'
@@ -4571,7 +4379,7 @@ enums:
       id: 'trade_cancellation'
       doc: 'Trade_Cancellation'
     51:
-      id: 'outof_market_trade'
+      id: 'out_of_market_trade'
       doc: 'Out_of_Market_Trade'
     52:
       id: 'delta_neutral_trade_underlying_cash_leg'
@@ -4586,10 +4394,10 @@ enums:
       id: 'secondary_listing_trade'
       doc: 'Secondary_Listing_Trade'
     56:
-      id: 'requestfor_cross_trade'
+      id: 'request_for_cross_trade'
       doc: 'Request_for_Cross_Trade'
     57:
-      id: 'requestfor_cross_strategy_leg_trade'
+      id: 'request_for_cross_strategy_leg_trade'
       doc: 'Request_for_Cross_Strategy_Leg_Trade'
     58:
       id: 'new_bid_with_liquidity_provider'
@@ -4613,10 +4421,10 @@ enums:
       id: 'market_vwap_operation_trade'
       doc: 'Market_VWAP_Operation_Trade'
     66:
-      id: 'requestfor_size_bid'
+      id: 'request_for_size_bid'
       doc: 'Request_for_Size_Bid'
     67:
-      id: 'requestfor_size_offer'
+      id: 'request_for_size_offer'
       doc: 'Request_for_Size_Offer'
     70:
       id: 'low_lp_collar'
@@ -4625,43 +4433,43 @@ enums:
       id: 'high_lp_collar'
       doc: 'High_LP_Collar'
     72:
-      id: 'etfmtfnav_tradepriceinbp'
+      id: 'etf_mtf_nav_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Trade_price_in_bp'
     73:
-      id: 'etfmtfnav_dark_tradepriceinbp'
+      id: 'etf_mtf_nav_dark_trade_price_in_bp'
       doc: 'ETF_MTF_NAV_Dark_Trade_price_in_bp'
     74:
-      id: 'new_bidon_wholesale_rfc'
+      id: 'new_bid_on_wholesale_rfc'
       doc: 'New_Bid_on_Wholesale_RFC'
     75:
-      id: 'new_offeron_wholesale_rfc'
+      id: 'new_offer_on_wholesale_rfc'
       doc: 'New_Offer_on_Wholesale_RFC'
     76:
-      id: 'updated_bidon_wholesale_rfc'
+      id: 'updated_bid_on_wholesale_rfc'
       doc: 'Updated_Bid_on_Wholesale_RFC'
     77:
-      id: 'updated_offeron_wholesale_rfc'
+      id: 'updated_offer_on_wholesale_rfc'
       doc: 'Updated_Offer_on_Wholesale_RFC'
     78:
       id: 'clear_wholesale_rfc'
       doc: 'Clear_Wholesale_RFC'
     79:
-      id: 'guaranteed_cross_negotiateddeal_nliq'
+      id: 'guaranteed_cross_negotiated_deal_nliq'
       doc: 'Guaranteed_Cross_Negotiated_deal_NLIQ'
     80:
-      id: 'guaranteed_cross_negotiateddeal_oilq'
+      id: 'guaranteed_cross_negotiated_deal_oilq'
       doc: 'Guaranteed_Cross_Negotiated_deal_OILQ'
     81:
-      id: 'largein_scale_trade'
+      id: 'large_in_scale_trade'
       doc: 'Large_in_Scale_Trade'
     82:
-      id: 'largein_scale_tradeinbasispoints'
+      id: 'large_in_scale_trade_in_basis_points'
       doc: 'Large_in_Scale_Trade_in_basis_points'
     83:
-      id: 'largein_scale_package_tradeinbasispoints'
+      id: 'large_in_scale_package_trade_in_basis_points'
       doc: 'Large_in_Scale_Package_Trade_in_basis_points'
     84:
-      id: 'strategy_leg_largein_scale_tradeinbasispoints'
+      id: 'strategy_leg_large_in_scale_trade_in_basis_points'
       doc: 'Strategy_Leg_Large_in_Scale_Trade_in_basis_points'
     86:
       id: 'new_bid_rfq_answer'
@@ -4706,7 +4514,7 @@ enums:
       id: 'mid_point_bbo'
       doc: 'MidPoint_BBO'
     100:
-      id: 'conventional_trade_provisionalprice'
+      id: 'conventional_trade_provisional_price'
       doc: 'Conventional_Trade___Provisional_price'
     101:
       id: 'high_order_price_control_collar'
@@ -4740,13 +4548,13 @@ enums:
       doc: 'Clear_Book'
   trading_capacity:
     1:
-      id: 'dealingonownaccount'
+      id: 'dealing_on_own_account'
       doc: 'Dealing_on_own_account'
     2:
-      id: 'matchedprincipal'
+      id: 'matched_principal'
       doc: 'Matched_principal'
     3:
-      id: 'anyothercapacity'
+      id: 'any_other_capacity'
       doc: 'Any_other_capacity'
   execution_phase:
     1:
@@ -4794,7 +4602,7 @@ enums:
       doc: 'Ceres_Client'
   lp_role:
     1:
-      id: 'liquidity_provideror_market_maker'
+      id: 'liquidity_provider_or_market_maker'
       doc: 'Liquidity_Provider_or_Market_Maker'
     3:
       id: 'retail_liquidity_provider'
@@ -4824,19 +4632,19 @@ enums:
       doc: 'Cancellation'
   afq_reason:
     1:
-      id: 'quotecancelledbythe_liquidity_provider'
+      id: 'quote_cancelled_by_the_liquidity_provider'
       doc: 'Quote_cancelled_by_the_Liquidity_Provider'
     2:
-      id: 'quotecancelledby_market_control'
+      id: 'quote_cancelled_by_market_control'
       doc: 'Quote_cancelled_by_Market_Control'
     3:
-      id: 'noquote_mminutesbeforeanuncrossing'
+      id: 'no_quote_m_minutes_before_an_uncrossing'
       doc: 'No_quote_M_minutes_before_an_uncrossing'
     4:
-      id: 'noquote_ssecondsbeforeanuncrossing'
+      id: 'no_quote_s_seconds_before_an_uncrossing'
       doc: 'No_quote_S_seconds_before_an_uncrossing'
     5:
-      id: 'quotecompletelymatched'
+      id: 'quote_completely_matched'
       doc: 'Quote_completely_matched'
   declaration_event_type:
     1:
@@ -4861,23 +4669,23 @@ enums:
       id: 'expired'
       doc: 'Expired'
     8:
-      id: 'eliminatedbythe_system'
+      id: 'eliminated_by_the_system'
       doc: 'Eliminated_by_the_System'
     9:
-      id: 'declaration_createdby_mo'
+      id: 'declaration_created_by_mo'
       doc: 'Declaration_Created_by_MO'
     10:
-      id: 'cancelled_upon_cs_drequest'
+      id: 'cancelled_upon_csd_request'
       doc: 'Cancelled_Upon_CSD_request'
   declaration_status:
     1:
-      id: 'new_waitingfor_counterparty_confirmation'
+      id: 'new_waiting_for_counterparty_confirmation'
       doc: 'New_Waiting_for_Counterparty_Confirmation'
     2:
-      id: 'confirmedby_counterparty'
+      id: 'confirmed_by_counterparty'
       doc: 'Confirmed_by_Counterparty'
     3:
-      id: 'refusedby_counterparty'
+      id: 'refused_by_counterparty'
       doc: 'Refused_by_Counterparty'
     4:
       id: 'pending_cancellation'
@@ -4895,16 +4703,16 @@ enums:
       id: 'restated'
       doc: 'Restated'
     9:
-      id: 'expirationofapendingdeclaration'
+      id: 'expiration_of_a_pending_declaration'
       doc: 'Expiration_of_a_pending_declaration'
     10:
-      id: 'eliminationofapendingdeclaration'
+      id: 'elimination_of_a_pending_declaration'
       doc: 'Elimination_of_a_pending_declaration'
     11:
-      id: 'eliminationofaprematcheddeclarationfollowinga_ce'
+      id: 'elimination_of_a_prematched_declaration_following_a_ce'
       doc: 'Elimination_of_a_prematched_declaration_following_a_CE'
     12:
-      id: 'eliminationofaprematcheddeclarationby_moc'
+      id: 'elimination_of_a_prematched_declaration_by_moc'
       doc: 'Elimination_of_a_prematched_declaration_by_MOC'
     13:
       id: 'pre_matched'
@@ -4921,26 +4729,26 @@ enums:
       doc: 'Cross'
   operation_type:
     1:
-      id: 'declarationofatradeoutsidethebook'
+      id: 'declaration_of_a_trade_outside_the_book'
       doc: 'Declaration_of_a_trade_outside_the_book'
     4:
-      id: 'fundorderquantity'
+      id: 'fund_order_quantity'
       doc: 'Fund_order__quantity_'
     5:
-      id: 'declarationofa_vwa_ptransaction'
+      id: 'declaration_of_a_vwap_transaction'
       doc: 'Declaration_of_a_VWAP_transaction'
     6:
-      id: 'fundordercashamount'
+      id: 'fund_order_cash_amount'
       doc: 'Fund_order__cash_amount_'
     7:
-      id: 'declarationofatradeona_secondarylistingplace'
+      id: 'declaration_of_a_trade_on_a_secondary_listing_place'
       doc: 'Declaration_of_a_trade_on_a_Secondary_listing_place'
   guarantee_flag:
     1:
-      id: 'clearedbutnot_guaranteed'
+      id: 'cleared_but_not_guaranteed'
       doc: 'Cleared_but_not_Guaranteed'
     2:
-      id: 'clearedand_guaranteed'
+      id: 'cleared_and_guaranteed'
       doc: 'Cleared_and_Guaranteed'
   transaction_price_type:
     1:
@@ -4950,29 +4758,29 @@ enums:
       id: 'non_price_forming_trade'
       doc: 'Non_Price_Forming_Trade'
     3:
-      id: 'trade_not_contributingto_price_discovery_process'
+      id: 'trade_not_contributing_to_price_discovery_process'
       doc: 'Trade_Not_Contributing_to_Price_Discovery_Process'
     4:
       id: 'dark_trade'
       doc: 'Dark_Trade'
   declaration_kill_reason:
     1:
-      id: 'canceledby_entering_firm'
+      id: 'canceled_by_entering_firm'
       doc: 'Canceled_by_Entering_Firm'
     2:
-      id: 'refusedby_counterpart'
+      id: 'refused_by_counterpart'
       doc: 'Refused_by_Counterpart'
     3:
-      id: 'canceledby_mo'
+      id: 'canceled_by_mo'
       doc: 'Canceled_by_MO'
     4:
       id: 'expired'
       doc: 'Expired'
     5:
-      id: 'eliminatedbythe_system'
+      id: 'eliminated_by_the_system'
       doc: 'Eliminated_by_the_System'
     6:
-      id: 'cancelled_upon_cs_drequest'
+      id: 'cancelled_upon_csd_request'
       doc: 'Cancelled_Upon_CSD_request'
   session_optional:
     0:
@@ -5007,10 +4815,10 @@ enums:
       doc: 'Session_9'
   guarantee_flag_optional:
     1:
-      id: 'clearedbutnot_guaranteed'
+      id: 'cleared_but_not_guaranteed'
       doc: 'Cleared_but_not_Guaranteed'
     2:
-      id: 'clearedand_guaranteed'
+      id: 'cleared_and_guaranteed'
       doc: 'Cleared_and_Guaranteed'
   exec_phase:
     1:
@@ -5033,10 +4841,10 @@ enums:
       id: 'lit_regular_trade'
       doc: 'LitRegular_Trade'
     1:
-      id: 'dark_tradeand_immediate_publication'
+      id: 'dark_trade_and_immediate_publication'
       doc: 'Dark_Trade_and_Immediate_Publication'
     2:
-      id: 'dark_tradeand_deferred_publication'
+      id: 'dark_trade_and_deferred_publication'
       doc: 'Dark_Trade_and_Deferred_Publication'
   account_type_internal_optional:
     1:
@@ -5076,7 +4884,7 @@ enums:
       id: 'liquidity_contract'
       doc: 'Liquidity_Contract'
     13:
-      id: 'undertakingfor_collective_investment'
+      id: 'undertaking_for_collective_investment'
       doc: 'Undertaking_for_Collective_Investment'
     14:
       id: 'omega_client'
@@ -5086,25 +4894,25 @@ enums:
       doc: 'Ceres_Client'
   clearing_instruction:
     0:
-      id: 'processnormallyformerly_systematicposting'
+      id: 'process_normally_formerly_systematic_posting'
       doc: 'Process_normally__formerly_Systematic_posting_'
     8:
-      id: 'manualmode'
+      id: 'manual_mode'
       doc: 'Manual_mode'
     9:
-      id: 'automaticpostingmode'
+      id: 'automatic_posting_mode'
       doc: 'Automatic_posting_mode'
     10:
-      id: 'automaticgiveupmode'
+      id: 'automatic_give_up_mode'
       doc: 'Automatic_give_up_mode'
     4008:
-      id: 'automaticandaccountauthorization'
+      id: 'automatic_and_account_authorization'
       doc: 'Automatic_and_account_authorization'
     4009:
-      id: 'manualandaccountauthorization'
+      id: 'manual_and_account_authorization'
       doc: 'Manual_and_account_authorization'
     4010:
-      id: 'giveuptosinglefirm'
+      id: 'give_up_to_single_firm'
       doc: 'Give_up_to_single_firm'
   account_type_optional:
     1:

@@ -203,11 +203,11 @@ types:
         type: s1
         enum: status
         doc: 'status'
-      - id: instrument_definition_message_large_tick_sizes_groups
-        type: instrument_definition_message_large_tick_sizes_groups
+      - id: large_tick_sizes_groups
+        type: large_tick_sizes_groups
         doc: 'largeTickSizes Block'
-      - id: instrument_definition_message_legs_groups
-        type: instrument_definition_message_legs_groups
+      - id: legs_groups
+        type: legs_groups
         doc: 'legs Block'
   flags:
     meta:
@@ -225,13 +225,13 @@ types:
       - id: reserved_4_to_8
         type: b5
         doc: '5 reserved bits'
-  instrument_definition_message_large_tick_sizes_groups:
+  large_tick_sizes_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: instrument_definition_message_large_tick_sizes_group
-        type: instrument_definition_message_large_tick_sizes_group
+      - id: large_tick_sizes_group
+        type: large_tick_sizes_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'largeTickSizes'
@@ -243,7 +243,7 @@ types:
       - id: num_in_group
         type: u2
         doc: 'numInGroup'
-  instrument_definition_message_large_tick_sizes_group:
+  large_tick_sizes_group:
     seq:
       - id: large_tick_size
         type: decimal_s8_9
@@ -254,17 +254,17 @@ types:
       - id: block_extension
         size: _parent.group_size_encoding.block_length - 16
         doc: 'Bytes the stated block holds beyond the 16 this version reads'
-  instrument_definition_message_legs_groups:
+  legs_groups:
     seq:
       - id: group_size_encoding
         type: group_size_encoding
         doc: 'groupSizeEncoding'
-      - id: instrument_definition_message_legs_group
-        type: instrument_definition_message_legs_group
+      - id: legs_group
+        type: legs_group
         repeat: expr
         repeat-expr: group_size_encoding.num_in_group
         doc: 'legs'
-  instrument_definition_message_legs_group:
+  legs_group:
     seq:
       - id: leg_instrument_id
         type: s8

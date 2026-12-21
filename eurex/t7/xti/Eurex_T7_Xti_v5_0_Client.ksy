@@ -1232,17 +1232,17 @@ enums:
       doc: 'Non-persistent and Book or Cancel order (FIX value ''Q 6'')'
   trading_session_sub_id:
     2:
-      id: 'openingauction'
+      id: 'opening_auction'
       doc: 'Opening or opening auction'
     4:
-      id: 'closingauction'
+      id: 'closing_auction'
       doc: 'Closing or closing auction'
     8:
       id: 'any_auction'
       doc: 'Any auction'
   stop_px_indicator:
     0:
-      id: 'donotoverwrite'
+      id: 'do_not_overwrite'
       doc: 'Do not overwrite'
     1:
       id: 'overwrite'
@@ -1259,17 +1259,17 @@ enums:
       doc: 'MarketMaker'
   ownership_indicator:
     0:
-      id: 'no_changeof_ownership'
+      id: 'no_change_of_ownership'
       doc: 'Do not change ownership'
     1:
-      id: 'changeto_executing_trader'
+      id: 'change_to_executing_trader'
       doc: 'Change ownership to executing party (User ID)'
   mass_action_type:
     1:
-      id: 'suspendquotes'
+      id: 'suspend_quotes'
       doc: 'Suspend quotes'
     2:
-      id: 'releasequotes'
+      id: 'release_quotes'
       doc: 'Release quotes from suspension'
   ref_appl_id:
     1:
@@ -1279,20 +1279,20 @@ enums:
       id: 'news'
       doc: 'News'
     3:
-      id: 'serviceavailability'
+      id: 'service_availability'
       doc: 'Service Availability'
     4:
-      id: 'sessiondata'
+      id: 'session_data'
       doc: 'Session Data'
     5:
-      id: 'listenerdata'
+      id: 'listener_data'
       doc: 'Listener Data'
     6:
       id: 'risk_control'
       doc: 'Risk Control'
   appl_id_status:
     105:
-      id: 'outboundconversionerror'
+      id: 'outbound_conversion_error'
       doc: 'Error converting response or broadcast'
   session_status:
     0:
@@ -1316,13 +1316,13 @@ enums:
       id: 'news'
       doc: 'News'
     3:
-      id: 'serviceavailability'
+      id: 'service_availability'
       doc: 'Service Availability'
     4:
-      id: 'sessiondata'
+      id: 'session_data'
       doc: 'Session Data'
     5:
-      id: 'listenerdata'
+      id: 'listener_data'
       doc: 'Listener Data'
     6:
       id: 'risk_control'
@@ -1376,7 +1376,7 @@ enums:
       id: 'volatility_interruption'
       doc: 'Volatility Interruption'
     111:
-      id: 'producttemporarilynottradeable'
+      id: 'product_temporarily_not_tradeable'
       doc: 'Product temporarily not tradeable'
     113:
       id: 'instrument_stopped'
@@ -1513,7 +1513,7 @@ enums:
       id: 'new_field'
       doc: 'New'
     0x31:
-      id: 'partiallyfilled'
+      id: 'partially_filled'
       doc: 'Partially filled'
     0x32:
       id: 'filled'
@@ -1538,7 +1538,7 @@ enums:
       id: 'replaced'
       doc: 'Replaced'
     0x36:
-      id: 'pending_cancele'
+      id: 'pending_cancel'
       doc: 'Pending Cancel (e.g. result of Order Cancel Request)'
     0x39:
       id: 'suspended'
@@ -1553,18 +1553,18 @@ enums:
       id: 'trade'
       doc: 'Trade'
   triggered:
-    0: 'nottriggered'
+    0: 'not_triggered'
     1: 'triggered_stop'
     2: 'triggered_oco'
   user_status:
     7:
-      id: 'userforcedlogout'
+      id: 'user_forced_logout'
       doc: 'Forced user logout by exchange'
     10:
-      id: 'userstopped'
+      id: 'user_stopped'
       doc: 'Admission to trading suspended'
     11:
-      id: 'userreleased'
+      id: 'user_released'
       doc: 'Suspension revoked'
   session_mode:
     1:
@@ -1591,13 +1591,13 @@ enums:
       doc: 'Acceptance'
   session_sub_mode:
     0:
-      id: 'regulartradingsession'
+      id: 'regular_trading_session'
       doc: 'Regular Trading Session'
     1:
-      id: 'fi_xtradingsession'
+      id: 'fix_trading_session'
       doc: 'FIX Trading Session'
     2:
-      id: 'regular_back_officesession'
+      id: 'regular_back_office_session'
       doc: 'Regular Back Office Session'
   party_detail_role_qualifier:
     10:
@@ -1692,17 +1692,17 @@ enums:
       id: 'rejected'
       doc: 'Rejected'
     6:
-      id: 'removedand_rejected'
+      id: 'removed_and_rejected'
       doc: 'Removed from Market'
     10:
       id: 'pending'
       doc: 'Pending'
   crossed:
     0:
-      id: 'nocrossing'
+      id: 'no_crossing'
       doc: 'No crossing (Order not subject to crossing)'
     1:
-      id: 'crossrejected'
+      id: 'cross_rejected'
       doc: 'Cross rejected (Order subject to crossing and match prevented)'
   fill_liquidity_ind:
     1:
@@ -1747,10 +1747,10 @@ enums:
       doc: 'Delete (Release)'
   quote_event_type:
     2:
-      id: 'modifiedquoteside'
+      id: 'modified_quote_side'
       doc: 'Modified side'
-    3: 'removedquoteside'
-    4: 'partiallyfilled'
+    3: 'removed_quote_side'
+    4: 'partially_filled'
     5:
       id: 'filled'
       doc: 'Filled'
@@ -1769,26 +1769,26 @@ enums:
       id: 'removed_liquidity'
       doc: 'Removed Liquidity'
   quote_event_reason:
-    14: 'pendingcancellationexecuted'
-    15: 'invalidprice'
+    14: 'pending_cancellation_executed'
+    15: 'invalid_price'
     16:
-      id: 'crossrejected'
+      id: 'cross_rejected'
       doc: 'Quote subject to crossing and match prevented'
   session_reject_reason:
     1:
       id: 'required_tag_missing'
       doc: 'Required Tag Missing'
     5:
-      id: 'valueisincorrect'
+      id: 'value_is_incorrect'
       doc: 'Value is incorrect (out of range) for this tag'
     7:
-      id: 'decryptionproblem'
+      id: 'decryption_problem'
       doc: 'Decryption problem'
     11:
       id: 'invalid_msg_id'
       doc: 'Invalid TemplateID'
     16:
-      id: 'incorrect_num_in_groupcount'
+      id: 'incorrect_num_in_group_count'
       doc: 'Incorrect NumInGroup count for repeating group'
     99:
       id: 'other'
@@ -1809,13 +1809,13 @@ enums:
       id: 'result_of_transaction_unknown'
       doc: 'Result of transaction unknown'
     105:
-      id: 'outboundconversionerror'
+      id: 'outbound_conversion_error'
       doc: 'Error converting response or broadcast'
     152:
       id: 'heartbeat_violation'
       doc: 'Heartbeat violation error'
     200:
-      id: 'internaltechnicalerror'
+      id: 'internal_technical_error'
       doc: 'Internal technical error'
     210:
       id: 'validation_error'
@@ -1885,16 +1885,16 @@ enums:
       doc: 'Available'
   trad_ses_event:
     101:
-      id: 'startof_service'
+      id: 'start_of_service'
       doc: 'Start of Service'
     102:
       id: 'market_reset'
       doc: 'Market Reset'
     103:
-      id: 'endof_restatement'
+      id: 'end_of_restatement'
       doc: 'End of Restatement'
     104:
-      id: 'endof_day_service'
+      id: 'end_of_day_service'
       doc: 'End of Service'
     105:
       id: 'service_resumed'
@@ -1918,7 +1918,7 @@ enums:
       id: 'confirmed_trade_report'
       doc: 'Confirmed Trade Report (reporting from recognized markets)'
     4:
-      id: 'automatchincoming'
+      id: 'auto_match_incoming'
       doc: 'Auto-match incoming order'
     5:
       id: 'cross_auction'
@@ -1927,7 +1927,7 @@ enums:
       id: 'call_auction'
       doc: 'Call Auction'
     11:
-      id: 'automatchresting'
+      id: 'auto_match_resting'
       doc: 'Auto match resting order'
   match_sub_type:
     1:

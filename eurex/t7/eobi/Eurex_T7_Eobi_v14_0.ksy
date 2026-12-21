@@ -1224,8 +1224,8 @@ enums:
     2: 'custom_underlying_price'
   trading_style:
     1: 'regular'
-    2: 'trftac'
-    3: 'trftam'
+    2: 'trf_tac'
+    3: 'trf_tam'
     4: 'moc'
   security_type:
     1:

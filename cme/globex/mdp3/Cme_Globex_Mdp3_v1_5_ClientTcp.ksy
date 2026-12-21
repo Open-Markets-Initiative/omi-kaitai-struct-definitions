@@ -165,19 +165,19 @@ types:
       - id: block_extension
         size: _parent.message_header.simple_binary_header.block_length - 5
         doc: 'Bytes the stated block holds beyond the 5 this version reads'
-      - id: market_data_request_security_groups
-        type: market_data_request_security_groups
+      - id: requested_security_groups
+        type: requested_security_groups
         doc: 'NoSecurityGroups Block'
-      - id: market_data_request_related_symbol_groups
-        type: market_data_request_related_symbol_groups
+      - id: related_symbol_groups
+        type: related_symbol_groups
         doc: 'NoRelatedSym Block'
-  market_data_request_security_groups:
+  requested_security_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'Repeating group dimensions'
-      - id: market_data_request_security_group
-        type: market_data_request_security_group
+      - id: requested_security_group
+        type: requested_security_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription'
@@ -187,7 +187,7 @@ types:
         type: u2
       - id: num_in_group
         type: u1
-  market_data_request_security_group:
+  requested_security_group:
     seq:
       - id: security_group
         type: str
@@ -197,17 +197,17 @@ types:
       - id: block_extension
         size: _parent.group_size.block_length - 6
         doc: 'Bytes the stated block holds beyond the 6 this version reads'
-  market_data_request_related_symbol_groups:
+  related_symbol_groups:
     seq:
       - id: group_size
         type: group_size
         doc: 'Repeating group dimensions'
-      - id: market_data_request_related_symbol_group
-        type: market_data_request_related_symbol_group
+      - id: related_symbol_group
+        type: related_symbol_group
         repeat: expr
         repeat-expr: group_size.num_in_group
         doc: 'Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0'
-  market_data_request_related_symbol_group:
+  related_symbol_group:
     seq:
       - id: security_id
         type: s4
@@ -227,50 +227,12 @@ types:
       - id: block_extension
         size: _parent.message_header.simple_binary_header.block_length - 5
         doc: 'Bytes the stated block holds beyond the 5 this version reads'
-      - id: security_list_request_security_groups
-        type: security_list_request_security_groups
+      - id: requested_security_groups
+        type: requested_security_groups
         doc: 'NoSecurityGroups Block'
-      - id: security_list_request_related_symbol_groups
-        type: security_list_request_related_symbol_groups
+      - id: related_symbol_groups
+        type: related_symbol_groups
         doc: 'NoRelatedSym Block'
-  security_list_request_security_groups:
-    seq:
-      - id: group_size
-        type: group_size
-        doc: 'Repeating group dimensions'
-      - id: security_list_request_security_group
-        type: security_list_request_security_group
-        repeat: expr
-        repeat-expr: group_size.num_in_group
-        doc: 'Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription'
-  security_list_request_security_group:
-    seq:
-      - id: security_group
-        type: str
-        size: 6
-        encoding: ASCII
-        doc: 'Security Group'
-      - id: block_extension
-        size: _parent.group_size.block_length - 6
-        doc: 'Bytes the stated block holds beyond the 6 this version reads'
-  security_list_request_related_symbol_groups:
-    seq:
-      - id: group_size
-        type: group_size
-        doc: 'Repeating group dimensions'
-      - id: security_list_request_related_symbol_group
-        type: security_list_request_related_symbol_group
-        repeat: expr
-        repeat-expr: group_size.num_in_group
-        doc: 'Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0'
-  security_list_request_related_symbol_group:
-    seq:
-      - id: security_id
-        type: s4
-        doc: 'Security ID'
-      - id: block_extension
-        size: _parent.group_size.block_length - 4
-        doc: 'Bytes the stated block holds beyond the 4 this version reads'
   security_status_request:
     seq:
       - id: md_req_id
@@ -283,50 +245,12 @@ types:
       - id: block_extension
         size: _parent.message_header.simple_binary_header.block_length - 5
         doc: 'Bytes the stated block holds beyond the 5 this version reads'
-      - id: security_status_request_security_groups
-        type: security_status_request_security_groups
+      - id: requested_security_groups
+        type: requested_security_groups
         doc: 'NoSecurityGroups Block'
-      - id: security_status_request_related_symbol_groups
-        type: security_status_request_related_symbol_groups
+      - id: related_symbol_groups
+        type: related_symbol_groups
         doc: 'NoRelatedSym Block'
-  security_status_request_security_groups:
-    seq:
-      - id: group_size
-        type: group_size
-        doc: 'Repeating group dimensions'
-      - id: security_status_request_security_group
-        type: security_status_request_security_group
-        repeat: expr
-        repeat-expr: group_size.num_in_group
-        doc: 'Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription'
-  security_status_request_security_group:
-    seq:
-      - id: security_group
-        type: str
-        size: 6
-        encoding: ASCII
-        doc: 'Security Group'
-      - id: block_extension
-        size: _parent.group_size.block_length - 6
-        doc: 'Bytes the stated block holds beyond the 6 this version reads'
-  security_status_request_related_symbol_groups:
-    seq:
-      - id: group_size
-        type: group_size
-        doc: 'Repeating group dimensions'
-      - id: security_status_request_related_symbol_group
-        type: security_status_request_related_symbol_group
-        repeat: expr
-        repeat-expr: group_size.num_in_group
-        doc: 'Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0'
-  security_status_request_related_symbol_group:
-    seq:
-      - id: security_id
-        type: s4
-        doc: 'Security ID'
-      - id: block_extension
-        size: _parent.group_size.block_length - 4
-        doc: 'Bytes the stated block holds beyond the 4 this version reads'
   nanosecond_timestamp:
     seq:
       - id: time
