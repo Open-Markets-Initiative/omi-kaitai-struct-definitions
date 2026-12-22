@@ -6,8 +6,8 @@
 #   Protocol: Securitized Products Dissemination Service for 144A Transactions
 #   Encoding: FINRA Data Feed Interface
 #   Version: 2.1
-#   Date: 11/19/2024
-#   Specification: FINRA SPDS-144A Specification (MOLD 1.0).pdf
+#   Date: 2/4/2026
+#   Specification: SPDS-144a_MOLDUDP_v2.1 (2026-02-04).pdf
 #
 # Script:
 #   Generator: 1.0.0.0
@@ -273,6 +273,11 @@ types:
         type: u1
         enum: ats_indicator
         doc: 'Populated if the transaction being reported is an Ats execution'
+      - id: allocations
+        type: str
+        size: 5
+        encoding: ASCII
+        doc: 'The reported number of managed accounts to which the trade quantity is allocated, 00000 when none is reported'
   execution_datetime:
     seq:
       - id: year
@@ -418,6 +423,11 @@ types:
         type: u1
         enum: ats_indicator
         doc: 'Populated if the transaction being reported is an Ats execution'
+      - id: allocations
+        type: str
+        size: 5
+        encoding: ASCII
+        doc: 'The reported number of managed accounts to which the trade quantity is allocated, 00000 when none is reported'
   trade_summary_information:
     seq:
       - id: high_price
@@ -538,6 +548,11 @@ types:
         type: u1
         enum: ats_indicator
         doc: 'Populated if the transaction being reported is an Ats execution'
+      - id: allocations
+        type: str
+        size: 5
+        encoding: ASCII
+        doc: 'The reported number of managed accounts to which the trade quantity is allocated, 00000 when none is reported'
   administrative_message:
     seq:
       - id: administrative_message_type

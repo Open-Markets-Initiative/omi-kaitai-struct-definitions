@@ -142,8 +142,8 @@ types:
         type: u4
         doc: 'Unique orderbook identifier'
       - id: price
-        type: u4
-        doc: 'The price of this order. 2147483647 represents a `market` order'
+        type: decimal_u4_2
+        doc: 'The price of this order. 2147483647 represents a `market` order. Implied decimal with scale 1e-2'
       - id: time_in_force
         type: u4
         enum: time_in_force
@@ -169,13 +169,20 @@ types:
         type: u8
         doc: 'Total number of shares. Maximum value 9223372036854775807'
       - id: price
-        type: u4
-        doc: 'The price of this order. 2147483647 represents a `market` order'
+        type: decimal_u4_2
+        doc: 'The price of this order. 2147483647 represents a `market` order. Implied decimal with scale 1e-2'
   cancel_order_message:
     seq:
       - id: order_token
         type: u4
         doc: 'Token must be unique for each OUCH user per trading cycle'
+  decimal_u4_2:
+    seq:
+      - id: mantissa
+        type: u4
+    instances:
+      real:
+        value: mantissa / 100.0
 
 enums:
   client_packet_type:
