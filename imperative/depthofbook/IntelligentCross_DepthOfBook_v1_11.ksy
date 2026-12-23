@@ -42,10 +42,13 @@ doc-ref: https://www.imperativex.com/market-data
 seq:
   - id: packet_header
     type: packet_header_struct
-  - id: message
-    type: message_struct
+  - id: messages
     repeat: expr
     repeat-expr: packet_header.count
+    type:
+      switch-on: packet_header.count
+      cases:
+        _: message
 
 types:
   packet_header_struct:
@@ -66,7 +69,7 @@ types:
       - id: count
         type: u2
         doc: 'Number of messages in packet'
-  message_struct:
+  message:
     seq:
       - id: message_header
         type: message_header

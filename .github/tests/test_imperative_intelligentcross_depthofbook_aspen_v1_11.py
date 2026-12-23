@@ -22,6 +22,11 @@ class ImperativeIntelligentcrossDepthofbookAspenV111Tests(unittest.TestCase):
             parsed = ImperativeIntelligentcrossDepthofbookAspenV111.from_bytes(payload)
             self.assertTrue(parsed._io.is_eof())
 
+    def test_heartbeat(self):
+        for payload in payloads.of("omi-data-packets/Imperative/IntelligentCross.DepthOfBook.Aspen.v1.11/Heartbeat.pcap"):
+            parsed = ImperativeIntelligentcrossDepthofbookAspenV111.from_bytes(payload)
+            self.assertTrue(parsed._io.is_eof())
+
     def test_marketeventmessage(self):
         for payload in payloads.of("omi-data-packets/Imperative/IntelligentCross.DepthOfBook.Aspen.v1.11/MarketEventMessage.pcap"):
             parsed = ImperativeIntelligentcrossDepthofbookAspenV111.from_bytes(payload)
@@ -39,6 +44,11 @@ class ImperativeIntelligentcrossDepthofbookAspenV111Tests(unittest.TestCase):
 
     def test_orderpartialcancelmessage(self):
         for payload in payloads.of("omi-data-packets/Imperative/IntelligentCross.DepthOfBook.Aspen.v1.11/OrderPartialCancelMessage.pcap"):
+            parsed = ImperativeIntelligentcrossDepthofbookAspenV111.from_bytes(payload)
+            self.assertTrue(parsed._io.is_eof())
+
+    def test_symbolinformationmessage(self):
+        for payload in payloads.of("omi-data-packets/Imperative/IntelligentCross.DepthOfBook.Aspen.v1.11/SymbolInformationMessage.pcap"):
             parsed = ImperativeIntelligentcrossDepthofbookAspenV111.from_bytes(payload)
             self.assertTrue(parsed._io.is_eof())
 

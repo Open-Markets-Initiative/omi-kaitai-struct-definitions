@@ -40,22 +40,54 @@ doc: 'Investors Exchange IEX Options Market Data Sbe v1.04'
 doc-ref: https://www.iex.io/options/resources
 
 seq:
-  - id: sbe_message
-    type: sbe_message_struct
-    repeat: eos
-    doc: 'Iex Options length-framed Sbe Message'
+  - id: packet_header
+    type: packet_header_struct
+    doc: 'The Sequenced Packet''s Sbe header, root block and group dimension'
+  - id: sequenced_message
+    type: sequenced_message_struct
+    repeat: expr
+    repeat-expr: packet_header.message_count
+    doc: 'One message of the packet: its length, its Sbe header, then the body its template id names'
 
 types:
-  sbe_message_struct:
+  packet_header_struct:
     seq:
-      - id: packet_length
+      - id: packet_block_length
         type: u2
-        doc: 'Total packet length in bytes including this field'
+        doc: 'The length of the Sequenced Packet''s root block, its Sbe header not included'
+      - id: packet_template_id
+        type: u2
+        doc: 'The transport message the packet is: the Sequenced Packet'
+      - id: packet_schema_id
+        type: u2
+        doc: 'The schema of the transport message: 10000'
+      - id: packet_version
+        type: u2
+        doc: 'The version of the schema the transport message was encoded with: 0'
+      - id: channel_id
+        type: u4
+        doc: 'channelId'
+      - id: sequence_number
+        type: u8
+        doc: 'sequenceNumber'
+      - id: sequence_time
+        type: nanosecond_timestamp
+        doc: 'sequenceTime. Nanoseconds since Unix epoch'
+      - id: messages_block_length
+        type: u1
+        doc: 'The block length of the messages'' group: always 0'
+      - id: message_count
+        type: u1
+        doc: '"Number of messages in group" (p. 3)'
+  sequenced_message_struct:
+    seq:
+      - id: message_length
+        type: u2
       - id: message_header
         type: message_header
         doc: 'Iex Options Sbe message header — message identifiers and length of message root'
       - id: payload
-        size: packet_length - 2 - 10
+        size: message_length + 2 - 10
         type:
           switch-on: message_header.template_id
           cases:
@@ -79,10 +111,6 @@ types:
             'template_id::trade_message': trade_message
             'template_id::trade_correction_message': trade_correction_message
             'template_id::tops_trade_break_message': tops_trade_break_message
-            'template_id::heartbeat_message': heartbeat_message
-            'template_id::sequenced_packet_message': sequenced_packet_message
-            'template_id::session_shutdown_message': session_shutdown_message
-            'template_id::sequence_number_reset_message': sequence_number_reset_message
             'template_id::retransmission_request_message': retransmission_request_message
             'template_id::retransmission_response_message': retransmission_response_message
             'template_id::snapshot_header_message': snapshot_header_message
@@ -575,89 +603,6 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 21
         doc: 'Bytes the stated block holds beyond the 21 this version reads'
-  heartbeat_message:
-    seq:
-      - id: channel_id
-        type: u4
-        doc: 'channelId'
-      - id: sequence_number
-        type: u8
-        doc: 'sequenceNumber'
-      - id: block_extension
-        size: _parent.message_header.block_length - 12
-        doc: 'Bytes the stated block holds beyond the 12 this version reads'
-  sequenced_packet_message:
-    seq:
-      - id: channel_id
-        type: u4
-        doc: 'channelId'
-      - id: sequence_number
-        type: u8
-        doc: 'sequenceNumber'
-      - id: sequence_time
-        type: nanosecond_timestamp
-        doc: 'sequenceTime. Nanoseconds since Unix epoch'
-      - id: block_extension
-        size: _parent.message_header.block_length - 20
-        doc: 'Bytes the stated block holds beyond the 20 this version reads'
-      - id: messages_groups
-        type: messages_groups
-        doc: 'messages Block'
-  messages_groups:
-    seq:
-      - id: message_list_group_encoding
-        type: message_list_group_encoding
-        doc: 'messageListGroupEncoding'
-      - id: messages_group
-        type: messages_group
-        repeat: expr
-        repeat-expr: message_list_group_encoding.num_in_group
-        doc: 'messages'
-  message_list_group_encoding:
-    seq:
-      - id: block_length_short
-        type: u1
-        doc: 'blockLength'
-      - id: num_in_group
-        type: u1
-        doc: 'numInGroup'
-  messages_group:
-    seq:
-      - id: message
-        type: message
-        doc: 'message data struct'
-  message:
-    seq:
-      - id: len_message_data
-        type: u2
-      - id: message_data
-        size: len_message_data
-        if: len_message_data > 0
-  session_shutdown_message:
-    seq:
-      - id: channel_id
-        type: u4
-        doc: 'channelId'
-      - id: sequence_number
-        type: u8
-        doc: 'sequenceNumber'
-      - id: block_extension
-        size: _parent.message_header.block_length - 12
-        doc: 'Bytes the stated block holds beyond the 12 this version reads'
-  sequence_number_reset_message:
-    seq:
-      - id: channel_id
-        type: u4
-        doc: 'channelId'
-      - id: sequence_number
-        type: u8
-        doc: 'sequenceNumber'
-      - id: sequence_time
-        type: nanosecond_timestamp
-        doc: 'sequenceTime. Nanoseconds since Unix epoch'
-      - id: block_extension
-        size: _parent.message_header.block_length - 20
-        doc: 'Bytes the stated block holds beyond the 20 this version reads'
   retransmission_request_message:
     seq:
       - id: begin_sequence
