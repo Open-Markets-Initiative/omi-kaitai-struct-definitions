@@ -197,8 +197,8 @@ types:
         pad-right: 0x20
         doc: 'ISIN identifier'
       - id: tick_size_table_id
-        type: u2
-        doc: 'Tick Size Table ID'
+        type: u2_nullable
+        doc: 'Tick Size Table ID. Nullable, Not Supported = 0'
       - id: price_notation
         type: str
         size: 1
@@ -212,8 +212,8 @@ types:
         pad-right: 0x20
         doc: 'Volume notation'
       - id: financial_product
-        type: u2
-        doc: 'Financial Product'
+        type: u2_nullable
+        doc: 'Financial Product. Nullable, Not Supported = 0'
       - id: market_segment_id
         type: str
         size: 1
@@ -284,8 +284,8 @@ types:
         type: u2
         doc: 'The display quantity of the new order'
       - id: rank
-        type: u2
-        doc: 'Order rank on the book'
+        type: u2_nullable
+        doc: 'Order rank on the book. Nullable, Not Supported = 0'
   add_order_long_form_message:
     seq:
       - id: tracking_number
@@ -317,8 +317,8 @@ types:
         type: u4
         doc: 'The display quantity of the new order'
       - id: rank
-        type: u2
-        doc: 'Order rank on the book'
+        type: u2_nullable
+        doc: 'Order rank on the book. Nullable, Not Supported = 0'
   add_quote_short_form_message:
     seq:
       - id: tracking_number
@@ -389,8 +389,8 @@ types:
         type: u4
         doc: 'Integer ID of the option, as defined in the Derivative Directory Message'
       - id: strategy_id
-        type: u4
-        doc: 'Strategy ID'
+        type: u4_nullable
+        doc: 'Strategy ID. Nullable, Not Supported = 0'
       - id: reference_number
         type: u8
         doc: 'The unique reference number assigned to the order being executed'
@@ -415,8 +415,8 @@ types:
         type: u4
         doc: 'Integer ID of the option, as defined in the Derivative Directory Message'
       - id: strategy_id
-        type: u4
-        doc: 'Strategy ID'
+        type: u4_nullable
+        doc: 'Strategy ID. Nullable, Not Supported = 0'
       - id: reference_number
         type: u8
         doc: 'The unique reference number assigned to the order being executed'
@@ -642,8 +642,8 @@ types:
         type: u4
         doc: 'Execution Id. Identifies the component of an execution. Unique for a given day'
       - id: strategy_id
-        type: u4
-        doc: 'Strategy ID'
+        type: u4_nullable
+        doc: 'Strategy ID. Nullable, Not Supported = 0'
       - id: cross_type
         type: u1
         enum: cross_type
@@ -694,23 +694,20 @@ types:
         type: u4
         doc: 'Imbalance volume'
       - id: customer_firm_indicator
-        type: str
-        size: 1
-        encoding: ASCII
-        pad-right: 0x20
+        type: str_1_nullable
         doc: 'Customer Firm Indicator'
       - id: best_bid_price
-        type: decimal_s4_4
-        doc: 'Best Bid Price. Implied decimal with scale 1e-4'
+        type: decimal_s4_4_nullable
+        doc: 'Best Bid Price. Implied decimal with scale 1e-4. Nullable, Not Supported = 0'
       - id: best_bid_quantity
-        type: u4
-        doc: 'Best Bid Quantity'
+        type: u4_nullable
+        doc: 'Best Bid Quantity. Nullable, Not Supported = 0'
       - id: best_ask_price
-        type: decimal_s4_4
-        doc: 'Best Ask Price. Implied decimal with scale 1e-4'
+        type: decimal_s4_4_nullable
+        doc: 'Best Ask Price. Implied decimal with scale 1e-4. Nullable, Not Supported = 0'
       - id: best_ask_quantity
-        type: u4
-        doc: 'Best Ask Quantity'
+        type: u4_nullable
+        doc: 'Best Ask Quantity. Nullable, Not Supported = 0'
   end_of_replay_sequence_message:
     seq:
       - id: end_of_replay_sequence_number
@@ -739,6 +736,13 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  u2_nullable:
+    seq:
+      - id: value
+        type: u2
+    instances:
+      is_null:
+        value: value == 0
   decimal_u2_2:
     seq:
       - id: mantissa
@@ -746,6 +750,29 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 0
+  str_1_nullable:
+    seq:
+      - id: value
+        size: 1
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 32
+  decimal_s4_4_nullable:
+    seq:
+      - id: value
+        type: decimal_s4_4
+    instances:
+      is_null:
+        value: value.mantissa == 0
 
 enums:
   client_packet_type:

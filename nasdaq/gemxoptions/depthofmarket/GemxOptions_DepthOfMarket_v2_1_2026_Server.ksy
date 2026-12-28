@@ -340,8 +340,8 @@ types:
         type: u4
         doc: 'Integer ID of the option, as defined in the Options Directory Message'
       - id: strategy_id
-        type: u4
-        doc: 'Complex Strategy ID in case of a leg execution. Not supported on ISE or MRX Options at this time. Always set to ''0'''
+        type: u4_nullable
+        doc: 'Complex Strategy ID in case of a leg execution. Not supported on ISE or MRX Options at this time. Always set to ''0''. Nullable, Not Supported = 0'
       - id: order_reference_number
         type: u8
         doc: 'The unique reference number assigned to the new order'
@@ -375,8 +375,8 @@ types:
         type: u4
         doc: 'Integer ID of the option, as defined in the Options Directory Message'
       - id: strategy_id
-        type: u4
-        doc: 'Complex Strategy ID in case of a leg execution. Not supported on ISE or MRX Options at this time. Always set to ''0'''
+        type: u4_nullable
+        doc: 'Complex Strategy ID in case of a leg execution. Not supported on ISE or MRX Options at this time. Always set to ''0''. Nullable, Not Supported = 0'
       - id: order_reference_number
         type: u8
         doc: 'The unique reference number assigned to the new order'
@@ -611,8 +611,8 @@ types:
         type: u4
         doc: 'Execution Id. Identifies the component of an execution. Unique for a given day'
       - id: strategy_id
-        type: u4
-        doc: 'Complex Strategy ID in case of a leg execution. Not supported on ISE or MRX Options at this time. Always set to ''0'''
+        type: u4_nullable
+        doc: 'Complex Strategy ID in case of a leg execution. Not supported on ISE or MRX Options at this time. Always set to ''0''. Nullable, Not Supported = 0'
       - id: cross_type
         type: u1
         enum: cross_type
@@ -713,6 +713,13 @@ types:
     instances:
       real:
         value: mantissa / 100.0
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 0
 
 enums:
   client_packet_type:

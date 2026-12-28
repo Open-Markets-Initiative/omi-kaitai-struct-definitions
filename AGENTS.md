@@ -4,7 +4,7 @@
 
 Source generated Kaitai Struct `.ksy` definitions for common binary exchange protocols, market data and order entry, held one directory deep as Organization/Protocol/Version.
 
-For every organization and protocol published here: [ReadMe](ReadMe.md "Omi Kaitai Struct Definitions ReadMe")
+For every organization and protocol published here: [ReadMe](README.md "Omi Kaitai Struct Definitions ReadMe")
 
 ## Helping Users
 

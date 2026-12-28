@@ -44,6 +44,7 @@ seq:
     type: firm_message_header_struct
     doc: 'Message header of a packet sent by the firm'
   - id: firm_message
+    size: firm_message_header.message_length + 2 - 12
     type:
       switch-on: firm_message_header.firm_message_type
       cases:
@@ -144,9 +145,16 @@ types:
       - id: min_qty
         type: u4
         doc: 'Minimum fill quantity for IOC orders'
-      - id: symbol
-        type: str_8_nullable
-        doc: 'Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e'
+      - id: mapped_symbol
+        type: str
+        size: 6
+        encoding: ASCII
+        doc: 'The instrument''s mapped symbol, or its product''s name'
+      - id: symbol_fill
+        type: str
+        size: 2
+        encoding: ASCII
+        doc: 'The two bytes that fill a symbol''s eight'
       - id: capacity
         type: u1
         enum: capacity
@@ -636,15 +644,6 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
-  str_8_nullable:
-    seq:
-      - id: value
-        size: 8
-    instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: value[0] == 0
   str_16_nullable:
     seq:
       - id: value
@@ -709,6 +708,15 @@ types:
     seq:
       - id: value
         size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
     instances:
       text:
         value: value.to_s("ASCII")

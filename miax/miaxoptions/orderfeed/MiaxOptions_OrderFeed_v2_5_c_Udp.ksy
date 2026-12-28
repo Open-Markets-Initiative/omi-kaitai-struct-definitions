@@ -162,8 +162,8 @@ types:
         enum: opening_underlying_market_code
         doc: 'Options opening will be triggered on receipt of Opening quote/trade from this Underlying market'
       - id: priority_quote_width
-        type: decimal_u4_4
-        doc: 'Maximum allowable width for a quote for this Option during regular trading in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable. Implied decimal with scale 1e-4'
+        type: decimal_u4_4_nullable
+        doc: 'Maximum allowable width for a quote for this Option during regular trading in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable. Implied decimal with scale 1e-4. Nullable, Not Applicable = 0'
       - id: reserved_8
         size: 8
         doc: 'Reserved for future use'
@@ -234,8 +234,8 @@ types:
         enum: order_type
         doc: 'Order price type'
       - id: order_price_short
-        type: decimal_u4_4
-        doc: 'Original limit price of the order. Zero for market orders. Implied decimal with scale 1e-4'
+        type: decimal_u4_4_nullable
+        doc: 'Original limit price of the order. Zero for market orders. Implied decimal with scale 1e-4. Nullable, Market Order = 0'
       - id: order_original_volume
         type: u4
         doc: 'Number of contracts specified on the order'
@@ -305,9 +305,9 @@ types:
         doc: 'Complex Strategy Number of Legs'
   leg_definition:
     seq:
-      - id: product_id
-        type: u4
-        doc: 'MIAX Product ID mapped to a given option. It is assigned per trading session and is valid for that session'
+      - id: leg_product_id
+        type: u4_nullable
+        doc: 'Product ID of this individual leg, 0 for a stock leg. Nullable, Stock Leg = 0'
       - id: leg_ratio_qty
         type: u2
         doc: 'The ratio of this individual leg. Number of option contracts or Number of stock shares for this leg is: LegRatioQty * OrderQty'
@@ -418,6 +418,13 @@ types:
     instances:
       real:
         value: mantissa / 10000.0
+  decimal_u4_4_nullable:
+    seq:
+      - id: value
+        type: decimal_u4_4
+    instances:
+      is_null:
+        value: value.mantissa == 0
   second_timestamp_nullable:
     seq:
       - id: value
@@ -434,6 +441,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  u4_nullable:
+    seq:
+      - id: value
+        type: u4
+    instances:
+      is_null:
+        value: value == 0
   decimal_s8_4:
     seq:
       - id: mantissa
@@ -724,52 +738,49 @@ enums:
       id: 'complex_order'
       doc: 'Complex Order'
   sesm_packet_type:
-    0x73:
+    0x53:
       id: 'sequenced_data_packet'
-      doc: 'SesM sequenced data packet'
+      doc: 'Sequenced data packet'
     0x55:
       id: 'unsequenced_data_packet'
-      doc: 'SesM unsequenced data packet'
-    0x6c:
+      doc: 'Unsequenced data packet'
+    0x4c:
       id: 'login_request'
-      doc: 'SesM Login Request'
-    0x72:
+      doc: 'Login request packet'
+    0x52:
       id: 'login_response'
-      doc: 'SesM Login Response'
-    0x63:
+      doc: 'Login response packet'
+    0x43:
       id: 'synchronization_complete'
-      doc: 'SesM Synchronization Complete'
-    0x61:
+      doc: 'Synchronization complete packet'
+    0x41:
       id: 'retransmission_request'
-      doc: 'SesM Retransmission Request'
+      doc: 'Retransmission request packet'
     0x58:
       id: 'logout_request'
-      doc: 'SesM Logout Request'
+      doc: 'Logout request packet'
     0x47:
       id: 'goodbye_packet'
-      doc: 'SesM Logout Request'
-    0x75:
-      id: 'trading_session_update'
-      doc: 'SesM Trading Session Update'
+      doc: 'GoodBye packet'
+    0x45:
+      id: 'end_of_session'
+      doc: 'End of Session packet'
     0x30:
       id: 'server_heartbeat'
-      doc: 'SesM Server Heartbeat'
+      doc: 'Server Heartbeat packet'
     0x31:
       id: 'client_heartbeat'
-      doc: 'SesM Client Heartbeat'
+      doc: 'Client Heartbeat packet'
     0x54:
       id: 'test_packet'
-      doc: 'SesM Test Packet'
+      doc: 'Test packet'
   unsequenced_message_type:
-    0x52:
-      id: 'refresh_request_message'
-      doc: 'Sent by the firm over the MOR Retransmission Interface (SesM Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh Message Type.'
-    0x72:
-      id: 'refresh_response_message'
-      doc: 'Sent by MIAX Options over the MOR Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request. Note: MIAX Options PDF assigns Response Type "R" (uppercase) to this message, colliding with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for case-distinct discrimination.'
     0x45:
       id: 'end_of_refresh_notification_message'
       doc: 'Sent by MIAX Options over the MOR Retransmission Interface (SesM Unsequenced Data Packet) when the refresh response is complete.'
+    0x52:
+      id: 'refresh'
+      doc: 'Refresh request from the firm or refresh response from the exchange'
   refresh_message_type:
     0x50:
       id: 'series_update_refresh'
@@ -785,17 +796,14 @@ enums:
       doc: 'Complex Strategy Definition Refresh'
   login_status:
     0x20:
-      id: 'successful'
-      doc: 'Successful'
-    0x53:
-      id: 'invalid_trading_session_requested'
-      doc: 'Invalid trading session requested for the Matching Engine'
-    0x55:
-      id: 'no_active_trading_session_exists'
-      doc: 'No active trading session exists for the Matching Engine, Matching Engine unavailable'
+      id: 'login_successful'
+      doc: 'Login successful'
     0x58:
       id: 'rejected'
-      doc: 'Invalid Username/Computer ID combination'
+      doc: 'Rejected: Invalid Username/Computer ID combination'
+    0x53:
+      id: 'requested_session_is_not_available'
+      doc: 'Requested session is not available'
     0x4e:
       id: 'invalid_start_sequence_number_requested'
       doc: 'Invalid start sequence number requested'
@@ -804,19 +812,29 @@ enums:
       doc: 'Incompatible Session protocol version'
     0x41:
       id: 'incompatible_application_protocol_version'
-      doc: 'Incompatible application protocol version'
+      doc: 'Incompatible Application protocol version'
     0x4c:
       id: 'request_rejected_because_client_already_logged_in'
       doc: 'Request rejected because client already logged in'
   logout_reason:
     0x20:
       id: 'graceful_logout'
-      doc: 'Graceful Logout'
+      doc: 'Graceful Logout (Done for now)'
     0x42:
-      id: 'bad_packet'
-      doc: 'Bad SesM packet'
+      id: 'bad_sesm_packet'
+      doc: 'Bad SesM Packet'
     0x4c:
-      id: 'timed_out'
+      id: 'timed_out_waiting_for_login_packet'
+      doc: 'Timed out waiting for Login Packet'
+    0x41:
+      id: 'application_terminating_connection'
+      doc: 'Application terminating connection'
+  goodbye_reason:
+    0x42:
+      id: 'bad_sesm_packet'
+      doc: 'Bad SesM Packet'
+    0x4c:
+      id: 'timed_out_waiting_for_login_packet'
       doc: 'Timed out waiting for Login Packet'
     0x41:
       id: 'application_terminating_connection'

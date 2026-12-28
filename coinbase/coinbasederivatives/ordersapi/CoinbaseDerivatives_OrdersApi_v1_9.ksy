@@ -1051,13 +1051,13 @@ enums:
       doc: 'TestRequestMessage'
     102:
       id: 'session_resend_request_message'
-      doc: 'ResendRequestMessage'
+      doc: 'ResendRequestMessage / PingMessage'
     202:
       id: 'session_gap_fill_message'
-      doc: 'GapFillMessage'
+      doc: 'GapFillMessage / PongMessage'
     210:
       id: 'reject_message'
-      doc: 'RejectMessage'
+      doc: 'RejectMessage / OrderEnteredMessage'
     103:
       id: 'instrument_info_request_message'
       doc: 'InstrumentInfoRequestMessage'

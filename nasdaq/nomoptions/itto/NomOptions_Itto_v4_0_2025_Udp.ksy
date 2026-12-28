@@ -3,7 +3,7 @@
 #
 # Protocol:
 #   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
-#   Protocol: Itch To Trade Options
+#   Protocol: Itch to Trade Options
 #   Encoding: Itch
 #   Version: 4.0.2025
 #   Date: 04/22/2025
@@ -36,7 +36,7 @@ meta:
   license: MIT-0
   endian: be
 
-doc: 'National Association of Securities Dealers Automated Quotations (Nasdaq) Nasdaq Options Market Itch To Trade Options Itch v4.0.2025'
+doc: 'National Association of Securities Dealers Automated Quotations (Nasdaq) Nasdaq Options Market Itch to Trade Options Itch v4.0.2025'
 doc-ref: https://www.nasdaqtrader.com/Trader.aspx?id=DPSpecs
 
 seq:

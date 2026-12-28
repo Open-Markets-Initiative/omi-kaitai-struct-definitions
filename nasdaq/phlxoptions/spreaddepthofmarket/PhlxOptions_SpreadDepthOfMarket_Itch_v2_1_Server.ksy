@@ -168,8 +168,8 @@ types:
   leg_information:
     seq:
       - id: option_id
-        type: u4
-        doc: 'Option ID for this leg, valid for the trading day'
+        type: u4_nullable
+        doc: 'Option ID for this leg, valid for the trading day. Nullable, Stock Leg = 0'
       - id: security_symbol
         type: str
         size: 8
@@ -186,8 +186,8 @@ types:
         type: u1
         doc: 'Day of the Month of expiration (1-31)'
       - id: explicit_strike_price
-        type: decimal_s4_4
-        doc: 'Explicit strike price. Refer to Data Types for field processing notes. Zero (0) for Stock Leg. Implied decimal with scale 1e-4'
+        type: decimal_s4_4_nullable
+        doc: 'Explicit strike price. Refer to Data Types for field processing notes. Zero (0) for Stock Leg. Implied decimal with scale 1e-4. Nullable, Stock Leg = 0'
       - id: option_type
         type: u1
         enum: option_type
@@ -577,8 +577,8 @@ types:
         type: decimal_s4_4
         doc: 'Price of the aggregated auction responses in fixed point format with 6 whole number places followed by 4 decimal digits. Implied decimal with scale 1e-4'
       - id: response_size
-        type: u4
-        doc: 'Size of the aggregated auction responses at the best price (zero if not shown)'
+        type: u4_nullable
+        doc: 'Size of the aggregated auction responses at the best price (zero if not shown). Nullable, Not Shown = 0'
       - id: reserved_4
         size: 4
         doc: 'Not applicable for complex, will be set to zero "0"'
@@ -616,20 +616,6 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  decimal_s4_4:
-    seq:
-      - id: mantissa
-        type: s4
-    instances:
-      real:
-        value: mantissa / 10000.0
-  decimal_u2_2:
-    seq:
-      - id: mantissa
-        type: u2
-    instances:
-      real:
-        value: mantissa / 100.0
   u4_nullable:
     seq:
       - id: value
@@ -637,6 +623,27 @@ types:
     instances:
       is_null:
         value: value == 0
+  decimal_s4_4:
+    seq:
+      - id: mantissa
+        type: s4
+    instances:
+      real:
+        value: mantissa / 10000.0
+  decimal_s4_4_nullable:
+    seq:
+      - id: value
+        type: decimal_s4_4
+    instances:
+      is_null:
+        value: value.mantissa == 0
+  decimal_u2_2:
+    seq:
+      - id: mantissa
+        type: u2
+    instances:
+      real:
+        value: mantissa / 100.0
   str_6_nullable:
     seq:
       - id: value

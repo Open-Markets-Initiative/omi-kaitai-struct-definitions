@@ -1342,22 +1342,22 @@ enums:
   template_id:
     1:
       id: 'login_request_message'
-      doc: 'LoginRequestMessage'
+      doc: 'LoginRequestMessage / NewOrderSingleMessage'
     2:
       id: 'login_response_message'
-      doc: 'LoginResponseMessage'
+      doc: 'LoginResponseMessage / OrderCancelReplaceRequestMessage'
     3:
       id: 'gateway_heartbeat_message'
-      doc: 'GatewayHeartbeatMessage'
+      doc: 'GatewayHeartbeatMessage / OrderCancelRequestMessage'
     4:
       id: 'client_heartbeat_message'
-      doc: 'ClientHeartbeatMessage'
+      doc: 'ClientHeartbeatMessage / NewBulkQuoteMessage'
     5:
       id: 'logout_request_message'
-      doc: 'LogoutRequestMessage'
+      doc: 'LogoutRequestMessage / MassCancelRequestMessage'
     6:
       id: 'terminate_message'
-      doc: 'TerminateMessage'
+      doc: 'TerminateMessage / PurgeRequestMessage'
     7:
       id: 'sequenced_message_header_message'
       doc: 'SequencedMessageHeaderMessage'

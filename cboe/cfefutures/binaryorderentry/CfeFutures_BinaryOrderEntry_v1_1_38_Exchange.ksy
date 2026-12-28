@@ -44,6 +44,7 @@ seq:
     type: exchange_message_header_struct
     doc: 'Message header of a packet sent by the exchange'
   - id: exchange_message
+    size: exchange_message_header.message_length + 2 - 12
     type:
       switch-on: exchange_message_header.exchange_message_type
       cases:
