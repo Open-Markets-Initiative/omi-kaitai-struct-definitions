@@ -87,6 +87,7 @@ types:
           cases:
             '"01"': stock_issue_code
             '"02"': cb_issue_code
+            '""': blank_issue_code_value
             _: other_issue_code_value
   message_serial_no:
     seq:

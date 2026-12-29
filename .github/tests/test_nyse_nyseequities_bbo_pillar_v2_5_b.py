@@ -5,32 +5,26 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nyseequities_bbo_pillar_v2_5_b import NyseNyseequitiesBboPillarV25B
 
 
-class NyseNyseequitiesBboPillarV25BTests(unittest.TestCase):
+class NyseNyseequitiesBboPillarV25BTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nyseequities_bbo_pillar_v2_5_b"
 
     def test_quotemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b/QuoteMessage.pcap"):
-            parsed = NyseNyseequitiesBboPillarV25B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBboPillarV25B, "nyse_nyseequities_bbo_pillar_v2_5_b", "omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b/QuoteMessage.pcap", "quotemessage.json")
 
     def test_refreshheadermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b/RefreshHeaderMessage.pcap"):
-            parsed = NyseNyseequitiesBboPillarV25B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBboPillarV25B, "nyse_nyseequities_bbo_pillar_v2_5_b", "omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b/RefreshHeaderMessage.pcap", "refreshheadermessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b/SecurityStatusMessage.pcap"):
-            parsed = NyseNyseequitiesBboPillarV25B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBboPillarV25B, "nyse_nyseequities_bbo_pillar_v2_5_b", "omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_sourcetimereferencemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b/SourceTimeReferenceMessage.pcap"):
-            parsed = NyseNyseequitiesBboPillarV25B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBboPillarV25B, "nyse_nyseequities_bbo_pillar_v2_5_b", "omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b/SourceTimeReferenceMessage.pcap", "sourcetimereferencemessage.json")
 
 
 if __name__ == "__main__":

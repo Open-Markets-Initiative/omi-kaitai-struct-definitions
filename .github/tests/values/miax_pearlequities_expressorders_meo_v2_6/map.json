@@ -1,0 +1,2663 @@
+{
+  "miax_pearlequities_expressorders_meo_v2_6": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "esesm_tcp_packet": "packet.esesmtcppacket"
+        }
+      },
+      "packet.esesmtcppacket": {
+        "members": {
+          "esesm_packet_header": "packet.esesmtcppacket.esesmpacketheader",
+          "esesm_payload": "packet.esesmtcppacket.esesmpayload"
+        }
+      },
+      "packet.esesmtcppacket.esesmpacketheader": {
+        "members": {
+          "esesm_packet_length": "packet.esesmtcppacket.esesmpacketheader.esesmpacketlength",
+          "esesm_packet_type": "packet.esesmtcppacket.esesmpacketheader.esesmpackettype"
+        }
+      },
+      "packet.esesmtcppacket.esesmpacketheader.esesmpacketlength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpacketheader.esesmpackettype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload": {
+        "arms": [
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket",
+            "type": "SequencedDataPacket"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket",
+            "type": "UnsequencedDataPacket"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.loginrequest",
+            "type": "LoginRequest"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.loginresponse",
+            "type": "LoginResponse"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.synchronizationcomplete",
+            "type": "SynchronizationComplete"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.retransmissionrequest",
+            "type": "RetransmissionRequest"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.logoutrequest",
+            "type": "LogoutRequest"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.goodbyepacket",
+            "type": "GoodbyePacket"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.tradingsessionupdate",
+            "type": "TradingSessionUpdate"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.testpacket",
+            "type": "TestPacket"
+          }
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket": {
+        "members": {
+          "sequence_number": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencenumber",
+          "matching_engine_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.matchingengineid",
+          "sequenced_message_type": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessagetype",
+          "sequenced_message": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.matchingengineid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage": {
+        "arms": [
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage",
+            "type": "SymbolUpdateMessage"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage",
+            "type": "NewOrderResponseMessage"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse",
+            "type": "ModifyOrderResponse"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse",
+            "type": "CancelOrderResponse"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage",
+            "type": "CancelOrderByExchangeOrderIdResponseMessage"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification",
+            "type": "SystemStateNotification"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification",
+            "type": "NewOrderNotification"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification",
+            "type": "ModifyOrderNotification"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification",
+            "type": "CancelReduceSizeOrderNotification"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification",
+            "type": "OrderPriceUpdateNotification"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification",
+            "type": "ReserveOrderReplenishmentNotification"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification",
+            "type": "ExecutionNotification"
+          }
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.matchingenginetime",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.symbolid",
+          "ticker_symbol": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.tickersymbol",
+          "reserved_1": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.reserved1",
+          "test_security_indicator": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.testsecurityindicator",
+          "second_reserved_1": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.secondreserved1",
+          "lot_size": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.lotsize",
+          "opening_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.openingtime",
+          "closing_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.closingtime",
+          "primary_market_code": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.primarymarketcode",
+          "reserved_12": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.reserved12"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.tickersymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 11
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.reserved1": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.testsecurityindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.secondreserved1": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.lotsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.openingtime": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.closingtime": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.primarymarketcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.symbolupdatemessage.reserved12": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.clientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.orderid",
+          "price": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.price",
+          "size": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.size",
+          "order_status": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.orderstatus",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.orderstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.neworderresponsemessage.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.clientorderid",
+          "original_client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.originalclientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.orderid",
+          "leaves_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.leavesqty",
+          "price": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.price",
+          "modify_status": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.modifystatus",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.originalclientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.modifystatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyorderresponse.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.clientorderid",
+          "original_client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.originalclientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.orderid",
+          "leaves_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.leavesqty",
+          "cancel_status": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.cancelstatus",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.originalclientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.cancelstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderresponse.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.clientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.orderid",
+          "leaves_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.leavesqty",
+          "cancel_by_exchange_order_id_status": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.cancelbyexchangeorderidstatus",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.cancelbyexchangeorderidstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelorderbyexchangeorderidresponsemessage.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.matchingenginetime",
+          "meo_version": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.meoversion",
+          "session_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.sessionid",
+          "system_status": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.systemstatus",
+          "reserved_8": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.reserved8"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.meoversion": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.sessionid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.systemstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.systemstatenotification.reserved8": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.mpid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.orderid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.clientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.symbolid",
+          "price": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.price",
+          "size": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.size",
+          "new_order_instructions": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions",
+          "time_in_force": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.timeinforce",
+          "order_type": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.ordertype",
+          "price_sliding_and_reprice_frequency": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.priceslidingandrepricefrequency",
+          "self_trade_protection": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotection",
+          "self_trade_protection_group": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotectiongroup",
+          "routing": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.routing",
+          "trading_collar_dollar_value": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.tradingcollardollarvalue",
+          "capacity": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.capacity",
+          "account": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.account",
+          "clearing_account": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.clearingaccount",
+          "min_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.minqty",
+          "max_floor_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.maxfloorqty",
+          "display_range_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.displayrangeqty",
+          "peg_offset": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.pegoffset",
+          "locate_account": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.locateaccount",
+          "purge_group": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.purgegroup",
+          "original_order_capacity": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.originalordercapacity",
+          "reserved_18": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.reserved18"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions": {
+        "members": {
+          "side": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.side",
+          "short_sale_indicator": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.shortsaleindicator",
+          "displayed": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.displayed",
+          "post_only": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.postonly",
+          "locate_required": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.locaterequired",
+          "iso": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.iso",
+          "retail_order": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.retailorder",
+          "attributable_order": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.attributableorder",
+          "min_qty_exec_type": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.minqtyexectype",
+          "cancel_order_if_not_a_nbbo_setter": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.cancelorderifnotanbbosetter",
+          "unused_3": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.unused3"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.side": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.shortsaleindicator": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.displayed": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.postonly": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.locaterequired": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.iso": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.retailorder": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.attributableorder": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.minqtyexectype": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.cancelorderifnotanbbosetter": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.neworderinstructions.unused3": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.timeinforce": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.ordertype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.priceslidingandrepricefrequency": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotection": {
+        "members": {
+          "self_trade_protection_level": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotection.selftradeprotectionlevel",
+          "self_trade_protection_instruction": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotection.selftradeprotectioninstruction",
+          "unused_2": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotection.unused2"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotection.selftradeprotectionlevel": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotection.selftradeprotectioninstruction": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotection.unused2": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.selftradeprotectiongroup": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.routing": {
+        "members": {
+          "routing_instruction": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.routing.routinginstruction",
+          "routing_strategy": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.routing.routingstrategy"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.routing.routinginstruction": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.routing.routingstrategy": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.tradingcollardollarvalue": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.capacity": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.account": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.clearingaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.minqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.maxfloorqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.displayrangeqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.pegoffset": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.locateaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.purgegroup": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.originalordercapacity": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.newordernotification.reserved18": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.clientorderid",
+          "original_client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.originalclientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.orderid",
+          "price": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.price",
+          "size": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.size",
+          "leaves_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.leavesqty",
+          "modify_order_instructions": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.modifyorderinstructions",
+          "min_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.minqty",
+          "max_floor_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.maxfloorqty",
+          "pending_modify_status": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.pendingmodifystatus",
+          "pending_reject_reason": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.pendingrejectreason",
+          "locate_account": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.locateaccount",
+          "reserved_26": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.reserved26"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.originalclientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.modifyorderinstructions": {
+        "members": {
+          "short_sale_indicator": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.modifyorderinstructions.shortsaleindicator",
+          "locate_required": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.modifyorderinstructions.locaterequired",
+          "unused_5": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.modifyorderinstructions.unused5"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.modifyorderinstructions.shortsaleindicator": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.modifyorderinstructions.locaterequired": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.modifyorderinstructions.unused5": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.minqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.maxfloorqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.pendingmodifystatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.pendingrejectreason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.locateaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.modifyordernotification.reserved26": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.clientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.orderid",
+          "leaves_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.leavesqty",
+          "cancel_reason": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.cancelreason",
+          "last_price": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.lastprice",
+          "last_size": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.lastsize",
+          "pending_cancel_status": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.pendingcancelstatus",
+          "pending_reject_reason": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.pendingrejectreason",
+          "reserved_8": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.reserved8"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.cancelreason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.lastprice": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.lastsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.pendingcancelstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.pendingrejectreason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.cancelreducesizeordernotification.reserved8": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.matchingenginetime",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.orderid",
+          "working_price": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.workingprice",
+          "nbbo_indicator": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.nbboindicator",
+          "reserved_9": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.reserved9"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.workingprice": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.nbboindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.orderpriceupdatenotification.reserved9": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.matchingenginetime",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.orderid",
+          "secondary_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.secondaryorderid",
+          "display_qty": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.displayqty",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.secondaryorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.displayqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.reserveorderreplenishmentnotification.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.mpid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.symbolid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.clientorderid",
+          "trade_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.tradeid",
+          "execution_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.executionid",
+          "correction_number": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.correctionnumber",
+          "trade_status": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.tradestatus",
+          "last_price": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.lastprice",
+          "last_size": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.lastsize",
+          "order_execution_instructions": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.orderexecutioninstructions",
+          "reserved_1": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.reserved1",
+          "executing_trading_center": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.executingtradingcenter",
+          "secondary_order_id": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.secondaryorderid",
+          "liquidity_indicator": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.liquidityindicator",
+          "locate_account": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.locateaccount",
+          "original_order_capacity": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.originalordercapacity",
+          "additional_liquidity_indicator": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.additionalliquidityindicator",
+          "executing_trading_center_mpid": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.executingtradingcentermpid",
+          "reserved_12": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.reserved12"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.executionid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.correctionnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.tradestatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.lastprice": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.lastsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.orderexecutioninstructions": {
+        "members": {
+          "side": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.orderexecutioninstructions.side",
+          "unused_15": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.orderexecutioninstructions.unused15"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.orderexecutioninstructions.side": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.orderexecutioninstructions.unused15": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.reserved1": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.executingtradingcenter": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.secondaryorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.liquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.locateaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.originalordercapacity": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.additionalliquidityindicator": {
+        "members": {
+          "nbbo_setter_joiner": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.additionalliquidityindicator.nbbosetterjoiner",
+          "unused_5": "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.additionalliquidityindicator.unused5"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.additionalliquidityindicator.nbbosetterjoiner": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.additionalliquidityindicator.unused5": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.executingtradingcentermpid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.sequenceddatapacket.sequencedmessage.executionnotification.reserved12": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket": {
+        "members": {
+          "unsequenced_message_type": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessagetype",
+          "unsequenced_message": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage": {
+        "arms": [
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage",
+            "type": "NewOrderRequestMessage"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage",
+            "type": "NewOrderResponseMessage"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage",
+            "type": "ModifyOrderRequestMessage"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse",
+            "type": "ModifyOrderResponse"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest",
+            "type": "CancelOrderRequest"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse",
+            "type": "CancelOrderResponse"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest",
+            "type": "CancelOrderByExchangeOrderIdRequest"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage",
+            "type": "CancelOrderByExchangeOrderIdResponseMessage"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest",
+            "type": "MassCancelRequest"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse",
+            "type": "MassCancelResponse"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification",
+            "type": "ReserveOrderReplenishmentNotification"
+          },
+          {
+            "address": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification",
+            "type": "ExecutionNotification"
+          }
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage": {
+        "members": {
+          "reserved_8": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.reserved8",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.clientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.symbolid",
+          "price": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.price",
+          "size": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.size",
+          "new_order_instructions": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions",
+          "time_in_force": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.timeinforce",
+          "order_type": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.ordertype",
+          "price_sliding_and_reprice_frequency": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.priceslidingandrepricefrequency",
+          "self_trade_protection": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotection",
+          "self_trade_protection_group": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotectiongroup",
+          "routing": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.routing",
+          "trading_collar_dollar_value": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.tradingcollardollarvalue",
+          "capacity": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.capacity",
+          "account": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.account",
+          "clearing_account": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.clearingaccount",
+          "min_qty": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.minqty",
+          "max_floor_qty": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.maxfloorqty",
+          "display_range_qty": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.displayrangeqty",
+          "peg_offset": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.pegoffset",
+          "locate_account": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.locateaccount",
+          "purge_group": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.purgegroup",
+          "reserved_19": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.reserved19"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.reserved8": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions": {
+        "members": {
+          "side": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.side",
+          "short_sale_indicator": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.shortsaleindicator",
+          "displayed": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.displayed",
+          "post_only": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.postonly",
+          "locate_required": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.locaterequired",
+          "iso": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.iso",
+          "retail_order": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.retailorder",
+          "attributable_order": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.attributableorder",
+          "min_qty_exec_type": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.minqtyexectype",
+          "cancel_order_if_not_a_nbbo_setter": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.cancelorderifnotanbbosetter",
+          "unused_3": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.unused3"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.side": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.shortsaleindicator": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.displayed": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.postonly": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.locaterequired": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.iso": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.retailorder": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.attributableorder": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.minqtyexectype": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.cancelorderifnotanbbosetter": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.neworderinstructions.unused3": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.timeinforce": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.ordertype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.priceslidingandrepricefrequency": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotection": {
+        "members": {
+          "self_trade_protection_level": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotection.selftradeprotectionlevel",
+          "self_trade_protection_instruction": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotection.selftradeprotectioninstruction",
+          "unused_2": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotection.unused2"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotection.selftradeprotectionlevel": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotection.selftradeprotectioninstruction": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotection.unused2": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.selftradeprotectiongroup": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.routing": {
+        "members": {
+          "routing_instruction": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.routing.routinginstruction",
+          "routing_strategy": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.routing.routingstrategy"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.routing.routinginstruction": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.routing.routingstrategy": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.tradingcollardollarvalue": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.capacity": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.account": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.clearingaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.minqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.maxfloorqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.displayrangeqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.pegoffset": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.locateaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.purgegroup": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderrequestmessage.reserved19": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.clientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.orderid",
+          "price": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.price",
+          "size": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.size",
+          "order_status": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.orderstatus",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.orderstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.neworderresponsemessage.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage": {
+        "members": {
+          "reserved_8": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.reserved8",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.clientorderid",
+          "original_client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.originalclientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.symbolid",
+          "price": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.price",
+          "size": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.size",
+          "modify_order_instructions": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.modifyorderinstructions",
+          "min_qty": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.minqty",
+          "max_floor_qty": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.maxfloorqty",
+          "locate_account": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.locateaccount",
+          "reserved_28": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.reserved28"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.reserved8": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.originalclientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.modifyorderinstructions": {
+        "members": {
+          "short_sale_indicator": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.modifyorderinstructions.shortsaleindicator",
+          "locate_required": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.modifyorderinstructions.locaterequired",
+          "unused_5": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.modifyorderinstructions.unused5"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.modifyorderinstructions.shortsaleindicator": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.modifyorderinstructions.locaterequired": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.modifyorderinstructions.unused5": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.minqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.maxfloorqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.locateaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderrequestmessage.reserved28": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.clientorderid",
+          "original_client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.originalclientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.orderid",
+          "leaves_qty": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.leavesqty",
+          "price": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.price",
+          "modify_status": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.modifystatus",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.originalclientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.modifystatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.modifyorderresponse.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest": {
+        "members": {
+          "reserved_8": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.reserved8",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.clientorderid",
+          "original_client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.originalclientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.symbolid",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.reserved8": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.originalclientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderrequest.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.clientorderid",
+          "original_client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.originalclientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.orderid",
+          "leaves_qty": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.leavesqty",
+          "cancel_status": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.cancelstatus",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.originalclientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.cancelstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderresponse.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest": {
+        "members": {
+          "reserved_8": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.reserved8",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.clientorderid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.orderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.symbolid",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.reserved8": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidrequest.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.clientorderid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.orderid",
+          "leaves_qty": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.leavesqty",
+          "cancel_by_exchange_order_id_status": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.cancelbyexchangeorderidstatus",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.cancelbyexchangeorderidstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.cancelorderbyexchangeorderidresponsemessage.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest": {
+        "members": {
+          "reserved_8": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.reserved8",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.clientorderid",
+          "scope": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.scope",
+          "action": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.action",
+          "purge_group": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.purgegroup",
+          "reserved_9": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.reserved9"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.reserved8": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.scope": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.action": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.purgegroup": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelrequest.reserved9": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse": {
+        "members": {
+          "notification_time": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.notificationtime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.mpid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.clientorderid",
+          "num_matching_engine": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.numberofmatchingengines",
+          "matching_engine": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.matchingengine",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.notificationtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.numberofmatchingengines": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.matchingengine": {
+        "members": {
+          "matching_engine_status": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.matchingengine.matchingenginestatus"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.matchingengine.matchingenginestatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.masscancelresponse.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.matchingenginetime",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.symbolid",
+          "order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.orderid",
+          "secondary_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.secondaryorderid",
+          "display_qty": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.displayqty",
+          "reserved_10": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.reserved10"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.secondaryorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.displayqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.reserveorderreplenishmentnotification.reserved10": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification": {
+        "members": {
+          "matching_engine_time": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.matchingenginetime",
+          "mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.mpid",
+          "symbol_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.symbolid",
+          "client_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.clientorderid",
+          "trade_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.tradeid",
+          "execution_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.executionid",
+          "correction_number": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.correctionnumber",
+          "trade_status": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.tradestatus",
+          "last_price": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.lastprice",
+          "last_size": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.lastsize",
+          "order_execution_instructions": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.orderexecutioninstructions",
+          "reserved_1": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.reserved1",
+          "executing_trading_center": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.executingtradingcenter",
+          "secondary_order_id": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.secondaryorderid",
+          "liquidity_indicator": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.liquidityindicator",
+          "locate_account": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.locateaccount",
+          "original_order_capacity": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.originalordercapacity",
+          "additional_liquidity_indicator": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.additionalliquidityindicator",
+          "executing_trading_center_mpid": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.executingtradingcentermpid",
+          "reserved_12": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.reserved12"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.matchingenginetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.clientorderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.executionid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.correctionnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.tradestatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.lastprice": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.lastsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.orderexecutioninstructions": {
+        "members": {
+          "side": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.orderexecutioninstructions.side",
+          "unused_15": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.orderexecutioninstructions.unused15"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.orderexecutioninstructions.side": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.orderexecutioninstructions.unused15": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.reserved1": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.executingtradingcenter": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.secondaryorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.liquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.locateaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.originalordercapacity": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.additionalliquidityindicator": {
+        "members": {
+          "nbbo_setter_joiner": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.additionalliquidityindicator.nbbosetterjoiner",
+          "unused_5": "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.additionalliquidityindicator.unused5"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.additionalliquidityindicator.nbbosetterjoiner": {
+        "read": "integer"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.additionalliquidityindicator.unused5": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.executingtradingcentermpid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.unsequenceddatapacket.unsequencedmessage.executionnotification.reserved12": {
+        "read": "none"
+      },
+      "packet.esesmtcppacket.esesmpayload.loginrequest": {
+        "members": {
+          "esesm_version": "packet.esesmtcppacket.esesmpayload.loginrequest.esesmversion",
+          "username": "packet.esesmtcppacket.esesmpayload.loginrequest.username",
+          "computer_id": "packet.esesmtcppacket.esesmpayload.loginrequest.computerid",
+          "application_protocol": "packet.esesmtcppacket.esesmpayload.loginrequest.applicationprotocol",
+          "num_requested_matching_engine": "packet.esesmtcppacket.esesmpayload.loginrequest.numberofmatchingengines",
+          "requested_matching_engine": "packet.esesmtcppacket.esesmpayload.loginrequest.requestedmatchingengine"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.loginrequest.esesmversion": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.esesmtcppacket.esesmpayload.loginrequest.username": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.esesmtcppacket.esesmpayload.loginrequest.computerid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "packet.esesmtcppacket.esesmpayload.loginrequest.applicationprotocol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "packet.esesmtcppacket.esesmpayload.loginrequest.numberofmatchingengines": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.loginrequest.requestedmatchingengine": {
+        "members": {
+          "requested_trading_session_id": "packet.esesmtcppacket.esesmpayload.loginrequest.requestedmatchingengine.requestedtradingsessionid",
+          "requested_sequence_number": "packet.esesmtcppacket.esesmpayload.loginrequest.requestedmatchingengine.requestedsequencenumber"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.loginrequest.requestedmatchingengine.requestedtradingsessionid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.loginrequest.requestedmatchingengine.requestedsequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.loginresponse": {
+        "members": {
+          "num_login_matching_engine": "packet.esesmtcppacket.esesmpayload.loginresponse.numberofmatchingengines",
+          "login_matching_engine": "packet.esesmtcppacket.esesmpayload.loginresponse.loginmatchingengine"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.loginresponse.numberofmatchingengines": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.loginresponse.loginmatchingengine": {
+        "members": {
+          "login_status": "packet.esesmtcppacket.esesmpayload.loginresponse.loginmatchingengine.loginstatus",
+          "trading_session_id": "packet.esesmtcppacket.esesmpayload.loginresponse.loginmatchingengine.tradingsessionid",
+          "highest_sequence_number": "packet.esesmtcppacket.esesmpayload.loginresponse.loginmatchingengine.highestsequencenumber"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.loginresponse.loginmatchingengine.loginstatus": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.loginresponse.loginmatchingengine.tradingsessionid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.loginresponse.loginmatchingengine.highestsequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.synchronizationcomplete": {
+        "members": {
+          "matching_engine_id": "packet.esesmtcppacket.esesmpayload.synchronizationcomplete.matchingengineid"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.synchronizationcomplete.matchingengineid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.retransmissionrequest": {
+        "members": {
+          "start_sequence_number": "packet.esesmtcppacket.esesmpayload.retransmissionrequest.startsequencenumber",
+          "end_sequence_number": "packet.esesmtcppacket.esesmpayload.retransmissionrequest.endsequencenumber"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.retransmissionrequest.startsequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.retransmissionrequest.endsequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.logoutrequest": {
+        "members": {
+          "logout_reason": "packet.esesmtcppacket.esesmpayload.logoutrequest.logoutreason",
+          "logout_text": "packet.esesmtcppacket.esesmpayload.logoutrequest.logouttext"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.logoutrequest.logoutreason": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.logoutrequest.logouttext": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.goodbyepacket": {
+        "members": {
+          "goodbye_reason": "packet.esesmtcppacket.esesmpayload.goodbyepacket.goodbyereason",
+          "logout_text": "packet.esesmtcppacket.esesmpayload.goodbyepacket.logouttext"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.goodbyepacket.goodbyereason": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.goodbyepacket.logouttext": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.esesmtcppacket.esesmpayload.tradingsessionupdate": {
+        "members": {
+          "matching_engine_id": "packet.esesmtcppacket.esesmpayload.tradingsessionupdate.matchingengineid",
+          "trading_session_id": "packet.esesmtcppacket.esesmpayload.tradingsessionupdate.tradingsessionid"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.tradingsessionupdate.matchingengineid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.tradingsessionupdate.tradingsessionid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.esesmtcppacket.esesmpayload.serverheartbeat": {
+        "members": {}
+      },
+      "packet.esesmtcppacket.esesmpayload.clientheartbeat": {
+        "members": {}
+      },
+      "packet.esesmtcppacket.esesmpayload.testpacket": {
+        "members": {
+          "test_text": "packet.esesmtcppacket.esesmpayload.testpacket.testtext"
+        }
+      },
+      "packet.esesmtcppacket.esesmpayload.testpacket.testtext": {
+        "read": "text",
+        "encoding": "ASCII"
+      }
+    }
+  }
+}

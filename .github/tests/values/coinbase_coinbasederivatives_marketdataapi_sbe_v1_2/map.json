@@ -1,0 +1,2822 @@
+{
+  "coinbase_coinbasederivatives_marketdataapi_sbe_v1_2": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "packet_header": "packet.packetheader",
+          "sbe_message": "packet.sbemessage"
+        }
+      },
+      "packet.packetheader": {
+        "members": {
+          "sending_time": "packet.packetheader.sendingtime",
+          "seq_num": "packet.packetheader.seqnum",
+          "channel_id": "packet.packetheader.channelid",
+          "packet_flags": "packet.packetheader.packetflags",
+          "message_count": "packet.packetheader.messagecount",
+          "snapshot_instrument_id": "packet.packetheader.snapshotinstrumentid"
+        }
+      },
+      "packet.packetheader.sendingtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.packetheader.seqnum": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.packetheader.channelid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.packetheader.packetflags": {
+        "members": {
+          "incremental_update": "packet.packetheader.packetflags.incrementalupdate",
+          "snapshot": "packet.packetheader.packetflags.snapshot",
+          "retransmit": "packet.packetheader.packetflags.retransmit",
+          "reserved_bits": "packet.packetheader.packetflags.reservedbits"
+        }
+      },
+      "packet.packetheader.packetflags.incrementalupdate": {
+        "read": "integer"
+      },
+      "packet.packetheader.packetflags.snapshot": {
+        "read": "integer"
+      },
+      "packet.packetheader.packetflags.retransmit": {
+        "read": "integer"
+      },
+      "packet.packetheader.packetflags.reservedbits": {
+        "read": "none"
+      },
+      "packet.packetheader.messagecount": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.snapshotinstrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage": {
+        "members": {
+          "message_header": "packet.sbemessage.messageheader",
+          "payload": "packet.sbemessage.payload"
+        }
+      },
+      "packet.sbemessage.messageheader": {
+        "members": {
+          "frame_length": "packet.sbemessage.messageheader.framelength",
+          "block_length": "packet.sbemessage.messageheader.blocklength",
+          "template_id": "packet.sbemessage.messageheader.templateid",
+          "schema_id": "packet.sbemessage.messageheader.schemaid",
+          "version": "packet.sbemessage.messageheader.version"
+        }
+      },
+      "packet.sbemessage.messageheader.framelength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.messageheader.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.messageheader.templateid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.messageheader.schemaid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.messageheader.version": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload": {
+        "arms": [
+          {
+            "address": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage",
+            "type": "OutrightInstrumentDefinitionMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage",
+            "type": "SpreadInstrumentDefinitionMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.tradingstatusupdatemessage",
+            "type": "TradingStatusUpdateMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.orderputmessage",
+            "type": "OrderPutMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.orderdeletemessage",
+            "type": "OrderDeleteMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.impliedorderupdatemessage",
+            "type": "ImpliedOrderUpdateMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.tradesummarymessage",
+            "type": "TradeSummaryMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.trademessage",
+            "type": "TradeMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.tradeamendmessage",
+            "type": "TradeAmendMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.spreadtradeamendmessage",
+            "type": "SpreadTradeAmendMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.tradebustmessage",
+            "type": "TradeBustMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.marketstatmessage",
+            "type": "MarketStatMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.tradesessionvolumemessage",
+            "type": "TradeSessionVolumeMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.openinterestmessage",
+            "type": "OpenInterestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage",
+            "type": "StartOfOutrightInstrumentSnapshotMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage",
+            "type": "StartOfSpreadInstrumentSnapshotMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.ordersnapshotmessage",
+            "type": "OrderSnapshotMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.endofsnapshotmessage",
+            "type": "EndOfSnapshotMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.retransmitrequestmessage",
+            "type": "RetransmitRequestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.retransmitrejectmessage",
+            "type": "RetransmitRejectMessage"
+          }
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader",
+          "symbol": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.symbol",
+          "product_code": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.productcode",
+          "description": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.description",
+          "price_increment": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.priceincrement",
+          "cfi_code": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.cficode",
+          "currency": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.currency",
+          "first_trading_session_date": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.firsttradingsessiondate",
+          "last_trading_session_date": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.lasttradingsessiondate",
+          "contract_size": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.contractsize",
+          "prior_settlement_price": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.priorsettlementprice",
+          "settlement_price": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.settlementprice",
+          "limit_down_price": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.limitdownprice",
+          "limit_up_price": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.limitupprice",
+          "product_id": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.productid",
+          "product_group": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.productgroup",
+          "trading_status": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.tradingstatus",
+          "definition_flags": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.definitionflags",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.productcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.description": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.priceincrement": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.cficode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.currency": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.firsttradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.lasttradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.contractsize": {
+        "scale": -8,
+        "read": "scaled",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.priorsettlementprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.settlementprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.limitdownprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.limitupprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.productid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.productgroup": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.tradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.definitionflags": {
+        "members": {
+          "is_prior_settlement_theoretical": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.definitionflags.ispriorsettlementtheoretical",
+          "reserved_2_to_16": "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.definitionflags.reserved2to16"
+        }
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.definitionflags.ispriorsettlementtheoretical": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.outrightinstrumentdefinitionmessage.definitionflags.reserved2to16": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader",
+          "symbol": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.symbol",
+          "product_code": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.productcode",
+          "description": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.description",
+          "price_increment": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.priceincrement",
+          "cfi_code": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.cficode",
+          "currency": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.currency",
+          "first_trading_session_date": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.firsttradingsessiondate",
+          "last_trading_session_date": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.lasttradingsessiondate",
+          "contract_size": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.contractsize",
+          "prior_settlement_price": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.priorsettlementprice",
+          "settlement_price": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.settlementprice",
+          "limit_down_price": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.limitdownprice",
+          "limit_up_price": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.limitupprice",
+          "product_id": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.productid",
+          "product_group": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.productgroup",
+          "trading_status": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.tradingstatus",
+          "leg_1_instrument_id": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.leg1instrumentid",
+          "leg_2_instrument_id": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.leg2instrumentid",
+          "spread_buy_convention": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.spreadbuyconvention",
+          "definition_flags": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.definitionflags",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.productcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.description": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.priceincrement": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.cficode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.currency": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.firsttradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.lasttradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.contractsize": {
+        "scale": -8,
+        "read": "scaled",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.priorsettlementprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.settlementprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.limitdownprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.limitupprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.productid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.productgroup": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.tradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.leg1instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.leg2instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.spreadbuyconvention": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.definitionflags": {
+        "members": {
+          "is_prior_settlement_theoretical": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.definitionflags.ispriorsettlementtheoretical",
+          "reserved_2_to_16": "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.definitionflags.reserved2to16"
+        }
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.definitionflags.ispriorsettlementtheoretical": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.spreadinstrumentdefinitionmessage.definitionflags.reserved2to16": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader",
+          "limit_down_price": "packet.sbemessage.payload.tradingstatusupdatemessage.limitdownprice",
+          "limit_up_price": "packet.sbemessage.payload.tradingstatusupdatemessage.limitupprice",
+          "trading_status": "packet.sbemessage.payload.tradingstatusupdatemessage.tradingstatus",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.limitdownprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.limitupprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.tradingstatusupdatemessage.tradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderputmessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.orderputmessage.instrheader",
+          "order_id": "packet.sbemessage.payload.orderputmessage.orderid",
+          "price": "packet.sbemessage.payload.orderputmessage.price",
+          "quantity": "packet.sbemessage.payload.orderputmessage.quantity",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.orderputmessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.orderputmessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.orderputmessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.orderputmessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.orderputmessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.orderputmessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.orderputmessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.orderputmessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.orderputmessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderputmessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.orderputmessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderputmessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderputmessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.orderputmessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderputmessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.orderputmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderputmessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderputmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderdeletemessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.orderdeletemessage.instrheader",
+          "order_id": "packet.sbemessage.payload.orderdeletemessage.orderid",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.orderdeletemessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.orderdeletemessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.orderdeletemessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.orderdeletemessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.orderdeletemessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.orderdeletemessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.orderdeletemessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.orderdeletemessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.orderdeletemessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderdeletemessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.orderdeletemessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderdeletemessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderdeletemessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.orderdeletemessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderdeletemessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.orderdeletemessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.impliedorderupdatemessage.instrheader",
+          "best_price": "packet.sbemessage.payload.impliedorderupdatemessage.bestprice",
+          "next_price": "packet.sbemessage.payload.impliedorderupdatemessage.nextprice",
+          "best_qty": "packet.sbemessage.payload.impliedorderupdatemessage.bestqty",
+          "next_qty": "packet.sbemessage.payload.impliedorderupdatemessage.nextqty",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.bestprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.nextprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.bestqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.impliedorderupdatemessage.nextqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradesummarymessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.tradesummarymessage.instrheader",
+          "aggressor_order_id": "packet.sbemessage.payload.tradesummarymessage.aggressororderid",
+          "aggressor_receive_time": "packet.sbemessage.payload.tradesummarymessage.aggressorreceivetime",
+          "vwap_price": "packet.sbemessage.payload.tradesummarymessage.vwapprice",
+          "deepest_price": "packet.sbemessage.payload.tradesummarymessage.deepestprice",
+          "quantity": "packet.sbemessage.payload.tradesummarymessage.quantity",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.tradesummarymessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.tradesummarymessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.tradesummarymessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.tradesummarymessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.tradesummarymessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.tradesummarymessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.tradesummarymessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.tradesummarymessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.tradesummarymessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradesummarymessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.tradesummarymessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradesummarymessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradesummarymessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.tradesummarymessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradesummarymessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.tradesummarymessage.aggressororderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradesummarymessage.aggressorreceivetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.tradesummarymessage.vwapprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.tradesummarymessage.deepestprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.tradesummarymessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.trademessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.trademessage.instrheader",
+          "match_id": "packet.sbemessage.payload.trademessage.matchid",
+          "buy_order_id": "packet.sbemessage.payload.trademessage.buyorderid",
+          "sell_order_id": "packet.sbemessage.payload.trademessage.sellorderid",
+          "price": "packet.sbemessage.payload.trademessage.price",
+          "quantity": "packet.sbemessage.payload.trademessage.quantity",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.trademessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.trademessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.trademessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.trademessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.trademessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.trademessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.trademessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.trademessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.trademessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.trademessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.trademessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.trademessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.trademessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.trademessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.trademessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.trademessage.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.trademessage.buyorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.trademessage.sellorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.trademessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.trademessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradeamendmessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.tradeamendmessage.instrheader",
+          "match_id": "packet.sbemessage.payload.tradeamendmessage.matchid",
+          "buy_order_id": "packet.sbemessage.payload.tradeamendmessage.buyorderid",
+          "sell_order_id": "packet.sbemessage.payload.tradeamendmessage.sellorderid",
+          "old_price": "packet.sbemessage.payload.tradeamendmessage.oldprice",
+          "new_price": "packet.sbemessage.payload.tradeamendmessage.newprice",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.tradeamendmessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.tradeamendmessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.tradeamendmessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.tradeamendmessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.tradeamendmessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.tradeamendmessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.tradeamendmessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.tradeamendmessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.tradeamendmessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradeamendmessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.tradeamendmessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradeamendmessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradeamendmessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.tradeamendmessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradeamendmessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.tradeamendmessage.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradeamendmessage.buyorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.tradeamendmessage.sellorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.tradeamendmessage.oldprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.tradeamendmessage.newprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.spreadtradeamendmessage.instrheader",
+          "match_id": "packet.sbemessage.payload.spreadtradeamendmessage.matchid",
+          "buy_order_id": "packet.sbemessage.payload.spreadtradeamendmessage.buyorderid",
+          "sell_order_id": "packet.sbemessage.payload.spreadtradeamendmessage.sellorderid",
+          "old_price": "packet.sbemessage.payload.spreadtradeamendmessage.oldprice",
+          "new_price": "packet.sbemessage.payload.spreadtradeamendmessage.newprice",
+          "old_leg_1_price": "packet.sbemessage.payload.spreadtradeamendmessage.oldleg1price",
+          "new_leg_1_price": "packet.sbemessage.payload.spreadtradeamendmessage.newleg1price",
+          "old_leg_2_price": "packet.sbemessage.payload.spreadtradeamendmessage.oldleg2price",
+          "new_leg_2_price": "packet.sbemessage.payload.spreadtradeamendmessage.newleg2price",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.buyorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.sellorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.oldprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.newprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.oldleg1price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.newleg1price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.oldleg2price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.spreadtradeamendmessage.newleg2price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.tradebustmessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.tradebustmessage.instrheader",
+          "match_id": "packet.sbemessage.payload.tradebustmessage.matchid",
+          "buy_order_id": "packet.sbemessage.payload.tradebustmessage.buyorderid",
+          "sell_order_id": "packet.sbemessage.payload.tradebustmessage.sellorderid",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.tradebustmessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.tradebustmessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.tradebustmessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.tradebustmessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.tradebustmessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.tradebustmessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.tradebustmessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.tradebustmessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.tradebustmessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradebustmessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.tradebustmessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradebustmessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradebustmessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.tradebustmessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradebustmessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.tradebustmessage.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradebustmessage.buyorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.tradebustmessage.sellorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.marketstatmessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.marketstatmessage.instrheader",
+          "price": "packet.sbemessage.payload.marketstatmessage.price",
+          "stat_type": "packet.sbemessage.payload.marketstatmessage.stattype",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.marketstatmessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.marketstatmessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.marketstatmessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.marketstatmessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.marketstatmessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.marketstatmessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.marketstatmessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.marketstatmessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.marketstatmessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.marketstatmessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.marketstatmessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.marketstatmessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.marketstatmessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.marketstatmessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.marketstatmessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.marketstatmessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.marketstatmessage.stattype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.tradesessionvolumemessage.instrheader",
+          "vwap_price": "packet.sbemessage.payload.tradesessionvolumemessage.vwapprice",
+          "trade_volume": "packet.sbemessage.payload.tradesessionvolumemessage.tradevolume",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.vwapprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.tradesessionvolumemessage.tradevolume": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.openinterestmessage": {
+        "members": {
+          "instr_header": "packet.sbemessage.payload.openinterestmessage.instrheader",
+          "quantity": "packet.sbemessage.payload.openinterestmessage.quantity",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.openinterestmessage.instrheader": {
+        "members": {
+          "instrument_flags": "packet.sbemessage.payload.openinterestmessage.instrheader.instrumentflags",
+          "instrument_side": "packet.sbemessage.payload.openinterestmessage.instrheader.instrumentside",
+          "instrument_id": "packet.sbemessage.payload.openinterestmessage.instrheader.instrumentid",
+          "instr_seq_num": "packet.sbemessage.payload.openinterestmessage.instrheader.instrseqnum",
+          "trading_session_date": "packet.sbemessage.payload.openinterestmessage.instrheader.tradingsessiondate",
+          "reserved": "packet.sbemessage.payload.openinterestmessage.instrheader.reserved",
+          "transact_time": "packet.sbemessage.payload.openinterestmessage.instrheader.transacttime"
+        }
+      },
+      "packet.sbemessage.payload.openinterestmessage.instrheader.instrumentflags": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.openinterestmessage.instrheader.instrumentside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.openinterestmessage.instrheader.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.openinterestmessage.instrheader.instrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.openinterestmessage.instrheader.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.openinterestmessage.instrheader.reserved": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.openinterestmessage.instrheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.openinterestmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage": {
+        "members": {
+          "snapshot_seq_num": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.snapshotseqnum",
+          "last_instr_seq_num": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.lastinstrseqnum",
+          "symbol": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.symbol",
+          "product_code": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.productcode",
+          "description": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.description",
+          "price_increment": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.priceincrement",
+          "cfi_code": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.cficode",
+          "currency": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.currency",
+          "product_id": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.productid",
+          "contract_size": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.contractsize",
+          "order_count": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.ordercount",
+          "first_trading_session_date": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.firsttradingsessiondate",
+          "last_trading_session_date": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.lasttradingsessiondate",
+          "trading_session_date": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.tradingsessiondate",
+          "product_group": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.productgroup",
+          "trading_status": "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.tradingstatus",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.snapshotseqnum": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.lastinstrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.productcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.description": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.priceincrement": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.cficode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.currency": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.productid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.contractsize": {
+        "scale": -8,
+        "read": "scaled",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.ordercount": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.firsttradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.lasttradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.productgroup": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofoutrightinstrumentsnapshotmessage.tradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage": {
+        "members": {
+          "snapshot_seq_num": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.snapshotseqnum",
+          "last_instr_seq_num": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.lastinstrseqnum",
+          "symbol": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.symbol",
+          "product_code": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.productcode",
+          "description": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.description",
+          "price_increment": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.priceincrement",
+          "cfi_code": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.cficode",
+          "currency": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.currency",
+          "product_id": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.productid",
+          "contract_size": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.contractsize",
+          "order_count": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.ordercount",
+          "first_trading_session_date": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.firsttradingsessiondate",
+          "last_trading_session_date": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.lasttradingsessiondate",
+          "trading_session_date": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.tradingsessiondate",
+          "product_group": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.productgroup",
+          "trading_status": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.tradingstatus",
+          "leg_1_instrument_id": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.leg1instrumentid",
+          "leg_2_instrument_id": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.leg2instrumentid",
+          "spread_buy_convention": "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.spreadbuyconvention",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.snapshotseqnum": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.lastinstrseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.productcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.description": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.priceincrement": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.cficode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.currency": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.productid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.contractsize": {
+        "scale": -8,
+        "read": "scaled",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.ordercount": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.firsttradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.lasttradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.tradingsessiondate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.productgroup": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.tradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.leg1instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.leg2instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.startofspreadinstrumentsnapshotmessage.spreadbuyconvention": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.ordersnapshotmessage": {
+        "members": {
+          "snapshot_seq_num": "packet.sbemessage.payload.ordersnapshotmessage.snapshotseqnum",
+          "quantity": "packet.sbemessage.payload.ordersnapshotmessage.quantity",
+          "transact_time": "packet.sbemessage.payload.ordersnapshotmessage.transacttime",
+          "order_id": "packet.sbemessage.payload.ordersnapshotmessage.orderid",
+          "price": "packet.sbemessage.payload.ordersnapshotmessage.price",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.ordersnapshotmessage.snapshotseqnum": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.ordersnapshotmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.ordersnapshotmessage.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.ordersnapshotmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.ordersnapshotmessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage": {
+        "members": {
+          "snapshot_seq_num": "packet.sbemessage.payload.endofsnapshotmessage.snapshotseqnum",
+          "trade_volume": "packet.sbemessage.payload.endofsnapshotmessage.tradevolume",
+          "indicative_open_price": "packet.sbemessage.payload.endofsnapshotmessage.indicativeopenprice",
+          "day_open_price": "packet.sbemessage.payload.endofsnapshotmessage.dayopenprice",
+          "close_price": "packet.sbemessage.payload.endofsnapshotmessage.closeprice",
+          "low_price": "packet.sbemessage.payload.endofsnapshotmessage.lowprice",
+          "high_price": "packet.sbemessage.payload.endofsnapshotmessage.highprice",
+          "vwap_price_optional": "packet.sbemessage.payload.endofsnapshotmessage.vwappriceoptional",
+          "settlement_price": "packet.sbemessage.payload.endofsnapshotmessage.settlementprice",
+          "last_trade_price": "packet.sbemessage.payload.endofsnapshotmessage.lasttradeprice",
+          "last_trade_time": "packet.sbemessage.payload.endofsnapshotmessage.lasttradetime",
+          "best_bid_implied_price": "packet.sbemessage.payload.endofsnapshotmessage.bestbidimpliedprice",
+          "best_ask_implied_price": "packet.sbemessage.payload.endofsnapshotmessage.bestaskimpliedprice",
+          "next_bid_implied_price": "packet.sbemessage.payload.endofsnapshotmessage.nextbidimpliedprice",
+          "next_ask_implied_price": "packet.sbemessage.payload.endofsnapshotmessage.nextaskimpliedprice",
+          "limit_down_price": "packet.sbemessage.payload.endofsnapshotmessage.limitdownprice",
+          "limit_up_price": "packet.sbemessage.payload.endofsnapshotmessage.limitupprice",
+          "last_trade_qty": "packet.sbemessage.payload.endofsnapshotmessage.lasttradeqty",
+          "open_interest": "packet.sbemessage.payload.endofsnapshotmessage.openinterest",
+          "best_bid_implied_qty": "packet.sbemessage.payload.endofsnapshotmessage.bestbidimpliedqty",
+          "best_ask_implied_qty": "packet.sbemessage.payload.endofsnapshotmessage.bestaskimpliedqty",
+          "next_bid_implied_qty": "packet.sbemessage.payload.endofsnapshotmessage.nextbidimpliedqty",
+          "next_ask_implied_qty": "packet.sbemessage.payload.endofsnapshotmessage.nextaskimpliedqty",
+          "prior_settlement_price": "packet.sbemessage.payload.endofsnapshotmessage.priorsettlementprice",
+          "definition_flags": "packet.sbemessage.payload.endofsnapshotmessage.definitionflags",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.snapshotseqnum": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.tradevolume": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.indicativeopenprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.dayopenprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.closeprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.lowprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.highprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.vwappriceoptional": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.settlementprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.lasttradeprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.lasttradetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "time"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.bestbidimpliedprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.bestaskimpliedprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.nextbidimpliedprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.nextaskimpliedprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.limitdownprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.limitupprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.lasttradeqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.openinterest": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.bestbidimpliedqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.bestaskimpliedqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.nextbidimpliedqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.nextaskimpliedqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.priorsettlementprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.definitionflags": {
+        "members": {
+          "is_prior_settlement_theoretical": "packet.sbemessage.payload.endofsnapshotmessage.definitionflags.ispriorsettlementtheoretical",
+          "reserved_2_to_16": "packet.sbemessage.payload.endofsnapshotmessage.definitionflags.reserved2to16"
+        }
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.definitionflags.ispriorsettlementtheoretical": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.endofsnapshotmessage.definitionflags.reserved2to16": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.retransmitrequestmessage": {
+        "members": {
+          "begin_seq_num": "packet.sbemessage.payload.retransmitrequestmessage.beginseqnum",
+          "message_count": "packet.sbemessage.payload.retransmitrequestmessage.messagecount",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.retransmitrequestmessage.beginseqnum": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.retransmitrequestmessage.messagecount": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.retransmitrejectmessage": {
+        "members": {
+          "retry_delay_nanos": "packet.sbemessage.payload.retransmitrejectmessage.retrydelaynanos",
+          "details": "packet.sbemessage.payload.retransmitrejectmessage.details",
+          "reason": "packet.sbemessage.payload.retransmitrejectmessage.reason",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.retransmitrejectmessage.retrydelaynanos": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.retransmitrejectmessage.details": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.retransmitrejectmessage.reason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.padding": {
+        "read": "none"
+      }
+    }
+  }
+}

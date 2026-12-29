@@ -117,9 +117,6 @@ types:
             'template_id::end_of_snapshot_message': end_of_snapshot_message
             'template_id::retransmit_request_message': retransmit_request_message
             'template_id::retransmit_reject_message': retransmit_reject_message
-      - id: padding
-        size: 0
-        doc: 'Udp sbe alignment padding'
   message_header:
     seq:
       - id: frame_length
@@ -209,6 +206,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 158
         doc: 'Bytes the stated block holds beyond the 158 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   instr_header:
     seq:
       - id: instrument_flags
@@ -329,6 +329,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 167
         doc: 'Bytes the stated block holds beyond the 167 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   option_instrument_definition_message:
     seq:
       - id: instr_header
@@ -398,6 +401,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 158
         doc: 'Bytes the stated block holds beyond the 158 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   trading_status_update_message:
     seq:
       - id: instr_header
@@ -416,6 +422,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 39
         doc: 'Bytes the stated block holds beyond the 39 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   order_put_message:
     seq:
       - id: instr_header
@@ -433,6 +442,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 42
         doc: 'Bytes the stated block holds beyond the 42 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   order_delete_message:
     seq:
       - id: instr_header
@@ -444,6 +456,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 30
         doc: 'Bytes the stated block holds beyond the 30 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   implied_order_update_message:
     seq:
       - id: instr_header
@@ -464,6 +479,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 46
         doc: 'Bytes the stated block holds beyond the 46 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   trade_summary_message:
     seq:
       - id: instr_header
@@ -487,6 +505,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 58
         doc: 'Bytes the stated block holds beyond the 58 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   trade_message:
     seq:
       - id: instr_header
@@ -510,6 +531,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 58
         doc: 'Bytes the stated block holds beyond the 58 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   trade_amend_message:
     seq:
       - id: instr_header
@@ -533,6 +557,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 62
         doc: 'Bytes the stated block holds beyond the 62 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   spread_trade_amend_message:
     seq:
       - id: instr_header
@@ -568,6 +595,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 94
         doc: 'Bytes the stated block holds beyond the 94 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   trade_bust_message:
     seq:
       - id: instr_header
@@ -585,6 +615,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 46
         doc: 'Bytes the stated block holds beyond the 46 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   market_stat_message:
     seq:
       - id: instr_header
@@ -600,6 +633,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 31
         doc: 'Bytes the stated block holds beyond the 31 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   trade_session_volume_message:
     seq:
       - id: instr_header
@@ -614,6 +650,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 34
         doc: 'Bytes the stated block holds beyond the 34 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   open_interest_message:
     seq:
       - id: instr_header
@@ -625,6 +664,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 26
         doc: 'Bytes the stated block holds beyond the 26 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   start_of_outright_instrument_snapshot_message:
     seq:
       - id: snapshot_seq_num
@@ -690,6 +732,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 114
         doc: 'Bytes the stated block holds beyond the 114 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   start_of_spread_instrument_snapshot_message:
     seq:
       - id: snapshot_seq_num
@@ -765,6 +810,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 123
         doc: 'Bytes the stated block holds beyond the 123 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   start_of_option_instrument_snapshot_message:
     seq:
       - id: snapshot_seq_num
@@ -837,6 +885,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 132
         doc: 'Bytes the stated block holds beyond the 132 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   order_snapshot_message:
     seq:
       - id: snapshot_seq_num
@@ -857,6 +908,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 30
         doc: 'Bytes the stated block holds beyond the 30 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   end_of_snapshot_message:
     seq:
       - id: snapshot_seq_num
@@ -937,6 +991,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 160
         doc: 'Bytes the stated block holds beyond the 160 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   retransmit_request_message:
     seq:
       - id: begin_seq_num
@@ -948,6 +1005,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 9
         doc: 'Bytes the stated block holds beyond the 9 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   retransmit_reject_message:
     seq:
       - id: retry_delay_nanos
@@ -965,6 +1025,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 49
         doc: 'Bytes the stated block holds beyond the 49 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Udp sbe alignment padding'
   nanosecond_timestamp:
     seq:
       - id: time

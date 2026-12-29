@@ -5,22 +5,20 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from miax_miaxoptions_complextopofmarket_mach_v1_1 import MiaxMiaxoptionsComplextopofmarketMachV11
 
 
-class MiaxMiaxoptionsComplextopofmarketMachV11Tests(unittest.TestCase):
+class MiaxMiaxoptionsComplextopofmarketMachV11Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/miax_miaxoptions_complextopofmarket_mach_v1_1"
 
     def test_heartbeat(self):
-        for payload in payloads.of("omi-data-packets/Miax/MiaxOptions.ComplexTopOfMarket.Mach.v1.1/Heartbeat.pcap"):
-            parsed = MiaxMiaxoptionsComplextopofmarketMachV11.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxMiaxoptionsComplextopofmarketMachV11, "miax_miaxoptions_complextopofmarket_mach_v1_1", "omi-data-packets/Miax/MiaxOptions.ComplexTopOfMarket.Mach.v1.1/Heartbeat.pcap", "heartbeat.json")
 
     def test_systemstatemessage(self):
-        for payload in payloads.of("omi-data-packets/Miax/MiaxOptions.ComplexTopOfMarket.Mach.v1.1/SystemStateMessage.pcap"):
-            parsed = MiaxMiaxoptionsComplextopofmarketMachV11.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxMiaxoptionsComplextopofmarketMachV11, "miax_miaxoptions_complextopofmarket_mach_v1_1", "omi-data-packets/Miax/MiaxOptions.ComplexTopOfMarket.Mach.v1.1/SystemStateMessage.pcap", "systemstatemessage.json")
 
 
 if __name__ == "__main__":

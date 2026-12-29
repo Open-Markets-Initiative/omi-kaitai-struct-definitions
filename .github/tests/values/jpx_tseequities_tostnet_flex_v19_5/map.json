@@ -1,0 +1,550 @@
+{
+  "jpx_tseequities_tostnet_flex_v19_5": {
+    "root": "udppacket",
+    "elements": {
+      "udppacket": {
+        "members": {
+          "start_of_message": "udppacket.startofmessage",
+          "service_header": "udppacket.serviceheader",
+          "separation_between_service_header_and_data_section": "udppacket.separationbetweenserviceheaderanddatasection",
+          "tag_information": "udppacket.taginformation"
+        }
+      },
+      "udppacket.startofmessage": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.serviceheader": {
+        "members": {
+          "message_length": "udppacket.serviceheader.messagelength",
+          "message_serial_no": "udppacket.serviceheader.messageserialno",
+          "message_type": "udppacket.serviceheader.messagetype",
+          "exchange_code": "udppacket.serviceheader.exchangecode",
+          "session_distinction": "udppacket.serviceheader.sessiondistinction",
+          "issue_classification": "udppacket.serviceheader.issueclassification",
+          "issue_code": "udppacket.serviceheader.issuecode"
+        }
+      },
+      "udppacket.serviceheader.messagelength": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "udppacket.serviceheader.messageserialno": {
+        "members": {
+          "multicast_group_number": "udppacket.serviceheader.messageserialno.multicastgroupnumber",
+          "sequence_number": "udppacket.serviceheader.messageserialno.sequencenumber"
+        }
+      },
+      "udppacket.serviceheader.messageserialno.multicastgroupnumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 3
+      },
+      "udppacket.serviceheader.messageserialno.sequencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "udppacket.serviceheader.messagetype": {
+        "members": {
+          "message_type_large_classification": "udppacket.serviceheader.messagetype.messagetypelargeclassification",
+          "message_type_medium_classification": "udppacket.serviceheader.messagetype.messagetypemediumclassification"
+        }
+      },
+      "udppacket.serviceheader.messagetype.messagetypelargeclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.serviceheader.messagetype.messagetypemediumclassification": {
+        "arms": [
+          {
+            "address": "udppacket.serviceheader.messagetype.messagetypemediumclassification.issuerealtimemediumclassification",
+            "type": "IssueRealtimeMediumClassificationValue",
+            "name": "issue_realtime_medium_classification"
+          },
+          {
+            "address": "udppacket.serviceheader.messagetype.messagetypemediumclassification.statisticsmediumclassification",
+            "type": "StatisticsMediumClassificationValue",
+            "name": "statistics_medium_classification"
+          },
+          {
+            "address": "udppacket.serviceheader.messagetype.messagetypemediumclassification.indexmediumclassification",
+            "type": "IndexMediumClassificationValue",
+            "name": "index_medium_classification"
+          },
+          {
+            "address": "udppacket.serviceheader.messagetype.messagetypemediumclassification.issuebasicmediumclassification",
+            "type": "IssueBasicMediumClassificationValue",
+            "name": "issue_basic_medium_classification"
+          },
+          {
+            "address": "udppacket.serviceheader.messagetype.messagetypemediumclassification.controlmediumclassification",
+            "type": "ControlMediumClassificationValue",
+            "name": "control_medium_classification"
+          },
+          {
+            "address": "udppacket.serviceheader.messagetype.messagetypemediumclassification.othermediumclassification",
+            "type": "OtherMediumClassificationValue",
+            "name": "other_medium_classification"
+          }
+        ]
+      },
+      "udppacket.serviceheader.messagetype.messagetypemediumclassification.issuerealtimemediumclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.serviceheader.messagetype.messagetypemediumclassification.statisticsmediumclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.serviceheader.messagetype.messagetypemediumclassification.indexmediumclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.serviceheader.messagetype.messagetypemediumclassification.issuebasicmediumclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.serviceheader.messagetype.messagetypemediumclassification.controlmediumclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.serviceheader.messagetype.messagetypemediumclassification.othermediumclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.serviceheader.exchangecode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.serviceheader.sessiondistinction": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.serviceheader.issueclassification": {
+        "members": {
+          "issue_classification_large_classification": "udppacket.serviceheader.issueclassification.issueclassificationlargeclassification",
+          "issue_classification_medium_classification": "udppacket.serviceheader.issueclassification.issueclassificationmediumclassification"
+        }
+      },
+      "udppacket.serviceheader.issueclassification.issueclassificationlargeclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.serviceheader.issueclassification.issueclassificationmediumclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "udppacket.serviceheader.issuecode": {
+        "arms": [
+          {
+            "address": "udppacket.serviceheader.issuecode.stockissuecode",
+            "type": "StockIssueCode"
+          },
+          {
+            "address": "udppacket.serviceheader.issuecode.cbissuecode",
+            "type": "CbIssueCode"
+          },
+          {
+            "address": "udppacket.serviceheader.issuecode.blankissuecode",
+            "type": "BlankIssueCodeValue",
+            "name": "blank_issue_code"
+          },
+          {
+            "address": "udppacket.serviceheader.issuecode.otherissuecode",
+            "type": "OtherIssueCodeValue",
+            "name": "other_issue_code"
+          }
+        ]
+      },
+      "udppacket.serviceheader.issuecode.stockissuecode": {
+        "members": {
+          "stock_space": "udppacket.serviceheader.issuecode.stockissuecode.stockspace",
+          "stock_proper_name_code": "udppacket.serviceheader.issuecode.stockissuecode.stockpropernamecode",
+          "stock_reserved_code": "udppacket.serviceheader.issuecode.stockissuecode.stockreservedcode"
+        }
+      },
+      "udppacket.serviceheader.issuecode.stockissuecode.stockspace": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 7
+      },
+      "udppacket.serviceheader.issuecode.stockissuecode.stockpropernamecode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "udppacket.serviceheader.issuecode.stockissuecode.stockreservedcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.serviceheader.issuecode.cbissuecode": {
+        "members": {
+          "cb_space": "udppacket.serviceheader.issuecode.cbissuecode.cbspace",
+          "cb_reserved_code": "udppacket.serviceheader.issuecode.cbissuecode.cbreservedcode",
+          "time_symbol": "udppacket.serviceheader.issuecode.cbissuecode.timesymbol",
+          "cb_proper_name_code": "udppacket.serviceheader.issuecode.cbissuecode.cbpropernamecode"
+        }
+      },
+      "udppacket.serviceheader.issuecode.cbissuecode.cbspace": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 3
+      },
+      "udppacket.serviceheader.issuecode.cbissuecode.cbreservedcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.serviceheader.issuecode.cbissuecode.timesymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "udppacket.serviceheader.issuecode.cbissuecode.cbpropernamecode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "udppacket.serviceheader.issuecode.blankissuecode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 12
+      },
+      "udppacket.serviceheader.issuecode.otherissuecode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 12
+      },
+      "udppacket.separationbetweenserviceheaderanddatasection": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.taginformation": {
+        "members": {
+          "tag_id": "udppacket.taginformation.tagid",
+          "payload": "udppacket.taginformation.payload",
+          "separation_of_tag": "udppacket.taginformation.separationoftag"
+        }
+      },
+      "udppacket.taginformation.tagid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.taginformation.payload": {
+        "arms": [
+          {
+            "address": "udppacket.taginformation.payload.tostnetbyissueinformationmessage",
+            "type": "TostnetByissueInformationMessage"
+          },
+          {
+            "address": "udppacket.taginformation.payload.tostnetmarketinformationmessage",
+            "type": "TostnetMarketInformationMessage"
+          },
+          {
+            "address": "udppacket.taginformation.payload.controlmessage",
+            "type": "ControlMessage"
+          }
+        ]
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage": {
+        "members": {
+          "reserved_2": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.reserved2",
+          "market_identification_flag": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.marketidentificationflag",
+          "trading_halt": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradinghalt",
+          "transaction_identification_flag": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.transactionidentificationflag",
+          "price": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price",
+          "trading_volume": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradingvolume",
+          "turnover": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.turnover"
+        }
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.reserved2": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.marketidentificationflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradinghalt": {
+        "members": {
+          "state_flag": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradinghalt.stateflag",
+          "time": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradinghalt.time"
+        }
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradinghalt.stateflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradinghalt.time": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.transactionidentificationflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price": {
+        "members": {
+          "price_code": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.pricecode",
+          "lot_size_unit_flag": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.lotsizeunitflag",
+          "price_value": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.pricevalue",
+          "sign": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.sign",
+          "precise_time": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.precisetime"
+        }
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.pricecode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.lotsizeunitflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.pricevalue": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 14
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.sign": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.precisetime": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradingvolume": {
+        "members": {
+          "trading_volume_turnover_unit_flag": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradingvolume.tradingvolumeturnoverunitflag",
+          "trading_volume_value": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradingvolume.tradingvolumevalue"
+        }
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradingvolume.tradingvolumeturnoverunitflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.tradingvolume.tradingvolumevalue": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 14
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.turnover": {
+        "members": {
+          "trading_volume_turnover_unit_flag": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.turnover.tradingvolumeturnoverunitflag",
+          "turnover_value": "udppacket.taginformation.payload.tostnetbyissueinformationmessage.turnover.turnovervalue"
+        }
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.turnover.tradingvolumeturnoverunitflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.taginformation.payload.tostnetbyissueinformationmessage.turnover.turnovervalue": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 14
+      },
+      "udppacket.taginformation.payload.tostnetmarketinformationmessage": {
+        "members": {
+          "reserved_2": "udppacket.taginformation.payload.tostnetmarketinformationmessage.reserved2",
+          "market_identification_flag": "udppacket.taginformation.payload.tostnetmarketinformationmessage.marketidentificationflag",
+          "state": "udppacket.taginformation.payload.tostnetmarketinformationmessage.state"
+        }
+      },
+      "udppacket.taginformation.payload.tostnetmarketinformationmessage.reserved2": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.taginformation.payload.tostnetmarketinformationmessage.marketidentificationflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.taginformation.payload.tostnetmarketinformationmessage.state": {
+        "members": {
+          "market_state_flag": "udppacket.taginformation.payload.tostnetmarketinformationmessage.state.marketstateflag",
+          "time": "udppacket.taginformation.payload.tostnetmarketinformationmessage.state.time"
+        }
+      },
+      "udppacket.taginformation.payload.tostnetmarketinformationmessage.state.marketstateflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.taginformation.payload.tostnetmarketinformationmessage.state.time": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "udppacket.taginformation.payload.controlmessage": {
+        "members": {
+          "reserved_2": "udppacket.taginformation.payload.controlmessage.reserved2",
+          "test_mode_flag": "udppacket.taginformation.payload.controlmessage.testmodeflag",
+          "start_end_flag": "udppacket.taginformation.payload.controlmessage.startendflag",
+          "time": "udppacket.taginformation.payload.controlmessage.time"
+        }
+      },
+      "udppacket.taginformation.payload.controlmessage.reserved2": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "udppacket.taginformation.payload.controlmessage.testmodeflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.taginformation.payload.controlmessage.startendflag": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.taginformation.payload.controlmessage.time": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "udppacket.taginformation.separationoftag": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      }
+    }
+  }
+}

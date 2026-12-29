@@ -1,0 +1,3480 @@
+{
+  "cboe_cfefutures_binaryorderentry_boe3_v1_0_firm": {
+    "root": "firmpacket",
+    "elements": {
+      "firmpacket": {
+        "members": {
+          "firm_message_header": "firmpacket.firmmessageheader",
+          "firm_message": "firmpacket.firmmessage"
+        }
+      },
+      "firmpacket.firmmessageheader": {
+        "members": {
+          "start_of_message": "firmpacket.firmmessageheader.startofmessage",
+          "message_length": "firmpacket.firmmessageheader.messagelength",
+          "firm_message_type": "firmpacket.firmmessageheader.firmmessagetype",
+          "matching_unit": "firmpacket.firmmessageheader.matchingunit",
+          "reserved_field": "firmpacket.firmmessageheader.reservedfield",
+          "sequence_number": "firmpacket.firmmessageheader.sequencenumber"
+        }
+      },
+      "firmpacket.firmmessageheader.startofmessage": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessageheader.messagelength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessageheader.firmmessagetype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessageheader.matchingunit": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "firmpacket.firmmessageheader.reservedfield": {
+        "read": "none"
+      },
+      "firmpacket.firmmessageheader.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage": {
+        "arms": [
+          {
+            "address": "firmpacket.firmmessage.loginrequestmessage",
+            "type": "LoginRequestMessage"
+          },
+          {
+            "address": "firmpacket.firmmessage.neworder",
+            "type": "NewOrder"
+          },
+          {
+            "address": "firmpacket.firmmessage.modifyorder",
+            "type": "ModifyOrder"
+          },
+          {
+            "address": "firmpacket.firmmessage.cancelorder",
+            "type": "CancelOrder"
+          },
+          {
+            "address": "firmpacket.firmmessage.masscancelorder",
+            "type": "MassCancelOrder"
+          },
+          {
+            "address": "firmpacket.firmmessage.purgeorders",
+            "type": "PurgeOrders"
+          },
+          {
+            "address": "firmpacket.firmmessage.quoteupdate",
+            "type": "QuoteUpdate"
+          },
+          {
+            "address": "firmpacket.firmmessage.resetrisk",
+            "type": "ResetRisk"
+          }
+        ]
+      },
+      "firmpacket.firmmessage.loginrequestmessage": {
+        "members": {
+          "session_id": "firmpacket.firmmessage.loginrequestmessage.sessionid",
+          "session_sub_id": "firmpacket.firmmessage.loginrequestmessage.sessionsubid",
+          "password": "firmpacket.firmmessage.loginrequestmessage.password",
+          "replay_unspecified_unit": "firmpacket.firmmessage.loginrequestmessage.replayunspecifiedunit",
+          "num_unit_sequence": "firmpacket.firmmessage.loginrequestmessage.numberofunits",
+          "unit_sequence": "firmpacket.firmmessage.loginrequestmessage.unitsequence"
+        }
+      },
+      "firmpacket.firmmessage.loginrequestmessage.sessionid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.loginrequestmessage.sessionsubid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.loginrequestmessage.password": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.loginrequestmessage.replayunspecifiedunit": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.loginrequestmessage.numberofunits": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "firmpacket.firmmessage.loginrequestmessage.unitsequence": {
+        "members": {
+          "unit_number": "firmpacket.firmmessage.loginrequestmessage.unitsequence.unitnumber",
+          "sequence_number": "firmpacket.firmmessage.loginrequestmessage.unitsequence.sequencenumber"
+        }
+      },
+      "firmpacket.firmmessage.loginrequestmessage.unitsequence.unitnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "firmpacket.firmmessage.loginrequestmessage.unitsequence.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.logoutrequest": {
+        "members": {}
+      },
+      "firmpacket.firmmessage.clientheartbeat": {
+        "members": {}
+      },
+      "firmpacket.firmmessage.neworder": {
+        "members": {
+          "cl_ord_id": "firmpacket.firmmessage.neworder.clordid",
+          "side": "firmpacket.firmmessage.neworder.side",
+          "order_qty": "firmpacket.firmmessage.neworder.orderqty",
+          "clearing_firm": "firmpacket.firmmessage.neworder.clearingfirm",
+          "clearing_account": "firmpacket.firmmessage.neworder.clearingaccount",
+          "price": "firmpacket.firmmessage.neworder.price",
+          "ord_type": "firmpacket.firmmessage.neworder.ordtype",
+          "time_in_force": "firmpacket.firmmessage.neworder.timeinforce",
+          "min_qty": "firmpacket.firmmessage.neworder.minqty",
+          "symbol": "firmpacket.firmmessage.neworder.symbol",
+          "capacity": "firmpacket.firmmessage.neworder.capacity",
+          "account": "firmpacket.firmmessage.neworder.account",
+          "prevent_match": "firmpacket.firmmessage.neworder.preventmatch",
+          "expire_time": "firmpacket.firmmessage.neworder.expiretime",
+          "maturity_date": "firmpacket.firmmessage.neworder.maturitydate",
+          "open_close": "firmpacket.firmmessage.neworder.openclose",
+          "cmta_number": "firmpacket.firmmessage.neworder.cmtanumber",
+          "stop_px": "firmpacket.firmmessage.neworder.stoppx",
+          "custom_group_id": "firmpacket.firmmessage.neworder.customgroupid",
+          "cti_code": "firmpacket.firmmessage.neworder.cticode",
+          "manual_order_indicator": "firmpacket.firmmessage.neworder.manualorderindicator",
+          "oeo_id": "firmpacket.firmmessage.neworder.oeoid",
+          "frequent_trader_id": "firmpacket.firmmessage.neworder.frequenttraderid",
+          "cust_order_handling_inst": "firmpacket.firmmessage.neworder.custorderhandlinginst"
+        }
+      },
+      "firmpacket.firmmessage.neworder.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.orderqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.neworder.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.clearingaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.price": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "firmpacket.firmmessage.neworder.ordtype": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.timeinforce": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.minqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.neworder.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.capacity": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.account": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.preventmatch": {
+        "members": {
+          "mtp_modifier": "firmpacket.firmmessage.neworder.preventmatch.mtpmodifier",
+          "unique_id_level": "firmpacket.firmmessage.neworder.preventmatch.uniqueidlevel",
+          "trading_group_id": "firmpacket.firmmessage.neworder.preventmatch.tradinggroupid"
+        }
+      },
+      "firmpacket.firmmessage.neworder.preventmatch.mtpmodifier": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.preventmatch.uniqueidlevel": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.preventmatch.tradinggroupid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.expiretime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "firmpacket.firmmessage.neworder.maturitydate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "firmpacket.firmmessage.neworder.openclose": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.cmtanumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.neworder.stoppx": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "firmpacket.firmmessage.neworder.customgroupid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.neworder.cticode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.manualorderindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.oeoid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.frequenttraderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.neworder.custorderhandlinginst": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.modifyorder": {
+        "members": {
+          "cl_ord_id": "firmpacket.firmmessage.modifyorder.clordid",
+          "orig_cl_ord_id": "firmpacket.firmmessage.modifyorder.origclordid",
+          "clearing_firm": "firmpacket.firmmessage.modifyorder.clearingfirm",
+          "order_qty": "firmpacket.firmmessage.modifyorder.orderqty",
+          "price": "firmpacket.firmmessage.modifyorder.price",
+          "ord_type": "firmpacket.firmmessage.modifyorder.ordtype",
+          "cancel_orig_on_reject": "firmpacket.firmmessage.modifyorder.cancelorigonreject",
+          "stop_px": "firmpacket.firmmessage.modifyorder.stoppx",
+          "manual_order_indicator": "firmpacket.firmmessage.modifyorder.manualorderindicator",
+          "oeo_id": "firmpacket.firmmessage.modifyorder.oeoid",
+          "frequent_trader_id": "firmpacket.firmmessage.modifyorder.frequenttraderid",
+          "cust_order_handling_inst": "firmpacket.firmmessage.modifyorder.custorderhandlinginst"
+        }
+      },
+      "firmpacket.firmmessage.modifyorder.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.modifyorder.origclordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.modifyorder.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.modifyorder.orderqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.modifyorder.price": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "firmpacket.firmmessage.modifyorder.ordtype": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.modifyorder.cancelorigonreject": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.modifyorder.stoppx": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "firmpacket.firmmessage.modifyorder.manualorderindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.modifyorder.oeoid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.modifyorder.frequenttraderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.modifyorder.custorderhandlinginst": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.cancelorder": {
+        "members": {
+          "orig_cl_ord_id": "firmpacket.firmmessage.cancelorder.origclordid",
+          "clearing_firm": "firmpacket.firmmessage.cancelorder.clearingfirm",
+          "manual_order_indicator": "firmpacket.firmmessage.cancelorder.manualorderindicator",
+          "oeo_id": "firmpacket.firmmessage.cancelorder.oeoid"
+        }
+      },
+      "firmpacket.firmmessage.cancelorder.origclordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.cancelorder.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.cancelorder.manualorderindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.cancelorder.oeoid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder": {
+        "members": {
+          "mass_cancel_id": "firmpacket.firmmessage.masscancelorder.masscancelid",
+          "clearing_firm": "firmpacket.firmmessage.masscancelorder.clearingfirm",
+          "product_name": "firmpacket.firmmessage.masscancelorder.productname",
+          "mass_cancel_inst": "firmpacket.firmmessage.masscancelorder.masscancelinst",
+          "manual_order_indicator": "firmpacket.firmmessage.masscancelorder.manualorderindicator",
+          "oeo_id": "firmpacket.firmmessage.masscancelorder.oeoid"
+        }
+      },
+      "firmpacket.firmmessage.masscancelorder.masscancelid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.productname": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.masscancelinst": {
+        "members": {
+          "clearing_firm_filter": "firmpacket.firmmessage.masscancelorder.masscancelinst.clearingfirmfilter",
+          "acknowledgement_style": "firmpacket.firmmessage.masscancelorder.masscancelinst.acknowledgementstyle",
+          "lockout_instruction": "firmpacket.firmmessage.masscancelorder.masscancelinst.lockoutinstruction",
+          "instrument_type_filter": "firmpacket.firmmessage.masscancelorder.masscancelinst.instrumenttypefilter",
+          "gtc_order_filter": "firmpacket.firmmessage.masscancelorder.masscancelinst.gtcorderfilter",
+          "instruction_details": "firmpacket.firmmessage.masscancelorder.masscancelinst.instructiondetails"
+        }
+      },
+      "firmpacket.firmmessage.masscancelorder.masscancelinst.clearingfirmfilter": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.masscancelinst.acknowledgementstyle": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.masscancelinst.lockoutinstruction": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.masscancelinst.instrumenttypefilter": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.masscancelinst.gtcorderfilter": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.masscancelinst.instructiondetails": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.manualorderindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.masscancelorder.oeoid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders": {
+        "members": {
+          "mass_cancel_id": "firmpacket.firmmessage.purgeorders.masscancelid",
+          "clearing_firm": "firmpacket.firmmessage.purgeorders.clearingfirm",
+          "product_name": "firmpacket.firmmessage.purgeorders.productname",
+          "mass_cancel_inst": "firmpacket.firmmessage.purgeorders.masscancelinst",
+          "manual_order_indicator": "firmpacket.firmmessage.purgeorders.manualorderindicator",
+          "oeo_id": "firmpacket.firmmessage.purgeorders.oeoid",
+          "custom_group_id_cnt": "firmpacket.firmmessage.purgeorders.customgroupidcnt",
+          "custom_group_id": "firmpacket.firmmessage.purgeorders.customgroupid"
+        }
+      },
+      "firmpacket.firmmessage.purgeorders.masscancelid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.productname": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.masscancelinst": {
+        "members": {
+          "clearing_firm_filter": "firmpacket.firmmessage.purgeorders.masscancelinst.clearingfirmfilter",
+          "acknowledgement_style": "firmpacket.firmmessage.purgeorders.masscancelinst.acknowledgementstyle",
+          "lockout_instruction": "firmpacket.firmmessage.purgeorders.masscancelinst.lockoutinstruction",
+          "instrument_type_filter": "firmpacket.firmmessage.purgeorders.masscancelinst.instrumenttypefilter",
+          "gtc_order_filter": "firmpacket.firmmessage.purgeorders.masscancelinst.gtcorderfilter",
+          "instruction_details": "firmpacket.firmmessage.purgeorders.masscancelinst.instructiondetails"
+        }
+      },
+      "firmpacket.firmmessage.purgeorders.masscancelinst.clearingfirmfilter": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.masscancelinst.acknowledgementstyle": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.masscancelinst.lockoutinstruction": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.masscancelinst.instrumenttypefilter": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.masscancelinst.gtcorderfilter": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.masscancelinst.instructiondetails": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.manualorderindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.oeoid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.purgeorders.customgroupidcnt": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "firmpacket.firmmessage.purgeorders.customgroupid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.quoteupdate": {
+        "members": {
+          "quote_update_id": "firmpacket.firmmessage.quoteupdate.quoteupdateid",
+          "clearing_firm": "firmpacket.firmmessage.quoteupdate.clearingfirm",
+          "clearing_account": "firmpacket.firmmessage.quoteupdate.clearingaccount",
+          "cmta_number": "firmpacket.firmmessage.quoteupdate.cmtanumber",
+          "account": "firmpacket.firmmessage.quoteupdate.account",
+          "custom_group_id": "firmpacket.firmmessage.quoteupdate.customgroupid",
+          "capacity": "firmpacket.firmmessage.quoteupdate.capacity",
+          "cti_code": "firmpacket.firmmessage.quoteupdate.cticode",
+          "manual_order_indicator": "firmpacket.firmmessage.quoteupdate.manualorderindicator",
+          "oeo_id": "firmpacket.firmmessage.quoteupdate.oeoid",
+          "size_modifier": "firmpacket.firmmessage.quoteupdate.sizemodifier",
+          "num_quote_update_group": "firmpacket.firmmessage.quoteupdate.quotecnt",
+          "quote_update_group": "firmpacket.firmmessage.quoteupdate.quoteupdategroup"
+        }
+      },
+      "firmpacket.firmmessage.quoteupdate.quoteupdateid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.clearingaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.cmtanumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.quoteupdate.account": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.customgroupid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.quoteupdate.capacity": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.cticode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.manualorderindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.oeoid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.sizemodifier": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.quotecnt": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "firmpacket.firmmessage.quoteupdate.quoteupdategroup": {
+        "members": {
+          "quote_symbol": "firmpacket.firmmessage.quoteupdate.quoteupdategroup.quotesymbol",
+          "side": "firmpacket.firmmessage.quoteupdate.quoteupdategroup.side",
+          "open_close": "firmpacket.firmmessage.quoteupdate.quoteupdategroup.openclose",
+          "price": "firmpacket.firmmessage.quoteupdate.quoteupdategroup.price",
+          "order_qty": "firmpacket.firmmessage.quoteupdate.quoteupdategroup.orderqty"
+        }
+      },
+      "firmpacket.firmmessage.quoteupdate.quoteupdategroup.quotesymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.quoteupdategroup.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.quoteupdategroup.openclose": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.quoteupdate.quoteupdategroup.price": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "firmpacket.firmmessage.quoteupdate.quoteupdategroup.orderqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "firmpacket.firmmessage.resetrisk": {
+        "members": {
+          "risk_status_id": "firmpacket.firmmessage.resetrisk.riskstatusid",
+          "risk_reset": "firmpacket.firmmessage.resetrisk.riskreset",
+          "clearing_firm": "firmpacket.firmmessage.resetrisk.clearingfirm",
+          "product_name": "firmpacket.firmmessage.resetrisk.productname",
+          "custom_group_id": "firmpacket.firmmessage.resetrisk.customgroupid"
+        }
+      },
+      "firmpacket.firmmessage.resetrisk.riskstatusid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.resetrisk.riskreset": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.resetrisk.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.resetrisk.productname": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "firmpacket.firmmessage.resetrisk.customgroupid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      }
+    }
+  },
+  "cboe_cfefutures_binaryorderentry_boe3_v1_0_exchange": {
+    "root": "exchangepacket",
+    "elements": {
+      "exchangepacket": {
+        "members": {
+          "exchange_message_header": "exchangepacket.exchangemessageheader",
+          "exchange_message": "exchangepacket.exchangemessage"
+        }
+      },
+      "exchangepacket.exchangemessageheader": {
+        "members": {
+          "start_of_message": "exchangepacket.exchangemessageheader.startofmessage",
+          "message_length": "exchangepacket.exchangemessageheader.messagelength",
+          "exchange_message_type": "exchangepacket.exchangemessageheader.exchangemessagetype",
+          "matching_unit": "exchangepacket.exchangemessageheader.matchingunit",
+          "reserved_field": "exchangepacket.exchangemessageheader.reservedfield",
+          "sequence_number": "exchangepacket.exchangemessageheader.sequencenumber"
+        }
+      },
+      "exchangepacket.exchangemessageheader.startofmessage": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessageheader.messagelength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessageheader.exchangemessagetype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessageheader.matchingunit": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "exchangepacket.exchangemessageheader.reservedfield": {
+        "read": "none"
+      },
+      "exchangepacket.exchangemessageheader.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage": {
+        "arms": [
+          {
+            "address": "exchangepacket.exchangemessage.loginresponsemessage",
+            "type": "LoginResponseMessage"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.logoutresponsemessage",
+            "type": "LogoutResponseMessage"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.orderacknowledgement",
+            "type": "OrderAcknowledgement"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.orderrejected",
+            "type": "OrderRejected"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.ordermodified",
+            "type": "OrderModified"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.modifyrejected",
+            "type": "ModifyRejected"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.orderexecution",
+            "type": "OrderExecution"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.ordercancelled",
+            "type": "OrderCancelled"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.cancelrejected",
+            "type": "CancelRejected"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.masscancelacknowledgement",
+            "type": "MassCancelAcknowledgement"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.masscancelrejected",
+            "type": "MassCancelRejected"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.purgeacknowledgement",
+            "type": "PurgeAcknowledgement"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.purgerejected",
+            "type": "PurgeRejected"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.tradecancelorcorrect",
+            "type": "TradeCancelOrCorrect"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.tasrestatement",
+            "type": "TasRestatement"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.variancerestatement",
+            "type": "VarianceRestatement"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.quoteupdateacknowledgement",
+            "type": "QuoteUpdateAcknowledgement"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.quoteupdaterejected",
+            "type": "QuoteUpdateRejected"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.quoterestated",
+            "type": "QuoteRestated"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.quoteexecution",
+            "type": "QuoteExecution"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.quotecancelled",
+            "type": "QuoteCancelled"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.tasquoterestatement",
+            "type": "TasQuoteRestatement"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.variancequoterestatement",
+            "type": "VarianceQuoteRestatement"
+          },
+          {
+            "address": "exchangepacket.exchangemessage.resetriskacknowledgement",
+            "type": "ResetRiskAcknowledgement"
+          }
+        ]
+      },
+      "exchangepacket.exchangemessage.loginresponsemessage": {
+        "members": {
+          "login_response_status": "exchangepacket.exchangemessage.loginresponsemessage.loginresponsestatus",
+          "login_response_text": "exchangepacket.exchangemessage.loginresponsemessage.loginresponsetext",
+          "client_sequence": "exchangepacket.exchangemessage.loginresponsemessage.clientsequence",
+          "num_unit_sequence": "exchangepacket.exchangemessage.loginresponsemessage.numberofunits",
+          "unit_sequence": "exchangepacket.exchangemessage.loginresponsemessage.unitsequence"
+        }
+      },
+      "exchangepacket.exchangemessage.loginresponsemessage.loginresponsestatus": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.loginresponsemessage.loginresponsetext": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.loginresponsemessage.clientsequence": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.loginresponsemessage.numberofunits": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.loginresponsemessage.unitsequence": {
+        "members": {
+          "unit_number": "exchangepacket.exchangemessage.loginresponsemessage.unitsequence.unitnumber",
+          "sequence_number": "exchangepacket.exchangemessage.loginresponsemessage.unitsequence.sequencenumber"
+        }
+      },
+      "exchangepacket.exchangemessage.loginresponsemessage.unitsequence.unitnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.loginresponsemessage.unitsequence.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.replaycomplete": {
+        "members": {}
+      },
+      "exchangepacket.exchangemessage.logoutresponsemessage": {
+        "members": {
+          "logout_reason": "exchangepacket.exchangemessage.logoutresponsemessage.logoutreason",
+          "logout_reason_text": "exchangepacket.exchangemessage.logoutresponsemessage.logoutreasontext"
+        }
+      },
+      "exchangepacket.exchangemessage.logoutresponsemessage.logoutreason": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.logoutresponsemessage.logoutreasontext": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.serverheartbeat": {
+        "members": {}
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.orderacknowledgement.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.orderacknowledgement.clordid",
+          "order_id": "exchangepacket.exchangemessage.orderacknowledgement.orderid",
+          "side": "exchangepacket.exchangemessage.orderacknowledgement.side",
+          "price": "exchangepacket.exchangemessage.orderacknowledgement.price",
+          "ord_type": "exchangepacket.exchangemessage.orderacknowledgement.ordtype",
+          "time_in_force": "exchangepacket.exchangemessage.orderacknowledgement.timeinforce",
+          "min_qty": "exchangepacket.exchangemessage.orderacknowledgement.minqty",
+          "symbol": "exchangepacket.exchangemessage.orderacknowledgement.symbol",
+          "capacity": "exchangepacket.exchangemessage.orderacknowledgement.capacity",
+          "account": "exchangepacket.exchangemessage.orderacknowledgement.account",
+          "clearing_firm": "exchangepacket.exchangemessage.orderacknowledgement.clearingfirm",
+          "clearing_account": "exchangepacket.exchangemessage.orderacknowledgement.clearingaccount",
+          "order_qty": "exchangepacket.exchangemessage.orderacknowledgement.orderqty",
+          "prevent_match": "exchangepacket.exchangemessage.orderacknowledgement.preventmatch",
+          "maturity_date": "exchangepacket.exchangemessage.orderacknowledgement.maturitydate",
+          "open_close": "exchangepacket.exchangemessage.orderacknowledgement.openclose",
+          "leaves_qty": "exchangepacket.exchangemessage.orderacknowledgement.leavesqty",
+          "base_liquidity_indicator": "exchangepacket.exchangemessage.orderacknowledgement.baseliquidityindicator",
+          "expire_time": "exchangepacket.exchangemessage.orderacknowledgement.expiretime",
+          "sub_liquidity_indicator": "exchangepacket.exchangemessage.orderacknowledgement.subliquidityindicator",
+          "stop_px": "exchangepacket.exchangemessage.orderacknowledgement.stoppx",
+          "cmta_number": "exchangepacket.exchangemessage.orderacknowledgement.cmtanumber",
+          "cti_code": "exchangepacket.exchangemessage.orderacknowledgement.cticode",
+          "manual_order_indicator": "exchangepacket.exchangemessage.orderacknowledgement.manualorderindicator",
+          "oeo_id": "exchangepacket.exchangemessage.orderacknowledgement.oeoid",
+          "cum_qty": "exchangepacket.exchangemessage.orderacknowledgement.cumqty",
+          "frequent_trader_id": "exchangepacket.exchangemessage.orderacknowledgement.frequenttraderid",
+          "cust_order_handling_inst": "exchangepacket.exchangemessage.orderacknowledgement.custorderhandlinginst",
+          "request_received_time": "exchangepacket.exchangemessage.orderacknowledgement.requestreceivedtime"
+        }
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.price": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.ordtype": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.timeinforce": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.minqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.capacity": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.account": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.clearingaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.orderqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.preventmatch": {
+        "members": {
+          "mtp_modifier": "exchangepacket.exchangemessage.orderacknowledgement.preventmatch.mtpmodifier",
+          "unique_id_level": "exchangepacket.exchangemessage.orderacknowledgement.preventmatch.uniqueidlevel",
+          "trading_group_id": "exchangepacket.exchangemessage.orderacknowledgement.preventmatch.tradinggroupid"
+        }
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.preventmatch.mtpmodifier": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.preventmatch.uniqueidlevel": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.preventmatch.tradinggroupid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.maturitydate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.openclose": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.baseliquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.expiretime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.subliquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.stoppx": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.cmtanumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.cticode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.manualorderindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.oeoid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.cumqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.frequenttraderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.custorderhandlinginst": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderacknowledgement.requestreceivedtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.orderrejected": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.orderrejected.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.orderrejected.clordid",
+          "clearing_firm": "exchangepacket.exchangemessage.orderrejected.clearingfirm",
+          "order_reject_reason": "exchangepacket.exchangemessage.orderrejected.orderrejectreason",
+          "text": "exchangepacket.exchangemessage.orderrejected.text"
+        }
+      },
+      "exchangepacket.exchangemessage.orderrejected.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.orderrejected.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderrejected.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderrejected.orderrejectreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderrejected.text": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordermodified": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.ordermodified.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.ordermodified.clordid",
+          "orig_cl_ord_id": "exchangepacket.exchangemessage.ordermodified.origclordid",
+          "order_id": "exchangepacket.exchangemessage.ordermodified.orderid",
+          "clearing_firm": "exchangepacket.exchangemessage.ordermodified.clearingfirm",
+          "price": "exchangepacket.exchangemessage.ordermodified.price",
+          "ord_type": "exchangepacket.exchangemessage.ordermodified.ordtype",
+          "order_qty": "exchangepacket.exchangemessage.ordermodified.orderqty",
+          "leaves_qty": "exchangepacket.exchangemessage.ordermodified.leavesqty",
+          "base_liquidity_indicator": "exchangepacket.exchangemessage.ordermodified.baseliquidityindicator",
+          "stop_px": "exchangepacket.exchangemessage.ordermodified.stoppx",
+          "frequent_trader_id": "exchangepacket.exchangemessage.ordermodified.frequenttraderid",
+          "cust_order_handling_inst": "exchangepacket.exchangemessage.ordermodified.custorderhandlinginst",
+          "request_received_time": "exchangepacket.exchangemessage.ordermodified.requestreceivedtime"
+        }
+      },
+      "exchangepacket.exchangemessage.ordermodified.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.ordermodified.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordermodified.origclordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordermodified.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.ordermodified.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordermodified.price": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.ordermodified.ordtype": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordermodified.orderqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.ordermodified.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.ordermodified.baseliquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordermodified.stoppx": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.ordermodified.frequenttraderid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordermodified.custorderhandlinginst": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordermodified.requestreceivedtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.modifyrejected": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.modifyrejected.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.modifyrejected.clordid",
+          "orig_cl_ord_id": "exchangepacket.exchangemessage.modifyrejected.origclordid",
+          "clearing_firm": "exchangepacket.exchangemessage.modifyrejected.clearingfirm",
+          "modify_reject_reason": "exchangepacket.exchangemessage.modifyrejected.modifyrejectreason",
+          "text": "exchangepacket.exchangemessage.modifyrejected.text"
+        }
+      },
+      "exchangepacket.exchangemessage.modifyrejected.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.modifyrejected.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.modifyrejected.origclordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.modifyrejected.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.modifyrejected.modifyrejectreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.modifyrejected.text": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.orderexecution.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.orderexecution.clordid",
+          "exec_id": "exchangepacket.exchangemessage.orderexecution.execid",
+          "last_shares": "exchangepacket.exchangemessage.orderexecution.lastshares",
+          "last_px": "exchangepacket.exchangemessage.orderexecution.lastpx",
+          "leaves_qty": "exchangepacket.exchangemessage.orderexecution.leavesqty",
+          "base_liquidity_indicator": "exchangepacket.exchangemessage.orderexecution.baseliquidityindicator",
+          "sub_liquidity_indicator": "exchangepacket.exchangemessage.orderexecution.subliquidityindicator",
+          "side": "exchangepacket.exchangemessage.orderexecution.side",
+          "symbol": "exchangepacket.exchangemessage.orderexecution.symbol",
+          "clearing_firm": "exchangepacket.exchangemessage.orderexecution.clearingfirm",
+          "maturity_date": "exchangepacket.exchangemessage.orderexecution.maturitydate",
+          "fee_code": "exchangepacket.exchangemessage.orderexecution.feecode",
+          "trade_date": "exchangepacket.exchangemessage.orderexecution.tradedate",
+          "clearing_size": "exchangepacket.exchangemessage.orderexecution.clearingsize",
+          "pending_status": "exchangepacket.exchangemessage.orderexecution.pendingstatus",
+          "multileg_reporting_type": "exchangepacket.exchangemessage.orderexecution.multilegreportingtype",
+          "secondary_exec_id": "exchangepacket.exchangemessage.orderexecution.secondaryexecid"
+        }
+      },
+      "exchangepacket.exchangemessage.orderexecution.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.orderexecution.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderexecution.lastshares": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderexecution.lastpx": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.orderexecution.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderexecution.baseliquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution.subliquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution.maturitydate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.orderexecution.feecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution.tradedate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.orderexecution.clearingsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.orderexecution.pendingstatus": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution.multilegreportingtype": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.orderexecution.secondaryexecid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.ordercancelled": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.ordercancelled.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.ordercancelled.clordid",
+          "clearing_firm": "exchangepacket.exchangemessage.ordercancelled.clearingfirm",
+          "cancel_reason": "exchangepacket.exchangemessage.ordercancelled.cancelreason",
+          "request_received_time": "exchangepacket.exchangemessage.ordercancelled.requestreceivedtime"
+        }
+      },
+      "exchangepacket.exchangemessage.ordercancelled.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.ordercancelled.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordercancelled.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordercancelled.cancelreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.ordercancelled.requestreceivedtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.cancelrejected": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.cancelrejected.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.cancelrejected.clordid",
+          "clearing_firm": "exchangepacket.exchangemessage.cancelrejected.clearingfirm",
+          "cancel_reject_reason": "exchangepacket.exchangemessage.cancelrejected.cancelrejectreason",
+          "text": "exchangepacket.exchangemessage.cancelrejected.text"
+        }
+      },
+      "exchangepacket.exchangemessage.cancelrejected.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.cancelrejected.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.cancelrejected.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.cancelrejected.cancelrejectreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.cancelrejected.text": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.masscancelacknowledgement": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.masscancelacknowledgement.transactiontime",
+          "mass_cancel_id": "exchangepacket.exchangemessage.masscancelacknowledgement.masscancelid",
+          "cancelled_order_count": "exchangepacket.exchangemessage.masscancelacknowledgement.cancelledordercount",
+          "request_received_time": "exchangepacket.exchangemessage.masscancelacknowledgement.requestreceivedtime"
+        }
+      },
+      "exchangepacket.exchangemessage.masscancelacknowledgement.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.masscancelacknowledgement.masscancelid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.masscancelacknowledgement.cancelledordercount": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.masscancelacknowledgement.requestreceivedtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.masscancelrejected": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.masscancelrejected.transactiontime",
+          "mass_cancel_id": "exchangepacket.exchangemessage.masscancelrejected.masscancelid",
+          "mass_cancel_reject_reason": "exchangepacket.exchangemessage.masscancelrejected.masscancelrejectreason",
+          "text": "exchangepacket.exchangemessage.masscancelrejected.text"
+        }
+      },
+      "exchangepacket.exchangemessage.masscancelrejected.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.masscancelrejected.masscancelid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.masscancelrejected.masscancelrejectreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.masscancelrejected.text": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.purgeacknowledgement": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.purgeacknowledgement.transactiontime",
+          "mass_cancel_id": "exchangepacket.exchangemessage.purgeacknowledgement.masscancelid",
+          "cancelled_order_count": "exchangepacket.exchangemessage.purgeacknowledgement.cancelledordercount",
+          "request_received_time": "exchangepacket.exchangemessage.purgeacknowledgement.requestreceivedtime"
+        }
+      },
+      "exchangepacket.exchangemessage.purgeacknowledgement.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.purgeacknowledgement.masscancelid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.purgeacknowledgement.cancelledordercount": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.purgeacknowledgement.requestreceivedtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.purgerejected": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.purgerejected.transactiontime",
+          "mass_cancel_id": "exchangepacket.exchangemessage.purgerejected.masscancelid",
+          "purge_reject_reason": "exchangepacket.exchangemessage.purgerejected.purgerejectreason",
+          "text": "exchangepacket.exchangemessage.purgerejected.text"
+        }
+      },
+      "exchangepacket.exchangemessage.purgerejected.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.purgerejected.masscancelid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.purgerejected.purgerejectreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.purgerejected.text": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.tradecancelorcorrect.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.tradecancelorcorrect.clordid",
+          "exec_ref_id": "exchangepacket.exchangemessage.tradecancelorcorrect.execrefid",
+          "side": "exchangepacket.exchangemessage.tradecancelorcorrect.side",
+          "base_liquidity_indicator": "exchangepacket.exchangemessage.tradecancelorcorrect.baseliquidityindicator",
+          "clearing_firm": "exchangepacket.exchangemessage.tradecancelorcorrect.clearingfirm",
+          "clearing_account": "exchangepacket.exchangemessage.tradecancelorcorrect.clearingaccount",
+          "last_shares": "exchangepacket.exchangemessage.tradecancelorcorrect.lastshares",
+          "last_px": "exchangepacket.exchangemessage.tradecancelorcorrect.lastpx",
+          "corrected_price": "exchangepacket.exchangemessage.tradecancelorcorrect.correctedprice",
+          "orig_time": "exchangepacket.exchangemessage.tradecancelorcorrect.origtime",
+          "symbol": "exchangepacket.exchangemessage.tradecancelorcorrect.symbol",
+          "capacity": "exchangepacket.exchangemessage.tradecancelorcorrect.capacity",
+          "maturity_date": "exchangepacket.exchangemessage.tradecancelorcorrect.maturitydate",
+          "open_close": "exchangepacket.exchangemessage.tradecancelorcorrect.openclose",
+          "cmta_number": "exchangepacket.exchangemessage.tradecancelorcorrect.cmtanumber"
+        }
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.execrefid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.baseliquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.clearingaccount": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.lastshares": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.lastpx": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.correctedprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.origtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.capacity": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.maturitydate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.openclose": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tradecancelorcorrect.cmtanumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.tasrestatement": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.tasrestatement.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.tasrestatement.clordid",
+          "clearing_firm": "exchangepacket.exchangemessage.tasrestatement.clearingfirm",
+          "exec_id": "exchangepacket.exchangemessage.tasrestatement.execid",
+          "side": "exchangepacket.exchangemessage.tasrestatement.side",
+          "price": "exchangepacket.exchangemessage.tasrestatement.price",
+          "symbol": "exchangepacket.exchangemessage.tasrestatement.symbol",
+          "maturity_date": "exchangepacket.exchangemessage.tasrestatement.maturitydate",
+          "last_shares": "exchangepacket.exchangemessage.tasrestatement.lastshares",
+          "last_px": "exchangepacket.exchangemessage.tasrestatement.lastpx",
+          "fee_code": "exchangepacket.exchangemessage.tasrestatement.feecode",
+          "trade_date": "exchangepacket.exchangemessage.tasrestatement.tradedate",
+          "clearing_price": "exchangepacket.exchangemessage.tasrestatement.clearingprice",
+          "clearing_symbol": "exchangepacket.exchangemessage.tasrestatement.clearingsymbol",
+          "multileg_reporting_type": "exchangepacket.exchangemessage.tasrestatement.multilegreportingtype",
+          "secondary_exec_id": "exchangepacket.exchangemessage.tasrestatement.secondaryexecid"
+        }
+      },
+      "exchangepacket.exchangemessage.tasrestatement.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.tasrestatement.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasrestatement.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasrestatement.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.tasrestatement.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasrestatement.price": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.tasrestatement.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasrestatement.maturitydate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.tasrestatement.lastshares": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.tasrestatement.lastpx": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.tasrestatement.feecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasrestatement.tradedate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.tasrestatement.clearingprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.tasrestatement.clearingsymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasrestatement.multilegreportingtype": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasrestatement.secondaryexecid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.variancerestatement": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.variancerestatement.transactiontime",
+          "cl_ord_id": "exchangepacket.exchangemessage.variancerestatement.clordid",
+          "clearing_firm": "exchangepacket.exchangemessage.variancerestatement.clearingfirm",
+          "exec_id": "exchangepacket.exchangemessage.variancerestatement.execid",
+          "side": "exchangepacket.exchangemessage.variancerestatement.side",
+          "price": "exchangepacket.exchangemessage.variancerestatement.price",
+          "symbol": "exchangepacket.exchangemessage.variancerestatement.symbol",
+          "maturity_date": "exchangepacket.exchangemessage.variancerestatement.maturitydate",
+          "last_shares": "exchangepacket.exchangemessage.variancerestatement.lastshares",
+          "last_px": "exchangepacket.exchangemessage.variancerestatement.lastpx",
+          "fee_code": "exchangepacket.exchangemessage.variancerestatement.feecode",
+          "trade_date": "exchangepacket.exchangemessage.variancerestatement.tradedate",
+          "clearing_price": "exchangepacket.exchangemessage.variancerestatement.clearingprice",
+          "clearing_size": "exchangepacket.exchangemessage.variancerestatement.clearingsize",
+          "clearing_symbol": "exchangepacket.exchangemessage.variancerestatement.clearingsymbol",
+          "multileg_reporting_type": "exchangepacket.exchangemessage.variancerestatement.multilegreportingtype",
+          "secondary_exec_id": "exchangepacket.exchangemessage.variancerestatement.secondaryexecid"
+        }
+      },
+      "exchangepacket.exchangemessage.variancerestatement.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.variancerestatement.clordid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancerestatement.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancerestatement.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.variancerestatement.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancerestatement.price": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.variancerestatement.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancerestatement.maturitydate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.variancerestatement.lastshares": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.variancerestatement.lastpx": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.variancerestatement.feecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancerestatement.tradedate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.variancerestatement.clearingprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.variancerestatement.clearingsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.variancerestatement.clearingsymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancerestatement.multilegreportingtype": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancerestatement.secondaryexecid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quoteupdateacknowledgement": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.quoteupdateacknowledgement.transactiontime",
+          "quote_update_id": "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateid",
+          "request_received_time": "exchangepacket.exchangemessage.quoteupdateacknowledgement.requestreceivedtime",
+          "num_quote_update_acknowledgement_group": "exchangepacket.exchangemessage.quoteupdateacknowledgement.quotecnt",
+          "quote_update_acknowledgement_group": "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateacknowledgementgroup"
+        }
+      },
+      "exchangepacket.exchangemessage.quoteupdateacknowledgement.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteupdateacknowledgement.requestreceivedtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.quoteupdateacknowledgement.quotecnt": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateacknowledgementgroup": {
+        "members": {
+          "order_id": "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateacknowledgementgroup.orderid",
+          "quote_result": "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateacknowledgementgroup.quoteresult",
+          "sub_liquidity_indicator": "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateacknowledgementgroup.subliquidityindicator"
+        }
+      },
+      "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateacknowledgementgroup.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateacknowledgementgroup.quoteresult": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteupdateacknowledgement.quoteupdateacknowledgementgroup.subliquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteupdaterejected": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.quoteupdaterejected.transactiontime",
+          "quote_update_id": "exchangepacket.exchangemessage.quoteupdaterejected.quoteupdateid",
+          "quote_reject_reason": "exchangepacket.exchangemessage.quoteupdaterejected.quoterejectreason"
+        }
+      },
+      "exchangepacket.exchangemessage.quoteupdaterejected.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.quoteupdaterejected.quoteupdateid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteupdaterejected.quoterejectreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoterestated": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.quoterestated.transactiontime",
+          "quote_update_id": "exchangepacket.exchangemessage.quoterestated.quoteupdateid",
+          "order_id": "exchangepacket.exchangemessage.quoterestated.orderid",
+          "leaves_qty": "exchangepacket.exchangemessage.quoterestated.leavesqty",
+          "working_price": "exchangepacket.exchangemessage.quoterestated.workingprice",
+          "quote_symbol": "exchangepacket.exchangemessage.quoterestated.quotesymbol",
+          "side": "exchangepacket.exchangemessage.quoterestated.side",
+          "restatement_reason": "exchangepacket.exchangemessage.quoterestated.restatementreason"
+        }
+      },
+      "exchangepacket.exchangemessage.quoterestated.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.quoterestated.quoteupdateid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoterestated.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quoterestated.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quoterestated.workingprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.quoterestated.quotesymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoterestated.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoterestated.restatementreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteexecution": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.quoteexecution.transactiontime",
+          "quote_update_id": "exchangepacket.exchangemessage.quoteexecution.quoteupdateid",
+          "order_id": "exchangepacket.exchangemessage.quoteexecution.orderid",
+          "exec_id": "exchangepacket.exchangemessage.quoteexecution.execid",
+          "quote_symbol": "exchangepacket.exchangemessage.quoteexecution.quotesymbol",
+          "clearing_firm": "exchangepacket.exchangemessage.quoteexecution.clearingfirm",
+          "last_shares": "exchangepacket.exchangemessage.quoteexecution.lastshares",
+          "last_px": "exchangepacket.exchangemessage.quoteexecution.lastpx",
+          "leaves_qty": "exchangepacket.exchangemessage.quoteexecution.leavesqty",
+          "side": "exchangepacket.exchangemessage.quoteexecution.side",
+          "base_liquidity_indicator": "exchangepacket.exchangemessage.quoteexecution.baseliquidityindicator",
+          "sub_liquidity_indicator": "exchangepacket.exchangemessage.quoteexecution.subliquidityindicator",
+          "fee_code": "exchangepacket.exchangemessage.quoteexecution.feecode"
+        }
+      },
+      "exchangepacket.exchangemessage.quoteexecution.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.quoteexecution.quoteupdateid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteexecution.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quoteexecution.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quoteexecution.quotesymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteexecution.clearingfirm": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteexecution.lastshares": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quoteexecution.lastpx": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.quoteexecution.leavesqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quoteexecution.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteexecution.baseliquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteexecution.subliquidityindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quoteexecution.feecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quotecancelled": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.quotecancelled.transactiontime",
+          "quote_update_id": "exchangepacket.exchangemessage.quotecancelled.quoteupdateid",
+          "order_id": "exchangepacket.exchangemessage.quotecancelled.orderid",
+          "quote_symbol": "exchangepacket.exchangemessage.quotecancelled.quotesymbol",
+          "side": "exchangepacket.exchangemessage.quotecancelled.side",
+          "cancel_reason": "exchangepacket.exchangemessage.quotecancelled.cancelreason"
+        }
+      },
+      "exchangepacket.exchangemessage.quotecancelled.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.quotecancelled.quoteupdateid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quotecancelled.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.quotecancelled.quotesymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quotecancelled.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.quotecancelled.cancelreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasquoterestatement": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.tasquoterestatement.transactiontime",
+          "quote_update_id": "exchangepacket.exchangemessage.tasquoterestatement.quoteupdateid",
+          "exec_id": "exchangepacket.exchangemessage.tasquoterestatement.execid",
+          "quote_symbol": "exchangepacket.exchangemessage.tasquoterestatement.quotesymbol",
+          "clearing_symbol": "exchangepacket.exchangemessage.tasquoterestatement.clearingsymbol",
+          "clearing_price": "exchangepacket.exchangemessage.tasquoterestatement.clearingprice"
+        }
+      },
+      "exchangepacket.exchangemessage.tasquoterestatement.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.tasquoterestatement.quoteupdateid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasquoterestatement.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.tasquoterestatement.quotesymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasquoterestatement.clearingsymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.tasquoterestatement.clearingprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.variancequoterestatement": {
+        "members": {
+          "transaction_time": "exchangepacket.exchangemessage.variancequoterestatement.transactiontime",
+          "quote_update_id": "exchangepacket.exchangemessage.variancequoterestatement.quoteupdateid",
+          "exec_id": "exchangepacket.exchangemessage.variancequoterestatement.execid",
+          "quote_symbol": "exchangepacket.exchangemessage.variancequoterestatement.quotesymbol",
+          "clearing_symbol": "exchangepacket.exchangemessage.variancequoterestatement.clearingsymbol",
+          "clearing_price": "exchangepacket.exchangemessage.variancequoterestatement.clearingprice",
+          "clearing_size": "exchangepacket.exchangemessage.variancequoterestatement.clearingsize"
+        }
+      },
+      "exchangepacket.exchangemessage.variancequoterestatement.transactiontime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "exchangepacket.exchangemessage.variancequoterestatement.quoteupdateid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancequoterestatement.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.variancequoterestatement.quotesymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancequoterestatement.clearingsymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.variancequoterestatement.clearingprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "exchangepacket.exchangemessage.variancequoterestatement.clearingsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "exchangepacket.exchangemessage.resetriskacknowledgement": {
+        "members": {
+          "risk_status_id": "exchangepacket.exchangemessage.resetriskacknowledgement.riskstatusid",
+          "risk_reset_result": "exchangepacket.exchangemessage.resetriskacknowledgement.riskresetresult",
+          "request_received_time": "exchangepacket.exchangemessage.resetriskacknowledgement.requestreceivedtime"
+        }
+      },
+      "exchangepacket.exchangemessage.resetriskacknowledgement.riskstatusid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.resetriskacknowledgement.riskresetresult": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "exchangepacket.exchangemessage.resetriskacknowledgement.requestreceivedtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      }
+    }
+  }
+}

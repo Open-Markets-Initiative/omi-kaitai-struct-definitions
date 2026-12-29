@@ -1007,9 +1007,6 @@ types:
             2301: download_logon_record
             2321: download_logon_record
             _: download_record_bytes
-      - id: download_filler
-        size-eos: true
-        doc: 'Padding past the downloaded record to the end of the fixed size message record'
   broadcast_journal_vct_message:
     seq:
       - id: branch_number
@@ -1039,6 +1036,9 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Text of the message'
+      - id: download_filler
+        size-eos: true
+        doc: 'Padding past the downloaded record to the end of the fixed size message record'
   st_bcast_destination:
     seq:
       - id: trader_work_station
@@ -1080,6 +1080,9 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Text of the message'
+      - id: download_filler
+        size-eos: true
+        doc: 'Padding past the downloaded record to the end of the fixed size message record'
   download_reference_price:
     seq:
       - id: num_reference_price_record
@@ -1090,6 +1093,9 @@ types:
         repeat: expr
         repeat-expr: num_reference_price_record
         doc: 'TOKEN_AND_REF_PRICE: a contract, its token and its reference price'
+      - id: download_filler
+        size-eos: true
+        doc: 'Padding past the downloaded record to the end of the fixed size message record'
   reference_price_record:
     seq:
       - id: reference_price_contract
@@ -1144,11 +1150,17 @@ types:
       - id: download_logon_payload
         size-eos: true
         doc: 'The rest of the host''s sign on or sign off record, in a layout no structure states'
+      - id: download_filler
+        size-eos: true
+        doc: 'Padding past the downloaded record to the end of the fixed size message record'
   download_record_bytes:
     seq:
       - id: download_payload
         size-eos: true
         doc: 'Downloaded record body, any transaction code, opaque'
+      - id: download_filler
+        size-eos: true
+        doc: 'Padding past the downloaded record to the end of the fixed size message record'
   order_confirmation_message:
     seq:
       - id: order_entry_body

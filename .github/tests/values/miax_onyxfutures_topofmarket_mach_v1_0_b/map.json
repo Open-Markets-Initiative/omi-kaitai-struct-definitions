@@ -1,0 +1,816 @@
+{
+  "miax_onyxfutures_topofmarket_mach_v1_0_b": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "mach_message": "packet.machmessage"
+        }
+      },
+      "packet.machmessage": {
+        "members": {
+          "mach_packet_header": "packet.machmessage.machpacketheader",
+          "payload": "packet.machmessage.payload"
+        }
+      },
+      "packet.machmessage.machpacketheader": {
+        "members": {
+          "sequence_number": "packet.machmessage.machpacketheader.sequencenumber",
+          "packet_length": "packet.machmessage.machpacketheader.packetlength",
+          "packet_type": "packet.machmessage.machpacketheader.packettype",
+          "session_number": "packet.machmessage.machpacketheader.sessionnumber"
+        }
+      },
+      "packet.machmessage.machpacketheader.sequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.machpacketheader.packetlength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.machpacketheader.packettype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.machpacketheader.sessionnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.payload": {
+        "arms": [
+          {
+            "address": "packet.machmessage.payload.applicationmessage",
+            "type": "ApplicationMessage"
+          }
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage": {
+        "members": {
+          "message_type": "packet.machmessage.payload.applicationmessage.messagetype",
+          "data": "packet.machmessage.payload.applicationmessage.data"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.messagetype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data": {
+        "arms": [
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage",
+            "type": "SimpleInstrumentDefinitionMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage",
+            "type": "ComplexInstrumentDefinitionMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.systemstatemessage",
+            "type": "SystemStateMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage",
+            "type": "InstrumentTradingStatusNotificationMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage",
+            "type": "BestBidAndOfferMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.lastsalemessage",
+            "type": "LastSaleMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.tradecancelmessage",
+            "type": "TradeCancelMessage"
+          }
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage": {
+        "members": {
+          "timestamp": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.timestamp",
+          "instrument_id": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.instrumentid",
+          "underlying_asset_type": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.underlyingassettype",
+          "underlying_asset": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.underlyingasset",
+          "product_group_code": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.productgroupcode",
+          "exchange": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.exchange",
+          "instrument_id_source": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.instrumentidsource",
+          "instrument_type": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.instrumenttype",
+          "maturity_month_year": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.maturitymonthyear",
+          "currency": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.currency",
+          "settlement_currency": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.settlementcurrency",
+          "match_algorithm": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.matchalgorithm",
+          "minimum_size": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.minimumsize",
+          "maximum_size": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.maximumsize",
+          "tick": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.tick",
+          "unit_of_measure": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.unitofmeasure",
+          "unit_of_measure_quantity": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.unitofmeasurequantity",
+          "settlement_price": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.settlementprice",
+          "settlement_price_type_calc_method": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.settlementpricetypecalcmethod",
+          "total_volume": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.totalvolume",
+          "open_interest_quantity": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.openinterestquantity",
+          "high_limit_price": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.highlimitprice",
+          "low_limit_price": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.lowlimitprice",
+          "trading_collar_variation_type": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.tradingcollarvariationtype",
+          "trading_collar_variation": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.tradingcollarvariation",
+          "reserved_16": "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.reserved16"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.underlyingassettype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.underlyingasset": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.productgroupcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.exchange": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.instrumentidsource": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.instrumenttype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.maturitymonthyear": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.currency": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.settlementcurrency": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.matchalgorithm": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.minimumsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.maximumsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.tick": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.unitofmeasure": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.unitofmeasurequantity": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.settlementprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.settlementpricetypecalcmethod": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.totalvolume": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.openinterestquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.highlimitprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.lowlimitprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.tradingcollarvariationtype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.tradingcollarvariation": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage.reserved16": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage": {
+        "members": {
+          "timestamp": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.timestamp",
+          "strategy_id": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.strategyid",
+          "underlying_asset_type": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.underlyingassettype",
+          "underlying_asset": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.underlyingasset",
+          "product_group_code": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.productgroupcode",
+          "spread_type": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.spreadtype",
+          "exchange": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.exchange",
+          "instrument_id_source": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentidsource",
+          "instrument_type": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumenttype",
+          "currency": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.currency",
+          "settlement_currency": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.settlementcurrency",
+          "match_algorithm": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.matchalgorithm",
+          "minimum_size": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.minimumsize",
+          "maximum_size": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.maximumsize",
+          "tick": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.tick",
+          "unit_of_measure": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.unitofmeasure",
+          "unit_of_measure_quantity": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.unitofmeasurequantity",
+          "trading_collar_variation_type": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.tradingcollarvariationtype",
+          "trading_collar_variation": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.tradingcollarvariation",
+          "reserved_16": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.reserved16",
+          "num_instrument_leg": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.numberoflegs",
+          "instrument_leg": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.strategyid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.underlyingassettype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.underlyingasset": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.productgroupcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.spreadtype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.exchange": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentidsource": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumenttype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.currency": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.settlementcurrency": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.matchalgorithm": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.minimumsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.maximumsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.tick": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.unitofmeasure": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.unitofmeasurequantity": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.tradingcollarvariationtype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.tradingcollarvariation": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.reserved16": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.numberoflegs": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg": {
+        "members": {
+          "instrument_id": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg.instrumentid",
+          "leg_ratio_and_side": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg.legratioandside",
+          "maturity_month_year": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg.maturitymonthyear",
+          "reserved_8": "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg.reserved8"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg.legratioandside": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg.maturitymonthyear": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg.reserved8": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage": {
+        "members": {
+          "timestamp": "packet.machmessage.payload.applicationmessage.data.systemstatemessage.timestamp",
+          "tom_version": "packet.machmessage.payload.applicationmessage.data.systemstatemessage.tomversion",
+          "session_id": "packet.machmessage.payload.applicationmessage.data.systemstatemessage.sessionid",
+          "system_status": "packet.machmessage.payload.applicationmessage.data.systemstatemessage.systemstatus"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage.tomversion": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage.sessionid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage.systemstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage": {
+        "members": {
+          "timestamp": "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.timestamp",
+          "instrument_id": "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.instrumentid",
+          "trading_status": "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.tradingstatus",
+          "market_state": "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.marketstate"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.tradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.marketstate": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage": {
+        "members": {
+          "timestamp": "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.timestamp",
+          "instrument_id": "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.instrumentid",
+          "mbb_price": "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.mbbprice",
+          "mbb_size": "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.mbbsize",
+          "mbo_price": "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.mboprice",
+          "mbo_size": "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.mbosize"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.mbbprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "17446744073709551617",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.mbbsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.mboprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "999999999999999999",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage.mbosize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.lastsalemessage": {
+        "members": {
+          "timestamp": "packet.machmessage.payload.applicationmessage.data.lastsalemessage.timestamp",
+          "instrument_id": "packet.machmessage.payload.applicationmessage.data.lastsalemessage.instrumentid",
+          "trade_id": "packet.machmessage.payload.applicationmessage.data.lastsalemessage.tradeid",
+          "price": "packet.machmessage.payload.applicationmessage.data.lastsalemessage.price",
+          "size": "packet.machmessage.payload.applicationmessage.data.lastsalemessage.size"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.lastsalemessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.lastsalemessage.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.lastsalemessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.lastsalemessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.lastsalemessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.tradecancelmessage": {
+        "members": {
+          "timestamp": "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.timestamp",
+          "trade_date": "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.tradedate",
+          "instrument_id": "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.instrumentid",
+          "trade_id": "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.tradeid",
+          "correction_number": "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.correctionnumber",
+          "price": "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.price",
+          "size": "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.size"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.tradedate": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false,
+        "path": [
+          "days"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.instrumentid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.correctionnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.tradecancelmessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.heartbeat": {
+        "members": {}
+      },
+      "packet.machmessage.payload.startofsession": {
+        "members": {}
+      },
+      "packet.machmessage.payload.endofsession": {
+        "members": {}
+      }
+    }
+  }
+}

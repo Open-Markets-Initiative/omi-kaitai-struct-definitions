@@ -5,22 +5,20 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from iex_iexequities_tops_iextp_v1_56 import IexIexequitiesTopsIextpV156
 
 
-class IexIexequitiesTopsIextpV156Tests(unittest.TestCase):
+class IexIexequitiesTopsIextpV156Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/iex_iexequities_tops_iextp_v1_56"
 
     def test_quoteupdatemessage(self):
-        for payload in payloads.of("omi-data-packets/Iex/IexEquities.Tops.IexTp.v1.56/QuoteUpdateMessage.pcap"):
-            parsed = IexIexequitiesTopsIextpV156.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(IexIexequitiesTopsIextpV156, "iex_iexequities_tops_iextp_v1_56", "omi-data-packets/Iex/IexEquities.Tops.IexTp.v1.56/QuoteUpdateMessage.pcap", "quoteupdatemessage.json")
 
     def test_tradereportmessage(self):
-        for payload in payloads.of("omi-data-packets/Iex/IexEquities.Tops.IexTp.v1.56/TradeReportMessage.pcap"):
-            parsed = IexIexequitiesTopsIextpV156.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(IexIexequitiesTopsIextpV156, "iex_iexequities_tops_iextp_v1_56", "omi-data-packets/Iex/IexEquities.Tops.IexTp.v1.56/TradeReportMessage.pcap", "tradereportmessage.json")
 
 
 if __name__ == "__main__":

@@ -5,27 +5,23 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nationalequities_bbo_pillar_v2_5_d import NyseNationalequitiesBboPillarV25D
 
 
-class NyseNationalequitiesBboPillarV25DTests(unittest.TestCase):
+class NyseNationalequitiesBboPillarV25DTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nationalequities_bbo_pillar_v2_5_d"
 
     def test_quotemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NationalEquities.Bbo.Pillar.v2.5.d/QuoteMessage.pcap"):
-            parsed = NyseNationalequitiesBboPillarV25D.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNationalequitiesBboPillarV25D, "nyse_nationalequities_bbo_pillar_v2_5_d", "omi-data-packets/Nyse/NationalEquities.Bbo.Pillar.v2.5.d/QuoteMessage.pcap", "quotemessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NationalEquities.Bbo.Pillar.v2.5.d/SecurityStatusMessage.pcap"):
-            parsed = NyseNationalequitiesBboPillarV25D.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNationalequitiesBboPillarV25D, "nyse_nationalequities_bbo_pillar_v2_5_d", "omi-data-packets/Nyse/NationalEquities.Bbo.Pillar.v2.5.d/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_sourcetimereferencemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NationalEquities.Bbo.Pillar.v2.5.d/SourceTimeReferenceMessage.pcap"):
-            parsed = NyseNationalequitiesBboPillarV25D.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNationalequitiesBboPillarV25D, "nyse_nationalequities_bbo_pillar_v2_5_d", "omi-data-packets/Nyse/NationalEquities.Bbo.Pillar.v2.5.d/SourceTimeReferenceMessage.pcap", "sourcetimereferencemessage.json")
 
 
 if __name__ == "__main__":

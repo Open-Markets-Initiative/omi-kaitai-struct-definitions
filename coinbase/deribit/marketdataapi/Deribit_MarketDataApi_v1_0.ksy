@@ -115,9 +115,6 @@ types:
             'template_id::end_of_cycle_message': end_of_cycle_message
             'template_id::retransmit_request_message': retransmit_request_message
             'template_id::retransmit_reject_message': retransmit_reject_message
-      - id: padding
-        size: 0
-        doc: 'Alignment padding out to the message length'
   md_message_header:
     seq:
       - id: message_length
@@ -209,6 +206,9 @@ types:
       - id: legs_groups
         type: legs_groups
         doc: 'legs Block'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   flags:
     meta:
       bit-endian: le
@@ -285,6 +285,9 @@ types:
         size: 128
         encoding: ASCII
         doc: 'name'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   index_info_message:
     seq:
       - id: index_id
@@ -293,6 +296,9 @@ types:
       - id: index_price
         type: decimal_s8_9
         doc: 'indexPrice. Implied decimal with scale 1e-9'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   instrument_info_message:
     seq:
       - id: instrument_id
@@ -307,6 +313,9 @@ types:
       - id: mark_price
         type: decimal_s8_9
         doc: 'markPrice. Implied decimal with scale 1e-9'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   instrument_ref_message:
     seq:
       - id: instrument_id
@@ -330,6 +339,9 @@ types:
       - id: open_interest
         size: 8
         doc: 'openInterest. Nullable, No Value = NaN'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   instrument_status_update_message:
     seq:
       - id: instrument_id
@@ -339,6 +351,9 @@ types:
         type: s1
         enum: trading_status
         doc: 'tradingStatus'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   bid_put_message:
     seq:
       - id: order_id
@@ -356,6 +371,9 @@ types:
       - id: sort_order_id
         type: s8
         doc: 'sortOrderId'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   ask_put_message:
     seq:
       - id: order_id
@@ -373,6 +391,9 @@ types:
       - id: sort_order_id
         type: s8
         doc: 'sortOrderId'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   bid_qty_reduced_message:
     seq:
       - id: order_id
@@ -384,6 +405,9 @@ types:
       - id: quantity_mantissa
         type: s8
         doc: 'quantityMantissa'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   ask_qty_reduced_message:
     seq:
       - id: order_id
@@ -395,6 +419,9 @@ types:
       - id: quantity_mantissa
         type: s8
         doc: 'quantityMantissa'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   bid_delete_message:
     seq:
       - id: order_id
@@ -403,6 +430,9 @@ types:
       - id: instrument_id
         type: s8
         doc: 'instrumentId'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   ask_delete_message:
     seq:
       - id: order_id
@@ -411,6 +441,9 @@ types:
       - id: instrument_id
         type: s8
         doc: 'instrumentId'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   trade_summary_message:
     seq:
       - id: instrument_id
@@ -437,6 +470,9 @@ types:
       - id: taker_flags
         type: taker_flags
         doc: 'TradeFlags bit set'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   taker_flags:
     meta:
       bit-endian: le
@@ -473,6 +509,9 @@ types:
       - id: maker_flags
         type: maker_flags
         doc: 'TradeFlags bit set'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   maker_flags:
     meta:
       bit-endian: le
@@ -532,6 +571,9 @@ types:
         type: nanosecond_timestamp_x8000000000000000_nullable
         if: not _io.eof
         doc: 'executionTimestamp. Nanoseconds since Unix epoch. Nullable, No Value = -9223372036854775808'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   snapshot_header_message:
     seq:
       - id: instrument_id
@@ -543,6 +585,9 @@ types:
       - id: incremental_seq_num
         type: s8
         doc: 'incrementalSeqNum'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   snapshot_trailer_message:
     seq:
       - id: instrument_id
@@ -554,11 +599,17 @@ types:
       - id: increment_seq_num
         type: s8
         doc: 'incrementSeqNum'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   end_of_cycle_message:
     seq:
       - id: active_instrument_count
         type: s4
         doc: 'activeInstrumentCount'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   retransmit_request_message:
     seq:
       - id: begin_seq_num
@@ -567,6 +618,9 @@ types:
       - id: message_count_short
         type: u1
         doc: 'messageCount'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   retransmit_reject_message:
     seq:
       - id: retry_delay_nanos
@@ -581,6 +635,9 @@ types:
         type: s1
         enum: reason
         doc: 'reason'
+      - id: padding
+        size-eos: true
+        doc: 'Alignment padding out to the message length'
   nanosecond_timestamp:
     seq:
       - id: time

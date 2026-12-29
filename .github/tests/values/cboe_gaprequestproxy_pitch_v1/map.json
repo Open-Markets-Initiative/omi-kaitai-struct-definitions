@@ -1,0 +1,206 @@
+{
+  "cboe_gaprequestproxy_pitch_v1": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "packet_header": "packet.packetheader",
+          "messages": "packet.messages"
+        }
+      },
+      "packet.packetheader": {
+        "members": {
+          "length": "packet.packetheader.length",
+          "message_count": "packet.packetheader.messagecount",
+          "unit": "packet.packetheader.unit",
+          "sequence": "packet.packetheader.sequence"
+        }
+      },
+      "packet.packetheader.length": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.packetheader.messagecount": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.unit": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.sequence": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages": {
+        "arms": [
+          {
+            "address": "packet.messages.message",
+            "type": "Message"
+          }
+        ]
+      },
+      "packet.messages.heartbeat": {
+        "members": {}
+      },
+      "packet.messages.message": {
+        "members": {
+          "message_header": "packet.messages.message.messageheader",
+          "payload": "packet.messages.message.payload"
+        }
+      },
+      "packet.messages.message.messageheader": {
+        "members": {
+          "message_length": "packet.messages.message.messageheader.messagelength",
+          "message_type": "packet.messages.message.messageheader.messagetype"
+        }
+      },
+      "packet.messages.message.messageheader.messagelength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.messageheader.messagetype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.payload": {
+        "arms": [
+          {
+            "address": "packet.messages.message.payload.loginmessage",
+            "type": "LoginMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.loginresponsemessage",
+            "type": "LoginResponseMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.gaprequestmessage",
+            "type": "GapRequestMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.gapresponsemessage",
+            "type": "GapResponseMessage"
+          }
+        ]
+      },
+      "packet.messages.message.payload.loginmessage": {
+        "members": {
+          "session_sub_id": "packet.messages.message.payload.loginmessage.sessionsubid",
+          "username": "packet.messages.message.payload.loginmessage.username",
+          "filler": "packet.messages.message.payload.loginmessage.filler",
+          "password": "packet.messages.message.payload.loginmessage.password"
+        }
+      },
+      "packet.messages.message.payload.loginmessage.sessionsubid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.payload.loginmessage.username": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.payload.loginmessage.filler": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "packet.messages.message.payload.loginmessage.password": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.payload.loginresponsemessage": {
+        "members": {
+          "login_response_status": "packet.messages.message.payload.loginresponsemessage.loginresponsestatus"
+        }
+      },
+      "packet.messages.message.payload.loginresponsemessage.loginresponsestatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.gaprequestmessage": {
+        "members": {
+          "gap_unit": "packet.messages.message.payload.gaprequestmessage.gapunit",
+          "gap_sequence": "packet.messages.message.payload.gaprequestmessage.gapsequence",
+          "count": "packet.messages.message.payload.gaprequestmessage.count"
+        }
+      },
+      "packet.messages.message.payload.gaprequestmessage.gapunit": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.payload.gaprequestmessage.gapsequence": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.gaprequestmessage.count": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.gapresponsemessage": {
+        "members": {
+          "gap_unit": "packet.messages.message.payload.gapresponsemessage.gapunit",
+          "gap_sequence": "packet.messages.message.payload.gapresponsemessage.gapsequence",
+          "count": "packet.messages.message.payload.gapresponsemessage.count",
+          "gap_response_status": "packet.messages.message.payload.gapresponsemessage.gapresponsestatus"
+        }
+      },
+      "packet.messages.message.payload.gapresponsemessage.gapunit": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.payload.gapresponsemessage.gapsequence": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.gapresponsemessage.count": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.gapresponsemessage.gapresponsestatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      }
+    }
+  }
+}

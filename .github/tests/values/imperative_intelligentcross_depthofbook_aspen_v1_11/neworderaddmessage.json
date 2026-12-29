@@ -1,0 +1,20 @@
+{
+  "1f6348e7d23ceca0ff8fb86a42178ddb89ed88cc698129987281120b5a195149": {
+    "packet.packetheader.marketdayidentifier": "20032",
+    "packet.packetheader.feedidentifier": "P",
+    "packet.packetheader.sequence": "60969",
+    "packet.packetheader.count": "1",
+    "packet.messages": "packet.messages.message",
+    "packet.messages.message[0].messageheader.length": "47",
+    "packet.messages.message[0].messageheader.messagetype": "D",
+    "packet.messages.message[0].payload": "packet.messages.message.payload.neworderaddmessage",
+    "packet.messages.message[0].payload.neworderaddmessage.symbolid": "7412",
+    "packet.messages.message[0].payload.neworderaddmessage.timestamp": "1730817000001145339",
+    "packet.messages.message[0].payload.neworderaddmessage.orderid": "1823432266400037367",
+    "packet.messages.message[0].payload.neworderaddmessage.side": "B",
+    "packet.messages.message[0].payload.neworderaddmessage.shares": "700",
+    "packet.messages.message[0].payload.neworderaddmessage.symbol": "SSO",
+    "packet.messages.message[0].payload.neworderaddmessage.price": "88.53",
+    "packet.messages.message[0].payload.neworderaddmessage.reserved4": "RSRV"
+  }
+}

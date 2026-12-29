@@ -5,22 +5,20 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nyseequities_bqt_xdp_v2_1_a import NyseNyseequitiesBqtXdpV21A
 
 
-class NyseNyseequitiesBqtXdpV21ATests(unittest.TestCase):
+class NyseNyseequitiesBqtXdpV21ATests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nyseequities_bqt_xdp_v2_1_a"
 
     def test_consolidatedstocksummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bqt.Xdp.v2.1.a/ConsolidatedStockSummaryMessage.pcap"):
-            parsed = NyseNyseequitiesBqtXdpV21A.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBqtXdpV21A, "nyse_nyseequities_bqt_xdp_v2_1_a", "omi-data-packets/Nyse/NyseEquities.Bqt.Xdp.v2.1.a/ConsolidatedStockSummaryMessage.pcap", "consolidatedstocksummarymessage.json")
 
     def test_sequencenumberresetmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bqt.Xdp.v2.1.a/SequenceNumberResetMessage.pcap"):
-            parsed = NyseNyseequitiesBqtXdpV21A.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBqtXdpV21A, "nyse_nyseequities_bqt_xdp_v2_1_a", "omi-data-packets/Nyse/NyseEquities.Bqt.Xdp.v2.1.a/SequenceNumberResetMessage.pcap", "sequencenumberresetmessage.json")
 
 
 if __name__ == "__main__":

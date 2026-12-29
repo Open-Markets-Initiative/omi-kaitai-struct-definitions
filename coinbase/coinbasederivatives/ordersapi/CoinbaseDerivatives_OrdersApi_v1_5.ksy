@@ -57,9 +57,6 @@ types:
           cases:
             'schema_id::session': session_message
             'schema_id::orders_api': order_message
-      - id: padding
-        size: 0
-        doc: 'Tcp sbe alignment padding'
   message_header:
     seq:
       - id: protocol_id
@@ -121,6 +118,9 @@ types:
             'template_id::session_test_request_message': test_request_message
             'template_id::session_resend_request_message': resend_request_message
             'template_id::session_gap_fill_message': gap_fill_message
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   logon_message:
     seq:
       - id: username
@@ -241,6 +241,9 @@ types:
             'template_id::event_resend_request_message': event_resend_request_message
             'template_id::event_resend_complete_message': event_resend_complete_message
             'template_id::event_resend_reject_message': event_resend_reject_message
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   ping_message:
     seq:
       - id: correlation_id

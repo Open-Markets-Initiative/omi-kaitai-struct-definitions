@@ -5,26 +5,20 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nysebonds_depthofbook_abp_v4_01_b_server import NyseNysebondsDepthofbookAbpV401BServer
 
 
-class NyseNysebondsDepthofbookAbpV401BClientTests(unittest.TestCase):
+class NyseNysebondsDepthofbookAbpV401BClientTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nysebonds_depthofbook_abp_v4_01_b"
 
     def test_addordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseBonds.DepthOfBook.Abp.v4.01.b/AddOrderMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 4):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNysebondsDepthofbookAbpV401BServer.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNysebondsDepthofbookAbpV401BServer, "nyse_nysebonds_depthofbook_abp_v4_01_b_server", "omi-data-packets/Nyse/NyseBonds.DepthOfBook.Abp.v4.01.b/AddOrderMessage.pcap", "addordermessage.json", (0, 2, "big", 4))
 
     def test_deleteordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseBonds.DepthOfBook.Abp.v4.01.b/DeleteOrderMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 4):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNysebondsDepthofbookAbpV401BServer.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNysebondsDepthofbookAbpV401BServer, "nyse_nysebonds_depthofbook_abp_v4_01_b_server", "omi-data-packets/Nyse/NyseBonds.DepthOfBook.Abp.v4.01.b/DeleteOrderMessage.pcap", "deleteordermessage.json", (0, 2, "big", 4))
 
 
 if __name__ == "__main__":

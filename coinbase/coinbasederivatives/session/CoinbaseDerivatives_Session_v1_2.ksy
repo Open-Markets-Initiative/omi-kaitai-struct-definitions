@@ -65,9 +65,6 @@ types:
             'template_id::session_resend_request_message': resend_request_message
             'template_id::session_gap_fill_message': gap_fill_message
             'template_id::reject_message': reject_message
-      - id: padding
-        size: 0
-        doc: 'Tcp sbe alignment padding'
   message_header:
     seq:
       - id: protocol_id
@@ -133,6 +130,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 49
         doc: 'Bytes the stated block holds beyond the 49 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   logon_conf_message:
     seq:
       - id: heartbeat_interval_seconds
@@ -141,6 +141,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 4
         doc: 'Bytes the stated block holds beyond the 4 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   logout_message:
     seq:
       - id: logout_reason
@@ -151,6 +154,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 64
         doc: 'Bytes the stated block holds beyond the 64 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   logged_out_message:
     seq:
       - id: logout_reason
@@ -161,6 +167,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 64
         doc: 'Bytes the stated block holds beyond the 64 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   heartbeat_message:
     seq:
       - id: correlation_id
@@ -169,6 +178,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 8
         doc: 'Bytes the stated block holds beyond the 8 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   test_request_message:
     seq:
       - id: correlation_id
@@ -177,6 +189,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 8
         doc: 'Bytes the stated block holds beyond the 8 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   resend_request_message:
     seq:
       - id: from_sequence_number
@@ -188,6 +203,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 8
         doc: 'Bytes the stated block holds beyond the 8 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   gap_fill_message:
     seq:
       - id: new_sequence_number
@@ -199,6 +217,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 8
         doc: 'Bytes the stated block holds beyond the 8 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   reject_message:
     seq:
       - id: ref_sequence_number
@@ -216,6 +237,9 @@ types:
       - id: block_extension
         size: _parent.message_header.block_length - 72
         doc: 'Bytes the stated block holds beyond the 72 this version reads'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   nanosecond_timestamp:
     seq:
       - id: time

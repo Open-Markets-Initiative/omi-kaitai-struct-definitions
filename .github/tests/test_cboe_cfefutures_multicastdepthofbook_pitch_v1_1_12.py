@@ -5,17 +5,17 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12 import CboeCfefuturesMulticastdepthofbookPitchV1112
 
 
-class CboeCfefuturesMulticastdepthofbookPitchV1112Tests(unittest.TestCase):
+class CboeCfefuturesMulticastdepthofbookPitchV1112Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12"
 
     def test_futuresinstrumentdefinitionmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/CfeFutures.MulticastDepthOfBook.Pitch.v1.1.12/FuturesInstrumentDefinitionMessage.pcap"):
-            parsed = CboeCfefuturesMulticastdepthofbookPitchV1112.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeCfefuturesMulticastdepthofbookPitchV1112, "cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12", "omi-data-packets/Cboe/CfeFutures.MulticastDepthOfBook.Pitch.v1.1.12/FuturesInstrumentDefinitionMessage.pcap", "futuresinstrumentdefinitionmessage.json")
 
 
 if __name__ == "__main__":

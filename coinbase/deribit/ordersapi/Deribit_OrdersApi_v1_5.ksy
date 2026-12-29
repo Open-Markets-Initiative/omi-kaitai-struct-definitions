@@ -97,9 +97,6 @@ types:
             'template_id::mass_quote_mmp_unfrozen_message': mass_quote_mmp_unfrozen_message
             'template_id::orders_mmp_unfrozen_message': orders_mmp_unfrozen_message
             'template_id::position_moved_message': position_moved_message
-      - id: padding
-        size: 0
-        doc: 'Tcp sbe alignment padding'
   message_header:
     seq:
       - id: protocol_id
@@ -166,6 +163,9 @@ types:
         enum: liquidation_notifications
         if: not _io.eof
         doc: 'liquidationNotifications'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   logon_conf_message:
     seq:
       - id: heartbeat_interval_seconds
@@ -174,11 +174,17 @@ types:
       - id: schema_version
         type: u2
         doc: 'schemaVersion'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   logout_message:
     seq:
       - id: reason
         type: reason
         doc: 'reason data struct'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   reason:
     seq:
       - id: len_reason_data
@@ -193,16 +199,25 @@ types:
       - id: reason
         type: reason
         doc: 'reason data struct'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   heartbeat_message:
     seq:
       - id: correlation_id
         type: s8
         doc: 'correlationId'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   test_request_message:
     seq:
       - id: correlation_id
         type: s8
         doc: 'correlationId'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   resend_request_message:
     seq:
       - id: from_sequence_number
@@ -211,11 +226,17 @@ types:
       - id: to_sequence_number
         type: s8
         doc: 'toSequenceNumber'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   gap_fill_message:
     seq:
       - id: new_sequence_number
         type: s8
         doc: 'newSequenceNumber'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   reject_message:
     seq:
       - id: ref_sequence_number
@@ -228,6 +249,9 @@ types:
       - id: details
         type: details
         doc: 'details data struct'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   details:
     seq:
       - id: len_details_data
@@ -274,6 +298,9 @@ types:
         type: s1
         enum: self_trading_mode
         doc: 'selfTradingMode'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   quantity:
     seq:
       - id: mantissa
@@ -296,6 +323,7 @@ types:
     instances:
       real:
         value: 'mantissa_optional * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa_optional != -9223372036854775808
   flags_order_flags:
     meta:
       bit-endian: le
@@ -344,6 +372,9 @@ types:
       - id: flags_replace_order_flags
         type: flags_replace_order_flags
         doc: 'ReplaceOrderFlags bit set'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   flags_replace_order_flags:
     meta:
       bit-endian: le
@@ -371,6 +402,9 @@ types:
       - id: instrument_id
         type: s8
         doc: 'instrumentId'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   cancel_order_by_id_request_message:
     seq:
       - id: order_id
@@ -382,6 +416,9 @@ types:
       - id: instrument_id
         type: s8
         doc: 'instrumentId'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   mass_quote_request_message:
     seq:
       - id: quote_id
@@ -402,6 +439,9 @@ types:
       - id: quote_request_groups
         type: quote_request_groups
         doc: 'quotes Block'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   flags_mass_quote_flags:
     meta:
       bit-endian: le
@@ -547,6 +587,9 @@ types:
         type: s1
         enum: side
         doc: 'side'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   mass_quote_cancel_request_message:
     seq:
       - id: correlation_id
@@ -559,6 +602,9 @@ types:
         type: s1
         enum: side
         doc: 'side'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   get_mass_quote_mmp_status_request_message:
     seq:
       - id: correlation_id
@@ -567,6 +613,9 @@ types:
       - id: mmp_group_id
         type: s8
         doc: 'mmpGroupId'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   get_orders_mmp_status_request_message:
     seq:
       - id: correlation_id
@@ -575,6 +624,9 @@ types:
       - id: currency_pair_id
         type: s8
         doc: 'currencyPairId'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   new_order_response_message:
     seq:
       - id: timestamp
@@ -631,6 +683,9 @@ types:
       - id: legs_groups
         type: legs_groups
         doc: 'legs Block'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   total_filled:
     seq:
       - id: mantissa
@@ -746,6 +801,9 @@ types:
       - id: details
         type: details
         doc: 'details data struct'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   amend_order_response_message:
     seq:
       - id: timestamp
@@ -794,6 +852,9 @@ types:
       - id: legs_groups
         type: legs_groups
         doc: 'legs Block'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   amend_order_reject_message:
     seq:
       - id: timestamp
@@ -821,6 +882,9 @@ types:
       - id: details
         type: details
         doc: 'details data struct'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   cancel_order_response_message:
     seq:
       - id: timestamp
@@ -852,6 +916,9 @@ types:
         type: total_filled
         if: not _io.eof
         doc: 'NewOrderResponseMessage'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   cancel_order_reject_message:
     seq:
       - id: timestamp
@@ -879,6 +946,9 @@ types:
       - id: details
         type: details
         doc: 'details data struct'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   mass_quote_response_message:
     seq:
       - id: timestamp
@@ -911,6 +981,9 @@ types:
       - id: legs_groups
         type: legs_groups
         doc: 'legs Block'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   quote_response_groups:
     seq:
       - id: group_size_encoding
@@ -1069,6 +1142,9 @@ types:
       - id: details
         type: details
         doc: 'details data struct'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   mass_cancel_response_message:
     seq:
       - id: timestamp
@@ -1086,6 +1162,9 @@ types:
       - id: total_order_count
         type: s4
         doc: 'totalOrderCount'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   mass_cancel_reject_message:
     seq:
       - id: timestamp
@@ -1104,6 +1183,9 @@ types:
       - id: details
         type: details
         doc: 'details data struct'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   get_mass_quote_mmp_status_response_message:
     seq:
       - id: timestamp
@@ -1118,6 +1200,9 @@ types:
       - id: frozen_until_time
         type: nanosecond_timestamp_nullable
         doc: 'frozenUntilTime. Nanoseconds since Unix epoch. Nullable, No Value = -9223372036854775808'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   get_mass_quote_mmp_status_reject_message:
     seq:
       - id: timestamp
@@ -1130,6 +1215,9 @@ types:
         type: s1
         enum: mmp_status_reject_reason
         doc: 'reason'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   get_orders_mmp_status_response_message:
     seq:
       - id: timestamp
@@ -1144,6 +1232,9 @@ types:
       - id: frozen_until_time
         type: nanosecond_timestamp_nullable
         doc: 'frozenUntilTime. Nanoseconds since Unix epoch. Nullable, No Value = -9223372036854775808'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   get_orders_mmp_status_reject_message:
     seq:
       - id: timestamp
@@ -1156,6 +1247,9 @@ types:
         type: s1
         enum: mmp_status_reject_reason
         doc: 'reason'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   order_filled_message:
     seq:
       - id: timestamp
@@ -1170,6 +1264,9 @@ types:
       - id: order_filled_legs_groups
         type: order_filled_legs_groups
         doc: 'legs Block'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   order_filled_fills_groups:
     seq:
       - id: group_size_encoding
@@ -1274,6 +1371,9 @@ types:
       - id: orders_canceled_groups
         type: orders_canceled_groups
         doc: 'orders Block'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   flags_multi_part_event_flags:
     meta:
       bit-endian: le
@@ -1375,6 +1475,9 @@ types:
       - id: legs_groups
         type: legs_groups
         doc: 'legs Block'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   mass_quote_orders_placed_message:
     seq:
       - id: timestamp
@@ -1395,6 +1498,9 @@ types:
       - id: legs_groups
         type: legs_groups
         doc: 'legs Block'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   orders_placed_groups:
     seq:
       - id: group_size_encoding
@@ -1496,6 +1602,9 @@ types:
         type: s1
         enum: trigger
         doc: 'trigger'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   orders_mmp_triggered_message:
     seq:
       - id: timestamp
@@ -1523,6 +1632,9 @@ types:
         type: s1
         enum: trigger
         doc: 'trigger'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   mass_quote_mmp_unfrozen_message:
     seq:
       - id: timestamp
@@ -1537,6 +1649,9 @@ types:
       - id: correlation_id_optional
         type: s8_nullable
         doc: 'correlationId. Nullable, No Value = -9223372036854775808'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   orders_mmp_unfrozen_message:
     seq:
       - id: timestamp
@@ -1551,6 +1666,9 @@ types:
       - id: correlation_id_optional
         type: s8_nullable
         doc: 'correlationId. Nullable, No Value = -9223372036854775808'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   position_moved_message:
     seq:
       - id: timestamp
@@ -1583,6 +1701,9 @@ types:
         type: s1
         enum: position_move_reason
         doc: 'reason'
+      - id: padding
+        size-eos: true
+        doc: 'Tcp sbe alignment padding'
   nanosecond_timestamp:
     seq:
       - id: time

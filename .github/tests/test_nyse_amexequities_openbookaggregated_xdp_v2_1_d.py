@@ -5,32 +5,26 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_amexequities_openbookaggregated_xdp_v2_1_d import NyseAmexequitiesOpenbookaggregatedXdpV21D
 
 
-class NyseAmexequitiesOpenbookaggregatedXdpV21DTests(unittest.TestCase):
+class NyseAmexequitiesOpenbookaggregatedXdpV21DTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_amexequities_openbookaggregated_xdp_v2_1_d"
 
     def test_orderbookdeltaupdatemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d/OrderbookDeltaUpdateMessage.pcap"):
-            parsed = NyseAmexequitiesOpenbookaggregatedXdpV21D.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexequitiesOpenbookaggregatedXdpV21D, "nyse_amexequities_openbookaggregated_xdp_v2_1_d", "omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d/OrderbookDeltaUpdateMessage.pcap", "orderbookdeltaupdatemessage.json")
 
     def test_orderbooksnapshotmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d/OrderbookSnapshotMessage.pcap"):
-            parsed = NyseAmexequitiesOpenbookaggregatedXdpV21D.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexequitiesOpenbookaggregatedXdpV21D, "nyse_amexequities_openbookaggregated_xdp_v2_1_d", "omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d/OrderbookSnapshotMessage.pcap", "orderbooksnapshotmessage.json")
 
     def test_sequencenumberresetmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d/SequenceNumberResetMessage.pcap"):
-            parsed = NyseAmexequitiesOpenbookaggregatedXdpV21D.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexequitiesOpenbookaggregatedXdpV21D, "nyse_amexequities_openbookaggregated_xdp_v2_1_d", "omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d/SequenceNumberResetMessage.pcap", "sequencenumberresetmessage.json")
 
     def test_symbolindexmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d/SymbolIndexMappingMessage.pcap"):
-            parsed = NyseAmexequitiesOpenbookaggregatedXdpV21D.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexequitiesOpenbookaggregatedXdpV21D, "nyse_amexequities_openbookaggregated_xdp_v2_1_d", "omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d/SymbolIndexMappingMessage.pcap", "symbolindexmappingmessage.json")
 
 
 if __name__ == "__main__":

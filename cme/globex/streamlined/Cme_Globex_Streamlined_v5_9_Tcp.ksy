@@ -365,6 +365,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   settl_price_type:
     meta:
       bit-endian: le
@@ -395,6 +396,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   coupon_rate_optional:
     seq:
       - id: mantissa_32
@@ -406,6 +408,7 @@ types:
     instances:
       real:
         value: 'mantissa_32 * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa_32 != 2147483647
   fair_coupon_pct:
     seq:
       - id: mantissa
@@ -417,6 +420,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   leg_purchase_rate:
     seq:
       - id: mantissa
@@ -428,6 +432,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   fixed_npv:
     seq:
       - id: mantissa
@@ -439,6 +444,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   float_npv:
     seq:
       - id: mantissa
@@ -450,6 +456,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   npv:
     seq:
       - id: mantissa
@@ -461,6 +468,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   accrued_coupons:
     seq:
       - id: mantissa
@@ -472,6 +480,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   daily_incremental_eris_pai:
     seq:
       - id: mantissa
@@ -483,6 +492,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   eris_pai:
     seq:
       - id: mantissa
@@ -494,6 +504,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   fed_funds_rate:
     seq:
       - id: mantissa
@@ -505,6 +516,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   min_price_increment_optional:
     seq:
       - id: mantissa
@@ -516,6 +528,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   fixed_payment:
     seq:
       - id: mantissa
@@ -527,6 +540,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   floating_payment:
     seq:
       - id: mantissa
@@ -538,6 +552,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   next_fixed_payment_amount:
     seq:
       - id: mantissa
@@ -549,6 +564,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   next_floating_payment_amount:
     seq:
       - id: mantissa
@@ -560,6 +576,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   previous_eris_pai:
     seq:
       - id: mantissa
@@ -571,6 +588,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   leg_contract_multiplier:
     seq:
       - id: mantissa
@@ -582,6 +600,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   pv_01:
     seq:
       - id: mantissa
@@ -593,6 +612,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   dv_01:
     seq:
       - id: mantissa
@@ -604,6 +624,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   settlement_npv:
     seq:
       - id: mantissa
@@ -615,6 +636,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   final_settlement_futures_price:
     seq:
       - id: mantissa
@@ -626,6 +648,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   eris_reference_data_security_alt_id_groups:
     seq:
       - id: group_size
@@ -1355,6 +1378,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   yield_field:
     seq:
       - id: mantissa
@@ -1366,6 +1390,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   net_chg_prev_day:
     seq:
       - id: mantissa
@@ -1377,6 +1402,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   net_pct_chg:
     seq:
       - id: mantissa
@@ -1388,6 +1414,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   percent_trading:
     seq:
       - id: mantissa
@@ -1399,6 +1426,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   md_incremental_refresh_trade_blocks_legacy:
     seq:
       - id: transact_time_optional
@@ -1568,6 +1596,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   md_incremental_refresh_eris_original:
     seq:
       - id: transact_time
@@ -1682,6 +1711,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   eris_security_alt_id_groups:
     seq:
       - id: group_size
@@ -2014,6 +2044,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   unit_of_measure_qty_decimal:
     seq:
       - id: mantissa
@@ -2025,6 +2056,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   otc_security_alt_id_groups:
     seq:
       - id: group_size
@@ -2132,6 +2164,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   eris_feed_types_groups:
     seq:
       - id: group_size
@@ -2237,6 +2270,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   interpolation_factor:
     seq:
       - id: mantissa
@@ -2248,6 +2282,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent == 9 ? 1000000000.0 : exponent == 8 ? 100000000.0 : exponent == 7 ? 10000000.0 : exponent == 6 ? 1000000.0 : exponent == 5 ? 100000.0 : exponent == 4 ? 10000.0 : exponent == 3 ? 1000.0 : exponent == 2 ? 100.0 : exponent == 1 ? 10.0 : exponent == 0 ? 1.0 : exponent == -1 ? 0.1 : exponent == -2 ? 0.01 : exponent == -3 ? 0.001 : exponent == -4 ? 0.0001 : exponent == -5 ? 0.00001 : exponent == -6 ? 0.000001 : exponent == -7 ? 0.0000001 : exponent == -8 ? 0.00000001 : exponent == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   eris_leg_security_alt_id_groups:
     seq:
       - id: group_size
@@ -2440,6 +2475,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   strike_price_decimal_optional:
     seq:
       - id: mantissa
@@ -2451,6 +2487,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   trade_blocks_legs_groups:
     seq:
       - id: group_size
@@ -2536,6 +2573,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   leg_unit_of_measure_qty_decimal_64_null:
     seq:
       - id: mantissa
@@ -2547,6 +2585,7 @@ types:
     instances:
       real:
         value: 'mantissa * (exponent_optional == 9 ? 1000000000.0 : exponent_optional == 8 ? 100000000.0 : exponent_optional == 7 ? 10000000.0 : exponent_optional == 6 ? 1000000.0 : exponent_optional == 5 ? 100000.0 : exponent_optional == 4 ? 10000.0 : exponent_optional == 3 ? 1000.0 : exponent_optional == 2 ? 100.0 : exponent_optional == 1 ? 10.0 : exponent_optional == 0 ? 1.0 : exponent_optional == -1 ? 0.1 : exponent_optional == -2 ? 0.01 : exponent_optional == -3 ? 0.001 : exponent_optional == -4 ? 0.0001 : exponent_optional == -5 ? 0.00001 : exponent_optional == -6 ? 0.000001 : exponent_optional == -7 ? 0.0000001 : exponent_optional == -8 ? 0.00000001 : exponent_optional == -9 ? 0.000000001 : 1.0)'
+        if: mantissa != 9223372036854775807
   md_incremental_refresh_otc:
     seq:
       - id: transact_time

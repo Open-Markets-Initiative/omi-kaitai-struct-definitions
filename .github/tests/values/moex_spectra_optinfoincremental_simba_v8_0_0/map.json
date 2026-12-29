@@ -1,0 +1,591 @@
+{
+  "moex_spectra_optinfoincremental_simba_v8_0_0": {
+    "root": "udppacket",
+    "elements": {
+      "udppacket": {
+        "members": {
+          "market_data_packet_header": "udppacket.marketdatapacketheader",
+          "incremental_packet_header": "udppacket.incrementalpacketheader",
+          "message": "udppacket.message"
+        }
+      },
+      "udppacket.marketdatapacketheader": {
+        "members": {
+          "msg_seq_num": "udppacket.marketdatapacketheader.msgseqnum",
+          "msg_size": "udppacket.marketdatapacketheader.msgsize",
+          "msg_flags": "udppacket.marketdatapacketheader.msgflags",
+          "sending_time": "udppacket.marketdatapacketheader.sendingtime"
+        }
+      },
+      "udppacket.marketdatapacketheader.msgseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.marketdatapacketheader.msgsize": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.marketdatapacketheader.msgflags": {
+        "members": {
+          "last_fragment": "udppacket.marketdatapacketheader.msgflags.lastfragment",
+          "start_of_snapshot": "udppacket.marketdatapacketheader.msgflags.startofsnapshot",
+          "end_of_snapshot": "udppacket.marketdatapacketheader.msgflags.endofsnapshot",
+          "incremental_packet": "udppacket.marketdatapacketheader.msgflags.incrementalpacket",
+          "poss_dup_flag": "udppacket.marketdatapacketheader.msgflags.possdupflag",
+          "reserved_6_to_16": "udppacket.marketdatapacketheader.msgflags.reserved6to16"
+        }
+      },
+      "udppacket.marketdatapacketheader.msgflags.lastfragment": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.startofsnapshot": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.endofsnapshot": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.incrementalpacket": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.possdupflag": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.reserved6to16": {
+        "read": "none"
+      },
+      "udppacket.marketdatapacketheader.sendingtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.incrementalpacketheader": {
+        "members": {
+          "transact_time": "udppacket.incrementalpacketheader.transacttime",
+          "exchange_trading_session_id_optional": "udppacket.incrementalpacketheader.exchangetradingsessionidoptional"
+        }
+      },
+      "udppacket.incrementalpacketheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "null": "0",
+        "path": [
+          "value",
+          "time"
+        ],
+        "nullable": true,
+        "resigned": true
+      },
+      "udppacket.incrementalpacketheader.exchangetradingsessionidoptional": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "null": "4294967295",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message": {
+        "members": {
+          "sbe_header": "udppacket.message.sbeheader",
+          "payload": "udppacket.message.payload"
+        }
+      },
+      "udppacket.message.sbeheader": {
+        "members": {
+          "block_length": "udppacket.message.sbeheader.blocklength",
+          "template_id": "udppacket.message.sbeheader.templateid",
+          "schema_id": "udppacket.message.sbeheader.schemaid",
+          "version": "udppacket.message.sbeheader.version"
+        }
+      },
+      "udppacket.message.sbeheader.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.sbeheader.templateid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.sbeheader.schemaid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.sbeheader.version": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.payload": {
+        "arms": [
+          {
+            "address": "udppacket.message.payload.sequenceresetmessage",
+            "type": "SequenceResetMessage"
+          },
+          {
+            "address": "udppacket.message.payload.securitystatusmessage",
+            "type": "SecurityStatusMessage"
+          },
+          {
+            "address": "udppacket.message.payload.securitydefinitionupdatereportmessage",
+            "type": "SecurityDefinitionUpdateReportMessage"
+          },
+          {
+            "address": "udppacket.message.payload.tradingsessionstatusmessage",
+            "type": "TradingSessionStatusMessage"
+          },
+          {
+            "address": "udppacket.message.payload.securitymassstatusmessage",
+            "type": "SecurityMassStatusMessage"
+          },
+          {
+            "address": "udppacket.message.payload.securitygroupstatusmessage",
+            "type": "SecurityGroupStatusMessage"
+          }
+        ]
+      },
+      "udppacket.message.payload.heartbeatmessage": {
+        "members": {}
+      },
+      "udppacket.message.payload.sequenceresetmessage": {
+        "members": {
+          "new_seq_no": "udppacket.message.payload.sequenceresetmessage.newseqno"
+        }
+      },
+      "udppacket.message.payload.sequenceresetmessage.newseqno": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.payload.securitystatusmessage": {
+        "members": {
+          "security_id": "udppacket.message.payload.securitystatusmessage.securityid",
+          "symbol": "udppacket.message.payload.securitystatusmessage.symbol",
+          "security_trading_status": "udppacket.message.payload.securitystatusmessage.securitytradingstatus",
+          "high_limit_px": "udppacket.message.payload.securitystatusmessage.highlimitpx",
+          "low_limit_px": "udppacket.message.payload.securitystatusmessage.lowlimitpx",
+          "initial_margin_on_buy": "udppacket.message.payload.securitystatusmessage.initialmarginonbuy",
+          "initial_margin_on_sell": "udppacket.message.payload.securitystatusmessage.initialmarginonsell",
+          "initial_margin_syntetic": "udppacket.message.payload.securitystatusmessage.initialmarginsyntetic"
+        }
+      },
+      "udppacket.message.payload.securitystatusmessage.securityid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.securitystatusmessage.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "udppacket.message.payload.securitystatusmessage.securitytradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.securitystatusmessage.highlimitpx": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.securitystatusmessage.lowlimitpx": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.securitystatusmessage.initialmarginonbuy": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.securitystatusmessage.initialmarginonsell": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.securitystatusmessage.initialmarginsyntetic": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.securitydefinitionupdatereportmessage": {
+        "members": {
+          "security_id": "udppacket.message.payload.securitydefinitionupdatereportmessage.securityid",
+          "volatility": "udppacket.message.payload.securitydefinitionupdatereportmessage.volatility",
+          "theor_price": "udppacket.message.payload.securitydefinitionupdatereportmessage.theorprice",
+          "theor_price_limit": "udppacket.message.payload.securitydefinitionupdatereportmessage.theorpricelimit"
+        }
+      },
+      "udppacket.message.payload.securitydefinitionupdatereportmessage.securityid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.securitydefinitionupdatereportmessage.volatility": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.securitydefinitionupdatereportmessage.theorprice": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.securitydefinitionupdatereportmessage.theorpricelimit": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage": {
+        "members": {
+          "trad_ses_open_time": "udppacket.message.payload.tradingsessionstatusmessage.tradsesopentime",
+          "trad_ses_close_time": "udppacket.message.payload.tradingsessionstatusmessage.tradsesclosetime",
+          "trading_session_id": "udppacket.message.payload.tradingsessionstatusmessage.tradingsessionid",
+          "exchange_trading_session_id_int_32_null_optional": "udppacket.message.payload.tradingsessionstatusmessage.exchangetradingsessionidint32nulloptional",
+          "trad_ses_status": "udppacket.message.payload.tradingsessionstatusmessage.tradsesstatus",
+          "market_segment_id": "udppacket.message.payload.tradingsessionstatusmessage.marketsegmentid",
+          "trad_ses_event": "udppacket.message.payload.tradingsessionstatusmessage.tradsesevent",
+          "trade_period_id": "udppacket.message.payload.tradingsessionstatusmessage.tradeperiodid",
+          "settl_sess_begin": "udppacket.message.payload.tradingsessionstatusmessage.settlsessbegin",
+          "clr_sess_begin": "udppacket.message.payload.tradingsessionstatusmessage.clrsessbegin"
+        }
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.tradsesopentime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.tradsesclosetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.tradingsessionid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.exchangetradingsessionidint32nulloptional": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.tradsesstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.marketsegmentid": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.tradsesevent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.tradeperiodid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.settlsessbegin": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "udppacket.message.payload.tradingsessionstatusmessage.clrsessbegin": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "udppacket.message.payload.securitymassstatusmessage": {
+        "members": {
+          "related_sym_groups": "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups"
+        }
+      },
+      "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups": {
+        "members": {
+          "group_size_2": "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.groupsize2",
+          "related_sym_group": "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.relatedsymgroup"
+        }
+      },
+      "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.groupsize2": {
+        "members": {
+          "block_length": "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.groupsize2.blocklength",
+          "num_in_group_uint_16": "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.groupsize2.numingroupuint16"
+        }
+      },
+      "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.groupsize2.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.groupsize2.numingroupuint16": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.relatedsymgroup": {
+        "members": {
+          "security_id": "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.relatedsymgroup.securityid",
+          "security_trading_status": "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.relatedsymgroup.securitytradingstatus"
+        }
+      },
+      "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.relatedsymgroup.securityid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.securitymassstatusmessage.relatedsymgroups.relatedsymgroup.securitytradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.securitygroupstatusmessage": {
+        "members": {
+          "security_group_id": "udppacket.message.payload.securitygroupstatusmessage.securitygroupid",
+          "halt_type": "udppacket.message.payload.securitygroupstatusmessage.halttype",
+          "trade_mode_mask": "udppacket.message.payload.securitygroupstatusmessage.trademodemask",
+          "group_mask_optional": "udppacket.message.payload.securitygroupstatusmessage.groupmaskoptional",
+          "section_id_optional": "udppacket.message.payload.securitygroupstatusmessage.sectionidoptional",
+          "base_contract_id_optional": "udppacket.message.payload.securitygroupstatusmessage.basecontractidoptional",
+          "security_trading_status": "udppacket.message.payload.securitygroupstatusmessage.securitytradingstatus",
+          "status_change_time": "udppacket.message.payload.securitygroupstatusmessage.statuschangetime"
+        }
+      },
+      "udppacket.message.payload.securitygroupstatusmessage.securitygroupid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.securitygroupstatusmessage.halttype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.securitygroupstatusmessage.trademodemask": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.securitygroupstatusmessage.groupmaskoptional": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.securitygroupstatusmessage.sectionidoptional": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.securitygroupstatusmessage.basecontractidoptional": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true,
+        "null": "2147483648",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.securitygroupstatusmessage.securitytradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.securitygroupstatusmessage.statuschangetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      }
+    }
+  }
+}

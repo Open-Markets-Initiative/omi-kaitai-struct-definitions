@@ -1,0 +1,603 @@
+{
+  "nyse_nyseequities_openbook_ultra_v2_1_b": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "packet_header": "packet.packetheader",
+          "payload": "packet.payload"
+        }
+      },
+      "packet.packetheader": {
+        "members": {
+          "packet_size": "packet.packetheader.packetsize",
+          "message_type": "packet.packetheader.messagetype",
+          "sequence_number": "packet.packetheader.sequencenumber",
+          "timestamp": "packet.packetheader.timestamp",
+          "product_id": "packet.packetheader.productid",
+          "retransmission_flag": "packet.packetheader.retransmissionflag",
+          "message_count": "packet.packetheader.messagecount",
+          "link_flag": "packet.packetheader.linkflag"
+        }
+      },
+      "packet.packetheader.packetsize": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.messagetype": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.timestamp": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.packetheader.productid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.retransmissionflag": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.messagecount": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.linkflag": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.payload": {
+        "arms": [
+          {
+            "address": "packet.payload.symbolindexmappingresponsemessages",
+            "type": "SymbolIndexMappingResponseMessages"
+          },
+          {
+            "address": "packet.payload.sequencenumberresetmessage",
+            "type": "SequenceNumberResetMessage"
+          },
+          {
+            "address": "packet.payload.unavailablemessage",
+            "type": "UnavailableMessage"
+          },
+          {
+            "address": "packet.payload.requestresponsemessage",
+            "type": "RequestResponseMessage"
+          },
+          {
+            "address": "packet.payload.retransmissionrequestmessage",
+            "type": "RetransmissionRequestMessage"
+          },
+          {
+            "address": "packet.payload.bookrefreshrequestmessage",
+            "type": "BookRefreshRequestMessage"
+          },
+          {
+            "address": "packet.payload.heartbeatresponsemessage",
+            "type": "HeartbeatResponseMessage"
+          },
+          {
+            "address": "packet.payload.extendedbookrefreshrequestmessage",
+            "type": "ExtendedBookRefreshRequestMessage"
+          },
+          {
+            "address": "packet.payload.symbolindexmappingrequestmessage",
+            "type": "SymbolIndexMappingRequestMessage"
+          },
+          {
+            "address": "packet.payload.fullupdatemessages",
+            "type": "FullUpdateMessages"
+          },
+          {
+            "address": "packet.payload.deltaupdatemessages",
+            "type": "DeltaUpdateMessages"
+          }
+        ]
+      },
+      "packet.payload.symbolindexmappingresponsemessages": {
+        "members": {
+          "symbol_index_mapping_response_message": "packet.payload.symbolindexmappingresponsemessages.symbolindexmappingresponsemessage"
+        }
+      },
+      "packet.payload.symbolindexmappingresponsemessages.symbolindexmappingresponsemessage": {
+        "members": {
+          "symbol_11": "packet.payload.symbolindexmappingresponsemessages.symbolindexmappingresponsemessage.symbol11",
+          "filler_1": "packet.payload.symbolindexmappingresponsemessages.symbolindexmappingresponsemessage.filler1",
+          "symbol_index": "packet.payload.symbolindexmappingresponsemessages.symbolindexmappingresponsemessage.symbolindex"
+        }
+      },
+      "packet.payload.symbolindexmappingresponsemessages.symbolindexmappingresponsemessage.symbol11": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.symbolindexmappingresponsemessages.symbolindexmappingresponsemessage.filler1": {
+        "read": "none"
+      },
+      "packet.payload.symbolindexmappingresponsemessages.symbolindexmappingresponsemessage.symbolindex": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.sequencenumberresetmessage": {
+        "members": {
+          "next_sequence_number": "packet.payload.sequencenumberresetmessage.nextsequencenumber"
+        }
+      },
+      "packet.payload.sequencenumberresetmessage.nextsequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.heartbeatmessage": {
+        "members": {}
+      },
+      "packet.payload.unavailablemessage": {
+        "members": {
+          "begin_seq_num": "packet.payload.unavailablemessage.beginseqnum",
+          "end_seq_num": "packet.payload.unavailablemessage.endseqnum"
+        }
+      },
+      "packet.payload.unavailablemessage.beginseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.unavailablemessage.endseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.requestresponsemessage": {
+        "members": {
+          "source_seq_num": "packet.payload.requestresponsemessage.sourceseqnum",
+          "source_id": "packet.payload.requestresponsemessage.sourceid",
+          "status": "packet.payload.requestresponsemessage.status",
+          "reject_reason": "packet.payload.requestresponsemessage.rejectreason",
+          "filler_2": "packet.payload.requestresponsemessage.filler2"
+        }
+      },
+      "packet.payload.requestresponsemessage.sourceseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.requestresponsemessage.sourceid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.requestresponsemessage.status": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.requestresponsemessage.rejectreason": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.requestresponsemessage.filler2": {
+        "read": "none"
+      },
+      "packet.payload.heartbeatsubscriptionmessage": {
+        "members": {}
+      },
+      "packet.payload.retransmissionrequestmessage": {
+        "members": {
+          "begin_seq_num": "packet.payload.retransmissionrequestmessage.beginseqnum",
+          "end_seq_num": "packet.payload.retransmissionrequestmessage.endseqnum",
+          "source_id": "packet.payload.retransmissionrequestmessage.sourceid"
+        }
+      },
+      "packet.payload.retransmissionrequestmessage.beginseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.retransmissionrequestmessage.endseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.retransmissionrequestmessage.sourceid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.bookrefreshrequestmessage": {
+        "members": {
+          "symbol_16": "packet.payload.bookrefreshrequestmessage.symbol16",
+          "source_id": "packet.payload.bookrefreshrequestmessage.sourceid"
+        }
+      },
+      "packet.payload.bookrefreshrequestmessage.symbol16": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.bookrefreshrequestmessage.sourceid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.heartbeatresponsemessage": {
+        "members": {
+          "source_id": "packet.payload.heartbeatresponsemessage.sourceid"
+        }
+      },
+      "packet.payload.heartbeatresponsemessage.sourceid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.extendedbookrefreshrequestmessage": {
+        "members": {
+          "source_id": "packet.payload.extendedbookrefreshrequestmessage.sourceid",
+          "symbol_index": "packet.payload.extendedbookrefreshrequestmessage.symbolindex",
+          "msg_type": "packet.payload.extendedbookrefreshrequestmessage.msgtype"
+        }
+      },
+      "packet.payload.extendedbookrefreshrequestmessage.sourceid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.extendedbookrefreshrequestmessage.symbolindex": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.extendedbookrefreshrequestmessage.msgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.symbolindexmappingrequestmessage": {
+        "members": {
+          "source_id": "packet.payload.symbolindexmappingrequestmessage.sourceid",
+          "symbol_index": "packet.payload.symbolindexmappingrequestmessage.symbolindex"
+        }
+      },
+      "packet.payload.symbolindexmappingrequestmessage.sourceid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.symbolindexmappingrequestmessage.symbolindex": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages": {
+        "members": {
+          "full_update_message": "packet.payload.fullupdatemessages.fullupdatemessage"
+        }
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage": {
+        "members": {
+          "update_size": "packet.payload.fullupdatemessages.fullupdatemessage.updatesize",
+          "full_update_message_body": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody"
+        }
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.updatesize": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody": {
+        "members": {
+          "symbol_index": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.symbolindex",
+          "source_time": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.sourcetime",
+          "source_time_micro_secs": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.sourcetimemicrosecs",
+          "symbol_seq_num": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.symbolseqnum",
+          "source_session_id": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.sourcesessionid",
+          "symbol_11": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.symbol11",
+          "price_scale_code": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.pricescalecode",
+          "quote_condition": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.quotecondition",
+          "trading_status": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.tradingstatus",
+          "reserved_1": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.reserved1",
+          "mpv": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.mpv",
+          "full_price_point": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint"
+        }
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.symbolindex": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.sourcetime": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.sourcetimemicrosecs": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.symbolseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.sourcesessionid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.symbol11": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.pricescalecode": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.quotecondition": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.tradingstatus": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.reserved1": {
+        "read": "none"
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.mpv": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint": {
+        "members": {
+          "price_numerator": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.pricenumerator",
+          "volume": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.volume",
+          "num_orders": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.numorders",
+          "side": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.side",
+          "reserved_1": "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.reserved1"
+        }
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.pricenumerator": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.volume": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.numorders": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.fullupdatemessages.fullupdatemessage.fullupdatemessagebody.fullpricepoint.reserved1": {
+        "read": "none"
+      },
+      "packet.payload.deltaupdatemessages": {
+        "members": {
+          "delta_update_message": "packet.payload.deltaupdatemessages.deltaupdatemessage"
+        }
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage": {
+        "members": {
+          "delta_size": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltasize",
+          "delta_update_message_body": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody"
+        }
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltasize": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody": {
+        "members": {
+          "symbol_index": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.symbolindex",
+          "source_time": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.sourcetime",
+          "source_time_micro_secs": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.sourcetimemicrosecs",
+          "source_seq_num": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.sourceseqnum",
+          "source_session_id": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.sourcesessionid",
+          "quote_condition": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.quotecondition",
+          "trading_status": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.tradingstatus",
+          "price_scale_code": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.pricescalecode",
+          "delta_price_point": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint"
+        }
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.symbolindex": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.sourcetime": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.sourcetimemicrosecs": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.sourceseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.sourcesessionid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.quotecondition": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.tradingstatus": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.pricescalecode": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint": {
+        "members": {
+          "price_numerator": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.pricenumerator",
+          "volume": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.volume",
+          "chg_qty": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.chgqty",
+          "num_orders": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.numorders",
+          "side": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.side",
+          "reason_code": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.reasoncode",
+          "link_id_1": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.linkid1",
+          "link_id_2": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.linkid2",
+          "link_id_3": "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.linkid3"
+        }
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.pricenumerator": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.volume": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.chgqty": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.numorders": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.side": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.reasoncode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.linkid1": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.linkid2": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.payload.deltaupdatemessages.deltaupdatemessage.deltaupdatemessagebody.deltapricepoint.linkid3": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      }
+    }
+  }
+}

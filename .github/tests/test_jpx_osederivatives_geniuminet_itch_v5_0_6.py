@@ -5,47 +5,35 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from jpx_osederivatives_geniuminet_itch_v5_0_6 import JpxOsederivativesGeniuminetItchV506
 
 
-class JpxOsederivativesGeniuminetItchV506Tests(unittest.TestCase):
+class JpxOsederivativesGeniuminetItchV506Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/jpx_osederivatives_geniuminet_itch_v5_0_6"
 
     def test_addordernompid(self):
-        for payload in payloads.of("omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/AddOrderNoMpid.pcap"):
-            parsed = JpxOsederivativesGeniuminetItchV506.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JpxOsederivativesGeniuminetItchV506, "jpx_osederivatives_geniuminet_itch_v5_0_6", "omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/AddOrderNoMpid.pcap", "addordernompid.json")
 
     def test_equilibriumpriceupdate(self):
-        for payload in payloads.of("omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/EquilibriumPriceUpdate.pcap"):
-            parsed = JpxOsederivativesGeniuminetItchV506.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JpxOsederivativesGeniuminetItchV506, "jpx_osederivatives_geniuminet_itch_v5_0_6", "omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/EquilibriumPriceUpdate.pcap", "equilibriumpriceupdate.json")
 
     def test_orderbookstatemessage(self):
-        for payload in payloads.of("omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/OrderBookStateMessage.pcap"):
-            parsed = JpxOsederivativesGeniuminetItchV506.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JpxOsederivativesGeniuminetItchV506, "jpx_osederivatives_geniuminet_itch_v5_0_6", "omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/OrderBookStateMessage.pcap", "orderbookstatemessage.json")
 
     def test_orderdeletemessage(self):
-        for payload in payloads.of("omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/OrderDeleteMessage.pcap"):
-            parsed = JpxOsederivativesGeniuminetItchV506.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JpxOsederivativesGeniuminetItchV506, "jpx_osederivatives_geniuminet_itch_v5_0_6", "omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/OrderDeleteMessage.pcap", "orderdeletemessage.json")
 
     def test_orderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/OrderExecutedMessage.pcap"):
-            parsed = JpxOsederivativesGeniuminetItchV506.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JpxOsederivativesGeniuminetItchV506, "jpx_osederivatives_geniuminet_itch_v5_0_6", "omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/OrderExecutedMessage.pcap", "orderexecutedmessage.json")
 
     def test_orderexecutedwithpricemessage(self):
-        for payload in payloads.of("omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/OrderExecutedWithPriceMessage.pcap"):
-            parsed = JpxOsederivativesGeniuminetItchV506.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JpxOsederivativesGeniuminetItchV506, "jpx_osederivatives_geniuminet_itch_v5_0_6", "omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/OrderExecutedWithPriceMessage.pcap", "orderexecutedwithpricemessage.json")
 
     def test_secondsmessage(self):
-        for payload in payloads.of("omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/SecondsMessage.pcap"):
-            parsed = JpxOsederivativesGeniuminetItchV506.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JpxOsederivativesGeniuminetItchV506, "jpx_osederivatives_geniuminet_itch_v5_0_6", "omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/SecondsMessage.pcap", "secondsmessage.json")
 
 
 if __name__ == "__main__":

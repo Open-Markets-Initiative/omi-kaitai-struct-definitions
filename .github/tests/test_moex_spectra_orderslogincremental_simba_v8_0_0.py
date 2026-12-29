@@ -5,27 +5,23 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from moex_spectra_orderslogincremental_simba_v8_0_0 import MoexSpectraOrderslogincrementalSimbaV800
 
 
-class MoexSpectraOrderslogincrementalSimbaV800Tests(unittest.TestCase):
+class MoexSpectraOrderslogincrementalSimbaV800Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/moex_spectra_orderslogincremental_simba_v8_0_0"
 
     def test_bestpricesmessage(self):
-        for payload in payloads.of("omi-data-packets/Moex/Spectra.OrdersLogIncremental.Simba.v8.0.0/BestPricesMessage.pcap"):
-            parsed = MoexSpectraOrderslogincrementalSimbaV800.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MoexSpectraOrderslogincrementalSimbaV800, "moex_spectra_orderslogincremental_simba_v8_0_0", "omi-data-packets/Moex/Spectra.OrdersLogIncremental.Simba.v8.0.0/BestPricesMessage.pcap", "bestpricesmessage.json")
 
     def test_orderexecutionmessage(self):
-        for payload in payloads.of("omi-data-packets/Moex/Spectra.OrdersLogIncremental.Simba.v8.0.0/OrderExecutionMessage.pcap"):
-            parsed = MoexSpectraOrderslogincrementalSimbaV800.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MoexSpectraOrderslogincrementalSimbaV800, "moex_spectra_orderslogincremental_simba_v8_0_0", "omi-data-packets/Moex/Spectra.OrdersLogIncremental.Simba.v8.0.0/OrderExecutionMessage.pcap", "orderexecutionmessage.json")
 
     def test_orderupdatemessage(self):
-        for payload in payloads.of("omi-data-packets/Moex/Spectra.OrdersLogIncremental.Simba.v8.0.0/OrderUpdateMessage.pcap"):
-            parsed = MoexSpectraOrderslogincrementalSimbaV800.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MoexSpectraOrderslogincrementalSimbaV800, "moex_spectra_orderslogincremental_simba_v8_0_0", "omi-data-packets/Moex/Spectra.OrdersLogIncremental.Simba.v8.0.0/OrderUpdateMessage.pcap", "orderupdatemessage.json")
 
 
 if __name__ == "__main__":

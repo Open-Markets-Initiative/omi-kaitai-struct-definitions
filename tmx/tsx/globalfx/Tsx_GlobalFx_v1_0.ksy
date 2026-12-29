@@ -122,6 +122,7 @@ types:
     instances:
       real:
         value: 'bid_price_mantissa * (bid_price_exponent == 9 ? 1000000000.0 : bid_price_exponent == 8 ? 100000000.0 : bid_price_exponent == 7 ? 10000000.0 : bid_price_exponent == 6 ? 1000000.0 : bid_price_exponent == 5 ? 100000.0 : bid_price_exponent == 4 ? 10000.0 : bid_price_exponent == 3 ? 1000.0 : bid_price_exponent == 2 ? 100.0 : bid_price_exponent == 1 ? 10.0 : bid_price_exponent == 0 ? 1.0 : bid_price_exponent == -1 ? 0.1 : bid_price_exponent == -2 ? 0.01 : bid_price_exponent == -3 ? 0.001 : bid_price_exponent == -4 ? 0.0001 : bid_price_exponent == -5 ? 0.00001 : bid_price_exponent == -6 ? 0.000001 : bid_price_exponent == -7 ? 0.0000001 : bid_price_exponent == -8 ? 0.00000001 : bid_price_exponent == -9 ? 0.000000001 : 1.0)'
+        if: bid_price_mantissa != 0
   offer_price:
     seq:
       - id: offer_price_mantissa
@@ -133,6 +134,7 @@ types:
     instances:
       real:
         value: 'offer_price_mantissa * (offer_price_exponent == 9 ? 1000000000.0 : offer_price_exponent == 8 ? 100000000.0 : offer_price_exponent == 7 ? 10000000.0 : offer_price_exponent == 6 ? 1000000.0 : offer_price_exponent == 5 ? 100000.0 : offer_price_exponent == 4 ? 10000.0 : offer_price_exponent == 3 ? 1000.0 : offer_price_exponent == 2 ? 100.0 : offer_price_exponent == 1 ? 10.0 : offer_price_exponent == 0 ? 1.0 : offer_price_exponent == -1 ? 0.1 : offer_price_exponent == -2 ? 0.01 : offer_price_exponent == -3 ? 0.001 : offer_price_exponent == -4 ? 0.0001 : offer_price_exponent == -5 ? 0.00001 : offer_price_exponent == -6 ? 0.000001 : offer_price_exponent == -7 ? 0.0000001 : offer_price_exponent == -8 ? 0.00000001 : offer_price_exponent == -9 ? 0.000000001 : 1.0)'
+        if: offer_price_mantissa != 0
   microsecond_timestamp:
     seq:
       - id: time

@@ -5,72 +5,50 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nyseequities_integratedfeed_xdp_v2_1_g import NyseNyseequitiesIntegratedfeedXdpV21G
 
 
-class NyseNyseequitiesIntegratedfeedXdpV21GTests(unittest.TestCase):
+class NyseNyseequitiesIntegratedfeedXdpV21GTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nyseequities_integratedfeed_xdp_v2_1_g"
 
     def test_addordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/AddOrderMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/AddOrderMessage.pcap", "addordermessage.json")
 
     def test_crosstrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/CrossTradeMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/CrossTradeMessage.pcap", "crosstrademessage.json")
 
     def test_deleteordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/DeleteOrderMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/DeleteOrderMessage.pcap", "deleteordermessage.json")
 
     def test_imbalancemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/ImbalanceMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/ImbalanceMessage.pcap", "imbalancemessage.json")
 
     def test_modifyordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/ModifyOrderMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/ModifyOrderMessage.pcap", "modifyordermessage.json")
 
     def test_nondisplayedtrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/NonDisplayedTradeMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/NonDisplayedTradeMessage.pcap", "nondisplayedtrademessage.json")
 
     def test_orderexecutionmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/OrderExecutionMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/OrderExecutionMessage.pcap", "orderexecutionmessage.json")
 
     def test_replaceordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/ReplaceOrderMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/ReplaceOrderMessage.pcap", "replaceordermessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/SecurityStatusMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_sequencenumberresetmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/SequenceNumberResetMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/SequenceNumberResetMessage.pcap", "sequencenumberresetmessage.json")
 
     def test_sourcetimereferencemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/SourceTimeReferenceMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/SourceTimeReferenceMessage.pcap", "sourcetimereferencemessage.json")
 
     def test_symbolindexmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/SymbolIndexMappingMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV21G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV21G, "nyse_nyseequities_integratedfeed_xdp_v2_1_g", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g/SymbolIndexMappingMessage.pcap", "symbolindexmappingmessage.json")
 
 
 if __name__ == "__main__":

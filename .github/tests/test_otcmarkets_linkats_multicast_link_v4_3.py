@@ -5,52 +5,38 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from otcmarkets_linkats_multicast_link_v4_3 import OtcmarketsLinkatsMulticastLinkV43
 
 
-class OtcmarketsLinkatsMulticastLinkV43Tests(unittest.TestCase):
+class OtcmarketsLinkatsMulticastLinkV43Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/otcmarkets_linkats_multicast_link_v4_3"
 
     def test_endofspinmessage(self):
-        for payload in payloads.of("omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/EndOfSpinMessage.pcap"):
-            parsed = OtcmarketsLinkatsMulticastLinkV43.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(OtcmarketsLinkatsMulticastLinkV43, "otcmarkets_linkats_multicast_link_v4_3", "omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/EndOfSpinMessage.pcap", "endofspinmessage.json")
 
     def test_heartbeat(self):
-        for payload in payloads.of("omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/Heartbeat.pcap"):
-            parsed = OtcmarketsLinkatsMulticastLinkV43.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(OtcmarketsLinkatsMulticastLinkV43, "otcmarkets_linkats_multicast_link_v4_3", "omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/Heartbeat.pcap", "heartbeat.json")
 
     def test_marketclosemessage(self):
-        for payload in payloads.of("omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/MarketCloseMessage.pcap"):
-            parsed = OtcmarketsLinkatsMulticastLinkV43.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(OtcmarketsLinkatsMulticastLinkV43, "otcmarkets_linkats_multicast_link_v4_3", "omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/MarketCloseMessage.pcap", "marketclosemessage.json")
 
     def test_marketopenmessage(self):
-        for payload in payloads.of("omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/MarketOpenMessage.pcap"):
-            parsed = OtcmarketsLinkatsMulticastLinkV43.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(OtcmarketsLinkatsMulticastLinkV43, "otcmarkets_linkats_multicast_link_v4_3", "omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/MarketOpenMessage.pcap", "marketopenmessage.json")
 
     def test_quotemessage(self):
-        for payload in payloads.of("omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/QuoteMessage.pcap"):
-            parsed = OtcmarketsLinkatsMulticastLinkV43.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(OtcmarketsLinkatsMulticastLinkV43, "otcmarkets_linkats_multicast_link_v4_3", "omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/QuoteMessage.pcap", "quotemessage.json")
 
     def test_quoteupdatemessage(self):
-        for payload in payloads.of("omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/QuoteUpdateMessage.pcap"):
-            parsed = OtcmarketsLinkatsMulticastLinkV43.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(OtcmarketsLinkatsMulticastLinkV43, "otcmarkets_linkats_multicast_link_v4_3", "omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/QuoteUpdateMessage.pcap", "quoteupdatemessage.json")
 
     def test_securitymessage(self):
-        for payload in payloads.of("omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/SecurityMessage.pcap"):
-            parsed = OtcmarketsLinkatsMulticastLinkV43.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(OtcmarketsLinkatsMulticastLinkV43, "otcmarkets_linkats_multicast_link_v4_3", "omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/SecurityMessage.pcap", "securitymessage.json")
 
     def test_startofspinmessage(self):
-        for payload in payloads.of("omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/StartOfSpinMessage.pcap"):
-            parsed = OtcmarketsLinkatsMulticastLinkV43.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(OtcmarketsLinkatsMulticastLinkV43, "otcmarkets_linkats_multicast_link_v4_3", "omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3/StartOfSpinMessage.pcap", "startofspinmessage.json")
 
 
 if __name__ == "__main__":

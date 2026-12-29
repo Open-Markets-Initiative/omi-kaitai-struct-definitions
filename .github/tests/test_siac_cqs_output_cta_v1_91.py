@@ -5,17 +5,17 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from siac_cqs_output_cta_v1_91 import SiacCqsOutputCtaV191
 
 
-class SiacCqsOutputCtaV191Tests(unittest.TestCase):
+class SiacCqsOutputCtaV191Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/siac_cqs_output_cta_v1_91"
 
     def test_longquotemessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cqs.Output.Cta.v1.91/LongQuoteMessage.pcap"):
-            parsed = SiacCqsOutputCtaV191.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCqsOutputCtaV191, "siac_cqs_output_cta_v1_91", "omi-data-packets/Siac/Cqs.Output.Cta.v1.91/LongQuoteMessage.pcap", "longquotemessage.json")
 
 
 if __name__ == "__main__":

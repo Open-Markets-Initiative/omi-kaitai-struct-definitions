@@ -5,42 +5,32 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nasdaq_uqdf_output_utp_v3_0_c import NasdaqUqdfOutputUtpV30C
 
 
-class NasdaqUqdfOutputUtpV30CTests(unittest.TestCase):
+class NasdaqUqdfOutputUtpV30CTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nasdaq_uqdf_output_utp_v3_0_c"
 
     def test_combinedquotemessagelongformmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/CombinedQuoteMessageLongFormMessage.pcap"):
-            parsed = NasdaqUqdfOutputUtpV30C.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqUqdfOutputUtpV30C, "nasdaq_uqdf_output_utp_v3_0_c", "omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/CombinedQuoteMessageLongFormMessage.pcap", "combinedquotemessagelongformmessage.json")
 
     def test_combinedquotemessageshortformmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/CombinedQuoteMessageShortFormMessage.pcap"):
-            parsed = NasdaqUqdfOutputUtpV30C.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqUqdfOutputUtpV30C, "nasdaq_uqdf_output_utp_v3_0_c", "omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/CombinedQuoteMessageShortFormMessage.pcap", "combinedquotemessageshortformmessage.json")
 
     def test_limituplimitdownpricebandmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/LimitUpLimitDownPriceBandMessage.pcap"):
-            parsed = NasdaqUqdfOutputUtpV30C.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqUqdfOutputUtpV30C, "nasdaq_uqdf_output_utp_v3_0_c", "omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/LimitUpLimitDownPriceBandMessage.pcap", "limituplimitdownpricebandmessage.json")
 
     def test_marketsessionopenmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/MarketSessionOpenMessage.pcap"):
-            parsed = NasdaqUqdfOutputUtpV30C.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqUqdfOutputUtpV30C, "nasdaq_uqdf_output_utp_v3_0_c", "omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/MarketSessionOpenMessage.pcap", "marketsessionopenmessage.json")
 
     def test_oddlotquotemessageshortformmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/OddLotQuoteMessageShortFormMessage.pcap"):
-            parsed = NasdaqUqdfOutputUtpV30C.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqUqdfOutputUtpV30C, "nasdaq_uqdf_output_utp_v3_0_c", "omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/OddLotQuoteMessageShortFormMessage.pcap", "oddlotquotemessageshortformmessage.json")
 
     def test_regshoshortsalepricetestrestrictedindicatormessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/RegShoShortSalePriceTestRestrictedIndicatorMessage.pcap"):
-            parsed = NasdaqUqdfOutputUtpV30C.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqUqdfOutputUtpV30C, "nasdaq_uqdf_output_utp_v3_0_c", "omi-data-packets/Nasdaq/Uqdf.Output.Utp.v3.0.c/RegShoShortSalePriceTestRestrictedIndicatorMessage.pcap", "regshoshortsalepricetestrestrictedindicatormessage.json")
 
 
 if __name__ == "__main__":

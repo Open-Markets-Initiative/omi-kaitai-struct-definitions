@@ -5,52 +5,38 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from jnx_jnxequities_pts_itch_v1_7_udp import JnxJnxequitiesPtsItchV17Udp
 
 
-class JnxJnxequitiesPtsItchV17UdpTests(unittest.TestCase):
+class JnxJnxequitiesPtsItchV17UdpTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/jnx_jnxequities_pts_itch_v1_7"
 
     def test_orderaddedwithoutattributesmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/OrderAddedWithoutAttributesMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV17Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV17Udp, "jnx_jnxequities_pts_itch_v1_7_udp", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/OrderAddedWithoutAttributesMessage.pcap", "orderaddedwithoutattributesmessage.json")
 
     def test_orderdeletedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/OrderDeletedMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV17Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV17Udp, "jnx_jnxequities_pts_itch_v1_7_udp", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/OrderDeletedMessage.pcap", "orderdeletedmessage.json")
 
     def test_orderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/OrderExecutedMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV17Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV17Udp, "jnx_jnxequities_pts_itch_v1_7_udp", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/OrderExecutedMessage.pcap", "orderexecutedmessage.json")
 
     def test_orderreplacedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/OrderReplacedMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV17Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV17Udp, "jnx_jnxequities_pts_itch_v1_7_udp", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/OrderReplacedMessage.pcap", "orderreplacedmessage.json")
 
     def test_secondsmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/SecondsMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV17Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV17Udp, "jnx_jnxequities_pts_itch_v1_7_udp", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/SecondsMessage.pcap", "secondsmessage.json")
 
     def test_shortsellingpricerestrictionstatemessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/ShortSellingPriceRestrictionStateMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV17Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV17Udp, "jnx_jnxequities_pts_itch_v1_7_udp", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/ShortSellingPriceRestrictionStateMessage.pcap", "shortsellingpricerestrictionstatemessage.json")
 
     def test_systemeventmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/SystemEventMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV17Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV17Udp, "jnx_jnxequities_pts_itch_v1_7_udp", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/SystemEventMessage.pcap", "systemeventmessage.json")
 
     def test_tradingstatemessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/TradingStateMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV17Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV17Udp, "jnx_jnxequities_pts_itch_v1_7_udp", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.7/TradingStateMessage.pcap", "tradingstatemessage.json")
 
 
 if __name__ == "__main__":

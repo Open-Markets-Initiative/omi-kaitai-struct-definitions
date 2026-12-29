@@ -1,0 +1,649 @@
+{
+  "jnx_jnxequities_pts_itch_v1_7_udp": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "packet_header": "packet.packetheader",
+          "messages": "packet.messages"
+        }
+      },
+      "packet.packetheader": {
+        "members": {
+          "session": "packet.packetheader.session",
+          "sequence_number": "packet.packetheader.sequencenumber",
+          "message_count": "packet.packetheader.messagecount"
+        }
+      },
+      "packet.packetheader.session": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.packetheader.sequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.messagecount": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages": {
+        "arms": [
+          {
+            "address": "packet.messages.message",
+            "type": "Message"
+          }
+        ]
+      },
+      "packet.messages.heartbeat": {
+        "members": {}
+      },
+      "packet.messages.endofsession": {
+        "members": {}
+      },
+      "packet.messages.message": {
+        "members": {
+          "message_header": "packet.messages.message.messageheader",
+          "udp_payload": "packet.messages.message.udppayload"
+        }
+      },
+      "packet.messages.message.messageheader": {
+        "members": {
+          "message_length": "packet.messages.message.messageheader.messagelength",
+          "message_type": "packet.messages.message.messageheader.messagetype"
+        }
+      },
+      "packet.messages.message.messageheader.messagelength": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.messageheader.messagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.messages.message.udppayload": {
+        "arms": [
+          {
+            "address": "packet.messages.message.udppayload.secondsmessage",
+            "type": "SecondsMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.systemeventmessage",
+            "type": "SystemEventMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.priceticksizemessage",
+            "type": "PriceTickSizeMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.orderbookdirectorymessage",
+            "type": "OrderbookDirectoryMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.tradingstatemessage",
+            "type": "TradingStateMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage",
+            "type": "ShortSellingPriceRestrictionStateMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.orderaddedwithoutattributesmessage",
+            "type": "OrderAddedWithoutAttributesMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.orderaddedwithattributesmessage",
+            "type": "OrderAddedWithAttributesMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.orderexecutedmessage",
+            "type": "OrderExecutedMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.orderdeletedmessage",
+            "type": "OrderDeletedMessage"
+          },
+          {
+            "address": "packet.messages.message.udppayload.orderreplacedmessage",
+            "type": "OrderReplacedMessage"
+          }
+        ]
+      },
+      "packet.messages.message.udppayload.secondsmessage": {
+        "members": {
+          "seconds": "packet.messages.message.udppayload.secondsmessage.seconds"
+        }
+      },
+      "packet.messages.message.udppayload.secondsmessage.seconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.systemeventmessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.systemeventmessage.nanoseconds",
+          "group": "packet.messages.message.udppayload.systemeventmessage.group",
+          "system_event": "packet.messages.message.udppayload.systemeventmessage.systemevent"
+        }
+      },
+      "packet.messages.message.udppayload.systemeventmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.systemeventmessage.group": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.udppayload.systemeventmessage.systemevent": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.udppayload.priceticksizemessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.priceticksizemessage.nanoseconds",
+          "price_tick_size_table_id": "packet.messages.message.udppayload.priceticksizemessage.priceticksizetableid",
+          "price_tick_size": "packet.messages.message.udppayload.priceticksizemessage.priceticksize",
+          "price_start": "packet.messages.message.udppayload.priceticksizemessage.pricestart"
+        }
+      },
+      "packet.messages.message.udppayload.priceticksizemessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.priceticksizemessage.priceticksizetableid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.priceticksizemessage.priceticksize": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.udppayload.priceticksizemessage.pricestart": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.orderbookdirectorymessage.nanoseconds",
+          "orderbook_id": "packet.messages.message.udppayload.orderbookdirectorymessage.orderbookid",
+          "orderbook_code": "packet.messages.message.udppayload.orderbookdirectorymessage.orderbookcode",
+          "group": "packet.messages.message.udppayload.orderbookdirectorymessage.group",
+          "round_lot_size": "packet.messages.message.udppayload.orderbookdirectorymessage.roundlotsize",
+          "price_tick_size_table_id": "packet.messages.message.udppayload.orderbookdirectorymessage.priceticksizetableid",
+          "price_decimals": "packet.messages.message.udppayload.orderbookdirectorymessage.pricedecimals",
+          "upper_price_limit": "packet.messages.message.udppayload.orderbookdirectorymessage.upperpricelimit",
+          "lower_price_limit": "packet.messages.message.udppayload.orderbookdirectorymessage.lowerpricelimit"
+        }
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage.orderbookid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage.orderbookcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 12
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage.group": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage.roundlotsize": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage.priceticksizetableid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage.pricedecimals": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage.upperpricelimit": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.udppayload.orderbookdirectorymessage.lowerpricelimit": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.udppayload.tradingstatemessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.tradingstatemessage.nanoseconds",
+          "orderbook_id": "packet.messages.message.udppayload.tradingstatemessage.orderbookid",
+          "group": "packet.messages.message.udppayload.tradingstatemessage.group",
+          "trading_state": "packet.messages.message.udppayload.tradingstatemessage.tradingstate"
+        }
+      },
+      "packet.messages.message.udppayload.tradingstatemessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.tradingstatemessage.orderbookid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.tradingstatemessage.group": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.udppayload.tradingstatemessage.tradingstate": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage.nanoseconds",
+          "orderbook_id": "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage.orderbookid",
+          "group": "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage.group",
+          "short_selling_state": "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage.shortsellingstate"
+        }
+      },
+      "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage.orderbookid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage.group": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.udppayload.shortsellingpricerestrictionstatemessage.shortsellingstate": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.udppayload.orderaddedwithoutattributesmessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.nanoseconds",
+          "order_number": "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.ordernumber",
+          "buy_sell_indicator": "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.buysellindicator",
+          "quantity": "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.quantity",
+          "orderbook_id": "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.orderbookid",
+          "group": "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.group",
+          "price": "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.price"
+        }
+      },
+      "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.ordernumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.buysellindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.orderbookid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.group": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.udppayload.orderaddedwithoutattributesmessage.price": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "null": "2147483647",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.orderaddedwithattributesmessage.nanoseconds",
+          "order_number": "packet.messages.message.udppayload.orderaddedwithattributesmessage.ordernumber",
+          "buy_sell_indicator": "packet.messages.message.udppayload.orderaddedwithattributesmessage.buysellindicator",
+          "quantity": "packet.messages.message.udppayload.orderaddedwithattributesmessage.quantity",
+          "orderbook_id": "packet.messages.message.udppayload.orderaddedwithattributesmessage.orderbookid",
+          "group": "packet.messages.message.udppayload.orderaddedwithattributesmessage.group",
+          "price": "packet.messages.message.udppayload.orderaddedwithattributesmessage.price",
+          "attribution": "packet.messages.message.udppayload.orderaddedwithattributesmessage.attribution",
+          "order_type": "packet.messages.message.udppayload.orderaddedwithattributesmessage.ordertype"
+        }
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage.ordernumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage.buysellindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage.orderbookid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage.group": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage.price": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "null": "2147483647",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage.attribution": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.udppayload.orderaddedwithattributesmessage.ordertype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.udppayload.orderexecutedmessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.orderexecutedmessage.nanoseconds",
+          "order_number": "packet.messages.message.udppayload.orderexecutedmessage.ordernumber",
+          "executed_quantity": "packet.messages.message.udppayload.orderexecutedmessage.executedquantity",
+          "match_number": "packet.messages.message.udppayload.orderexecutedmessage.matchnumber"
+        }
+      },
+      "packet.messages.message.udppayload.orderexecutedmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.orderexecutedmessage.ordernumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderexecutedmessage.executedquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderexecutedmessage.matchnumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderdeletedmessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.orderdeletedmessage.nanoseconds",
+          "order_number": "packet.messages.message.udppayload.orderdeletedmessage.ordernumber"
+        }
+      },
+      "packet.messages.message.udppayload.orderdeletedmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.orderdeletedmessage.ordernumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderreplacedmessage": {
+        "members": {
+          "nanoseconds": "packet.messages.message.udppayload.orderreplacedmessage.nanoseconds",
+          "original_order_number": "packet.messages.message.udppayload.orderreplacedmessage.originalordernumber",
+          "new_order_number": "packet.messages.message.udppayload.orderreplacedmessage.newordernumber",
+          "quantity": "packet.messages.message.udppayload.orderreplacedmessage.quantity",
+          "price": "packet.messages.message.udppayload.orderreplacedmessage.price"
+        }
+      },
+      "packet.messages.message.udppayload.orderreplacedmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.udppayload.orderreplacedmessage.originalordernumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderreplacedmessage.newordernumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderreplacedmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.udppayload.orderreplacedmessage.price": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "null": "2147483647",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      }
+    }
+  }
+}

@@ -5,27 +5,23 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nyseequities_trades_xdp_v2_5_e import NyseNyseequitiesTradesXdpV25E
 
 
-class NyseNyseequitiesTradesXdpV25ETests(unittest.TestCase):
+class NyseNyseequitiesTradesXdpV25ETests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nyseequities_trades_xdp_v2_5_e"
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Trades.Xdp.v2.5.e/SecurityStatusMessage.pcap"):
-            parsed = NyseNyseequitiesTradesXdpV25E.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesTradesXdpV25E, "nyse_nyseequities_trades_xdp_v2_5_e", "omi-data-packets/Nyse/NyseEquities.Trades.Xdp.v2.5.e/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_trademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Trades.Xdp.v2.5.e/TradeMessage.pcap"):
-            parsed = NyseNyseequitiesTradesXdpV25E.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesTradesXdpV25E, "nyse_nyseequities_trades_xdp_v2_5_e", "omi-data-packets/Nyse/NyseEquities.Trades.Xdp.v2.5.e/TradeMessage.pcap", "trademessage.json")
 
     def test_trftrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Trades.Xdp.v2.5.e/TrfTradeMessage.pcap"):
-            parsed = NyseNyseequitiesTradesXdpV25E.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesTradesXdpV25E, "nyse_nyseequities_trades_xdp_v2_5_e", "omi-data-packets/Nyse/NyseEquities.Trades.Xdp.v2.5.e/TrfTradeMessage.pcap", "trftrademessage.json")
 
 
 if __name__ == "__main__":

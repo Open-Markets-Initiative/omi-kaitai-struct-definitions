@@ -1,0 +1,672 @@
+{
+  "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "packet_header": "packet.packetheader",
+          "messages": "packet.messages"
+        }
+      },
+      "packet.packetheader": {
+        "members": {
+          "session": "packet.packetheader.session",
+          "sequence_number": "packet.packetheader.sequencenumber",
+          "message_count": "packet.packetheader.messagecount"
+        }
+      },
+      "packet.packetheader.session": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.packetheader.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.packetheader.messagecount": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages": {
+        "arms": [
+          {
+            "address": "packet.messages.message",
+            "type": "Message"
+          }
+        ]
+      },
+      "packet.messages.heartbeat": {
+        "members": {}
+      },
+      "packet.messages.message": {
+        "members": {
+          "message_length": "packet.messages.message.messagelength",
+          "message_body": "packet.messages.message.messagebody"
+        }
+      },
+      "packet.messages.message.messagelength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.messagebody": {
+        "arms": [
+          {
+            "address": "packet.messages.message.messagebody.messagedata",
+            "type": "MessageData"
+          }
+        ]
+      },
+      "packet.messages.message.messagebody.endofsession": {
+        "members": {}
+      },
+      "packet.messages.message.messagebody.messagedata": {
+        "members": {
+          "message_header": "packet.messages.message.messagebody.messagedata.messageheader",
+          "payload": "packet.messages.message.messagebody.messagedata.payload"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.messageheader": {
+        "members": {
+          "message_type": "packet.messages.message.messagebody.messagedata.messageheader.messagetype"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.messageheader.messagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.messages.message.messagebody.messagedata.payload": {
+        "arms": [
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.secondsmessage",
+            "type": "SecondsMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.millisecondsmessage",
+            "type": "MillisecondsMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.systemeventmessage",
+            "type": "SystemEventMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage",
+            "type": "StockDirectoryMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage",
+            "type": "StockTradingActionMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage",
+            "type": "MarketParticipantPositionMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.addordermessage",
+            "type": "AddOrderMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage",
+            "type": "AddOrderWithMpidMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage",
+            "type": "OrderExecutedMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage",
+            "type": "OrderExecutedWithPriceMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage",
+            "type": "OrderCancelMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.orderdeletemessage",
+            "type": "OrderDeleteMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.trademessage",
+            "type": "TradeMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.crosstrademessage",
+            "type": "CrossTradeMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.brokentrademessage",
+            "type": "BrokenTradeMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage",
+            "type": "NetOrderImbalanceIndicatorMessage"
+          }
+        ]
+      },
+      "packet.messages.message.messagebody.messagedata.payload.secondsmessage": {
+        "members": {
+          "second": "packet.messages.message.messagebody.messagedata.payload.secondsmessage.second"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.secondsmessage.second": {
+        "read": "numeric",
+        "radix": "10",
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "packet.messages.message.messagebody.messagedata.payload.millisecondsmessage": {
+        "members": {
+          "millisecond": "packet.messages.message.messagebody.messagedata.payload.millisecondsmessage.millisecond"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.millisecondsmessage.millisecond": {
+        "read": "numeric",
+        "radix": "10",
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "packet.messages.message.messagebody.messagedata.payload.systemeventmessage": {
+        "members": {
+          "event_code": "packet.messages.message.messagebody.messagedata.payload.systemeventmessage.eventcode"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.systemeventmessage.eventcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage": {
+        "members": {
+          "stock": "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.stock",
+          "market_category": "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.marketcategory",
+          "financial_status_indicator": "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.financialstatusindicator",
+          "round_lot_size": "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.roundlotsize",
+          "round_lots_only": "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.roundlotsonly"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.marketcategory": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.financialstatusindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.roundlotsize": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.roundlotsonly": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage": {
+        "members": {
+          "stock": "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage.stock",
+          "trading_state": "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage.tradingstate",
+          "reserved_1": "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage.reserved1",
+          "reason": "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage.reason"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage.tradingstate": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage.reserved1": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.stocktradingactionmessage.reason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage": {
+        "members": {
+          "mpid": "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.mpid",
+          "stock": "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.stock",
+          "primary_market_maker": "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.primarymarketmaker",
+          "market_maker_mode": "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.marketmakermode",
+          "market_participant_state": "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.marketparticipantstate"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.mpid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.primarymarketmaker": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.marketmakermode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.marketparticipantpositionmessage.marketparticipantstate": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.addordermessage.orderreferencenumber",
+          "side": "packet.messages.message.messagebody.messagedata.payload.addordermessage.side",
+          "shares": "packet.messages.message.messagebody.messagedata.payload.addordermessage.shares",
+          "stock": "packet.messages.message.messagebody.messagedata.payload.addordermessage.stock",
+          "price": "packet.messages.message.messagebody.messagedata.payload.addordermessage.price"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.side": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.shares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.price": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.orderreferencenumber",
+          "side": "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.side",
+          "shares": "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.shares",
+          "stock": "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.stock",
+          "price": "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.price",
+          "attribution": "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.attribution"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.side": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.shares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.price": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.attribution": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.orderreferencenumber",
+          "executed_shares": "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.executedshares",
+          "match_number": "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.matchnumber"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.executedshares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.matchnumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.orderreferencenumber",
+          "executed_shares": "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.executedshares",
+          "match_number": "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.matchnumber",
+          "printable": "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.printable",
+          "execution_price": "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.executionprice"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.executedshares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.matchnumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.printable": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.executionprice": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.orderreferencenumber",
+          "canceled_shares": "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.canceledshares"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.canceledshares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderdeletemessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.orderdeletemessage.orderreferencenumber"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderdeletemessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.trademessage.orderreferencenumber",
+          "side": "packet.messages.message.messagebody.messagedata.payload.trademessage.side",
+          "shares": "packet.messages.message.messagebody.messagedata.payload.trademessage.shares",
+          "stock": "packet.messages.message.messagebody.messagedata.payload.trademessage.stock",
+          "price": "packet.messages.message.messagebody.messagedata.payload.trademessage.price",
+          "match_number": "packet.messages.message.messagebody.messagedata.payload.trademessage.matchnumber"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.side": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.shares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.price": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.matchnumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.crosstrademessage": {
+        "members": {
+          "cross_shares": "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.crossshares",
+          "stock": "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.stock",
+          "cross_price": "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.crossprice",
+          "match_number": "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.matchnumber",
+          "cross_type": "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.crosstype"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.crossshares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.crossprice": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.matchnumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.crosstype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.brokentrademessage": {
+        "members": {
+          "match_number": "packet.messages.message.messagebody.messagedata.payload.brokentrademessage.matchnumber"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.brokentrademessage.matchnumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage": {
+        "members": {
+          "paired_shares": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.pairedshares",
+          "imbalance_shares": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.imbalanceshares",
+          "imbalance_direction": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.imbalancedirection",
+          "stock": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.stock",
+          "far_price": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.farprice",
+          "near_price": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.nearprice",
+          "current_reference_price": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.currentreferenceprice",
+          "cross_type": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.crosstype",
+          "price_variation_indicator": "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.pricevariationindicator"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.pairedshares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.imbalanceshares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.imbalancedirection": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.farprice": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.nearprice": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.currentreferenceprice": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.crosstype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.pricevariationindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      }
+    }
+  }
+}

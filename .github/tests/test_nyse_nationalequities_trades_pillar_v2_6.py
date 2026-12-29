@@ -5,22 +5,20 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nationalequities_trades_pillar_v2_6 import NyseNationalequitiesTradesPillarV26
 
 
-class NyseNationalequitiesTradesPillarV26Tests(unittest.TestCase):
+class NyseNationalequitiesTradesPillarV26Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nationalequities_trades_pillar_v2_6"
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NationalEquities.Trades.Pillar.v2.6/SecurityStatusMessage.pcap"):
-            parsed = NyseNationalequitiesTradesPillarV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNationalequitiesTradesPillarV26, "nyse_nationalequities_trades_pillar_v2_6", "omi-data-packets/Nyse/NationalEquities.Trades.Pillar.v2.6/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_trademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NationalEquities.Trades.Pillar.v2.6/TradeMessage.pcap"):
-            parsed = NyseNationalequitiesTradesPillarV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNationalequitiesTradesPillarV26, "nyse_nationalequities_trades_pillar_v2_6", "omi-data-packets/Nyse/NationalEquities.Trades.Pillar.v2.6/TradeMessage.pcap", "trademessage.json")
 
 
 if __name__ == "__main__":

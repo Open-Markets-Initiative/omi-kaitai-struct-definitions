@@ -1,0 +1,3906 @@
+{
+  "coinbase_deribit_ordersapi_sbe_v0_1": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "sbe_message": "packet.sbemessage"
+        }
+      },
+      "packet.sbemessage": {
+        "members": {
+          "message_header": "packet.sbemessage.messageheader",
+          "payload": "packet.sbemessage.payload"
+        }
+      },
+      "packet.sbemessage.messageheader": {
+        "members": {
+          "protocol_id": "packet.sbemessage.messageheader.protocolid",
+          "session_flags": "packet.sbemessage.messageheader.sessionflags",
+          "message_length": "packet.sbemessage.messageheader.messagelength",
+          "template_id": "packet.sbemessage.messageheader.templateid",
+          "schema_version": "packet.sbemessage.messageheader.schemaversion",
+          "sequence_number": "packet.sbemessage.messageheader.sequencenumber",
+          "last_processed_seq_no": "packet.sbemessage.messageheader.lastprocessedseqno",
+          "send_time_ns": "packet.sbemessage.messageheader.sendtimens"
+        }
+      },
+      "packet.sbemessage.messageheader.protocolid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.messageheader.sessionflags": {
+        "members": {
+          "is_resend": "packet.sbemessage.messageheader.sessionflags.isresend",
+          "reserved_bits": "packet.sbemessage.messageheader.sessionflags.reservedbits"
+        }
+      },
+      "packet.sbemessage.messageheader.sessionflags.isresend": {
+        "read": "integer"
+      },
+      "packet.sbemessage.messageheader.sessionflags.reservedbits": {
+        "read": "none"
+      },
+      "packet.sbemessage.messageheader.messagelength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.messageheader.templateid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.messageheader.schemaversion": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.messageheader.sequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.messageheader.lastprocessedseqno": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.messageheader.sendtimens": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload": {
+        "arms": [
+          {
+            "address": "packet.sbemessage.payload.logonmessage",
+            "type": "LogonMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.logonconfmessage",
+            "type": "LogonConfMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.logoutmessage",
+            "type": "LogoutMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.loggedoutmessage",
+            "type": "LoggedOutMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.heartbeatmessage",
+            "type": "HeartbeatMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.testrequestmessage",
+            "type": "TestRequestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.resendrequestmessage",
+            "type": "ResendRequestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.gapfillmessage",
+            "type": "GapFillMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.rejectmessage",
+            "type": "RejectMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.neworderrequestmessage",
+            "type": "NewOrderRequestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.amendorderrequestmessage",
+            "type": "AmendOrderRequestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.cancelorderrequestmessage",
+            "type": "CancelOrderRequestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.massquoterequestmessage",
+            "type": "MassQuoteRequestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.masscancelrequestmessage",
+            "type": "MassCancelRequestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.massquotecancelrequestmessage",
+            "type": "MassQuoteCancelRequestMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.neworderresponsemessage",
+            "type": "NewOrderResponseMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.neworderrejectmessage",
+            "type": "NewOrderRejectMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.amendorderresponsemessage",
+            "type": "AmendOrderResponseMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.amendorderrejectmessage",
+            "type": "AmendOrderRejectMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.cancelorderresponsemessage",
+            "type": "CancelOrderResponseMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.cancelorderrejectmessage",
+            "type": "CancelOrderRejectMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.massquoteresponsemessage",
+            "type": "MassQuoteResponseMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.massquoterejectmessage",
+            "type": "MassQuoteRejectMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.masscancelresponsemessage",
+            "type": "MassCancelResponseMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.masscancelrejectmessage",
+            "type": "MassCancelRejectMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.orderfilledmessage",
+            "type": "OrderFilledMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.orderscanceledmessage",
+            "type": "OrdersCanceledMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.orderplacedmessage",
+            "type": "OrderPlacedMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.massquoteordersplacedmessage",
+            "type": "MassQuoteOrdersPlacedMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.massquotemmptriggeredmessage",
+            "type": "MassQuoteMmpTriggeredMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.ordersmmptriggeredmessage",
+            "type": "OrdersMmpTriggeredMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.massquotemmpunfrozenmessage",
+            "type": "MassQuoteMmpUnfrozenMessage"
+          },
+          {
+            "address": "packet.sbemessage.payload.ordersmmpunfrozenmessage",
+            "type": "OrdersMmpUnfrozenMessage"
+          }
+        ]
+      },
+      "packet.sbemessage.payload.logonmessage": {
+        "members": {
+          "client_id": "packet.sbemessage.payload.logonmessage.clientid",
+          "secret": "packet.sbemessage.payload.logonmessage.secret",
+          "reset_seq_num": "packet.sbemessage.payload.logonmessage.resetseqnum",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.logonmessage.clientid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.logonmessage.secret": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.logonmessage.resetseqnum": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.logonconfmessage": {
+        "members": {
+          "heartbeat_interval_seconds": "packet.sbemessage.payload.logonconfmessage.heartbeatintervalseconds",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.logonconfmessage.heartbeatintervalseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.logoutmessage": {
+        "members": {
+          "reason": "packet.sbemessage.payload.logoutmessage.reason",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.logoutmessage.reason": {
+        "members": {
+          "len_reason_data": "packet.sbemessage.payload.logoutmessage.reason.reasonlength",
+          "reason_data": "packet.sbemessage.payload.logoutmessage.reason.reasondata"
+        }
+      },
+      "packet.sbemessage.payload.logoutmessage.reason.reasonlength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.logoutmessage.reason.reasondata": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.loggedoutmessage": {
+        "members": {
+          "reason": "packet.sbemessage.payload.loggedoutmessage.reason",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.loggedoutmessage.reason": {
+        "members": {
+          "len_reason_data": "packet.sbemessage.payload.loggedoutmessage.reason.reasonlength",
+          "reason_data": "packet.sbemessage.payload.loggedoutmessage.reason.reasondata"
+        }
+      },
+      "packet.sbemessage.payload.loggedoutmessage.reason.reasonlength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.loggedoutmessage.reason.reasondata": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.heartbeatmessage": {
+        "members": {
+          "correlation_id": "packet.sbemessage.payload.heartbeatmessage.correlationid",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.heartbeatmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.testrequestmessage": {
+        "members": {
+          "correlation_id": "packet.sbemessage.payload.testrequestmessage.correlationid",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.testrequestmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.resendrequestmessage": {
+        "members": {
+          "from_sequence_number": "packet.sbemessage.payload.resendrequestmessage.fromsequencenumber",
+          "to_sequence_number": "packet.sbemessage.payload.resendrequestmessage.tosequencenumber",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.resendrequestmessage.fromsequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.resendrequestmessage.tosequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.gapfillmessage": {
+        "members": {
+          "new_sequence_number": "packet.sbemessage.payload.gapfillmessage.newsequencenumber",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.gapfillmessage.newsequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.rejectmessage": {
+        "members": {
+          "ref_sequence_number": "packet.sbemessage.payload.rejectmessage.refsequencenumber",
+          "reject_reason": "packet.sbemessage.payload.rejectmessage.rejectreason",
+          "details": "packet.sbemessage.payload.rejectmessage.details",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.rejectmessage.refsequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.rejectmessage.rejectreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.rejectmessage.details": {
+        "members": {
+          "len_details_data": "packet.sbemessage.payload.rejectmessage.details.detailslength",
+          "details_data": "packet.sbemessage.payload.rejectmessage.details.detailsdata"
+        }
+      },
+      "packet.sbemessage.payload.rejectmessage.details.detailslength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.rejectmessage.details.detailsdata": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.neworderrequestmessage": {
+        "members": {
+          "client_order_id": "packet.sbemessage.payload.neworderrequestmessage.clientorderid",
+          "correlation_id": "packet.sbemessage.payload.neworderrequestmessage.correlationid",
+          "instrument_id": "packet.sbemessage.payload.neworderrequestmessage.instrumentid",
+          "price": "packet.sbemessage.payload.neworderrequestmessage.price",
+          "quantity": "packet.sbemessage.payload.neworderrequestmessage.quantity",
+          "show_qty": "packet.sbemessage.payload.neworderrequestmessage.showqty",
+          "self_match_prevention_id": "packet.sbemessage.payload.neworderrequestmessage.selfmatchpreventionid",
+          "side": "packet.sbemessage.payload.neworderrequestmessage.side",
+          "time_in_force": "packet.sbemessage.payload.neworderrequestmessage.timeinforce",
+          "flags_order_flags": "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags",
+          "self_trading_mode": "packet.sbemessage.payload.neworderrequestmessage.selftradingmode",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.quantity": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.neworderrequestmessage.quantity.mantissa",
+          "exponent": "packet.sbemessage.payload.neworderrequestmessage.quantity.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.quantity.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.quantity.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.showqty": {
+        "members": {
+          "mantissa_optional": "packet.sbemessage.payload.neworderrequestmessage.showqty.mantissaoptional",
+          "exponent": "packet.sbemessage.payload.neworderrequestmessage.showqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.showqty.mantissaoptional": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808"
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.showqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.selfmatchpreventionid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.side": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.timeinforce": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags": {
+        "members": {
+          "unused_bit_1": "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.unusedbit1",
+          "post_only": "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.postonly",
+          "post_only_reject": "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.postonlyreject",
+          "market_limit": "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.marketlimit",
+          "mmp": "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.mmp",
+          "reset_mmp": "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.resetmmp",
+          "reserved_7_to_16": "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.reserved7to16"
+        }
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.unusedbit1": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.postonly": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.postonlyreject": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.marketlimit": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.mmp": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.resetmmp": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.flagsorderflags.reserved7to16": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.neworderrequestmessage.selftradingmode": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage": {
+        "members": {
+          "client_order_id": "packet.sbemessage.payload.amendorderrequestmessage.clientorderid",
+          "correlation_id": "packet.sbemessage.payload.amendorderrequestmessage.correlationid",
+          "instrument_id": "packet.sbemessage.payload.amendorderrequestmessage.instrumentid",
+          "price": "packet.sbemessage.payload.amendorderrequestmessage.price",
+          "quantity": "packet.sbemessage.payload.amendorderrequestmessage.quantity",
+          "show_qty": "packet.sbemessage.payload.amendorderrequestmessage.showqty",
+          "flags_replace_order_flags": "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.quantity": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.amendorderrequestmessage.quantity.mantissa",
+          "exponent": "packet.sbemessage.payload.amendorderrequestmessage.quantity.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.quantity.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.quantity.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.showqty": {
+        "members": {
+          "mantissa_optional": "packet.sbemessage.payload.amendorderrequestmessage.showqty.mantissaoptional",
+          "exponent": "packet.sbemessage.payload.amendorderrequestmessage.showqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.showqty.mantissaoptional": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808"
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.showqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags": {
+        "members": {
+          "unused_bit_1": "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags.unusedbit1",
+          "post_only": "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags.postonly",
+          "post_only_reject": "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags.postonlyreject",
+          "reserved_4_to_16": "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags.reserved4to16"
+        }
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags.unusedbit1": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags.postonly": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags.postonlyreject": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.amendorderrequestmessage.flagsreplaceorderflags.reserved4to16": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.cancelorderrequestmessage": {
+        "members": {
+          "client_order_id": "packet.sbemessage.payload.cancelorderrequestmessage.clientorderid",
+          "correlation_id": "packet.sbemessage.payload.cancelorderrequestmessage.correlationid",
+          "instrument_id": "packet.sbemessage.payload.cancelorderrequestmessage.instrumentid",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.cancelorderrequestmessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderrequestmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderrequestmessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage": {
+        "members": {
+          "quote_id": "packet.sbemessage.payload.massquoterequestmessage.quoteid",
+          "correlation_id": "packet.sbemessage.payload.massquoterequestmessage.correlationid",
+          "mmp_group_id": "packet.sbemessage.payload.massquoterequestmessage.mmpgroupid",
+          "self_match_prevention_id": "packet.sbemessage.payload.massquoterequestmessage.selfmatchpreventionid",
+          "flags_mass_quote_flags": "packet.sbemessage.payload.massquoterequestmessage.flagsmassquoteflags",
+          "quote_request_groups": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoteid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.mmpgroupid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.selfmatchpreventionid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.flagsmassquoteflags": {
+        "members": {
+          "reset_mmp": "packet.sbemessage.payload.massquoterequestmessage.flagsmassquoteflags.resetmmp",
+          "reserved_2_to_8": "packet.sbemessage.payload.massquoterequestmessage.flagsmassquoteflags.reserved2to8"
+        }
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.flagsmassquoteflags.resetmmp": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.flagsmassquoteflags.reserved2to8": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.groupsizeencoding",
+          "quote_request_group": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup": {
+        "members": {
+          "instrument_id": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.instrumentid",
+          "bid_price_optional": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidpriceoptional",
+          "ask_price_optional": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askpriceoptional",
+          "bid_qty": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidqty",
+          "ask_qty": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askqty",
+          "bid_flags": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags",
+          "ask_flags": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags"
+        }
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidpriceoptional": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askpriceoptional": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags": {
+        "members": {
+          "unused_bit_1": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.unusedbit1",
+          "post_only": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.postonly",
+          "post_only_reject": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.postonlyreject",
+          "market_limit": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.marketlimit",
+          "mmp": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.mmp",
+          "reset_mmp": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.resetmmp",
+          "reserved_7_to_16": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.reserved7to16"
+        }
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.unusedbit1": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.postonly": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.postonlyreject": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.marketlimit": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.mmp": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.resetmmp": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.bidflags.reserved7to16": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags": {
+        "members": {
+          "unused_bit_1": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.unusedbit1",
+          "post_only": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.postonly",
+          "post_only_reject": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.postonlyreject",
+          "market_limit": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.marketlimit",
+          "mmp": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.mmp",
+          "reset_mmp": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.resetmmp",
+          "reserved_7_to_16": "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.reserved7to16"
+        }
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.unusedbit1": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.postonly": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.postonlyreject": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.marketlimit": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.mmp": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.resetmmp": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.massquoterequestmessage.quoterequestgroups.quoterequestgroup.askflags.reserved7to16": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.masscancelrequestmessage": {
+        "members": {
+          "correlation_id": "packet.sbemessage.payload.masscancelrequestmessage.correlationid",
+          "currency_pair_id": "packet.sbemessage.payload.masscancelrequestmessage.currencypairid",
+          "instrument_id_optional": "packet.sbemessage.payload.masscancelrequestmessage.instrumentidoptional",
+          "product_type": "packet.sbemessage.payload.masscancelrequestmessage.producttype",
+          "side": "packet.sbemessage.payload.masscancelrequestmessage.side",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.masscancelrequestmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.masscancelrequestmessage.currencypairid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.masscancelrequestmessage.instrumentidoptional": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.masscancelrequestmessage.producttype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.masscancelrequestmessage.side": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquotecancelrequestmessage": {
+        "members": {
+          "correlation_id": "packet.sbemessage.payload.massquotecancelrequestmessage.correlationid",
+          "mmp_group_id": "packet.sbemessage.payload.massquotecancelrequestmessage.mmpgroupid",
+          "side": "packet.sbemessage.payload.massquotecancelrequestmessage.side",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.massquotecancelrequestmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquotecancelrequestmessage.mmpgroupid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquotecancelrequestmessage.side": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.neworderresponsemessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.neworderresponsemessage.execid",
+          "client_order_id": "packet.sbemessage.payload.neworderresponsemessage.clientorderid",
+          "correlation_id": "packet.sbemessage.payload.neworderresponsemessage.correlationid",
+          "order_id": "packet.sbemessage.payload.neworderresponsemessage.orderid",
+          "instrument_id": "packet.sbemessage.payload.neworderresponsemessage.instrumentid",
+          "price": "packet.sbemessage.payload.neworderresponsemessage.price",
+          "quantity": "packet.sbemessage.payload.neworderresponsemessage.quantity",
+          "total_filled": "packet.sbemessage.payload.neworderresponsemessage.totalfilled",
+          "visible_qty": "packet.sbemessage.payload.neworderresponsemessage.visibleqty",
+          "receive_time": "packet.sbemessage.payload.neworderresponsemessage.receivetime",
+          "side": "packet.sbemessage.payload.neworderresponsemessage.side",
+          "status": "packet.sbemessage.payload.neworderresponsemessage.status",
+          "cancel_reason": "packet.sbemessage.payload.neworderresponsemessage.cancelreason",
+          "fills_groups": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups",
+          "legs_groups": "packet.sbemessage.payload.neworderresponsemessage.legsgroups",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.quantity": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.neworderresponsemessage.quantity.mantissa",
+          "exponent": "packet.sbemessage.payload.neworderresponsemessage.quantity.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.quantity.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.quantity.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.totalfilled": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.neworderresponsemessage.totalfilled.mantissa",
+          "exponent": "packet.sbemessage.payload.neworderresponsemessage.totalfilled.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.totalfilled.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.totalfilled.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.visibleqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.neworderresponsemessage.visibleqty.mantissa",
+          "exponent": "packet.sbemessage.payload.neworderresponsemessage.visibleqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.visibleqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.visibleqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.receivetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.side": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.status": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.cancelreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.groupsizeencoding",
+          "fills_group": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup"
+        }
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.matchid",
+          "fill_price": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.fillqty"
+        }
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.fillsgroups.fillsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.groupsizeencoding",
+          "legs_group": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup"
+        }
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.matchid",
+          "fill_id": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillid",
+          "fill_price": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillqty",
+          "leg_side": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.legside"
+        }
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderresponsemessage.legsgroups.legsgroup.legside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrejectmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.neworderrejectmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.neworderrejectmessage.execid",
+          "client_order_id": "packet.sbemessage.payload.neworderrejectmessage.clientorderid",
+          "correlation_id": "packet.sbemessage.payload.neworderrejectmessage.correlationid",
+          "order_id": "packet.sbemessage.payload.neworderrejectmessage.orderid",
+          "instrument_id": "packet.sbemessage.payload.neworderrejectmessage.instrumentid",
+          "order_reject_reason": "packet.sbemessage.payload.neworderrejectmessage.orderrejectreason",
+          "details": "packet.sbemessage.payload.neworderrejectmessage.details",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.orderrejectreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.details": {
+        "members": {
+          "len_details_data": "packet.sbemessage.payload.neworderrejectmessage.details.detailslength",
+          "details_data": "packet.sbemessage.payload.neworderrejectmessage.details.detailsdata"
+        }
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.details.detailslength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.neworderrejectmessage.details.detailsdata": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.amendorderresponsemessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.amendorderresponsemessage.execid",
+          "client_order_id": "packet.sbemessage.payload.amendorderresponsemessage.clientorderid",
+          "correlation_id": "packet.sbemessage.payload.amendorderresponsemessage.correlationid",
+          "order_id": "packet.sbemessage.payload.amendorderresponsemessage.orderid",
+          "instrument_id": "packet.sbemessage.payload.amendorderresponsemessage.instrumentid",
+          "price": "packet.sbemessage.payload.amendorderresponsemessage.price",
+          "quantity": "packet.sbemessage.payload.amendorderresponsemessage.quantity",
+          "total_filled": "packet.sbemessage.payload.amendorderresponsemessage.totalfilled",
+          "visible_qty": "packet.sbemessage.payload.amendorderresponsemessage.visibleqty",
+          "receive_time": "packet.sbemessage.payload.amendorderresponsemessage.receivetime",
+          "status": "packet.sbemessage.payload.amendorderresponsemessage.status",
+          "cancel_reason": "packet.sbemessage.payload.amendorderresponsemessage.cancelreason",
+          "fills_groups": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups",
+          "legs_groups": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.quantity": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.amendorderresponsemessage.quantity.mantissa",
+          "exponent": "packet.sbemessage.payload.amendorderresponsemessage.quantity.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.quantity.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.quantity.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.totalfilled": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.amendorderresponsemessage.totalfilled.mantissa",
+          "exponent": "packet.sbemessage.payload.amendorderresponsemessage.totalfilled.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.totalfilled.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.totalfilled.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.visibleqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.amendorderresponsemessage.visibleqty.mantissa",
+          "exponent": "packet.sbemessage.payload.amendorderresponsemessage.visibleqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.visibleqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.visibleqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.receivetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.status": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.cancelreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.groupsizeencoding",
+          "fills_group": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup"
+        }
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.matchid",
+          "fill_price": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.fillqty"
+        }
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.fillsgroups.fillsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.groupsizeencoding",
+          "legs_group": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup"
+        }
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.matchid",
+          "fill_id": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillid",
+          "fill_price": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillqty",
+          "leg_side": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.legside"
+        }
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderresponsemessage.legsgroups.legsgroup.legside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.amendorderrejectmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.amendorderrejectmessage.execid",
+          "client_order_id": "packet.sbemessage.payload.amendorderrejectmessage.clientorderid",
+          "correlation_id": "packet.sbemessage.payload.amendorderrejectmessage.correlationid",
+          "order_id": "packet.sbemessage.payload.amendorderrejectmessage.orderid",
+          "instrument_id": "packet.sbemessage.payload.amendorderrejectmessage.instrumentid",
+          "order_reject_reason": "packet.sbemessage.payload.amendorderrejectmessage.orderrejectreason",
+          "details": "packet.sbemessage.payload.amendorderrejectmessage.details",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.orderrejectreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.details": {
+        "members": {
+          "len_details_data": "packet.sbemessage.payload.amendorderrejectmessage.details.detailslength",
+          "details_data": "packet.sbemessage.payload.amendorderrejectmessage.details.detailsdata"
+        }
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.details.detailslength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.amendorderrejectmessage.details.detailsdata": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.cancelorderresponsemessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.cancelorderresponsemessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.cancelorderresponsemessage.execid",
+          "client_order_id": "packet.sbemessage.payload.cancelorderresponsemessage.clientorderid",
+          "correlation_id": "packet.sbemessage.payload.cancelorderresponsemessage.correlationid",
+          "order_id": "packet.sbemessage.payload.cancelorderresponsemessage.orderid",
+          "instrument_id": "packet.sbemessage.payload.cancelorderresponsemessage.instrumentid",
+          "receive_time": "packet.sbemessage.payload.cancelorderresponsemessage.receivetime",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.cancelorderresponsemessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.cancelorderresponsemessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.cancelorderresponsemessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderresponsemessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderresponsemessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderresponsemessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderresponsemessage.receivetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.cancelorderrejectmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.cancelorderrejectmessage.execid",
+          "client_order_id": "packet.sbemessage.payload.cancelorderrejectmessage.clientorderid",
+          "correlation_id": "packet.sbemessage.payload.cancelorderrejectmessage.correlationid",
+          "order_id_optional": "packet.sbemessage.payload.cancelorderrejectmessage.orderidoptional",
+          "instrument_id": "packet.sbemessage.payload.cancelorderrejectmessage.instrumentid",
+          "cancel_order_reject_reason": "packet.sbemessage.payload.cancelorderrejectmessage.cancelorderrejectreason",
+          "details": "packet.sbemessage.payload.cancelorderrejectmessage.details",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.orderidoptional": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.cancelorderrejectreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.details": {
+        "members": {
+          "len_details_data": "packet.sbemessage.payload.cancelorderrejectmessage.details.detailslength",
+          "details_data": "packet.sbemessage.payload.cancelorderrejectmessage.details.detailsdata"
+        }
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.details.detailslength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.cancelorderrejectmessage.details.detailsdata": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.massquoteresponsemessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.massquoteresponsemessage.execid",
+          "quote_id": "packet.sbemessage.payload.massquoteresponsemessage.quoteid",
+          "correlation_id": "packet.sbemessage.payload.massquoteresponsemessage.correlationid",
+          "mmp_group_id": "packet.sbemessage.payload.massquoteresponsemessage.mmpgroupid",
+          "receive_time": "packet.sbemessage.payload.massquoteresponsemessage.receivetime",
+          "quote_response_groups": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups",
+          "bid_fills_groups": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups",
+          "ask_fills_groups": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups",
+          "legs_groups": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.mmpgroupid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.receivetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.groupsizeencoding",
+          "quote_response_group": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup": {
+        "members": {
+          "instrument_id": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.instrumentid",
+          "bid_order_id": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidorderid",
+          "ask_order_id": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askorderid",
+          "bid_price": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidprice",
+          "ask_price": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askprice",
+          "bid_qty": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidqty",
+          "ask_qty": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askqty",
+          "bid_filled_qty": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidfilledqty",
+          "ask_filled_qty": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askfilledqty",
+          "bid_status": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidstatus",
+          "ask_status": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askstatus",
+          "bid_reject_reason": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidrejectreason",
+          "ask_reject_reason": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askrejectreason"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidfilledqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidfilledqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidfilledqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidfilledqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidfilledqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askfilledqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askfilledqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askfilledqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askfilledqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askfilledqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.bidrejectreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.quoteresponsegroups.quoteresponsegroup.askrejectreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.groupsizeencoding",
+          "bid_fills_group": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.matchid",
+          "instrument_id": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.instrumentid",
+          "fill_price": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.fillqty"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.bidfillsgroups.bidfillsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.groupsizeencoding",
+          "ask_fills_group": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.matchid",
+          "instrument_id": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.instrumentid",
+          "fill_price": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.fillqty"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.askfillsgroups.askfillsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.groupsizeencoding",
+          "legs_group": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.matchid",
+          "fill_id": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillid",
+          "fill_price": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillqty",
+          "leg_side": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.legside"
+        }
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteresponsemessage.legsgroups.legsgroup.legside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterejectmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.massquoterejectmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.massquoterejectmessage.execid",
+          "quote_id": "packet.sbemessage.payload.massquoterejectmessage.quoteid",
+          "correlation_id": "packet.sbemessage.payload.massquoterejectmessage.correlationid",
+          "mmp_group_id": "packet.sbemessage.payload.massquoterejectmessage.mmpgroupid",
+          "mass_quote_reject_reason": "packet.sbemessage.payload.massquoterejectmessage.massquoterejectreason",
+          "details": "packet.sbemessage.payload.massquoterejectmessage.details",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.massquoterejectmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.massquoterejectmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.massquoterejectmessage.quoteid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterejectmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterejectmessage.mmpgroupid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterejectmessage.massquoterejectreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoterejectmessage.details": {
+        "members": {
+          "len_details_data": "packet.sbemessage.payload.massquoterejectmessage.details.detailslength",
+          "details_data": "packet.sbemessage.payload.massquoterejectmessage.details.detailsdata"
+        }
+      },
+      "packet.sbemessage.payload.massquoterejectmessage.details.detailslength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoterejectmessage.details.detailsdata": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.masscancelresponsemessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.masscancelresponsemessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.masscancelresponsemessage.execid",
+          "correlation_id": "packet.sbemessage.payload.masscancelresponsemessage.correlationid",
+          "receive_time": "packet.sbemessage.payload.masscancelresponsemessage.receivetime",
+          "total_order_count": "packet.sbemessage.payload.masscancelresponsemessage.totalordercount",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.masscancelresponsemessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.masscancelresponsemessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.masscancelresponsemessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.masscancelresponsemessage.receivetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.masscancelresponsemessage.totalordercount": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.masscancelrejectmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.masscancelrejectmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.masscancelrejectmessage.execid",
+          "correlation_id": "packet.sbemessage.payload.masscancelrejectmessage.correlationid",
+          "mass_cancel_reject_reason": "packet.sbemessage.payload.masscancelrejectmessage.masscancelrejectreason",
+          "details": "packet.sbemessage.payload.masscancelrejectmessage.details",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.masscancelrejectmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.masscancelrejectmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.masscancelrejectmessage.correlationid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.masscancelrejectmessage.masscancelrejectreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.masscancelrejectmessage.details": {
+        "members": {
+          "len_details_data": "packet.sbemessage.payload.masscancelrejectmessage.details.detailslength",
+          "details_data": "packet.sbemessage.payload.masscancelrejectmessage.details.detailsdata"
+        }
+      },
+      "packet.sbemessage.payload.masscancelrejectmessage.details.detailslength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sbemessage.payload.masscancelrejectmessage.details.detailsdata": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sbemessage.payload.orderfilledmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.orderfilledmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.orderfilledmessage.execid",
+          "order_filled_fills_groups": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups",
+          "order_filled_legs_groups": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.orderfilledmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.orderfilledmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.groupsizeencoding",
+          "order_filled_fills_group": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup"
+        }
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup": {
+        "members": {
+          "client_order_id": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.clientorderid",
+          "order_id": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.orderid",
+          "instrument_id": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.instrumentid",
+          "match_id": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.matchid",
+          "price": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.price",
+          "fill_qty": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.fillqty",
+          "total_filled": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.totalfilled",
+          "side": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.side",
+          "flags_fill_flags": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.flagsfillflags"
+        }
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.totalfilled": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.totalfilled.mantissa",
+          "exponent": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.totalfilled.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.totalfilled.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.totalfilled.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.side": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.flagsfillflags": {
+        "members": {
+          "is_quote": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.flagsfillflags.isquote",
+          "is_fully_filled": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.flagsfillflags.isfullyfilled",
+          "reserved_3_to_8": "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.flagsfillflags.reserved3to8"
+        }
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.flagsfillflags.isquote": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.flagsfillflags.isfullyfilled": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledfillsgroups.orderfilledfillsgroup.flagsfillflags.reserved3to8": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.groupsizeencoding",
+          "order_filled_legs_group": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup"
+        }
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.matchid",
+          "fill_id": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.fillid",
+          "price": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.price",
+          "fill_qty": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.fillqty",
+          "leg_side": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.legside"
+        }
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.fillid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderfilledmessage.orderfilledlegsgroups.orderfilledlegsgroup.legside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderscanceledmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.orderscanceledmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.orderscanceledmessage.execid",
+          "flags_multi_part_event_flags": "packet.sbemessage.payload.orderscanceledmessage.flagsmultiparteventflags",
+          "orders_canceled_groups": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.flagsmultiparteventflags": {
+        "members": {
+          "is_last_message": "packet.sbemessage.payload.orderscanceledmessage.flagsmultiparteventflags.islastmessage",
+          "reserved_2_to_8": "packet.sbemessage.payload.orderscanceledmessage.flagsmultiparteventflags.reserved2to8"
+        }
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.flagsmultiparteventflags.islastmessage": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.flagsmultiparteventflags.reserved2to8": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.groupsizeencoding",
+          "orders_canceled_group": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup"
+        }
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup": {
+        "members": {
+          "client_order_id": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.clientorderid",
+          "order_id": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.orderid",
+          "instrument_id": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.instrumentid",
+          "total_filled": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.totalfilled",
+          "cancel_reason": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.cancelreason",
+          "flags_cancel_flags": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.flagscancelflags"
+        }
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.totalfilled": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.totalfilled.mantissa",
+          "exponent": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.totalfilled.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.totalfilled.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.totalfilled.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.cancelreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.flagscancelflags": {
+        "members": {
+          "is_quote": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.flagscancelflags.isquote",
+          "reserved_2_to_8": "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.flagscancelflags.reserved2to8"
+        }
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.flagscancelflags.isquote": {
+        "read": "integer"
+      },
+      "packet.sbemessage.payload.orderscanceledmessage.orderscanceledgroups.orderscanceledgroup.flagscancelflags.reserved2to8": {
+        "read": "none"
+      },
+      "packet.sbemessage.payload.orderplacedmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.orderplacedmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.orderplacedmessage.execid",
+          "client_order_id": "packet.sbemessage.payload.orderplacedmessage.clientorderid",
+          "order_id": "packet.sbemessage.payload.orderplacedmessage.orderid",
+          "instrument_id": "packet.sbemessage.payload.orderplacedmessage.instrumentid",
+          "price": "packet.sbemessage.payload.orderplacedmessage.price",
+          "quantity": "packet.sbemessage.payload.orderplacedmessage.quantity",
+          "total_filled": "packet.sbemessage.payload.orderplacedmessage.totalfilled",
+          "visible_qty": "packet.sbemessage.payload.orderplacedmessage.visibleqty",
+          "status": "packet.sbemessage.payload.orderplacedmessage.status",
+          "cancel_reason": "packet.sbemessage.payload.orderplacedmessage.cancelreason",
+          "fills_groups": "packet.sbemessage.payload.orderplacedmessage.fillsgroups",
+          "legs_groups": "packet.sbemessage.payload.orderplacedmessage.legsgroups",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.orderplacedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.orderplacedmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderplacedmessage.quantity": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.orderplacedmessage.quantity.mantissa",
+          "exponent": "packet.sbemessage.payload.orderplacedmessage.quantity.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderplacedmessage.quantity.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.quantity.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.totalfilled": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.orderplacedmessage.totalfilled.mantissa",
+          "exponent": "packet.sbemessage.payload.orderplacedmessage.totalfilled.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderplacedmessage.totalfilled.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.totalfilled.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.visibleqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.orderplacedmessage.visibleqty.mantissa",
+          "exponent": "packet.sbemessage.payload.orderplacedmessage.visibleqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderplacedmessage.visibleqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.visibleqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.status": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.cancelreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.orderplacedmessage.fillsgroups.groupsizeencoding",
+          "fills_group": "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup"
+        }
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.orderplacedmessage.fillsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.orderplacedmessage.fillsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.matchid",
+          "fill_price": "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.fillqty"
+        }
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.fillsgroups.fillsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.orderplacedmessage.legsgroups.groupsizeencoding",
+          "legs_group": "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup"
+        }
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.orderplacedmessage.legsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.orderplacedmessage.legsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.matchid",
+          "fill_id": "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillid",
+          "fill_price": "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillqty",
+          "leg_side": "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.legside"
+        }
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.orderplacedmessage.legsgroups.legsgroup.legside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.massquoteordersplacedmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.massquoteordersplacedmessage.execid",
+          "mmp_group_id": "packet.sbemessage.payload.massquoteordersplacedmessage.mmpgroupid",
+          "orders_placed_groups": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups",
+          "orders_placed_fills_groups": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups",
+          "legs_groups": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.mmpgroupid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.groupsizeencoding",
+          "orders_placed_group": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup": {
+        "members": {
+          "client_order_id": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.clientorderid",
+          "order_id": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.orderid",
+          "instrument_id": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.instrumentid",
+          "price": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.price",
+          "quantity": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.quantity",
+          "total_filled": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.totalfilled",
+          "visible_qty": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.visibleqty",
+          "side": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.side",
+          "status": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.status",
+          "cancel_reason": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.cancelreason"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.clientorderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.instrumentid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.price": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.quantity": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.quantity.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.quantity.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.quantity.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.quantity.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.totalfilled": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.totalfilled.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.totalfilled.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.totalfilled.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.totalfilled.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.visibleqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.visibleqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.visibleqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.visibleqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.visibleqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.side": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.status": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedgroups.ordersplacedgroup.cancelreason": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true,
+        "null": "128",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.groupsizeencoding",
+          "orders_placed_fills_group": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.matchid",
+          "order_id": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.orderid",
+          "fill_price": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.fillqty"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.ordersplacedfillsgroups.ordersplacedfillsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups": {
+        "members": {
+          "group_size_encoding": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.groupsizeencoding",
+          "legs_group": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.groupsizeencoding": {
+        "members": {
+          "block_length": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.groupsizeencoding.blocklength",
+          "num_in_group": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.groupsizeencoding.numingroup"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.groupsizeencoding.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.groupsizeencoding.numingroup": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup": {
+        "members": {
+          "match_id": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.matchid",
+          "fill_id": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillid",
+          "fill_price": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillprice",
+          "fill_qty": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillqty",
+          "leg_side": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.legside"
+        }
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.matchid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillprice": {
+        "scale": -9,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillqty": {
+        "members": {
+          "mantissa": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillqty.mantissa",
+          "exponent": "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillqty.exponent"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillqty.mantissa": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.fillqty.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquoteordersplacedmessage.legsgroups.legsgroup.legside": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquotemmptriggeredmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.massquotemmptriggeredmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.massquotemmptriggeredmessage.execid",
+          "mmp_group_id": "packet.sbemessage.payload.massquotemmptriggeredmessage.mmpgroupid",
+          "frozen_until": "packet.sbemessage.payload.massquotemmptriggeredmessage.frozenuntil",
+          "quantity_level": "packet.sbemessage.payload.massquotemmptriggeredmessage.quantitylevel",
+          "vega_level": "packet.sbemessage.payload.massquotemmptriggeredmessage.vegalevel",
+          "delta_level": "packet.sbemessage.payload.massquotemmptriggeredmessage.deltalevel",
+          "trigger": "packet.sbemessage.payload.massquotemmptriggeredmessage.trigger",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.massquotemmptriggeredmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.massquotemmptriggeredmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.massquotemmptriggeredmessage.mmpgroupid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquotemmptriggeredmessage.frozenuntil": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.massquotemmptriggeredmessage.quantitylevel": {
+        "read": "real",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquotemmptriggeredmessage.vegalevel": {
+        "read": "real",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquotemmptriggeredmessage.deltalevel": {
+        "read": "real",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.massquotemmptriggeredmessage.trigger": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.ordersmmptriggeredmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.ordersmmptriggeredmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.ordersmmptriggeredmessage.execid",
+          "currency_pair_id": "packet.sbemessage.payload.ordersmmptriggeredmessage.currencypairid",
+          "frozen_until": "packet.sbemessage.payload.ordersmmptriggeredmessage.frozenuntil",
+          "quantity_level": "packet.sbemessage.payload.ordersmmptriggeredmessage.quantitylevel",
+          "vega_level": "packet.sbemessage.payload.ordersmmptriggeredmessage.vegalevel",
+          "delta_level": "packet.sbemessage.payload.ordersmmptriggeredmessage.deltalevel",
+          "trigger": "packet.sbemessage.payload.ordersmmptriggeredmessage.trigger",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.ordersmmptriggeredmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.ordersmmptriggeredmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.ordersmmptriggeredmessage.currencypairid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.ordersmmptriggeredmessage.frozenuntil": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.ordersmmptriggeredmessage.quantitylevel": {
+        "read": "real",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.ordersmmptriggeredmessage.vegalevel": {
+        "read": "real",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.ordersmmptriggeredmessage.deltalevel": {
+        "read": "real",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.sbemessage.payload.ordersmmptriggeredmessage.trigger": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquotemmpunfrozenmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.massquotemmpunfrozenmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.massquotemmpunfrozenmessage.execid",
+          "mmp_group_id": "packet.sbemessage.payload.massquotemmpunfrozenmessage.mmpgroupid",
+          "correlation_id_optional": "packet.sbemessage.payload.massquotemmpunfrozenmessage.correlationidoptional",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.massquotemmpunfrozenmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.massquotemmpunfrozenmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.massquotemmpunfrozenmessage.mmpgroupid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.massquotemmpunfrozenmessage.correlationidoptional": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.ordersmmpunfrozenmessage": {
+        "members": {
+          "timestamp": "packet.sbemessage.payload.ordersmmpunfrozenmessage.timestamp",
+          "exec_id": "packet.sbemessage.payload.ordersmmpunfrozenmessage.execid",
+          "currency_pair_id": "packet.sbemessage.payload.ordersmmpunfrozenmessage.currencypairid",
+          "correlation_id_optional": "packet.sbemessage.payload.ordersmmpunfrozenmessage.correlationidoptional",
+          "padding": "packet.sbemessage.padding"
+        }
+      },
+      "packet.sbemessage.payload.ordersmmpunfrozenmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "time"
+        ]
+      },
+      "packet.sbemessage.payload.ordersmmpunfrozenmessage.execid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.payload.ordersmmpunfrozenmessage.currencypairid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "packet.sbemessage.payload.ordersmmpunfrozenmessage.correlationidoptional": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "packet.sbemessage.padding": {
+        "read": "none"
+      }
+    }
+  }
+}

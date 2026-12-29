@@ -5,27 +5,23 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nasdaq_uqdf_output_utp_v1_5 import NasdaqUqdfOutputUtpV15
 
 
-class NasdaqUqdfOutputUtpV15Tests(unittest.TestCase):
+class NasdaqUqdfOutputUtpV15Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nasdaq_uqdf_output_utp_v1_5"
 
     def test_limituplimitdownpricebandmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/Uqdf.Output.Utp.v1.5/LimitUpLimitDownPriceBandMessage.pcap"):
-            parsed = NasdaqUqdfOutputUtpV15.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqUqdfOutputUtpV15, "nasdaq_uqdf_output_utp_v1_5", "omi-data-packets/Nasdaq/Uqdf.Output.Utp.v1.5/LimitUpLimitDownPriceBandMessage.pcap", "limituplimitdownpricebandmessage.json")
 
     def test_quotelongformmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/Uqdf.Output.Utp.v1.5/QuoteLongFormMessage.pcap"):
-            parsed = NasdaqUqdfOutputUtpV15.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqUqdfOutputUtpV15, "nasdaq_uqdf_output_utp_v1_5", "omi-data-packets/Nasdaq/Uqdf.Output.Utp.v1.5/QuoteLongFormMessage.pcap", "quotelongformmessage.json")
 
     def test_quoteshortformmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/Uqdf.Output.Utp.v1.5/QuoteShortFormMessage.pcap"):
-            parsed = NasdaqUqdfOutputUtpV15.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqUqdfOutputUtpV15, "nasdaq_uqdf_output_utp_v1_5", "omi-data-packets/Nasdaq/Uqdf.Output.Utp.v1.5/QuoteShortFormMessage.pcap", "quoteshortformmessage.json")
 
 
 if __name__ == "__main__":

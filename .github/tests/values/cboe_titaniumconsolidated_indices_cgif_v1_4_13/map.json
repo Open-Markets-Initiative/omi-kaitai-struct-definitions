@@ -1,0 +1,514 @@
+{
+  "cboe_titaniumconsolidated_indices_cgif_v1_4_13": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "packet_header": "packet.packetheader",
+          "message": "packet.message"
+        }
+      },
+      "packet.packetheader": {
+        "members": {
+          "version": "packet.packetheader.version",
+          "length": "packet.packetheader.length",
+          "sending_time": "packet.packetheader.sendingtime",
+          "number_of_messages": "packet.packetheader.numberofmessages",
+          "first_msg_seq_num": "packet.packetheader.firstmsgseqnum"
+        }
+      },
+      "packet.packetheader.version": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.length": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.sendingtime": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.packetheader.numberofmessages": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.firstmsgseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message": {
+        "members": {
+          "message_header": "packet.message.messageheader",
+          "payload": "packet.message.payload"
+        }
+      },
+      "packet.message.messageheader": {
+        "members": {
+          "message_length": "packet.message.messageheader.messagelength",
+          "template_id": "packet.message.messageheader.templateid",
+          "message_type": "packet.message.messageheader.messagetype",
+          "msg_seq_num": "packet.message.messageheader.msgseqnum"
+        }
+      },
+      "packet.message.messageheader.messagelength": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.messageheader.templateid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.messageheader.messagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.messageheader.msgseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.indexvaluemessage",
+            "type": "IndexValueMessage"
+          },
+          {
+            "address": "packet.message.payload.contributorvaluemessage",
+            "type": "ContributorValueMessage"
+          },
+          {
+            "address": "packet.message.payload.indexsummarymessage",
+            "type": "IndexSummaryMessage"
+          },
+          {
+            "address": "packet.message.payload.indexvaluewithstatusmessage",
+            "type": "IndexValueWithStatusMessage"
+          },
+          {
+            "address": "packet.message.payload.indexdefinitionmessage",
+            "type": "IndexDefinitionMessage"
+          }
+        ]
+      },
+      "packet.message.payload.heartbeatmessage": {
+        "members": {}
+      },
+      "packet.message.payload.indexvaluemessage": {
+        "members": {
+          "symbol": "packet.message.payload.indexvaluemessage.symbol",
+          "num_md_entries": "packet.message.payload.indexvaluemessage.nomdentries",
+          "md_entries": "packet.message.payload.indexvaluemessage.mdentries"
+        }
+      },
+      "packet.message.payload.indexvaluemessage.symbol": {
+        "members": {
+          "len_symbol_chars": "packet.message.payload.indexvaluemessage.symbol.symbollength",
+          "symbol_chars": "packet.message.payload.indexvaluemessage.symbol.symbolchars"
+        }
+      },
+      "packet.message.payload.indexvaluemessage.symbol.symbollength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexvaluemessage.symbol.symbolchars": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexvaluemessage.nomdentries": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.indexvaluemessage.mdentries": {
+        "members": {
+          "md_entry_type": "packet.message.payload.indexvaluemessage.mdentries.mdentrytype",
+          "md_entry_px": "packet.message.payload.indexvaluemessage.mdentries.mdentrypx"
+        }
+      },
+      "packet.message.payload.indexvaluemessage.mdentries.mdentrytype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexvaluemessage.mdentries.mdentrypx": {
+        "members": {
+          "exponent": "packet.message.payload.indexvaluemessage.mdentries.mdentrypx.exponent",
+          "mantissa": "packet.message.payload.indexvaluemessage.mdentries.mdentrypx.mantissa"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.message.payload.indexvaluemessage.mdentries.mdentrypx.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexvaluemessage.mdentries.mdentrypx.mantissa": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.contributorvaluemessage": {
+        "members": {
+          "transact_time": "packet.message.payload.contributorvaluemessage.transacttime",
+          "symbol": "packet.message.payload.contributorvaluemessage.symbol",
+          "num_md_entries": "packet.message.payload.contributorvaluemessage.nomdentries",
+          "md_entries": "packet.message.payload.contributorvaluemessage.mdentries"
+        }
+      },
+      "packet.message.payload.contributorvaluemessage.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.message.payload.contributorvaluemessage.symbol": {
+        "members": {
+          "len_symbol_chars": "packet.message.payload.contributorvaluemessage.symbol.symbollength",
+          "symbol_chars": "packet.message.payload.contributorvaluemessage.symbol.symbolchars"
+        }
+      },
+      "packet.message.payload.contributorvaluemessage.symbol.symbollength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.contributorvaluemessage.symbol.symbolchars": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.contributorvaluemessage.nomdentries": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.contributorvaluemessage.mdentries": {
+        "members": {
+          "md_entry_type": "packet.message.payload.contributorvaluemessage.mdentries.mdentrytype",
+          "md_entry_px": "packet.message.payload.contributorvaluemessage.mdentries.mdentrypx"
+        }
+      },
+      "packet.message.payload.contributorvaluemessage.mdentries.mdentrytype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.contributorvaluemessage.mdentries.mdentrypx": {
+        "members": {
+          "exponent": "packet.message.payload.contributorvaluemessage.mdentries.mdentrypx.exponent",
+          "mantissa": "packet.message.payload.contributorvaluemessage.mdentries.mdentrypx.mantissa"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.message.payload.contributorvaluemessage.mdentries.mdentrypx.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.contributorvaluemessage.mdentries.mdentrypx.mantissa": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexsummarymessage": {
+        "members": {
+          "transact_time": "packet.message.payload.indexsummarymessage.transacttime",
+          "effective_business_date": "packet.message.payload.indexsummarymessage.effectivebusinessdate",
+          "summary_type": "packet.message.payload.indexsummarymessage.summarytype",
+          "symbol": "packet.message.payload.indexsummarymessage.symbol",
+          "num_md_entries": "packet.message.payload.indexsummarymessage.nomdentries",
+          "md_entries": "packet.message.payload.indexsummarymessage.mdentries"
+        }
+      },
+      "packet.message.payload.indexsummarymessage.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.message.payload.indexsummarymessage.effectivebusinessdate": {
+        "members": {
+          "byte_length": "packet.message.payload.indexsummarymessage.effectivebusinessdate.bytelength",
+          "effective_business_date_chars": "packet.message.payload.indexsummarymessage.effectivebusinessdate.effectivebusinessdatechars"
+        }
+      },
+      "packet.message.payload.indexsummarymessage.effectivebusinessdate.bytelength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexsummarymessage.effectivebusinessdate.effectivebusinessdatechars": {
+        "read": "text",
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexsummarymessage.summarytype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexsummarymessage.symbol": {
+        "members": {
+          "len_symbol_chars": "packet.message.payload.indexsummarymessage.symbol.symbollength",
+          "symbol_chars": "packet.message.payload.indexsummarymessage.symbol.symbolchars"
+        }
+      },
+      "packet.message.payload.indexsummarymessage.symbol.symbollength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexsummarymessage.symbol.symbolchars": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexsummarymessage.nomdentries": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.indexsummarymessage.mdentries": {
+        "members": {
+          "md_entry_type": "packet.message.payload.indexsummarymessage.mdentries.mdentrytype",
+          "md_entry_px": "packet.message.payload.indexsummarymessage.mdentries.mdentrypx"
+        }
+      },
+      "packet.message.payload.indexsummarymessage.mdentries.mdentrytype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexsummarymessage.mdentries.mdentrypx": {
+        "members": {
+          "exponent": "packet.message.payload.indexsummarymessage.mdentries.mdentrypx.exponent",
+          "mantissa": "packet.message.payload.indexsummarymessage.mdentries.mdentrypx.mantissa"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.message.payload.indexsummarymessage.mdentries.mdentrypx.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexsummarymessage.mdentries.mdentrypx.mantissa": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexvaluewithstatusmessage": {
+        "members": {
+          "index_status": "packet.message.payload.indexvaluewithstatusmessage.indexstatus",
+          "symbol": "packet.message.payload.indexvaluewithstatusmessage.symbol",
+          "num_md_entries": "packet.message.payload.indexvaluewithstatusmessage.nomdentries",
+          "md_entries": "packet.message.payload.indexvaluewithstatusmessage.mdentries"
+        }
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.indexstatus": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.symbol": {
+        "members": {
+          "len_symbol_chars": "packet.message.payload.indexvaluewithstatusmessage.symbol.symbollength",
+          "symbol_chars": "packet.message.payload.indexvaluewithstatusmessage.symbol.symbolchars"
+        }
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.symbol.symbollength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.symbol.symbolchars": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.nomdentries": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.mdentries": {
+        "members": {
+          "md_entry_type": "packet.message.payload.indexvaluewithstatusmessage.mdentries.mdentrytype",
+          "md_entry_px": "packet.message.payload.indexvaluewithstatusmessage.mdentries.mdentrypx"
+        }
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.mdentries.mdentrytype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.mdentries.mdentrypx": {
+        "members": {
+          "exponent": "packet.message.payload.indexvaluewithstatusmessage.mdentries.mdentrypx.exponent",
+          "mantissa": "packet.message.payload.indexvaluewithstatusmessage.mdentries.mdentrypx.mantissa"
+        },
+        "real": [
+          "real"
+        ]
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.mdentries.mdentrypx.exponent": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexvaluewithstatusmessage.mdentries.mdentrypx.mantissa": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexdefinitionmessage": {
+        "members": {
+          "current_record_number": "packet.message.payload.indexdefinitionmessage.currentrecordnumber",
+          "total_number_of_records": "packet.message.payload.indexdefinitionmessage.totalnumberofrecords",
+          "symbol": "packet.message.payload.indexdefinitionmessage.symbol",
+          "len_description": "packet.message.payload.indexdefinitionmessage.descriptionlength",
+          "description": "packet.message.payload.indexdefinitionmessage.description",
+          "date": "packet.message.payload.indexdefinitionmessage.date",
+          "status": "packet.message.payload.indexdefinitionmessage.status",
+          "agent_classification": "packet.message.payload.indexdefinitionmessage.agentclassification",
+          "num_channels": "packet.message.payload.indexdefinitionmessage.nochannels",
+          "channels": "packet.message.payload.indexdefinitionmessage.channels"
+        }
+      },
+      "packet.message.payload.indexdefinitionmessage.currentrecordnumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.indexdefinitionmessage.totalnumberofrecords": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.indexdefinitionmessage.symbol": {
+        "members": {
+          "len_symbol_chars": "packet.message.payload.indexdefinitionmessage.symbol.symbollength",
+          "symbol_chars": "packet.message.payload.indexdefinitionmessage.symbol.symbolchars"
+        }
+      },
+      "packet.message.payload.indexdefinitionmessage.symbol.symbollength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexdefinitionmessage.symbol.symbolchars": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexdefinitionmessage.descriptionlength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.indexdefinitionmessage.description": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexdefinitionmessage.date": {
+        "members": {
+          "byte_length": "packet.message.payload.indexdefinitionmessage.date.bytelength",
+          "date_chars": "packet.message.payload.indexdefinitionmessage.date.datechars"
+        }
+      },
+      "packet.message.payload.indexdefinitionmessage.date.bytelength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.indexdefinitionmessage.date.datechars": {
+        "read": "text",
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexdefinitionmessage.status": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.indexdefinitionmessage.agentclassification": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.indexdefinitionmessage.nochannels": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.indexdefinitionmessage.channels": {
+        "members": {
+          "len_channel": "packet.message.payload.indexdefinitionmessage.channels.channellength",
+          "channel": "packet.message.payload.indexdefinitionmessage.channels.channel"
+        }
+      },
+      "packet.message.payload.indexdefinitionmessage.channels.channellength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.indexdefinitionmessage.channels.channel": {
+        "read": "text",
+        "encoding": "ASCII"
+      }
+    }
+  }
+}

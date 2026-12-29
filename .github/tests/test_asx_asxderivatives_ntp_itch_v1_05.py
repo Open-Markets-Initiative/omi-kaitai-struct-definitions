@@ -5,117 +5,77 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from asx_asxderivatives_ntp_itch_v1_05 import AsxAsxderivativesNtpItchV105
 
 
-class AsxAsxderivativesNtpItchV105Tests(unittest.TestCase):
+class AsxAsxderivativesNtpItchV105Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/asx_asxderivatives_ntp_itch_v1_05"
 
     def test_addordermessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/AddOrderMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/AddOrderMessage.pcap", "addordermessage.json")
 
     def test_anomalousorderthresholdpublishmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/AnomalousOrderThresholdPublishMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/AnomalousOrderThresholdPublishMessage.pcap", "anomalousorderthresholdpublishmessage.json")
 
     def test_auctionorderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/AuctionOrderExecutedMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/AuctionOrderExecutedMessage.pcap", "auctionorderexecutedmessage.json")
 
     def test_combinationorderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/CombinationOrderExecutedMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/CombinationOrderExecutedMessage.pcap", "combinationorderexecutedmessage.json")
 
     def test_combinationsymboldirectorymessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/CombinationSymbolDirectoryMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/CombinationSymbolDirectoryMessage.pcap", "combinationsymboldirectorymessage.json")
 
     def test_combinationtradeexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/CombinationTradeExecutedMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/CombinationTradeExecutedMessage.pcap", "combinationtradeexecutedmessage.json")
 
     def test_equilibriumpricemessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/EquilibriumPriceMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/EquilibriumPriceMessage.pcap", "equilibriumpricemessage.json")
 
     def test_futuresymboldirectorymessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/FutureSymbolDirectoryMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/FutureSymbolDirectoryMessage.pcap", "futuresymboldirectorymessage.json")
 
     def test_heartbeat(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/Heartbeat.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/Heartbeat.pcap", "heartbeat.json")
 
     def test_impliedorderaddedmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/ImpliedOrderAddedMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/ImpliedOrderAddedMessage.pcap", "impliedorderaddedmessage.json")
 
     def test_impliedorderdeletedmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/ImpliedOrderDeletedMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/ImpliedOrderDeletedMessage.pcap", "impliedorderdeletedmessage.json")
 
     def test_impliedorderreplacedmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/ImpliedOrderReplacedMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/ImpliedOrderReplacedMessage.pcap", "impliedorderreplacedmessage.json")
 
     def test_openhighlowlasttradeadjustmentmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OpenHighLowLastTradeAdjustmentMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OpenHighLowLastTradeAdjustmentMessage.pcap", "openhighlowlasttradeadjustmentmessage.json")
 
     def test_optionssymboldirectorymessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OptionsSymbolDirectoryMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OptionsSymbolDirectoryMessage.pcap", "optionssymboldirectorymessage.json")
 
     def test_orderbookstatemessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OrderBookStateMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OrderBookStateMessage.pcap", "orderbookstatemessage.json")
 
     def test_orderdeletedmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OrderDeletedMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OrderDeletedMessage.pcap", "orderdeletedmessage.json")
 
     def test_orderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OrderExecutedMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OrderExecutedMessage.pcap", "orderexecutedmessage.json")
 
     def test_ordervolumecancelledmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OrderVolumeCancelledMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/OrderVolumeCancelledMessage.pcap", "ordervolumecancelledmessage.json")
 
     def test_secondsmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/SecondsMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/SecondsMessage.pcap", "secondsmessage.json")
 
     def test_textmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/TextMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/TextMessage.pcap", "textmessage.json")
 
     def test_tradeexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/TradeExecutedMessage.pcap"):
-            parsed = AsxAsxderivativesNtpItchV105.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(AsxAsxderivativesNtpItchV105, "asx_asxderivatives_ntp_itch_v1_05", "omi-data-packets/Asx/AsxDerivatives.Ntp.Itch.v1.05/TradeExecutedMessage.pcap", "tradeexecutedmessage.json")
 
 
 if __name__ == "__main__":

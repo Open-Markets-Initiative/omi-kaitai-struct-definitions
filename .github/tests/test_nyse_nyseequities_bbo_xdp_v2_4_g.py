@@ -5,37 +5,29 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nyseequities_bbo_xdp_v2_4_g import NyseNyseequitiesBboXdpV24G
 
 
-class NyseNyseequitiesBboXdpV24GTests(unittest.TestCase):
+class NyseNyseequitiesBboXdpV24GTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nyseequities_bbo_xdp_v2_4_g"
 
     def test_quotemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/QuoteMessage.pcap"):
-            parsed = NyseNyseequitiesBboXdpV24G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBboXdpV24G, "nyse_nyseequities_bbo_xdp_v2_4_g", "omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/QuoteMessage.pcap", "quotemessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/SecurityStatusMessage.pcap"):
-            parsed = NyseNyseequitiesBboXdpV24G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBboXdpV24G, "nyse_nyseequities_bbo_xdp_v2_4_g", "omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_sequencenumberresetmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/SequenceNumberResetMessage.pcap"):
-            parsed = NyseNyseequitiesBboXdpV24G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBboXdpV24G, "nyse_nyseequities_bbo_xdp_v2_4_g", "omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/SequenceNumberResetMessage.pcap", "sequencenumberresetmessage.json")
 
     def test_symbolindexmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/SymbolIndexMappingMessage.pcap"):
-            parsed = NyseNyseequitiesBboXdpV24G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBboXdpV24G, "nyse_nyseequities_bbo_xdp_v2_4_g", "omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/SymbolIndexMappingMessage.pcap", "symbolindexmappingmessage.json")
 
     def test_tradingsessionchangemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/TradingSessionChangeMessage.pcap"):
-            parsed = NyseNyseequitiesBboXdpV24G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBboXdpV24G, "nyse_nyseequities_bbo_xdp_v2_4_g", "omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g/TradingSessionChangeMessage.pcap", "tradingsessionchangemessage.json")
 
 
 if __name__ == "__main__":

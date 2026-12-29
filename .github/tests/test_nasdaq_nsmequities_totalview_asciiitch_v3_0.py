@@ -5,92 +5,62 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nasdaq_nsmequities_totalview_asciiitch_v3_0_udp import NasdaqNsmequitiesTotalviewAsciiitchV30Udp
 
 
-class NasdaqNsmequitiesTotalviewAsciiitchV30UdpTests(unittest.TestCase):
+class NasdaqNsmequitiesTotalviewAsciiitchV30UdpTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nasdaq_nsmequities_totalview_asciiitch_v3_0"
 
     def test_addordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/AddOrderMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/AddOrderMessage.pcap", "addordermessage.json")
 
     def test_addorderwithmpidmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/AddOrderWithMpidMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/AddOrderWithMpidMessage.pcap", "addorderwithmpidmessage.json")
 
     def test_brokentrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/BrokenTradeMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/BrokenTradeMessage.pcap", "brokentrademessage.json")
 
     def test_crosstrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/CrossTradeMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/CrossTradeMessage.pcap", "crosstrademessage.json")
 
     def test_marketparticipantpositionmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/MarketParticipantPositionMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/MarketParticipantPositionMessage.pcap", "marketparticipantpositionmessage.json")
 
     def test_millisecondsmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/MillisecondsMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/MillisecondsMessage.pcap", "millisecondsmessage.json")
 
     def test_netorderimbalanceindicatormessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/NetOrderImbalanceIndicatorMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/NetOrderImbalanceIndicatorMessage.pcap", "netorderimbalanceindicatormessage.json")
 
     def test_ordercancelmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/OrderCancelMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/OrderCancelMessage.pcap", "ordercancelmessage.json")
 
     def test_orderdeletemessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/OrderDeleteMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/OrderDeleteMessage.pcap", "orderdeletemessage.json")
 
     def test_orderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/OrderExecutedMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/OrderExecutedMessage.pcap", "orderexecutedmessage.json")
 
     def test_orderexecutedwithpricemessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/OrderExecutedWithPriceMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/OrderExecutedWithPriceMessage.pcap", "orderexecutedwithpricemessage.json")
 
     def test_secondsmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/SecondsMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/SecondsMessage.pcap", "secondsmessage.json")
 
     def test_stockdirectorymessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/StockDirectoryMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/StockDirectoryMessage.pcap", "stockdirectorymessage.json")
 
     def test_stocktradingactionmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/StockTradingActionMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/StockTradingActionMessage.pcap", "stocktradingactionmessage.json")
 
     def test_systemeventmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/SystemEventMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/SystemEventMessage.pcap", "systemeventmessage.json")
 
     def test_trademessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/TradeMessage.pcap"):
-            parsed = NasdaqNsmequitiesTotalviewAsciiitchV30Udp.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesTotalviewAsciiitchV30Udp, "nasdaq_nsmequities_totalview_asciiitch_v3_0_udp", "omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0/TradeMessage.pcap", "trademessage.json")
 
 
 if __name__ == "__main__":

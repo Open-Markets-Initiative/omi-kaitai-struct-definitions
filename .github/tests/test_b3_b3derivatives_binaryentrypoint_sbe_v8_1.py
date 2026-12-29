@@ -5,124 +5,62 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from b3_b3derivatives_binaryentrypoint_sbe_v8_1 import B3B3derivativesBinaryentrypointSbeV81
 
 
-class B3B3derivativesBinaryentrypointSbeV81Tests(unittest.TestCase):
+class B3B3derivativesBinaryentrypointSbeV81Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/b3_b3derivatives_binaryentrypoint_sbe_v8_1"
 
     def test_establishmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/EstablishMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/EstablishMessage.pcap", "establishmessage.json", (0, 2, "little", 0))
 
     def test_executionreportcancelmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportCancelMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportCancelMessage.pcap", "executionreportcancelmessage.json", (0, 2, "little", 0))
 
     def test_executionreportmodifymessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportModifyMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportModifyMessage.pcap", "executionreportmodifymessage.json", (0, 2, "little", 0))
 
     def test_executionreportnewmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportNewMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportNewMessage.pcap", "executionreportnewmessage.json", (0, 2, "little", 0))
 
     def test_executionreportrejectmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportRejectMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportRejectMessage.pcap", "executionreportrejectmessage.json", (0, 2, "little", 0))
 
     def test_executionreporttrademessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportTradeMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/ExecutionReportTradeMessage.pcap", "executionreporttrademessage.json", (0, 2, "little", 0))
 
     def test_negotiatemessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/NegotiateMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/NegotiateMessage.pcap", "negotiatemessage.json", (0, 2, "little", 0))
 
     def test_newordercrossmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/NewOrderCrossMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/NewOrderCrossMessage.pcap", "newordercrossmessage.json", (0, 2, "little", 0))
 
     def test_newordersinglemessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/NewOrderSingleMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/NewOrderSingleMessage.pcap", "newordersinglemessage.json", (0, 2, "little", 0))
 
     def test_ordercancelreplacerequestmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/OrderCancelReplaceRequestMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/OrderCancelReplaceRequestMessage.pcap", "ordercancelreplacerequestmessage.json", (0, 2, "little", 0))
 
     def test_ordercancelrequestmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/OrderCancelRequestMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/OrderCancelRequestMessage.pcap", "ordercancelrequestmessage.json", (0, 2, "little", 0))
 
     def test_ordermassactionreportmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/OrderMassActionReportMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/OrderMassActionReportMessage.pcap", "ordermassactionreportmessage.json", (0, 2, "little", 0))
 
     def test_ordermassactionrequestmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/OrderMassActionRequestMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/OrderMassActionRequestMessage.pcap", "ordermassactionrequestmessage.json", (0, 2, "little", 0))
 
     def test_retransmitrequestmessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/RetransmitRequestMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/RetransmitRequestMessage.pcap", "retransmitrequestmessage.json", (0, 2, "little", 0))
 
     def test_simplemodifyordermessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/SimpleModifyOrderMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/SimpleModifyOrderMessage.pcap", "simplemodifyordermessage.json", (0, 2, "little", 0))
 
     def test_simplenewordermessage(self):
-        for payload in payloads.of("omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/SimpleNewOrderMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = B3B3derivativesBinaryentrypointSbeV81.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(B3B3derivativesBinaryentrypointSbeV81, "b3_b3derivatives_binaryentrypoint_sbe_v8_1", "omi-data-packets/B3/B3Derivatives.BinaryEntryPoint.Sbe.v8.1/SimpleNewOrderMessage.pcap", "simplenewordermessage.json", (0, 2, "little", 0))
 
 
 if __name__ == "__main__":

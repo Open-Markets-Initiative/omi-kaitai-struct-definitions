@@ -11,6 +11,7 @@ For every organization and protocol published here: [ReadMe](README.md "Omi Kait
 - Compile a definition with `kaitai-struct-compiler -t <language> <file>.ksy` to get a parser in python, java, c++, c#, go, rust or any other target the compiler supports.
 - A definition describes the wire layout only. Where a protocol frames its messages in an outer packet header, that header is its own definition and both are needed to read a capture.
 - Open a definition in the Kaitai Web IDE against a capture to confirm it reads before wiring it into anything.
+- The tests in `.github/tests` compare every value a python parser reads from a capture with the value the protocol's model reads from the same bytes, kept by payload in `.github/tests/values`. Only the raw values and scaled decimals are compared: the hour, minute and date parts a type works out, enum names, and prices scaled by a code in another field are not.
 
 ## How This Was Generated
 

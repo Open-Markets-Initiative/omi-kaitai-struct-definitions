@@ -5,76 +5,42 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from jnx_jnxequities_pts_ouch_v1_11_client import JnxJnxequitiesPtsOuchV111Client
 from jnx_jnxequities_pts_ouch_v1_11_server import JnxJnxequitiesPtsOuchV111Server
 
 
-class JnxJnxequitiesPtsOuchV111ServerTests(unittest.TestCase):
+class JnxJnxequitiesPtsOuchV111ServerTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/jnx_jnxequities_pts_ouch_v1_11"
 
     def test_cancelordermessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/CancelOrderMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = JnxJnxequitiesPtsOuchV111Client.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsOuchV111Client, "jnx_jnxequities_pts_ouch_v1_11_client", "omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/CancelOrderMessage.pcap", "cancelordermessage.json", (0, 2, "big", 2))
 
     def test_enterordermessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/EnterOrderMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = JnxJnxequitiesPtsOuchV111Client.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsOuchV111Client, "jnx_jnxequities_pts_ouch_v1_11_client", "omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/EnterOrderMessage.pcap", "enterordermessage.json", (0, 2, "big", 2))
 
     def test_loginacceptedpacket(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/LoginAcceptedPacket.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = JnxJnxequitiesPtsOuchV111Server.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsOuchV111Server, "jnx_jnxequities_pts_ouch_v1_11_server", "omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/LoginAcceptedPacket.pcap", "loginacceptedpacket.json", (0, 2, "big", 2))
 
     def test_loginrequestpacket(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/LoginRequestPacket.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = JnxJnxequitiesPtsOuchV111Client.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsOuchV111Client, "jnx_jnxequities_pts_ouch_v1_11_client", "omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/LoginRequestPacket.pcap", "loginrequestpacket.json", (0, 2, "big", 2))
 
     def test_orderacceptedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/OrderAcceptedMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = JnxJnxequitiesPtsOuchV111Server.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsOuchV111Server, "jnx_jnxequities_pts_ouch_v1_11_server", "omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/OrderAcceptedMessage.pcap", "orderacceptedmessage.json", (0, 2, "big", 2))
 
     def test_ordercanceledmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/OrderCanceledMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = JnxJnxequitiesPtsOuchV111Server.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsOuchV111Server, "jnx_jnxequities_pts_ouch_v1_11_server", "omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/OrderCanceledMessage.pcap", "ordercanceledmessage.json", (0, 2, "big", 2))
 
     def test_orderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/OrderExecutedMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = JnxJnxequitiesPtsOuchV111Server.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsOuchV111Server, "jnx_jnxequities_pts_ouch_v1_11_server", "omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/OrderExecutedMessage.pcap", "orderexecutedmessage.json", (0, 2, "big", 2))
 
     def test_orderrejectedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/OrderRejectedMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = JnxJnxequitiesPtsOuchV111Server.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsOuchV111Server, "jnx_jnxequities_pts_ouch_v1_11_server", "omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/OrderRejectedMessage.pcap", "orderrejectedmessage.json", (0, 2, "big", 2))
 
     def test_replaceordermessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/ReplaceOrderMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "big", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = JnxJnxequitiesPtsOuchV111Client.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsOuchV111Client, "jnx_jnxequities_pts_ouch_v1_11_client", "omi-data-packets/Jnx/JnxEquities.Pts.Ouch.v1.11/ReplaceOrderMessage.pcap", "replaceordermessage.json", (0, 2, "big", 2))
 
 
 if __name__ == "__main__":

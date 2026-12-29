@@ -1,0 +1,1319 @@
+{
+  "siac_opra_output_obi_v6_1": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "block_header": "packet.blockheader",
+          "message": "packet.message",
+          "block_pad_byte": "packet.blockpadbyte"
+        }
+      },
+      "packet.blockheader": {
+        "members": {
+          "version": "packet.blockheader.version",
+          "block_size": "packet.blockheader.blocksize",
+          "data_feed_indicator": "packet.blockheader.datafeedindicator",
+          "retransmission_indicator": "packet.blockheader.retransmissionindicator",
+          "session_indicator": "packet.blockheader.sessionindicator",
+          "block_sequence_number": "packet.blockheader.blocksequencenumber",
+          "messages_in_block": "packet.blockheader.messagesinblock",
+          "block_timestamp": "packet.blockheader.blocktimestamp",
+          "block_checksum": "packet.blockheader.blockchecksum"
+        }
+      },
+      "packet.blockheader.version": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.blockheader.blocksize": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.blockheader.datafeedindicator": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.blockheader.retransmissionindicator": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.blockheader.sessionindicator": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.blockheader.blocksequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.blockheader.messagesinblock": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.blockheader.blocktimestamp": {
+        "members": {
+          "seconds": "packet.blockheader.blocktimestamp.seconds",
+          "nanoseconds": "packet.blockheader.blocktimestamp.nanoseconds"
+        }
+      },
+      "packet.blockheader.blocktimestamp.seconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.blockheader.blocktimestamp.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.blockheader.blockchecksum": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.message": {
+        "members": {
+          "participant_id": "packet.message.participantid",
+          "message_category": "packet.message.messagecategory",
+          "payload": "packet.message.payload"
+        }
+      },
+      "packet.message.participantid": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.messagecategory": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.equityandindexlastsalecategory",
+            "type": "EquityAndIndexLastSaleCategory"
+          },
+          {
+            "address": "packet.message.payload.openinterestcategory",
+            "type": "OpenInterestCategory"
+          },
+          {
+            "address": "packet.message.payload.equityandindexendofdaysummarycategory",
+            "type": "EquityAndIndexEndOfDaySummaryCategory"
+          },
+          {
+            "address": "packet.message.payload.longequityandindexquotecategory",
+            "type": "LongEquityAndIndexQuoteCategory"
+          },
+          {
+            "address": "packet.message.payload.shortequityandindexquotecategory",
+            "type": "ShortEquityAndIndexQuoteCategory"
+          },
+          {
+            "address": "packet.message.payload.administrativecategory",
+            "type": "AdministrativeCategory"
+          },
+          {
+            "address": "packet.message.payload.controlcategory",
+            "type": "ControlCategory"
+          },
+          {
+            "address": "packet.message.payload.underlyingvaluecategory",
+            "type": "UnderlyingValueCategory"
+          }
+        ]
+      },
+      "packet.message.payload.equityandindexlastsalecategory": {
+        "members": {
+          "equity_and_index_last_sale_message_type": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagetype",
+          "equity_and_index_last_sale_message_payload": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload"
+        }
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage",
+            "type": "EquityAndIndexLastSaleMessage"
+          }
+        ]
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage": {
+        "members": {
+          "message_indicator": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.messageindicator",
+          "transaction_id": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.transactionid",
+          "participant_reference_number": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.participantreferencenumber",
+          "security_symbol": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.securitysymbol",
+          "reserved_1": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.reserved1",
+          "expiration_block": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.expirationblock",
+          "strike_price_denominator_code": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.strikepricedenominatorcode",
+          "strike_price": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.strikeprice",
+          "volume": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.volume",
+          "premium_price_denominator_code": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.premiumpricedenominatorcode",
+          "premium_price": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.premiumprice",
+          "trade_identifier": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.tradeidentifier",
+          "reserved_4": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.reserved4"
+        }
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.messageindicator": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.transactionid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.participantreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.securitysymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.reserved1": {
+        "read": "none"
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.expirationblock": {
+        "members": {
+          "expiration_month": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.expirationblock.expirationmonth",
+          "expiration_day": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.expirationblock.expirationday",
+          "expiration_year": "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.expirationblock.expirationyear"
+        }
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.expirationblock.expirationmonth": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.expirationblock.expirationday": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.expirationblock.expirationyear": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.strikepricedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.strikeprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.volume": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.premiumpricedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.premiumprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.tradeidentifier": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexlastsalecategory.equityandindexlastsalemessagepayload.equityandindexlastsalemessage.reserved4": {
+        "read": "none"
+      },
+      "packet.message.payload.openinterestcategory": {
+        "members": {
+          "open_interest_message_type": "packet.message.payload.openinterestcategory.openinterestmessagetype",
+          "open_interest_message_payload": "packet.message.payload.openinterestcategory.openinterestmessagepayload"
+        }
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage",
+            "type": "OpenInterestMessage"
+          }
+        ]
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage": {
+        "members": {
+          "message_indicator": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.messageindicator",
+          "transaction_id": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.transactionid",
+          "participant_reference_number": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.participantreferencenumber",
+          "security_symbol": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.securitysymbol",
+          "reserved_1": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.reserved1",
+          "expiration_block": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.expirationblock",
+          "strike_price_denominator_code": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.strikepricedenominatorcode",
+          "strike_price": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.strikeprice",
+          "open_interest_volume": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.openinterestvolume"
+        }
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.messageindicator": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.transactionid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.participantreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.securitysymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.reserved1": {
+        "read": "none"
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.expirationblock": {
+        "members": {
+          "expiration_month": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.expirationblock.expirationmonth",
+          "expiration_day": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.expirationblock.expirationday",
+          "expiration_year": "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.expirationblock.expirationyear"
+        }
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.expirationblock.expirationmonth": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.expirationblock.expirationday": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.expirationblock.expirationyear": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.strikepricedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.strikeprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.openinterestcategory.openinterestmessagepayload.openinterestmessage.openinterestvolume": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory": {
+        "members": {
+          "equity_and_index_end_of_day_summary_message_type": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagetype",
+          "equity_and_index_end_of_day_summary_message_payload": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload"
+        }
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage",
+            "type": "EquityAndIndexEndOfDaySummaryMessage"
+          }
+        ]
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage": {
+        "members": {
+          "message_indicator": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.messageindicator",
+          "transaction_id": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.transactionid",
+          "participant_reference_number": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.participantreferencenumber",
+          "security_symbol": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.securitysymbol",
+          "reserved_1": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.reserved1",
+          "expiration_block": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.expirationblock",
+          "strike_price_denominator_code": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.strikepricedenominatorcode",
+          "strike_price": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.strikeprice",
+          "volume": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.volume",
+          "open_interest_volume": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.openinterestvolume",
+          "premium_price_denominator_code": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.premiumpricedenominatorcode",
+          "open_price": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.openprice",
+          "high_price": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.highprice",
+          "low_price": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.lowprice",
+          "last_price": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.lastprice",
+          "net_change": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.netchange",
+          "underlying_price_denominator_code": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.underlyingpricedenominatorcode",
+          "underlying_price": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.underlyingprice",
+          "bid_price": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.bidprice",
+          "offer_price": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.offerprice"
+        }
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.messageindicator": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.transactionid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.participantreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.securitysymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.reserved1": {
+        "read": "none"
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.expirationblock": {
+        "members": {
+          "expiration_month": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.expirationblock.expirationmonth",
+          "expiration_day": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.expirationblock.expirationday",
+          "expiration_year": "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.expirationblock.expirationyear"
+        }
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.expirationblock.expirationmonth": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.expirationblock.expirationday": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.expirationblock.expirationyear": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.strikepricedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.strikeprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.volume": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.openinterestvolume": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.premiumpricedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.openprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.highprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.lowprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.lastprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.netchange": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.underlyingpricedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.underlyingprice": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.bidprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.equityandindexendofdaysummarycategory.equityandindexendofdaysummarymessagepayload.equityandindexendofdaysummarymessage.offerprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.longequityandindexquotecategory": {
+        "members": {
+          "long_equity_and_index_quote_message_type": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagetype",
+          "long_equity_and_index_quote_message_payload": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload"
+        }
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage",
+            "type": "LongEquityAndIndexQuoteMessage"
+          }
+        ]
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage": {
+        "members": {
+          "bbo_indicator": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bboindicator",
+          "transaction_id": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.transactionid",
+          "participant_reference_number": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.participantreferencenumber",
+          "security_symbol": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.securitysymbol",
+          "reserved_1": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.reserved1",
+          "expiration_block": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.expirationblock",
+          "strike_price_denominator_code": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.strikepricedenominatorcode",
+          "strike_price": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.strikeprice",
+          "premium_price_denominator_code": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.premiumpricedenominatorcode",
+          "bid_price": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bidprice",
+          "bid_size": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bidsize",
+          "offer_price": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.offerprice",
+          "offer_size": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.offersize",
+          "best_bid_appendage": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage",
+          "best_offer_appendage": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage",
+          "best_bid_and_offer_appendage": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage"
+        }
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bboindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.transactionid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.participantreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.securitysymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.reserved1": {
+        "read": "none"
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.expirationblock": {
+        "members": {
+          "expiration_month": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.expirationblock.expirationmonth",
+          "expiration_day": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.expirationblock.expirationday",
+          "expiration_year": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.expirationblock.expirationyear"
+        }
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.expirationblock.expirationmonth": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.expirationblock.expirationday": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.expirationblock.expirationyear": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.strikepricedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.strikeprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.premiumpricedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bidprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bidsize": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.offerprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.offersize": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage": {
+        "members": {
+          "participant_id": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage.participantid",
+          "denominator_code": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage.denominatorcode",
+          "price": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage.price",
+          "size": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage.size"
+        }
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage.participantid": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage.denominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage.price": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidappendage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage": {
+        "members": {
+          "participant_id": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage.participantid",
+          "denominator_code": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage.denominatorcode",
+          "price": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage.price",
+          "size": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage.size"
+        }
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage.participantid": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage.denominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage.price": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestofferappendage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage": {
+        "members": {
+          "best_bid_participant_id": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestbidparticipantid",
+          "best_bid_denominator_code": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestbiddenominatorcode",
+          "best_bid_price": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestbidprice",
+          "best_bid_size": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestbidsize",
+          "best_offer_participant_id": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestofferparticipantid",
+          "best_offer_denominator_code": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestofferdenominatorcode",
+          "best_offer_price": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestofferprice",
+          "best_offer_size": "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestoffersize"
+        }
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestbidparticipantid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestbiddenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestbidprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestbidsize": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestofferparticipantid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestofferdenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestofferprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.longequityandindexquotecategory.longequityandindexquotemessagepayload.longequityandindexquotemessage.bestbidandofferappendage.bestoffersize": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory": {
+        "members": {
+          "short_equity_and_index_quote_message_type": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagetype",
+          "short_equity_and_index_quote_message_payload": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload"
+        }
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage",
+            "type": "ShortEquityAndIndexQuoteMessage"
+          }
+        ]
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage": {
+        "members": {
+          "bbo_indicator": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bboindicator",
+          "transaction_id": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.transactionid",
+          "participant_reference_number": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.participantreferencenumber",
+          "security_symbol_short": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.securitysymbolshort",
+          "expiration_block": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.expirationblock",
+          "strike_price_short": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.strikepriceshort",
+          "bid_price_short": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bidpriceshort",
+          "bid_size_short": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bidsizeshort",
+          "offer_price_short": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.offerpriceshort",
+          "offer_size_short": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.offersizeshort",
+          "best_bid_appendage": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage",
+          "best_offer_appendage": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage",
+          "best_bid_and_offer_appendage": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage"
+        }
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bboindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.transactionid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.participantreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.securitysymbolshort": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.expirationblock": {
+        "members": {
+          "expiration_month": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.expirationblock.expirationmonth",
+          "expiration_day": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.expirationblock.expirationday",
+          "expiration_year": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.expirationblock.expirationyear"
+        }
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.expirationblock.expirationmonth": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.expirationblock.expirationday": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.expirationblock.expirationyear": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.strikepriceshort": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 2,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bidpriceshort": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bidsizeshort": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.offerpriceshort": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.offersizeshort": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage": {
+        "members": {
+          "participant_id": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage.participantid",
+          "denominator_code": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage.denominatorcode",
+          "price": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage.price",
+          "size": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage.size"
+        }
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage.participantid": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage.denominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage.price": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidappendage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage": {
+        "members": {
+          "participant_id": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage.participantid",
+          "denominator_code": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage.denominatorcode",
+          "price": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage.price",
+          "size": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage.size"
+        }
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage.participantid": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage.denominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage.price": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestofferappendage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage": {
+        "members": {
+          "best_bid_participant_id": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestbidparticipantid",
+          "best_bid_denominator_code": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestbiddenominatorcode",
+          "best_bid_price": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestbidprice",
+          "best_bid_size": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestbidsize",
+          "best_offer_participant_id": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestofferparticipantid",
+          "best_offer_denominator_code": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestofferdenominatorcode",
+          "best_offer_price": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestofferprice",
+          "best_offer_size": "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestoffersize"
+        }
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestbidparticipantid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestbiddenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestbidprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestbidsize": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestofferparticipantid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestofferdenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestofferprice": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.shortequityandindexquotecategory.shortequityandindexquotemessagepayload.shortequityandindexquotemessage.bestbidandofferappendage.bestoffersize": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.administrativecategory": {
+        "members": {
+          "administrative_message_type": "packet.message.payload.administrativecategory.administrativemessagetype",
+          "administrative_message_payload": "packet.message.payload.administrativecategory.administrativemessagepayload"
+        }
+      },
+      "packet.message.payload.administrativecategory.administrativemessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.administrativecategory.administrativemessagepayload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage",
+            "type": "AdministrativeMessage"
+          }
+        ]
+      },
+      "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage": {
+        "members": {
+          "message_indicator": "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.messageindicator",
+          "transaction_id": "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.transactionid",
+          "participant_reference_number": "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.participantreferencenumber",
+          "message_data_length": "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.messagedatalength",
+          "message_data": "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.messagedata"
+        }
+      },
+      "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.messageindicator": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.transactionid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.participantreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.messagedatalength": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.administrativecategory.administrativemessagepayload.administrativemessage.messagedata": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.controlcategory": {
+        "members": {
+          "control_message_type": "packet.message.payload.controlcategory.controlmessagetype",
+          "control_message_payload": "packet.message.payload.controlcategory.controlmessagepayload"
+        }
+      },
+      "packet.message.payload.controlcategory.controlmessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.controlcategory.controlmessagepayload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.controlcategory.controlmessagepayload.controlmessage",
+            "type": "ControlMessage"
+          }
+        ]
+      },
+      "packet.message.payload.controlcategory.controlmessagepayload.controlmessage": {
+        "members": {
+          "message_indicator": "packet.message.payload.controlcategory.controlmessagepayload.controlmessage.messageindicator",
+          "transaction_id": "packet.message.payload.controlcategory.controlmessagepayload.controlmessage.transactionid",
+          "participant_reference_number": "packet.message.payload.controlcategory.controlmessagepayload.controlmessage.participantreferencenumber"
+        }
+      },
+      "packet.message.payload.controlcategory.controlmessagepayload.controlmessage.messageindicator": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.controlcategory.controlmessagepayload.controlmessage.transactionid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.controlcategory.controlmessagepayload.controlmessage.participantreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.underlyingvaluecategory": {
+        "members": {
+          "underlying_value_message_type": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagetype",
+          "underlying_value_message_payload": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload"
+        }
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload": {
+        "arms": [
+          {
+            "address": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage",
+            "type": "UnderlyingValueLastSaleMessage"
+          },
+          {
+            "address": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage",
+            "type": "UnderlyingValueBidAndOfferMessage"
+          }
+        ]
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage": {
+        "members": {
+          "message_indicator": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.messageindicator",
+          "transaction_id": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.transactionid",
+          "participant_reference_number": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.participantreferencenumber",
+          "security_symbol": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.securitysymbol",
+          "reserved_1": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.reserved1",
+          "index_value_denominator_code": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.indexvaluedenominatorcode",
+          "index_value": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.indexvalue",
+          "reserved_4": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.reserved4"
+        }
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.messageindicator": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.transactionid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.participantreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.securitysymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.reserved1": {
+        "read": "none"
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.indexvaluedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.indexvalue": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluelastsalemessage.reserved4": {
+        "read": "none"
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage": {
+        "members": {
+          "message_indicator": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.messageindicator",
+          "transaction_id": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.transactionid",
+          "participant_reference_number": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.participantreferencenumber",
+          "security_symbol": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.securitysymbol",
+          "reserved_1": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.reserved1",
+          "index_value_denominator_code": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.indexvaluedenominatorcode",
+          "bid_index_value": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.bidindexvalue",
+          "offer_index_value": "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.offerindexvalue"
+        }
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.messageindicator": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.transactionid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.participantreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.securitysymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 5
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.reserved1": {
+        "read": "none"
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.indexvaluedenominatorcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.bidindexvalue": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.message.payload.underlyingvaluecategory.underlyingvaluemessagepayload.underlyingvaluebidandoffermessage.offerindexvalue": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": true
+      },
+      "packet.blockpadbyte": {
+        "read": "none"
+      }
+    }
+  }
+}

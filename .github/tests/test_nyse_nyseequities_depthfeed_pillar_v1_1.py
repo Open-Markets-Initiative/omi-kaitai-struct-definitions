@@ -5,27 +5,23 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nyseequities_depthfeed_pillar_v1_1 import NyseNyseequitiesDepthfeedPillarV11
 
 
-class NyseNyseequitiesDepthfeedPillarV11Tests(unittest.TestCase):
+class NyseNyseequitiesDepthfeedPillarV11Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nyseequities_depthfeed_pillar_v1_1"
 
     def test_deltamessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.DepthFeed.Pillar.v1.1/DeltaMessage.pcap"):
-            parsed = NyseNyseequitiesDepthfeedPillarV11.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesDepthfeedPillarV11, "nyse_nyseequities_depthfeed_pillar_v1_1", "omi-data-packets/Nyse/NyseEquities.DepthFeed.Pillar.v1.1/DeltaMessage.pcap", "deltamessage.json")
 
     def test_imbalancemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.DepthFeed.Pillar.v1.1/ImbalanceMessage.pcap"):
-            parsed = NyseNyseequitiesDepthfeedPillarV11.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesDepthfeedPillarV11, "nyse_nyseequities_depthfeed_pillar_v1_1", "omi-data-packets/Nyse/NyseEquities.DepthFeed.Pillar.v1.1/ImbalanceMessage.pcap", "imbalancemessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.DepthFeed.Pillar.v1.1/SecurityStatusMessage.pcap"):
-            parsed = NyseNyseequitiesDepthfeedPillarV11.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesDepthfeedPillarV11, "nyse_nyseequities_depthfeed_pillar_v1_1", "omi-data-packets/Nyse/NyseEquities.DepthFeed.Pillar.v1.1/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
 
 if __name__ == "__main__":

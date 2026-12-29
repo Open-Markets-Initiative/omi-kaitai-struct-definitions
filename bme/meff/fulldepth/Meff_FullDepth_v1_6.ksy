@@ -7,7 +7,7 @@
 #   Encoding: BMEGate Binary Interface
 #   Version: 1.6
 #   Date: 06/13/2025
-#   Specification: BMEGate binary protocol B1.6.pdf
+#   Specification: bmegate-binary-protocol-b1-6-19-10-2026-en.pdf
 #
 # Script:
 #   Generator: 1.0.0.0
@@ -37,7 +37,7 @@ meta:
   endian: le
 
 doc: 'Bolsas y Mercados Españoles MEFF MEFF Full Depth BmeGate v1.6'
-doc-ref: https://www.meff.es/ing/Technology/Technical-documentation
+doc-ref: https://www.bolsasymercados.es/en/bme-exchange/trading/platforms/meff-smart.html
 
 seq:
   - id: message

@@ -5,90 +5,48 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nyseequities_binarygateway_pillarstream_v6_0_clientpillarmessage import NyseNyseequitiesBinarygatewayPillarstreamV60Clientpillarmessage
 from nyse_nyseequities_binarygateway_pillarstream_v6_0_serverpillarmessage import NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage
 
 
-class NyseNyseequitiesBinarygatewayPillarstreamV60ServerpillarmessageTests(unittest.TestCase):
+class NyseNyseequitiesBinarygatewayPillarstreamV60ServerpillarmessageTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nyseequities_binarygateway_pillarstream_v6_0"
 
     def test_closeresponse(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/CloseResponse.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_serverpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/CloseResponse.pcap", "closeresponse.json", (2, 2, "little", 0))
 
     def test_equitiessymbolreferencedatamessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/EquitiesSymbolReferenceDataMessage.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_serverpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/EquitiesSymbolReferenceDataMessage.pcap", "equitiessymbolreferencedatamessage.json", (2, 2, "little", 0))
 
     def test_executionreportmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/ExecutionReportMessage.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_serverpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/ExecutionReportMessage.pcap", "executionreportmessage.json", (2, 2, "little", 0))
 
     def test_heartbeat(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/Heartbeat.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_serverpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/Heartbeat.pcap", "heartbeat.json", (2, 2, "little", 0))
 
     def test_loginmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/LoginMessage.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Clientpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Clientpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_clientpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/LoginMessage.pcap", "loginmessage.json", (2, 2, "little", 0))
 
     def test_loginresponse(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/LoginResponse.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_serverpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/LoginResponse.pcap", "loginresponse.json", (2, 2, "little", 0))
 
     def test_newordersingleandcancelreplacerequestmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/NewOrderSingleAndCancelReplaceRequestMessage.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Clientpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Clientpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_clientpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/NewOrderSingleAndCancelReplaceRequestMessage.pcap", "newordersingleandcancelreplacerequestmessage.json", (2, 2, "little", 0))
 
     def test_open(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/Open.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Clientpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Clientpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_clientpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/Open.pcap", "open.json", (2, 2, "little", 0))
 
     def test_openresponse(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/OpenResponse.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_serverpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/OpenResponse.pcap", "openresponse.json", (2, 2, "little", 0))
 
     def test_orderandcancelreplaceacknowledgementmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/OrderAndCancelReplaceAcknowledgementMessage.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_serverpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/OrderAndCancelReplaceAcknowledgementMessage.pcap", "orderandcancelreplaceacknowledgementmessage.json", (2, 2, "little", 0))
 
     def test_streamavail(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/StreamAvail.pcap"):
-            if payloads.partial(payload, 2, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesBinarygatewayPillarstreamV60Serverpillarmessage, "nyse_nyseequities_binarygateway_pillarstream_v6_0_serverpillarmessage", "omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0/StreamAvail.pcap", "streamavail.json", (2, 2, "little", 0))
 
 
 if __name__ == "__main__":

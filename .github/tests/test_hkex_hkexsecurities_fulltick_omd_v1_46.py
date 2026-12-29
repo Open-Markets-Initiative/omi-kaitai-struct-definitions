@@ -5,37 +5,29 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from hkex_hkexsecurities_fulltick_omd_v1_46 import HkexHkexsecuritiesFulltickOmdV146
 
 
-class HkexHkexsecuritiesFulltickOmdV146Tests(unittest.TestCase):
+class HkexHkexsecuritiesFulltickOmdV146Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/hkex_hkexsecurities_fulltick_omd_v1_46"
 
     def test_addordermessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/AddOrderMessage.pcap"):
-            parsed = HkexHkexsecuritiesFulltickOmdV146.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexsecuritiesFulltickOmdV146, "hkex_hkexsecurities_fulltick_omd_v1_46", "omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/AddOrderMessage.pcap", "addordermessage.json")
 
     def test_deleteordermessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/DeleteOrderMessage.pcap"):
-            parsed = HkexHkexsecuritiesFulltickOmdV146.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexsecuritiesFulltickOmdV146, "hkex_hkexsecurities_fulltick_omd_v1_46", "omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/DeleteOrderMessage.pcap", "deleteordermessage.json")
 
     def test_modifyordermessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/ModifyOrderMessage.pcap"):
-            parsed = HkexHkexsecuritiesFulltickOmdV146.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexsecuritiesFulltickOmdV146, "hkex_hkexsecurities_fulltick_omd_v1_46", "omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/ModifyOrderMessage.pcap", "modifyordermessage.json")
 
     def test_trademessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/TradeMessage.pcap"):
-            parsed = HkexHkexsecuritiesFulltickOmdV146.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexsecuritiesFulltickOmdV146, "hkex_hkexsecurities_fulltick_omd_v1_46", "omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/TradeMessage.pcap", "trademessage.json")
 
     def test_tradingsessionstatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/TradingSessionStatusMessage.pcap"):
-            parsed = HkexHkexsecuritiesFulltickOmdV146.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexsecuritiesFulltickOmdV146, "hkex_hkexsecurities_fulltick_omd_v1_46", "omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46/TradingSessionStatusMessage.pcap", "tradingsessionstatusmessage.json")
 
 
 if __name__ == "__main__":

@@ -5,32 +5,26 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nasdaq_nsmequities_qbbo_itch_v2_1 import NasdaqNsmequitiesQbboItchV21
 
 
-class NasdaqNsmequitiesQbboItchV21Tests(unittest.TestCase):
+class NasdaqNsmequitiesQbboItchV21Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nasdaq_nsmequities_qbbo_itch_v2_1"
 
     def test_bboquotationmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1/BboQuotationMessage.pcap"):
-            parsed = NasdaqNsmequitiesQbboItchV21.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesQbboItchV21, "nasdaq_nsmequities_qbbo_itch_v2_1", "omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1/BboQuotationMessage.pcap", "bboquotationmessage.json")
 
     def test_regshorestrictionmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1/RegShoRestrictionMessage.pcap"):
-            parsed = NasdaqNsmequitiesQbboItchV21.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesQbboItchV21, "nasdaq_nsmequities_qbbo_itch_v2_1", "omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1/RegShoRestrictionMessage.pcap", "regshorestrictionmessage.json")
 
     def test_stocktradingactionmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1/StockTradingActionMessage.pcap"):
-            parsed = NasdaqNsmequitiesQbboItchV21.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesQbboItchV21, "nasdaq_nsmequities_qbbo_itch_v2_1", "omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1/StockTradingActionMessage.pcap", "stocktradingactionmessage.json")
 
     def test_systemeventmessage(self):
-        for payload in payloads.of("omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1/SystemEventMessage.pcap"):
-            parsed = NasdaqNsmequitiesQbboItchV21.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NasdaqNsmequitiesQbboItchV21, "nasdaq_nsmequities_qbbo_itch_v2_1", "omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1/SystemEventMessage.pcap", "systemeventmessage.json")
 
 
 if __name__ == "__main__":

@@ -5,27 +5,23 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from siac_opra_output_obi_v6_1 import SiacOpraOutputObiV61
 
 
-class SiacOpraOutputObiV61Tests(unittest.TestCase):
+class SiacOpraOutputObiV61Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/siac_opra_output_obi_v6_1"
 
     def test_controlmessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Opra.Output.Obi.v6.1/ControlMessage.pcap"):
-            parsed = SiacOpraOutputObiV61.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacOpraOutputObiV61, "siac_opra_output_obi_v6_1", "omi-data-packets/Siac/Opra.Output.Obi.v6.1/ControlMessage.pcap", "controlmessage.json")
 
     def test_equityandindexlastsalemessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Opra.Output.Obi.v6.1/EquityAndIndexLastSaleMessage.pcap"):
-            parsed = SiacOpraOutputObiV61.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacOpraOutputObiV61, "siac_opra_output_obi_v6_1", "omi-data-packets/Siac/Opra.Output.Obi.v6.1/EquityAndIndexLastSaleMessage.pcap", "equityandindexlastsalemessage.json")
 
     def test_shortequityandindexquotemessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Opra.Output.Obi.v6.1/ShortEquityAndIndexQuoteMessage.pcap"):
-            parsed = SiacOpraOutputObiV61.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacOpraOutputObiV61, "siac_opra_output_obi_v6_1", "omi-data-packets/Siac/Opra.Output.Obi.v6.1/ShortEquityAndIndexQuoteMessage.pcap", "shortequityandindexquotemessage.json")
 
 
 if __name__ == "__main__":

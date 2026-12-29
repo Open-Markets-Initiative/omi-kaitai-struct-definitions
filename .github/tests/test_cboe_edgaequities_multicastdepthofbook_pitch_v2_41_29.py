@@ -5,72 +5,50 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29 import CboeEdgaequitiesMulticastdepthofbookPitchV24129
 
 
-class CboeEdgaequitiesMulticastdepthofbookPitchV24129Tests(unittest.TestCase):
+class CboeEdgaequitiesMulticastdepthofbookPitchV24129Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29"
 
     def test_addorderlongmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/AddOrderLongMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/AddOrderLongMessage.pcap", "addorderlongmessage.json")
 
     def test_addordershortmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/AddOrderShortMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/AddOrderShortMessage.pcap", "addordershortmessage.json")
 
     def test_deleteordermessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/DeleteOrderMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/DeleteOrderMessage.pcap", "deleteordermessage.json")
 
     def test_modifyorderlongmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/ModifyOrderLongMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/ModifyOrderLongMessage.pcap", "modifyorderlongmessage.json")
 
     def test_modifyordershortmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/ModifyOrderShortMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/ModifyOrderShortMessage.pcap", "modifyordershortmessage.json")
 
     def test_orderexecutedatpricesizemessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/OrderExecutedAtPriceSizeMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/OrderExecutedAtPriceSizeMessage.pcap", "orderexecutedatpricesizemessage.json")
 
     def test_orderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/OrderExecutedMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/OrderExecutedMessage.pcap", "orderexecutedmessage.json")
 
     def test_reducesizeshortmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/ReduceSizeShortMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/ReduceSizeShortMessage.pcap", "reducesizeshortmessage.json")
 
     def test_timemessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/TimeMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/TimeMessage.pcap", "timemessage.json")
 
     def test_tradelongmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradeLongMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradeLongMessage.pcap", "tradelongmessage.json")
 
     def test_tradeshortmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradeShortMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradeShortMessage.pcap", "tradeshortmessage.json")
 
     def test_tradingstatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradingStatusMessage.pcap"):
-            parsed = CboeEdgaequitiesMulticastdepthofbookPitchV24129.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeEdgaequitiesMulticastdepthofbookPitchV24129, "cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29", "omi-data-packets/Cboe/EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradingStatusMessage.pcap", "tradingstatusmessage.json")
 
 
 if __name__ == "__main__":

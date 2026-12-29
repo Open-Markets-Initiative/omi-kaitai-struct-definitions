@@ -1,0 +1,288 @@
+{
+  "nasdaq_nsmequities_totalview_asciiitch_v2_0_udp": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "packet_header": "packet.packetheader",
+          "messages": "packet.messages"
+        }
+      },
+      "packet.packetheader": {
+        "members": {
+          "session": "packet.packetheader.session",
+          "sequence_number": "packet.packetheader.sequencenumber",
+          "message_count": "packet.packetheader.messagecount"
+        }
+      },
+      "packet.packetheader.session": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.packetheader.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.packetheader.messagecount": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages": {
+        "arms": [
+          {
+            "address": "packet.messages.message",
+            "type": "Message"
+          }
+        ]
+      },
+      "packet.messages.heartbeat": {
+        "members": {}
+      },
+      "packet.messages.message": {
+        "members": {
+          "message_length": "packet.messages.message.messagelength",
+          "message_body": "packet.messages.message.messagebody"
+        }
+      },
+      "packet.messages.message.messagelength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.messagebody": {
+        "arms": [
+          {
+            "address": "packet.messages.message.messagebody.messagedata",
+            "type": "MessageData"
+          }
+        ]
+      },
+      "packet.messages.message.messagebody.endofsession": {
+        "members": {}
+      },
+      "packet.messages.message.messagebody.messagedata": {
+        "members": {
+          "message_header": "packet.messages.message.messagebody.messagedata.messageheader",
+          "payload": "packet.messages.message.messagebody.messagedata.payload"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.messageheader": {
+        "members": {
+          "timestamp": "packet.messages.message.messagebody.messagedata.messageheader.timestamp",
+          "message_type": "packet.messages.message.messagebody.messagedata.messageheader.messagetype"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.messageheader.timestamp": {
+        "read": "numeric",
+        "radix": "10",
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "packet.messages.message.messagebody.messagedata.messageheader.messagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.messages.message.messagebody.messagedata.payload": {
+        "arms": [
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.systemeventmessage",
+            "type": "SystemEventMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.addordermessage",
+            "type": "AddOrderMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage",
+            "type": "OrderExecutedMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage",
+            "type": "OrderCancelMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.trademessage",
+            "type": "TradeMessage"
+          },
+          {
+            "address": "packet.messages.message.messagebody.messagedata.payload.brokentrademessage",
+            "type": "BrokenTradeMessage"
+          }
+        ]
+      },
+      "packet.messages.message.messagebody.messagedata.payload.systemeventmessage": {
+        "members": {
+          "event_code": "packet.messages.message.messagebody.messagedata.payload.systemeventmessage.eventcode"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.systemeventmessage.eventcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.addordermessage.orderreferencenumber",
+          "side": "packet.messages.message.messagebody.messagedata.payload.addordermessage.side",
+          "shares": "packet.messages.message.messagebody.messagedata.payload.addordermessage.shares",
+          "stock": "packet.messages.message.messagebody.messagedata.payload.addordermessage.stock",
+          "price": "packet.messages.message.messagebody.messagedata.payload.addordermessage.price",
+          "display": "packet.messages.message.messagebody.messagedata.payload.addordermessage.display"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.side": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.shares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.price": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.addordermessage.display": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.orderreferencenumber",
+          "executed_shares": "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.executedshares",
+          "match_number": "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.matchnumber"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.executedshares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.matchnumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.orderreferencenumber",
+          "canceled_shares": "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.canceledshares"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.canceledshares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage": {
+        "members": {
+          "order_reference_number": "packet.messages.message.messagebody.messagedata.payload.trademessage.orderreferencenumber",
+          "side": "packet.messages.message.messagebody.messagedata.payload.trademessage.side",
+          "shares": "packet.messages.message.messagebody.messagedata.payload.trademessage.shares",
+          "stock": "packet.messages.message.messagebody.messagedata.payload.trademessage.stock",
+          "price": "packet.messages.message.messagebody.messagedata.payload.trademessage.price",
+          "match_number": "packet.messages.message.messagebody.messagedata.payload.trademessage.matchnumber"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.orderreferencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.side": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.shares": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.stock": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.price": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "packet.messages.message.messagebody.messagedata.payload.trademessage.matchnumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      },
+      "packet.messages.message.messagebody.messagedata.payload.brokentrademessage": {
+        "members": {
+          "match_number": "packet.messages.message.messagebody.messagedata.payload.brokentrademessage.matchnumber"
+        }
+      },
+      "packet.messages.message.messagebody.messagedata.payload.brokentrademessage.matchnumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 9
+      }
+    }
+  }
+}

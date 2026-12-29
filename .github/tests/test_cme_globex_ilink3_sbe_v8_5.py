@@ -5,41 +5,27 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from cme_globex_ilink3_sbe_v8_5_client import CmeGlobexIlink3SbeV85Client
 from cme_globex_ilink3_sbe_v8_5_server import CmeGlobexIlink3SbeV85Server
 
 
-class CmeGlobexIlink3SbeV85ServerTests(unittest.TestCase):
+class CmeGlobexIlink3SbeV85ServerTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/cme_globex_ilink3_sbe_v8_5"
 
     def test_executionreportstatus(self):
-        for payload in payloads.of("omi-data-packets/Cme/Globex.iLink3.Sbe.v8.5/ExecutionReportStatus.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = CmeGlobexIlink3SbeV85Server.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CmeGlobexIlink3SbeV85Server, "cme_globex_ilink3_sbe_v8_5_server", "omi-data-packets/Cme/Globex.iLink3.Sbe.v8.5/ExecutionReportStatus.pcap", "executionreportstatus.json", (0, 2, "little", 0))
 
     def test_quotecancel(self):
-        for payload in payloads.of("omi-data-packets/Cme/Globex.iLink3.Sbe.v8.5/QuoteCancel.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = CmeGlobexIlink3SbeV85Client.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CmeGlobexIlink3SbeV85Client, "cme_globex_ilink3_sbe_v8_5_client", "omi-data-packets/Cme/Globex.iLink3.Sbe.v8.5/QuoteCancel.pcap", "quotecancel.json", (0, 2, "little", 0))
 
     def test_quotecancelack(self):
-        for payload in payloads.of("omi-data-packets/Cme/Globex.iLink3.Sbe.v8.5/QuoteCancelAck.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = CmeGlobexIlink3SbeV85Server.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CmeGlobexIlink3SbeV85Server, "cme_globex_ilink3_sbe_v8_5_server", "omi-data-packets/Cme/Globex.iLink3.Sbe.v8.5/QuoteCancelAck.pcap", "quotecancelack.json", (0, 2, "little", 0))
 
     def test_sequence(self):
-        for payload in payloads.of("omi-data-packets/Cme/Globex.iLink3.Sbe.v8.5/Sequence.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = CmeGlobexIlink3SbeV85Client.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CmeGlobexIlink3SbeV85Client, "cme_globex_ilink3_sbe_v8_5_client", "omi-data-packets/Cme/Globex.iLink3.Sbe.v8.5/Sequence.pcap", "sequence.json", (0, 2, "little", 0))
 
 
 if __name__ == "__main__":

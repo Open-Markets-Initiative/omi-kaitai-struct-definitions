@@ -5,32 +5,26 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nyseequities_integratedfeed_xdp_v2_3_a import NyseNyseequitiesIntegratedfeedXdpV23A
 
 
-class NyseNyseequitiesIntegratedfeedXdpV23ATests(unittest.TestCase):
+class NyseNyseequitiesIntegratedfeedXdpV23ATests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nyseequities_integratedfeed_xdp_v2_3_a"
 
     def test_addorderrefreshmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a/AddOrderRefreshMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV23A.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV23A, "nyse_nyseequities_integratedfeed_xdp_v2_3_a", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a/AddOrderRefreshMessage.pcap", "addorderrefreshmessage.json")
 
     def test_refreshheadermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a/RefreshHeaderMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV23A.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV23A, "nyse_nyseequities_integratedfeed_xdp_v2_3_a", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a/RefreshHeaderMessage.pcap", "refreshheadermessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a/SecurityStatusMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV23A.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV23A, "nyse_nyseequities_integratedfeed_xdp_v2_3_a", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_symbolindexmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a/SymbolIndexMappingMessage.pcap"):
-            parsed = NyseNyseequitiesIntegratedfeedXdpV23A.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesIntegratedfeedXdpV23A, "nyse_nyseequities_integratedfeed_xdp_v2_3_a", "omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a/SymbolIndexMappingMessage.pcap", "symbolindexmappingmessage.json")
 
 
 if __name__ == "__main__":

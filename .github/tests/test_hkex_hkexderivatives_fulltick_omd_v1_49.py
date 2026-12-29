@@ -5,62 +5,44 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from hkex_hkexderivatives_fulltick_omd_v1_49 import HkexHkexderivativesFulltickOmdV149
 
 
-class HkexHkexderivativesFulltickOmdV149Tests(unittest.TestCase):
+class HkexHkexderivativesFulltickOmdV149Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/hkex_hkexderivatives_fulltick_omd_v1_49"
 
     def test_addordermessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/AddOrderMessage.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/AddOrderMessage.pcap", "addordermessage.json")
 
     def test_calculatedopeningpricemessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/CalculatedOpeningPriceMessage.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/CalculatedOpeningPriceMessage.pcap", "calculatedopeningpricemessage.json")
 
     def test_combinationdefinitionmessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/CombinationDefinitionMessage.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/CombinationDefinitionMessage.pcap", "combinationdefinitionmessage.json")
 
     def test_deleteordermessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/DeleteOrderMessage.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/DeleteOrderMessage.pcap", "deleteordermessage.json")
 
     def test_marketstatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/MarketStatusMessage.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/MarketStatusMessage.pcap", "marketstatusmessage.json")
 
     def test_quoterequest(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/QuoteRequest.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/QuoteRequest.pcap", "quoterequest.json")
 
     def test_refreshcomplete(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/RefreshComplete.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/RefreshComplete.pcap", "refreshcomplete.json")
 
     def test_seriesdefinitionbasemessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/SeriesDefinitionBaseMessage.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/SeriesDefinitionBaseMessage.pcap", "seriesdefinitionbasemessage.json")
 
     def test_seriesdefinitionextendedmessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/SeriesDefinitionExtendedMessage.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/SeriesDefinitionExtendedMessage.pcap", "seriesdefinitionextendedmessage.json")
 
     def test_trademessage(self):
-        for payload in payloads.of("omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/TradeMessage.pcap"):
-            parsed = HkexHkexderivativesFulltickOmdV149.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(HkexHkexderivativesFulltickOmdV149, "hkex_hkexderivatives_fulltick_omd_v1_49", "omi-data-packets/Hkex/HkexDerivatives.FullTick.Omd.v1.49/TradeMessage.pcap", "trademessage.json")
 
 
 if __name__ == "__main__":

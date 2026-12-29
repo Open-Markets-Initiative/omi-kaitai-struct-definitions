@@ -5,42 +5,32 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from coinbase_coinbasederivatives_marketdataapi_sbe_v1_2 import CoinbaseCoinbasederivativesMarketdataapiSbeV12
 
 
-class CoinbaseCoinbasederivativesMarketdataapiSbeV12Tests(unittest.TestCase):
+class CoinbaseCoinbasederivativesMarketdataapiSbeV12Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/coinbase_coinbasederivatives_marketdataapi_sbe_v1_2"
 
     def test_endofsnapshotmessage(self):
-        for payload in payloads.of("omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/EndOfSnapshotMessage.pcap"):
-            parsed = CoinbaseCoinbasederivativesMarketdataapiSbeV12.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CoinbaseCoinbasederivativesMarketdataapiSbeV12, "coinbase_coinbasederivatives_marketdataapi_sbe_v1_2", "omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/EndOfSnapshotMessage.pcap", "endofsnapshotmessage.json")
 
     def test_orderdeletemessage(self):
-        for payload in payloads.of("omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/OrderDeleteMessage.pcap"):
-            parsed = CoinbaseCoinbasederivativesMarketdataapiSbeV12.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CoinbaseCoinbasederivativesMarketdataapiSbeV12, "coinbase_coinbasederivatives_marketdataapi_sbe_v1_2", "omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/OrderDeleteMessage.pcap", "orderdeletemessage.json")
 
     def test_orderputmessage(self):
-        for payload in payloads.of("omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/OrderPutMessage.pcap"):
-            parsed = CoinbaseCoinbasederivativesMarketdataapiSbeV12.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CoinbaseCoinbasederivativesMarketdataapiSbeV12, "coinbase_coinbasederivatives_marketdataapi_sbe_v1_2", "omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/OrderPutMessage.pcap", "orderputmessage.json")
 
     def test_ordersnapshotmessage(self):
-        for payload in payloads.of("omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/OrderSnapshotMessage.pcap"):
-            parsed = CoinbaseCoinbasederivativesMarketdataapiSbeV12.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CoinbaseCoinbasederivativesMarketdataapiSbeV12, "coinbase_coinbasederivatives_marketdataapi_sbe_v1_2", "omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/OrderSnapshotMessage.pcap", "ordersnapshotmessage.json")
 
     def test_startofoutrightinstrumentsnapshotmessage(self):
-        for payload in payloads.of("omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/StartOfOutrightInstrumentSnapshotMessage.pcap"):
-            parsed = CoinbaseCoinbasederivativesMarketdataapiSbeV12.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CoinbaseCoinbasederivativesMarketdataapiSbeV12, "coinbase_coinbasederivatives_marketdataapi_sbe_v1_2", "omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/StartOfOutrightInstrumentSnapshotMessage.pcap", "startofoutrightinstrumentsnapshotmessage.json")
 
     def test_startofspreadinstrumentsnapshotmessage(self):
-        for payload in payloads.of("omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/StartOfSpreadInstrumentSnapshotMessage.pcap"):
-            parsed = CoinbaseCoinbasederivativesMarketdataapiSbeV12.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CoinbaseCoinbasederivativesMarketdataapiSbeV12, "coinbase_coinbasederivatives_marketdataapi_sbe_v1_2", "omi-data-packets/Coinbase/CoinbaseDerivatives.MarketDataApi.Sbe.v1.2/StartOfSpreadInstrumentSnapshotMessage.pcap", "startofspreadinstrumentsnapshotmessage.json")
 
 
 if __name__ == "__main__":

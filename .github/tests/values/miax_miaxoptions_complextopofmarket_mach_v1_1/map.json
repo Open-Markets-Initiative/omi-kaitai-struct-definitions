@@ -1,0 +1,968 @@
+{
+  "miax_miaxoptions_complextopofmarket_mach_v1_1": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "mach_message": "packet.machmessage"
+        }
+      },
+      "packet.machmessage": {
+        "members": {
+          "mach_packet_header": "packet.machmessage.machpacketheader",
+          "payload": "packet.machmessage.payload"
+        }
+      },
+      "packet.machmessage.machpacketheader": {
+        "members": {
+          "sequence_number": "packet.machmessage.machpacketheader.sequencenumber",
+          "packet_length": "packet.machmessage.machpacketheader.packetlength",
+          "packet_type": "packet.machmessage.machpacketheader.packettype",
+          "session_number": "packet.machmessage.machpacketheader.sessionnumber"
+        }
+      },
+      "packet.machmessage.machpacketheader.sequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.machpacketheader.packetlength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.machpacketheader.packettype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.machpacketheader.sessionnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.payload": {
+        "arms": [
+          {
+            "address": "packet.machmessage.payload.applicationmessage",
+            "type": "ApplicationMessage"
+          }
+        ]
+      },
+      "packet.machmessage.payload.heartbeat": {
+        "members": {}
+      },
+      "packet.machmessage.payload.startofsession": {
+        "members": {}
+      },
+      "packet.machmessage.payload.endofsession": {
+        "members": {}
+      },
+      "packet.machmessage.payload.applicationmessage": {
+        "members": {
+          "message_type": "packet.machmessage.payload.applicationmessage.messagetype",
+          "data": "packet.machmessage.payload.applicationmessage.data"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.messagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.machmessage.payload.applicationmessage.data": {
+        "arms": [
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.systemtimemessage",
+            "type": "SystemTimeMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.seriesupdate",
+            "type": "SeriesUpdate"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage",
+            "type": "ComplexStrategyDefinitionMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.systemstatemessage",
+            "type": "SystemStateMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage",
+            "type": "CompactComplexTopOfMarketBidMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage",
+            "type": "CompactComplexTopOfMarketOfferMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage",
+            "type": "WideComplexTopOfMarketBidMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage",
+            "type": "WideComplexTopOfMarketOfferMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage",
+            "type": "CompactComplexDoubleSidedTopOfMarketMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage",
+            "type": "WideComplexDoubleSidedTopOfMarketMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.strategytrademessage",
+            "type": "StrategyTradeMessage"
+          },
+          {
+            "address": "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage",
+            "type": "UnderlyingTradingStatusMessage"
+          }
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemtimemessage": {
+        "members": {
+          "seconds": "packet.machmessage.payload.applicationmessage.data.systemtimemessage.seconds"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemtimemessage.seconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.seriesupdate.nanoseconds",
+          "product_id": "packet.machmessage.payload.applicationmessage.data.seriesupdate.productid",
+          "underlying_symbol": "packet.machmessage.payload.applicationmessage.data.seriesupdate.underlyingsymbol",
+          "security_symbol": "packet.machmessage.payload.applicationmessage.data.seriesupdate.securitysymbol",
+          "expiration_date": "packet.machmessage.payload.applicationmessage.data.seriesupdate.expirationdate",
+          "strike_price": "packet.machmessage.payload.applicationmessage.data.seriesupdate.strikeprice",
+          "call_or_put": "packet.machmessage.payload.applicationmessage.data.seriesupdate.callorput",
+          "opening_time": "packet.machmessage.payload.applicationmessage.data.seriesupdate.openingtime",
+          "closing_time": "packet.machmessage.payload.applicationmessage.data.seriesupdate.closingtime",
+          "restricted_option": "packet.machmessage.payload.applicationmessage.data.seriesupdate.restrictedoption",
+          "long_term_option": "packet.machmessage.payload.applicationmessage.data.seriesupdate.longtermoption",
+          "active_on_miax": "packet.machmessage.payload.applicationmessage.data.seriesupdate.activeonmiax",
+          "miax_bbo_posting_increment_indicator": "packet.machmessage.payload.applicationmessage.data.seriesupdate.miaxbbopostingincrementindicator",
+          "liquidity_acceptance_increment_indicator": "packet.machmessage.payload.applicationmessage.data.seriesupdate.liquidityacceptanceincrementindicator",
+          "opening_underlying_market_code": "packet.machmessage.payload.applicationmessage.data.seriesupdate.openingunderlyingmarketcode",
+          "priority_quote_width": "packet.machmessage.payload.applicationmessage.data.seriesupdate.priorityquotewidth",
+          "reserved_8": "packet.machmessage.payload.applicationmessage.data.seriesupdate.reserved8"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.productid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.underlyingsymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 11
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.securitysymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.expirationdate": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.strikeprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.callorput": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.openingtime": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.closingtime": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.restrictedoption": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.longtermoption": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.activeonmiax": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.miaxbbopostingincrementindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.liquidityacceptanceincrementindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.openingunderlyingmarketcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.priorityquotewidth": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.seriesupdate.reserved8": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.nanoseconds",
+          "strategy_id": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.strategyid",
+          "underlying_symbol": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.underlyingsymbol",
+          "active_on_miax": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.activeonmiax",
+          "reserved_1": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.reserved1",
+          "update_reason": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.updatereason",
+          "reserved_10": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.reserved10",
+          "num_leg_definition": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.numberoflegs",
+          "leg_definition": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.strategyid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.underlyingsymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 11
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.activeonmiax": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.reserved1": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.updatereason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.reserved10": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.numberoflegs": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition": {
+        "members": {
+          "product_id": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition.productid",
+          "leg_ratio_qty": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition.legratioqty",
+          "leg_side": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition.legside",
+          "reserved_8": "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition.reserved8"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition.productid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition.legratioqty": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition.legside": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.complexstrategydefinitionmessage.legdefinition.reserved8": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.systemstatemessage.nanoseconds",
+          "c_to_m_version": "packet.machmessage.payload.applicationmessage.data.systemstatemessage.ctomversion",
+          "session_id": "packet.machmessage.payload.applicationmessage.data.systemstatemessage.sessionid",
+          "system_status": "packet.machmessage.payload.applicationmessage.data.systemstatemessage.systemstatus"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage.ctomversion": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage.sessionid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.systemstatemessage.systemstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.nanoseconds",
+          "strategy_id": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.strategyid",
+          "compact_price": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.compactprice",
+          "compact_size": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.compactsize",
+          "reserved_2": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.reserved2",
+          "top_of_market_quote_condition": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.topofmarketquotecondition"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.strategyid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.compactprice": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.compactsize": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.reserved2": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketbidmessage.topofmarketquotecondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.nanoseconds",
+          "strategy_id": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.strategyid",
+          "compact_price": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.compactprice",
+          "compact_size": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.compactsize",
+          "reserved_2": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.reserved2",
+          "top_of_market_quote_condition": "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.topofmarketquotecondition"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.strategyid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.compactprice": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.compactsize": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.reserved2": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplextopofmarketoffermessage.topofmarketquotecondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.nanoseconds",
+          "strategy_id": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.strategyid",
+          "wide_price": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.wideprice",
+          "wide_size": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.widesize",
+          "reserved_4": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.reserved4",
+          "top_of_market_quote_condition": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.topofmarketquotecondition"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.strategyid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.wideprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.widesize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.reserved4": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketbidmessage.topofmarketquotecondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.nanoseconds",
+          "strategy_id": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.strategyid",
+          "wide_price": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.wideprice",
+          "wide_size": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.widesize",
+          "reserved_4": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.reserved4",
+          "top_of_market_quote_condition": "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.topofmarketquotecondition"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.strategyid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.wideprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.widesize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.reserved4": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplextopofmarketoffermessage.topofmarketquotecondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.nanoseconds",
+          "strategy_id": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.strategyid",
+          "compact_bid": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid",
+          "compact_offer": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.strategyid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid": {
+        "members": {
+          "compact_bid_price": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid.compactbidprice",
+          "compact_bid_size": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid.compactbidsize",
+          "reserved_2": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid.reserved2",
+          "bid_condition": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid.bidcondition"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid.compactbidprice": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid.compactbidsize": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid.reserved2": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactbid.bidcondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer": {
+        "members": {
+          "compact_offer_price": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer.compactofferprice",
+          "compact_offer_size": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer.compactoffersize",
+          "reserved_2": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer.reserved2",
+          "offer_condition": "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer.offercondition"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer.compactofferprice": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer.compactoffersize": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer.reserved2": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.compactcomplexdoublesidedtopofmarketmessage.compactoffer.offercondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.nanoseconds",
+          "strategy_id": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.strategyid",
+          "wide_bid": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid",
+          "wide_offer": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.strategyid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid": {
+        "members": {
+          "wide_bid_price": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid.widebidprice",
+          "wide_bid_size": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid.widebidsize",
+          "reserved_4": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid.reserved4",
+          "bid_condition": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid.bidcondition"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid.widebidprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid.widebidsize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid.reserved4": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.widebid.bidcondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer": {
+        "members": {
+          "wide_offer_price": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer.wideofferprice",
+          "wide_offer_size": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer.wideoffersize",
+          "reserved_4": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer.reserved4",
+          "offer_condition": "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer.offercondition"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer.wideofferprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer.wideoffersize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer.reserved4": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.widecomplexdoublesidedtopofmarketmessage.wideoffer.offercondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.strategytrademessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.strategytrademessage.nanoseconds",
+          "strategy_id": "packet.machmessage.payload.applicationmessage.data.strategytrademessage.strategyid",
+          "trade_id": "packet.machmessage.payload.applicationmessage.data.strategytrademessage.tradeid",
+          "net_price": "packet.machmessage.payload.applicationmessage.data.strategytrademessage.netprice",
+          "trade_size": "packet.machmessage.payload.applicationmessage.data.strategytrademessage.tradesize",
+          "trade_condition": "packet.machmessage.payload.applicationmessage.data.strategytrademessage.tradecondition",
+          "reserved_16": "packet.machmessage.payload.applicationmessage.data.strategytrademessage.reserved16"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.strategytrademessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.strategytrademessage.strategyid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.strategytrademessage.tradeid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.strategytrademessage.netprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.machmessage.payload.applicationmessage.data.strategytrademessage.tradesize": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.machmessage.payload.applicationmessage.data.strategytrademessage.tradecondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.strategytrademessage.reserved16": {
+        "read": "none"
+      },
+      "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage": {
+        "members": {
+          "nanoseconds": "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.nanoseconds",
+          "underlying_symbol": "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.underlyingsymbol",
+          "trading_status": "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.tradingstatus",
+          "event_reason": "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.eventreason",
+          "expected_event_time_seconds_part": "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.expectedeventtimesecondspart",
+          "expected_event_time_nano_seconds_part": "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.expectedeventtimenanosecondspart"
+        }
+      },
+      "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.underlyingsymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 11
+      },
+      "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.tradingstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.eventreason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.expectedeventtimesecondspart": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "null": "0",
+        "path": [
+          "value",
+          "time"
+        ],
+        "nullable": true,
+        "resigned": true
+      },
+      "packet.machmessage.payload.applicationmessage.data.underlyingtradingstatusmessage.expectedeventtimenanosecondspart": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      }
+    }
+  }
+}

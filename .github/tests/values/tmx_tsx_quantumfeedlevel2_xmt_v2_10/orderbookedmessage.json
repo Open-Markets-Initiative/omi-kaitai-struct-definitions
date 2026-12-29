@@ -1,0 +1,28 @@
+{
+  "2615733ee3636bf4446cccbab696bc6bcd54eed431702738ea190a821319b364": {
+    "packet[0].frameheader.startofframe": "2",
+    "packet[0].frameheader.protocolname": "X",
+    "packet[0].frameheader.protocolversion": "1",
+    "packet[0].frameheader.messagelength": "66",
+    "packet[0].frameheader.sessionid": "1010113",
+    "packet[0].frameheader.ackrequiredpossdup": "0",
+    "packet[0].frameheader.numbody": "1",
+    "packet[0].packetbody": "packet.packetbody.businessbodies",
+    "packet[0].packetbody.businessbodies.body[0].bodyheader.msglength": "60",
+    "packet[0].packetbody.businessbodies.body[0].bodyheader.msgtype": "P",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessheader.msgversion": "210",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessheader.sourceid": "Q",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessheader.streamid": "213",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessheader.sequence0": "0",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessheader.sequence1": "50991",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessmessage": "packet.packetbody.businessbodies.body.bodymessage.businessmessage.orderbookedmessage",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessmessage.orderbookedmessage.symbol": "CDZ.A",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessmessage.orderbookedmessage.brokernumber": "9",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessmessage.orderbookedmessage.orderside": "B",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessmessage.orderbookedmessage.orderid": "20150508000000178",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessmessage.orderbookedmessage.price": "26.28",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessmessage.orderbookedmessage.volume": "8000",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessmessage.orderbookedmessage.prioritytimestamp": "1431091799899988",
+    "packet[0].packetbody.businessbodies.body[0].bodymessage.businessmessage.orderbookedmessage.tradingsystemtimestamp": "1431091799899988"
+  }
+}

@@ -5,17 +5,17 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nationalequities_integratedfeedstocksummary_pillar_v2_5_g import NyseNationalequitiesIntegratedfeedstocksummaryPillarV25G
 
 
-class NyseNationalequitiesIntegratedfeedstocksummaryPillarV25GTests(unittest.TestCase):
+class NyseNationalequitiesIntegratedfeedstocksummaryPillarV25GTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nationalequities_integratedfeedstocksummary_pillar_v2_5_g"
 
     def test_stocksummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NationalEquities.IntegratedFeedStockSummary.Pillar.v2.5.g/StockSummaryMessage.pcap"):
-            parsed = NyseNationalequitiesIntegratedfeedstocksummaryPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNationalequitiesIntegratedfeedstocksummaryPillarV25G, "nyse_nationalequities_integratedfeedstocksummary_pillar_v2_5_g", "omi-data-packets/Nyse/NationalEquities.IntegratedFeedStockSummary.Pillar.v2.5.g/StockSummaryMessage.pcap", "stocksummarymessage.json")
 
 
 if __name__ == "__main__":

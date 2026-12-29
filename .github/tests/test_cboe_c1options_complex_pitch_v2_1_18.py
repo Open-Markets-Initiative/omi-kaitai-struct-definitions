@@ -5,62 +5,44 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from cboe_c1options_complex_pitch_v2_1_18 import CboeC1optionsComplexPitchV2118
 
 
-class CboeC1optionsComplexPitchV2118Tests(unittest.TestCase):
+class CboeC1optionsComplexPitchV2118Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/cboe_c1options_complex_pitch_v2_1_18"
 
     def test_auctioncancelmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/AuctionCancelMessage.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/AuctionCancelMessage.pcap", "auctioncancelmessage.json")
 
     def test_auctionnotificationmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/AuctionNotificationMessage.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/AuctionNotificationMessage.pcap", "auctionnotificationmessage.json")
 
     def test_auctionupdatemessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/AuctionUpdateMessage.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/AuctionUpdateMessage.pcap", "auctionupdatemessage.json")
 
     def test_complexinstrumentdefinitionexpandedmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/ComplexInstrumentDefinitionExpandedMessage.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/ComplexInstrumentDefinitionExpandedMessage.pcap", "complexinstrumentdefinitionexpandedmessage.json")
 
     def test_deleteordermessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/DeleteOrderMessage.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/DeleteOrderMessage.pcap", "deleteordermessage.json")
 
     def test_heartbeat(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/Heartbeat.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/Heartbeat.pcap", "heartbeat.json")
 
     def test_modifyordershortmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/ModifyOrderShortMessage.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/ModifyOrderShortMessage.pcap", "modifyordershortmessage.json")
 
     def test_orderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/OrderExecutedMessage.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/OrderExecutedMessage.pcap", "orderexecutedmessage.json")
 
     def test_symbolmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/SymbolMappingMessage.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/SymbolMappingMessage.pcap", "symbolmappingmessage.json")
 
     def test_timemessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/TimeMessage.pcap"):
-            parsed = CboeC1optionsComplexPitchV2118.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeC1optionsComplexPitchV2118, "cboe_c1options_complex_pitch_v2_1_18", "omi-data-packets/Cboe/C1Options.Complex.Pitch.v2.1.18/TimeMessage.pcap", "timemessage.json")
 
 
 if __name__ == "__main__":

@@ -5,52 +5,38 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_texasequities_integratedfeed_pillar_v2_5_g import NyseTexasequitiesIntegratedfeedPillarV25G
 
 
-class NyseTexasequitiesIntegratedfeedPillarV25GTests(unittest.TestCase):
+class NyseTexasequitiesIntegratedfeedPillarV25GTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_texasequities_integratedfeed_pillar_v2_5_g"
 
     def test_addordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/AddOrderMessage.pcap"):
-            parsed = NyseTexasequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseTexasequitiesIntegratedfeedPillarV25G, "nyse_texasequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/AddOrderMessage.pcap", "addordermessage.json")
 
     def test_deleteordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/DeleteOrderMessage.pcap"):
-            parsed = NyseTexasequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseTexasequitiesIntegratedfeedPillarV25G, "nyse_texasequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/DeleteOrderMessage.pcap", "deleteordermessage.json")
 
     def test_modifyordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/ModifyOrderMessage.pcap"):
-            parsed = NyseTexasequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseTexasequitiesIntegratedfeedPillarV25G, "nyse_texasequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/ModifyOrderMessage.pcap", "modifyordermessage.json")
 
     def test_nondisplayedtrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/NonDisplayedTradeMessage.pcap"):
-            parsed = NyseTexasequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseTexasequitiesIntegratedfeedPillarV25G, "nyse_texasequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/NonDisplayedTradeMessage.pcap", "nondisplayedtrademessage.json")
 
     def test_orderexecutionmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/OrderExecutionMessage.pcap"):
-            parsed = NyseTexasequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseTexasequitiesIntegratedfeedPillarV25G, "nyse_texasequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/OrderExecutionMessage.pcap", "orderexecutionmessage.json")
 
     def test_replaceordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/ReplaceOrderMessage.pcap"):
-            parsed = NyseTexasequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseTexasequitiesIntegratedfeedPillarV25G, "nyse_texasequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/ReplaceOrderMessage.pcap", "replaceordermessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/SecurityStatusMessage.pcap"):
-            parsed = NyseTexasequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseTexasequitiesIntegratedfeedPillarV25G, "nyse_texasequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_sourcetimereferencemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/SourceTimeReferenceMessage.pcap"):
-            parsed = NyseTexasequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseTexasequitiesIntegratedfeedPillarV25G, "nyse_texasequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g/SourceTimeReferenceMessage.pcap", "sourcetimereferencemessage.json")
 
 
 if __name__ == "__main__":

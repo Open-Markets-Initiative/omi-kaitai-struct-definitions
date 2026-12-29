@@ -1,0 +1,711 @@
+{
+  "nyse_nysebonds_depthofbook_abp_v4_01_b_server": {
+    "root": "serverpacket",
+    "elements": {
+      "serverpacket": {
+        "members": {
+          "message": "serverpacket.message"
+        }
+      },
+      "serverpacket.message": {
+        "members": {
+          "message_header": "serverpacket.message.messageheader",
+          "payload": "serverpacket.message.payload"
+        }
+      },
+      "serverpacket.message.messageheader": {
+        "members": {
+          "message_body_length": "serverpacket.message.messageheader.messagebodylength",
+          "message_type": "serverpacket.message.messageheader.messagetype",
+          "padding": "serverpacket.message.messageheader.padding"
+        }
+      },
+      "serverpacket.message.messageheader.messagebodylength": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.messageheader.messagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.messageheader.padding": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload": {
+        "arms": [
+          {
+            "address": "serverpacket.message.payload.loginacceptedmessage",
+            "type": "LoginAcceptedMessage"
+          },
+          {
+            "address": "serverpacket.message.payload.loginrejectedmessage",
+            "type": "LoginRejectedMessage"
+          },
+          {
+            "address": "serverpacket.message.payload.testresponsemessage",
+            "type": "TestResponseMessage"
+          },
+          {
+            "address": "serverpacket.message.payload.addordermessage",
+            "type": "AddOrderMessage"
+          },
+          {
+            "address": "serverpacket.message.payload.modifyordermessage",
+            "type": "ModifyOrderMessage"
+          },
+          {
+            "address": "serverpacket.message.payload.deleteordermessage",
+            "type": "DeleteOrderMessage"
+          },
+          {
+            "address": "serverpacket.message.payload.imbalancemessage",
+            "type": "ImbalanceMessage"
+          },
+          {
+            "address": "serverpacket.message.payload.systemeventmessage",
+            "type": "SystemEventMessage"
+          }
+        ]
+      },
+      "serverpacket.message.payload.loginacceptedmessage": {
+        "members": {
+          "version_id": "serverpacket.message.payload.loginacceptedmessage.versionid",
+          "padding_ascii_1": "serverpacket.message.payload.loginacceptedmessage.paddingascii1"
+        }
+      },
+      "serverpacket.message.payload.loginacceptedmessage.versionid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.loginacceptedmessage.paddingascii1": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.loginrejectedmessage": {
+        "members": {
+          "reject_code": "serverpacket.message.payload.loginrejectedmessage.rejectcode",
+          "padding_ascii_1": "serverpacket.message.payload.loginrejectedmessage.paddingascii1"
+        }
+      },
+      "serverpacket.message.payload.loginrejectedmessage.rejectcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.loginrejectedmessage.paddingascii1": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.heartbeatmessage": {
+        "members": {}
+      },
+      "serverpacket.message.payload.testresponsemessage": {
+        "members": {
+          "test_message": "serverpacket.message.payload.testresponsemessage.testmessage"
+        }
+      },
+      "serverpacket.message.payload.testresponsemessage.testmessage": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage": {
+        "members": {
+          "time": "serverpacket.message.payload.addordermessage.time",
+          "sequence_number": "serverpacket.message.payload.addordermessage.sequencenumber",
+          "order_reference_number": "serverpacket.message.payload.addordermessage.orderreferencenumber",
+          "quantity": "serverpacket.message.payload.addordermessage.quantity",
+          "price": "serverpacket.message.payload.addordermessage.price",
+          "price_scale_code": "serverpacket.message.payload.addordermessage.pricescalecode",
+          "exchange_code": "serverpacket.message.payload.addordermessage.exchangecode",
+          "system_code": "serverpacket.message.payload.addordermessage.systemcode",
+          "buy_sell_indicator": "serverpacket.message.payload.addordermessage.buysellindicator",
+          "flat_pricing": "serverpacket.message.payload.addordermessage.flatpricing",
+          "trading_action": "serverpacket.message.payload.addordermessage.tradingaction",
+          "security_type": "serverpacket.message.payload.addordermessage.securitytype",
+          "order_type": "serverpacket.message.payload.addordermessage.ordertype",
+          "nyse_bond_symbol": "serverpacket.message.payload.addordermessage.nysebondsymbol",
+          "cusip_isin": "serverpacket.message.payload.addordermessage.cusipisin",
+          "quote_id": "serverpacket.message.payload.addordermessage.quoteid",
+          "padding_ascii_3": "serverpacket.message.payload.addordermessage.paddingascii3",
+          "minimum_quantity": "serverpacket.message.payload.addordermessage.minimumquantity"
+        }
+      },
+      "serverpacket.message.payload.addordermessage.time": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.message.payload.addordermessage.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.addordermessage.orderreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.addordermessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.addordermessage.price": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.addordermessage.pricescalecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage.exchangecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage.systemcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage.buysellindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage.flatpricing": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage.tradingaction": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.addordermessage.securitytype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.addordermessage.ordertype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.addordermessage.nysebondsymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage.cusipisin": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage.quoteid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage.paddingascii3": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.addordermessage.minimumquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.modifyordermessage": {
+        "members": {
+          "time": "serverpacket.message.payload.modifyordermessage.time",
+          "sequence_number": "serverpacket.message.payload.modifyordermessage.sequencenumber",
+          "order_reference_number": "serverpacket.message.payload.modifyordermessage.orderreferencenumber",
+          "quantity": "serverpacket.message.payload.modifyordermessage.quantity",
+          "price": "serverpacket.message.payload.modifyordermessage.price",
+          "price_scale_code": "serverpacket.message.payload.modifyordermessage.pricescalecode",
+          "exchange_code": "serverpacket.message.payload.modifyordermessage.exchangecode",
+          "system_code": "serverpacket.message.payload.modifyordermessage.systemcode",
+          "buy_sell_indicator": "serverpacket.message.payload.modifyordermessage.buysellindicator",
+          "flat_pricing": "serverpacket.message.payload.modifyordermessage.flatpricing",
+          "trading_action": "serverpacket.message.payload.modifyordermessage.tradingaction",
+          "security_type": "serverpacket.message.payload.modifyordermessage.securitytype",
+          "order_type": "serverpacket.message.payload.modifyordermessage.ordertype",
+          "nyse_bond_symbol": "serverpacket.message.payload.modifyordermessage.nysebondsymbol",
+          "cusip_isin": "serverpacket.message.payload.modifyordermessage.cusipisin",
+          "quote_id": "serverpacket.message.payload.modifyordermessage.quoteid",
+          "padding_ascii_3": "serverpacket.message.payload.modifyordermessage.paddingascii3",
+          "minimum_quantity": "serverpacket.message.payload.modifyordermessage.minimumquantity"
+        }
+      },
+      "serverpacket.message.payload.modifyordermessage.time": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.message.payload.modifyordermessage.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.modifyordermessage.orderreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.modifyordermessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.modifyordermessage.price": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.modifyordermessage.pricescalecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.modifyordermessage.exchangecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.modifyordermessage.systemcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.modifyordermessage.buysellindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.modifyordermessage.flatpricing": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.modifyordermessage.tradingaction": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.modifyordermessage.securitytype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.modifyordermessage.ordertype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.modifyordermessage.nysebondsymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.modifyordermessage.cusipisin": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.modifyordermessage.quoteid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.modifyordermessage.paddingascii3": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.modifyordermessage.minimumquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.deleteordermessage": {
+        "members": {
+          "time": "serverpacket.message.payload.deleteordermessage.time",
+          "sequence_number": "serverpacket.message.payload.deleteordermessage.sequencenumber",
+          "order_reference_number": "serverpacket.message.payload.deleteordermessage.orderreferencenumber",
+          "exchange_code": "serverpacket.message.payload.deleteordermessage.exchangecode",
+          "system_code": "serverpacket.message.payload.deleteordermessage.systemcode",
+          "buy_sell_indicator": "serverpacket.message.payload.deleteordermessage.buysellindicator",
+          "flat_pricing": "serverpacket.message.payload.deleteordermessage.flatpricing",
+          "trading_action": "serverpacket.message.payload.deleteordermessage.tradingaction",
+          "security_type": "serverpacket.message.payload.deleteordermessage.securitytype",
+          "order_type": "serverpacket.message.payload.deleteordermessage.ordertype",
+          "nyse_bond_symbol": "serverpacket.message.payload.deleteordermessage.nysebondsymbol",
+          "cusip_isin": "serverpacket.message.payload.deleteordermessage.cusipisin",
+          "quote_id": "serverpacket.message.payload.deleteordermessage.quoteid"
+        }
+      },
+      "serverpacket.message.payload.deleteordermessage.time": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.message.payload.deleteordermessage.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.deleteordermessage.orderreferencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.deleteordermessage.exchangecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.deleteordermessage.systemcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.deleteordermessage.buysellindicator": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.deleteordermessage.flatpricing": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.deleteordermessage.tradingaction": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.deleteordermessage.securitytype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.deleteordermessage.ordertype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.deleteordermessage.nysebondsymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.deleteordermessage.cusipisin": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.deleteordermessage.quoteid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.imbalancemessage": {
+        "members": {
+          "time": "serverpacket.message.payload.imbalancemessage.time",
+          "sequence_number": "serverpacket.message.payload.imbalancemessage.sequencenumber",
+          "match_quantity": "serverpacket.message.payload.imbalancemessage.matchquantity",
+          "total_imbalance": "serverpacket.message.payload.imbalancemessage.totalimbalance",
+          "market_imbalance": "serverpacket.message.payload.imbalancemessage.marketimbalance",
+          "price": "serverpacket.message.payload.imbalancemessage.price",
+          "price_scale_code": "serverpacket.message.payload.imbalancemessage.pricescalecode",
+          "exchange_code": "serverpacket.message.payload.imbalancemessage.exchangecode",
+          "system_code": "serverpacket.message.payload.imbalancemessage.systemcode",
+          "auction_type": "serverpacket.message.payload.imbalancemessage.auctiontype",
+          "flat_pricing": "serverpacket.message.payload.imbalancemessage.flatpricing",
+          "trading_action": "serverpacket.message.payload.imbalancemessage.tradingaction",
+          "security_type": "serverpacket.message.payload.imbalancemessage.securitytype",
+          "quote_condition": "serverpacket.message.payload.imbalancemessage.quotecondition",
+          "nyse_bond_symbol": "serverpacket.message.payload.imbalancemessage.nysebondsymbol",
+          "cusip_isin": "serverpacket.message.payload.imbalancemessage.cusipisin",
+          "auction_time": "serverpacket.message.payload.imbalancemessage.auctiontime"
+        }
+      },
+      "serverpacket.message.payload.imbalancemessage.time": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.message.payload.imbalancemessage.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.imbalancemessage.matchquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.imbalancemessage.totalimbalance": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.imbalancemessage.marketimbalance": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.imbalancemessage.price": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.imbalancemessage.pricescalecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.imbalancemessage.exchangecode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.imbalancemessage.systemcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.imbalancemessage.auctiontype": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.imbalancemessage.flatpricing": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.imbalancemessage.tradingaction": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.imbalancemessage.securitytype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.imbalancemessage.quotecondition": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.imbalancemessage.nysebondsymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.imbalancemessage.cusipisin": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.imbalancemessage.auctiontime": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "path": [
+          "text"
+        ],
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.systemeventmessage": {
+        "members": {
+          "time": "serverpacket.message.payload.systemeventmessage.time",
+          "sequence_number": "serverpacket.message.payload.systemeventmessage.sequencenumber",
+          "next_expected_sequence_number": "serverpacket.message.payload.systemeventmessage.nextexpectedsequencenumber",
+          "event_code": "serverpacket.message.payload.systemeventmessage.eventcode",
+          "system_code": "serverpacket.message.payload.systemeventmessage.systemcode",
+          "nyse_bond_symbol": "serverpacket.message.payload.systemeventmessage.nysebondsymbol",
+          "cusip_isin": "serverpacket.message.payload.systemeventmessage.cusipisin",
+          "padding_ascii_2": "serverpacket.message.payload.systemeventmessage.paddingascii2"
+        }
+      },
+      "serverpacket.message.payload.systemeventmessage.time": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.message.payload.systemeventmessage.sequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.systemeventmessage.nextexpectedsequencenumber": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.message.payload.systemeventmessage.eventcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.systemeventmessage.systemcode": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.systemeventmessage.nysebondsymbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.systemeventmessage.cusipisin": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "nullfirst": 0,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "serverpacket.message.payload.systemeventmessage.paddingascii2": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      }
+    }
+  }
+}

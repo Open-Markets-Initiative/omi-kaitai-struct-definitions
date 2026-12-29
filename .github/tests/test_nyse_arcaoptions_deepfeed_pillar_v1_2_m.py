@@ -5,87 +5,59 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_arcaoptions_deepfeed_pillar_v1_2_m import NyseArcaoptionsDeepfeedPillarV12M
 
 
-class NyseArcaoptionsDeepfeedPillarV12MTests(unittest.TestCase):
+class NyseArcaoptionsDeepfeedPillarV12MTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_arcaoptions_deepfeed_pillar_v1_2_m"
 
     def test_optionsaddordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsAddOrderMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsAddOrderMessage.pcap", "optionsaddordermessage.json")
 
     def test_optionscrosstrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsCrossTradeMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsCrossTradeMessage.pcap", "optionscrosstrademessage.json")
 
     def test_optionsdeleteordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsDeleteOrderMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsDeleteOrderMessage.pcap", "optionsdeleteordermessage.json")
 
     def test_optionsimbalancemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsImbalanceMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsImbalanceMessage.pcap", "optionsimbalancemessage.json")
 
     def test_optionsmodifyordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsModifyOrderMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsModifyOrderMessage.pcap", "optionsmodifyordermessage.json")
 
     def test_optionsnondisplayedtrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsNonDisplayedTradeMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsNonDisplayedTradeMessage.pcap", "optionsnondisplayedtrademessage.json")
 
     def test_optionsorderexecutionmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsOrderExecutionMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsOrderExecutionMessage.pcap", "optionsorderexecutionmessage.json")
 
     def test_optionsreplaceordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsReplaceOrderMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsReplaceOrderMessage.pcap", "optionsreplaceordermessage.json")
 
     def test_optionsstatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsStatusMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OptionsStatusMessage.pcap", "optionsstatusmessage.json")
 
     def test_outrightseriesindexmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OutrightSeriesIndexMappingMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OutrightSeriesIndexMappingMessage.pcap", "outrightseriesindexmappingmessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SecurityStatusMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_sequencenumberresetmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SequenceNumberResetMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SequenceNumberResetMessage.pcap", "sequencenumberresetmessage.json")
 
     def test_sourcetimereferencemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SourceTimeReferenceMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SourceTimeReferenceMessage.pcap", "sourcetimereferencemessage.json")
 
     def test_symbolclearmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SymbolClearMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SymbolClearMessage.pcap", "symbolclearmessage.json")
 
     def test_symbolindexmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SymbolIndexMappingMessage.pcap"):
-            parsed = NyseArcaoptionsDeepfeedPillarV12M.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaoptionsDeepfeedPillarV12M, "nyse_arcaoptions_deepfeed_pillar_v1_2_m", "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/SymbolIndexMappingMessage.pcap", "symbolindexmappingmessage.json")
 
 
 if __name__ == "__main__":

@@ -5,107 +5,71 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from siac_cts_output_cta_v2_11_b import SiacCtsOutputCtaV211B
 
 
-class SiacCtsOutputCtaV211BTests(unittest.TestCase):
+class SiacCtsOutputCtaV211BTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/siac_cts_output_cta_v2_11_b"
 
     def test_consolidatedstartofdaysummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/ConsolidatedStartOfDaySummaryMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/ConsolidatedStartOfDaySummaryMessage.pcap", "consolidatedstartofdaysummarymessage.json")
 
     def test_endofdaymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/EndOfDayMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/EndOfDayMessage.pcap", "endofdaymessage.json")
 
     def test_endofendofdaysummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/EndOfEndOfDaySummaryMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/EndOfEndOfDaySummaryMessage.pcap", "endofendofdaysummarymessage.json")
 
     def test_endofstartofdaysummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/EndOfStartOfDaySummaryMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/EndOfStartOfDaySummaryMessage.pcap", "endofstartofdaysummarymessage.json")
 
     def test_fractionalapproximateadjustedvolumemarketcentermessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalApproximateAdjustedVolumeMarketCenterMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalApproximateAdjustedVolumeMarketCenterMessage.pcap", "fractionalapproximateadjustedvolumemarketcentermessage.json")
 
     def test_fractionalconsolidatedendofdaysummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalConsolidatedEndOfDaySummaryMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalConsolidatedEndOfDaySummaryMessage.pcap", "fractionalconsolidatedendofdaysummarymessage.json")
 
     def test_fractionallongtrademessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalLongTradeMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalLongTradeMessage.pcap", "fractionallongtrademessage.json")
 
     def test_fractionalparticipantendofdaysummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalParticipantEndOfDaySummaryMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalParticipantEndOfDaySummaryMessage.pcap", "fractionalparticipantendofdaysummarymessage.json")
 
     def test_fractionalpriordaytradecancelerrormessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalPriorDayTradeCancelErrorMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalPriorDayTradeCancelErrorMessage.pcap", "fractionalpriordaytradecancelerrormessage.json")
 
     def test_fractionalpriordaytrademessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalPriorDayTradeMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalPriorDayTradeMessage.pcap", "fractionalpriordaytrademessage.json")
 
     def test_fractionaltradecancelerrormessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalTradeCancelErrorMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/FractionalTradeCancelErrorMessage.pcap", "fractionaltradecancelerrormessage.json")
 
     def test_lineintegritymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/LineIntegrityMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/LineIntegrityMessage.pcap", "lineintegritymessage.json")
 
     def test_marketwidecircuitbreakerdeclinelevelstatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/MarketWideCircuitBreakerDeclineLevelStatusMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/MarketWideCircuitBreakerDeclineLevelStatusMessage.pcap", "marketwidecircuitbreakerdeclinelevelstatusmessage.json")
 
     def test_participantstartofdaysummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/ParticipantStartOfDaySummaryMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/ParticipantStartOfDaySummaryMessage.pcap", "participantstartofdaysummarymessage.json")
 
     def test_startofdaymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/StartOfDayMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/StartOfDayMessage.pcap", "startofdaymessage.json")
 
     def test_startofendofdaysummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/StartOfEndOfDaySummaryMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/StartOfEndOfDaySummaryMessage.pcap", "startofendofdaysummarymessage.json")
 
     def test_startofstartofdaysummarymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/StartOfStartOfDaySummaryMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/StartOfStartOfDaySummaryMessage.pcap", "startofstartofdaysummarymessage.json")
 
     def test_symbolreferencedatamessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/SymbolReferenceDataMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/SymbolReferenceDataMessage.pcap", "symbolreferencedatamessage.json")
 
     def test_tradingstatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/TradingStatusMessage.pcap"):
-            parsed = SiacCtsOutputCtaV211B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV211B, "siac_cts_output_cta_v2_11_b", "omi-data-packets/Siac/Cts.Output.Cta.v2.11.b/TradingStatusMessage.pcap", "tradingstatusmessage.json")
 
 
 if __name__ == "__main__":

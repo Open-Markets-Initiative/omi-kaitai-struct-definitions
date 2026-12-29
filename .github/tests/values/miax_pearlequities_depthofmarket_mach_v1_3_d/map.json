@@ -1,0 +1,690 @@
+{
+  "miax_pearlequities_depthofmarket_mach_v1_3_d_udp": {
+    "root": "udppacket",
+    "elements": {
+      "udppacket": {
+        "members": {
+          "mach_message": "udppacket.machmessage"
+        }
+      },
+      "udppacket.machmessage": {
+        "members": {
+          "mach_packet_header": "udppacket.machmessage.machpacketheader",
+          "payload": "udppacket.machmessage.payload"
+        }
+      },
+      "udppacket.machmessage.machpacketheader": {
+        "members": {
+          "sequence_number": "udppacket.machmessage.machpacketheader.sequencenumber",
+          "mach_packet_length": "udppacket.machmessage.machpacketheader.machpacketlength",
+          "mach_packet_type": "udppacket.machmessage.machpacketheader.machpackettype",
+          "session_number": "udppacket.machmessage.machpacketheader.sessionnumber"
+        }
+      },
+      "udppacket.machmessage.machpacketheader.sequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.machpacketheader.machpacketlength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.machpacketheader.machpackettype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.machmessage.machpacketheader.sessionnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.machmessage.payload": {
+        "arms": [
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage",
+            "type": "ApplicationMessage"
+          }
+        ]
+      },
+      "udppacket.machmessage.payload.heartbeat": {
+        "members": {}
+      },
+      "udppacket.machmessage.payload.startofsession": {
+        "members": {}
+      },
+      "udppacket.machmessage.payload.endofsession": {
+        "members": {}
+      },
+      "udppacket.machmessage.payload.applicationmessage": {
+        "members": {
+          "message_type": "udppacket.machmessage.payload.applicationmessage.messagetype",
+          "data": "udppacket.machmessage.payload.applicationmessage.data"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.messagetype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data": {
+        "arms": [
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.systemtimemessage",
+            "type": "SystemTimeMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage",
+            "type": "SymbolUpdateMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage",
+            "type": "SystemStateMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage",
+            "type": "SecurityTradingStatusNotificationMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.symbolclearmessage",
+            "type": "SymbolClearMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.addordermessage",
+            "type": "AddOrderMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage",
+            "type": "ModifyOrderMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.deleteordermessage",
+            "type": "DeleteOrderMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage",
+            "type": "OrderExecutionMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.trademessage",
+            "type": "TradeMessage"
+          },
+          {
+            "address": "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage",
+            "type": "TradeCancelMessage"
+          }
+        ]
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.systemtimemessage": {
+        "members": {
+          "seconds": "udppacket.machmessage.payload.applicationmessage.data.systemtimemessage.seconds"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.systemtimemessage.seconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.nanoseconds",
+          "symbol_id": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.symbolid",
+          "ticker_symbol": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.tickersymbol",
+          "reserved_1": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.reserved1",
+          "test_security_indicator": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.testsecurityindicator",
+          "second_reserved_1": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.secondreserved1",
+          "lot_size": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.lotsize",
+          "opening_time": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.openingtime",
+          "closing_time": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.closingtime",
+          "primary_market_code": "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.primarymarketcode"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.tickersymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 11
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.reserved1": {
+        "read": "none"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.testsecurityindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.secondreserved1": {
+        "read": "none"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.lotsize": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.openingtime": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.closingtime": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage.primarymarketcode": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage.nanoseconds",
+          "do_m_version": "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage.domversion",
+          "session_id": "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage.sessionid",
+          "system_status": "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage.systemstatus"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage.domversion": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 8
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage.sessionid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage.systemstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.nanoseconds",
+          "symbol_id": "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.symbolid",
+          "trading_status": "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.tradingstatus",
+          "market_state": "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.marketstate",
+          "short_sale_restriction": "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.shortsalerestriction"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.tradingstatus": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.marketstate": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage.shortsalerestriction": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolclearmessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.symbolclearmessage.nanoseconds",
+          "symbol_id": "udppacket.machmessage.payload.applicationmessage.data.symbolclearmessage.symbolid"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolclearmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.symbolclearmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.addordermessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.addordermessage.nanoseconds",
+          "symbol_id": "udppacket.machmessage.payload.applicationmessage.data.addordermessage.symbolid",
+          "order_id": "udppacket.machmessage.payload.applicationmessage.data.addordermessage.orderid",
+          "order_side": "udppacket.machmessage.payload.applicationmessage.data.addordermessage.orderside",
+          "price": "udppacket.machmessage.payload.applicationmessage.data.addordermessage.price",
+          "size": "udppacket.machmessage.payload.applicationmessage.data.addordermessage.size",
+          "attributable_id": "udppacket.machmessage.payload.applicationmessage.data.addordermessage.attributableid"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.addordermessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.addordermessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.addordermessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.addordermessage.orderside": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.addordermessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.addordermessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.addordermessage.attributableid": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "nullfirst": 32,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.nanoseconds",
+          "symbol_id": "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.symbolid",
+          "order_id": "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.orderid",
+          "price": "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.price",
+          "size": "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.size",
+          "modify_order_flags": "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.modifyorderflags"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.modifyorderflags": {
+        "members": {
+          "order_position": "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.modifyorderflags.orderposition",
+          "reserved_7": "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.modifyorderflags.reserved7"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.modifyorderflags.orderposition": {
+        "read": "integer"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage.modifyorderflags.reserved7": {
+        "read": "none"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.deleteordermessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.deleteordermessage.nanoseconds",
+          "symbol_id": "udppacket.machmessage.payload.applicationmessage.data.deleteordermessage.symbolid",
+          "order_id": "udppacket.machmessage.payload.applicationmessage.data.deleteordermessage.orderid"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.deleteordermessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.deleteordermessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.deleteordermessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.nanoseconds",
+          "symbol_id": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.symbolid",
+          "order_id": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderid",
+          "trade_id": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.tradeid",
+          "price": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.price",
+          "size": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.size",
+          "order_execution_flags": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags": {
+        "members": {
+          "sip_reporting": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags.sipreporting",
+          "traded_against_retail": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags.tradedagainstretail",
+          "reserved_6": "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags.reserved6"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags.sipreporting": {
+        "read": "integer"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags.tradedagainstretail": {
+        "read": "integer"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags.reserved6": {
+        "read": "none"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.trademessage.nanoseconds",
+          "symbol_id": "udppacket.machmessage.payload.applicationmessage.data.trademessage.symbolid",
+          "trade_id": "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeid",
+          "correction_number": "udppacket.machmessage.payload.applicationmessage.data.trademessage.correctionnumber",
+          "price": "udppacket.machmessage.payload.applicationmessage.data.trademessage.price",
+          "size": "udppacket.machmessage.payload.applicationmessage.data.trademessage.size",
+          "trade_flags": "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeflags"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.correctionnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeflags": {
+        "members": {
+          "sip_reporting": "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeflags.sipreporting",
+          "retail_trade_indicator": "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeflags.retailtradeindicator",
+          "reserved_6": "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeflags.reserved6"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeflags.sipreporting": {
+        "read": "integer"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeflags.retailtradeindicator": {
+        "read": "integer"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.trademessage.tradeflags.reserved6": {
+        "read": "none"
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage": {
+        "members": {
+          "nanoseconds": "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.nanoseconds",
+          "symbol_id": "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.symbolid",
+          "trade_id": "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.tradeid",
+          "correction_number": "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.correctionnumber",
+          "price": "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.price",
+          "size": "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.size"
+        }
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.nanoseconds": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.correctionnumber": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage.size": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      }
+    }
+  }
+}

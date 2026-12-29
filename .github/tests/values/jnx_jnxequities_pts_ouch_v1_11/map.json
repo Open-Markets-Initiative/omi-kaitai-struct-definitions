@@ -1,0 +1,924 @@
+{
+  "jnx_jnxequities_pts_ouch_v1_11_client": {
+    "root": "clientpacket",
+    "elements": {
+      "clientpacket": {
+        "members": {
+          "client_soup_bin_tcp_packet": "clientpacket.clientsoupbintcppacket"
+        }
+      },
+      "clientpacket.clientsoupbintcppacket": {
+        "members": {
+          "client_packet_header": "clientpacket.clientsoupbintcppacket.clientpacketheader",
+          "client_payload": "clientpacket.clientsoupbintcppacket.clientpayload"
+        }
+      },
+      "clientpacket.clientsoupbintcppacket.clientpacketheader": {
+        "members": {
+          "packet_length": "clientpacket.clientsoupbintcppacket.clientpacketheader.packetlength",
+          "client_packet_type": "clientpacket.clientsoupbintcppacket.clientpacketheader.clientpackettype"
+        }
+      },
+      "clientpacket.clientsoupbintcppacket.clientpacketheader.packetlength": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpacketheader.clientpackettype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload": {
+        "arms": [
+          {
+            "address": "clientpacket.clientsoupbintcppacket.clientpayload.debugpacket",
+            "type": "DebugPacket"
+          },
+          {
+            "address": "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket",
+            "type": "LoginRequestPacket"
+          },
+          {
+            "address": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket",
+            "type": "UnsequencedDataPacket"
+          }
+        ]
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.debugpacket": {
+        "members": {
+          "debug_text": "clientpacket.clientsoupbintcppacket.clientpayload.debugpacket.debugtext"
+        }
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.debugpacket.debugtext": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket": {
+        "members": {
+          "username": "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket.username",
+          "password": "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket.password",
+          "requested_session": "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket.requestedsession",
+          "requested_sequence_number": "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket.requestedsequencenumber"
+        }
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket.username": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket.password": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket.requestedsession": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket.requestedsequencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 20
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket": {
+        "members": {
+          "unsequenced_message_type": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessagetype",
+          "unsequenced_message": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage"
+        }
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage": {
+        "arms": [
+          {
+            "address": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage",
+            "type": "EnterOrderMessage"
+          },
+          {
+            "address": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage",
+            "type": "ReplaceOrderMessage"
+          },
+          {
+            "address": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.cancelordermessage",
+            "type": "CancelOrderMessage"
+          }
+        ]
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage": {
+        "members": {
+          "order_token": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.ordertoken",
+          "client_reference": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.clientreference",
+          "buy_sell_indicator": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.buysellindicator",
+          "quantity": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.quantity",
+          "orderbook_id": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.orderbookid",
+          "group": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.group",
+          "price": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.price",
+          "time_in_force": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.timeinforce",
+          "firm_id": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.firmid",
+          "display": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.display",
+          "capacity": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.capacity",
+          "minimum_quantity": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.minimumquantity",
+          "order_classification": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.orderclassification",
+          "cash_margin_type": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.cashmargintype"
+        }
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.ordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.clientreference": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.buysellindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.orderbookid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.group": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.price": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.timeinforce": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.firmid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.display": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.capacity": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.minimumquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.orderclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.cashmargintype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage": {
+        "members": {
+          "existing_order_token": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.existingordertoken",
+          "replacement_order_token": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.replacementordertoken",
+          "quantity": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.quantity",
+          "price": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.price",
+          "time_in_force": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.timeinforce",
+          "display": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.display",
+          "minimum_quantity": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.minimumquantity"
+        }
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.existingordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.replacementordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.price": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.timeinforce": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.display": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.minimumquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.cancelordermessage": {
+        "members": {
+          "order_token": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.cancelordermessage.ordertoken",
+          "quantity": "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.cancelordermessage.quantity"
+        }
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.cancelordermessage.ordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.cancelordermessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.clientheartbeat": {
+        "members": {}
+      },
+      "clientpacket.clientsoupbintcppacket.clientpayload.logoutrequest": {
+        "members": {}
+      }
+    }
+  },
+  "jnx_jnxequities_pts_ouch_v1_11_server": {
+    "root": "serverpacket",
+    "elements": {
+      "serverpacket": {
+        "members": {
+          "server_soup_bin_tcp_packet": "serverpacket.serversoupbintcppacket"
+        }
+      },
+      "serverpacket.serversoupbintcppacket": {
+        "members": {
+          "server_packet_header": "serverpacket.serversoupbintcppacket.serverpacketheader",
+          "server_payload": "serverpacket.serversoupbintcppacket.serverpayload"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpacketheader": {
+        "members": {
+          "packet_length": "serverpacket.serversoupbintcppacket.serverpacketheader.packetlength",
+          "server_packet_type": "serverpacket.serversoupbintcppacket.serverpacketheader.serverpackettype"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpacketheader.packetlength": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpacketheader.serverpackettype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload": {
+        "arms": [
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.debugpacket",
+            "type": "DebugPacket"
+          },
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.loginacceptedpacket",
+            "type": "LoginAcceptedPacket"
+          },
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.loginrejectedpacket",
+            "type": "LoginRejectedPacket"
+          },
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket",
+            "type": "SequencedDataPacket"
+          }
+        ]
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.debugpacket": {
+        "members": {
+          "debug_text": "serverpacket.serversoupbintcppacket.serverpayload.debugpacket.debugtext"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.debugpacket.debugtext": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.loginacceptedpacket": {
+        "members": {
+          "accepted_session": "serverpacket.serversoupbintcppacket.serverpayload.loginacceptedpacket.acceptedsession",
+          "accepted_sequence_number": "serverpacket.serversoupbintcppacket.serverpayload.loginacceptedpacket.acceptedsequencenumber"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.loginacceptedpacket.acceptedsession": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.loginacceptedpacket.acceptedsequencenumber": {
+        "read": "numeric",
+        "radix": "10",
+        "encoding": "ASCII",
+        "trimmed": 20
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.loginrejectedpacket": {
+        "members": {
+          "reject_reason_code": "serverpacket.serversoupbintcppacket.serverpayload.loginrejectedpacket.rejectreasoncode"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.loginrejectedpacket.rejectreasoncode": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket": {
+        "members": {
+          "sequenced_message_type": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessagetype",
+          "sequenced_message": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessagetype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage": {
+        "arms": [
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.systemeventmessage",
+            "type": "SystemEventMessage"
+          },
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage",
+            "type": "OrderAcceptedMessage"
+          },
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage",
+            "type": "OrderReplacedMessage"
+          },
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage",
+            "type": "OrderCanceledMessage"
+          },
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage",
+            "type": "OrderAiqCanceledMessage"
+          },
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage",
+            "type": "OrderExecutedMessage"
+          },
+          {
+            "address": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderrejectedmessage",
+            "type": "OrderRejectedMessage"
+          }
+        ]
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.systemeventmessage": {
+        "members": {
+          "timestamp": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.systemeventmessage.timestamp",
+          "system_event": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.systemeventmessage.systemevent"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.systemeventmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.systemeventmessage.systemevent": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage": {
+        "members": {
+          "timestamp": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.timestamp",
+          "order_token": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.ordertoken",
+          "client_reference": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.clientreference",
+          "buy_sell_indicator": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.buysellindicator",
+          "quantity": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.quantity",
+          "orderbook_id": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.orderbookid",
+          "group": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.group",
+          "price": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.price",
+          "time_in_force": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.timeinforce",
+          "firm_id": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.firmid",
+          "display": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.display",
+          "capacity": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.capacity",
+          "order_number": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.ordernumber",
+          "minimum_quantity": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.minimumquantity",
+          "order_state": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.orderstate",
+          "order_classification": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.orderclassification",
+          "cash_margin_type": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.cashmargintype"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.ordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.clientreference": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 10
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.buysellindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.orderbookid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.group": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.price": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.timeinforce": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.firmid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.display": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.capacity": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.ordernumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.minimumquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.orderstate": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.orderclassification": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.cashmargintype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage": {
+        "members": {
+          "timestamp": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.timestamp",
+          "replacement_order_token": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.replacementordertoken",
+          "buy_sell_indicator": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.buysellindicator",
+          "quantity": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.quantity",
+          "orderbook_id": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.orderbookid",
+          "group": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.group",
+          "price": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.price",
+          "time_in_force": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.timeinforce",
+          "display": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.display",
+          "order_number": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.ordernumber",
+          "minimum_quantity": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.minimumquantity",
+          "order_state": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.orderstate",
+          "previous_order_token": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.previousordertoken"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.replacementordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.buysellindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.orderbookid": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.group": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.price": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.timeinforce": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.display": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.ordernumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.minimumquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.orderstate": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.previousordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage": {
+        "members": {
+          "timestamp": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage.timestamp",
+          "order_token": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage.ordertoken",
+          "decrement_quantity": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage.decrementquantity",
+          "order_canceled_reason": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage.ordercanceledreason"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage.ordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage.decrementquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.ordercanceledmessage.ordercanceledreason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage": {
+        "members": {
+          "timestamp": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.timestamp",
+          "order_token": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.ordertoken",
+          "decrement_quantity": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.decrementquantity",
+          "order_canceled_reason": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.ordercanceledreason",
+          "quantity_prevented_from_trading": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.quantitypreventedfromtrading",
+          "execution_price": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.executionprice",
+          "liquidity_indicator": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.liquidityindicator"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.ordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.decrementquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.ordercanceledreason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.quantitypreventedfromtrading": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.executionprice": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderaiqcanceledmessage.liquidityindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage": {
+        "members": {
+          "timestamp": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.timestamp",
+          "order_token": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.ordertoken",
+          "executed_quantity": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.executedquantity",
+          "execution_price": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.executionprice",
+          "liquidity_indicator": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.liquidityindicator",
+          "match_number": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.matchnumber"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.ordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.executedquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.executionprice": {
+        "scale": -1,
+        "read": "scaled",
+        "width": 4,
+        "little": false,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.liquidityindicator": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderexecutedmessage.matchnumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderrejectedmessage": {
+        "members": {
+          "timestamp": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderrejectedmessage.timestamp",
+          "order_token": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderrejectedmessage.ordertoken",
+          "order_rejected_reason": "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderrejectedmessage.orderrejectedreason"
+        }
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderrejectedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderrejectedmessage.ordertoken": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.sequenceddatapacket.sequencedmessage.orderrejectedmessage.orderrejectedreason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.serverheartbeat": {
+        "members": {}
+      },
+      "serverpacket.serversoupbintcppacket.serverpayload.endofsession": {
+        "members": {}
+      }
+    }
+  }
+}

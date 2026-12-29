@@ -1,0 +1,1341 @@
+{
+  "cboe_cfefutures_multicasttop_pitch_v1_0_15": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "packet_header": "packet.packetheader",
+          "messages": "packet.messages"
+        }
+      },
+      "packet.packetheader": {
+        "members": {
+          "length": "packet.packetheader.length",
+          "message_count": "packet.packetheader.messagecount",
+          "unit": "packet.packetheader.unit",
+          "sequence": "packet.packetheader.sequence"
+        }
+      },
+      "packet.packetheader.length": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.packetheader.messagecount": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.unit": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.packetheader.sequence": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages": {
+        "arms": [
+          {
+            "address": "packet.messages.message",
+            "type": "Message"
+          }
+        ]
+      },
+      "packet.messages.heartbeat": {
+        "members": {}
+      },
+      "packet.messages.message": {
+        "members": {
+          "message_header": "packet.messages.message.messageheader",
+          "payload": "packet.messages.message.payload"
+        }
+      },
+      "packet.messages.message.messageheader": {
+        "members": {
+          "message_length": "packet.messages.message.messageheader.messagelength",
+          "message_type": "packet.messages.message.messageheader.messagetype"
+        }
+      },
+      "packet.messages.message.messageheader.messagelength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.messageheader.messagetype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.payload": {
+        "arms": [
+          {
+            "address": "packet.messages.message.payload.timereferencemessage",
+            "type": "TimeReferenceMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.timemessage",
+            "type": "TimeMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.unitclearmessage",
+            "type": "UnitClearMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.futuresinstrumentdefinitionmessage",
+            "type": "FuturesInstrumentDefinitionMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.pricelimitsmessage",
+            "type": "PriceLimitsMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.marketsnapshotshortmessage",
+            "type": "MarketSnapshotShortMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.marketsnapshotlongmessage",
+            "type": "MarketSnapshotLongMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.singlesideupdateshortmessage",
+            "type": "SingleSideUpdateShortMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.singlesideupdatelongmessage",
+            "type": "SingleSideUpdateLongMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.twosideupdateshortmessage",
+            "type": "TwoSideUpdateShortMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.twosideupdatelongmessage",
+            "type": "TwoSideUpdateLongMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.toptrademessage",
+            "type": "TopTradeMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.settlementmessage",
+            "type": "SettlementMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.endofdaysummarymessage",
+            "type": "EndOfDaySummaryMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.tradingstatusmessage",
+            "type": "TradingStatusMessage"
+          },
+          {
+            "address": "packet.messages.message.payload.endofsessionmessage",
+            "type": "EndOfSessionMessage"
+          }
+        ]
+      },
+      "packet.messages.message.payload.timereferencemessage": {
+        "members": {
+          "midnight_reference": "packet.messages.message.payload.timereferencemessage.midnightreference",
+          "time_reference": "packet.messages.message.payload.timereferencemessage.timereference",
+          "time_offset": "packet.messages.message.payload.timereferencemessage.timeoffset",
+          "trade_date": "packet.messages.message.payload.timereferencemessage.tradedate"
+        }
+      },
+      "packet.messages.message.payload.timereferencemessage.midnightreference": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.timereferencemessage.timereference": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.timereferencemessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.timereferencemessage.tradedate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.timemessage": {
+        "members": {
+          "time_reference": "packet.messages.message.payload.timemessage.timereference",
+          "epoch_time": "packet.messages.message.payload.timemessage.epochtime"
+        }
+      },
+      "packet.messages.message.payload.timemessage.timereference": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.timemessage.epochtime": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.unitclearmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.unitclearmessage.timeoffset"
+        }
+      },
+      "packet.messages.message.payload.unitclearmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.symbol",
+          "unit_timestamp": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.unittimestamp",
+          "report_symbol": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.reportsymbol",
+          "futures_flags": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futuresflags",
+          "expiration_date": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.expirationdate",
+          "contract_size": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.contractsize",
+          "listing_state": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.listingstate",
+          "price_increment": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.priceincrement",
+          "leg_count": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.legcount",
+          "leg_offset": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.legoffset",
+          "variance_block_offset": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.varianceblockoffset",
+          "future_block": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock"
+        }
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.unittimestamp": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.reportsymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futuresflags": {
+        "members": {
+          "variance": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futuresflags.variance",
+          "reserved_flags_7": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futuresflags.reservedflags7"
+        }
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futuresflags.variance": {
+        "read": "integer"
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futuresflags.reservedflags7": {
+        "read": "none"
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.expirationdate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.contractsize": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.listingstate": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.priceincrement": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.legcount": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.legoffset": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.varianceblockoffset": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock": {
+        "arms": [
+          {
+            "address": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.standardfuture",
+            "type": "StandardFuture"
+          },
+          {
+            "address": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture",
+            "type": "VarianceFuture"
+          }
+        ]
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.standardfuture": {
+        "members": {
+          "future_leg": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.standardfuture.futureleg"
+        }
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.standardfuture.futureleg": {
+        "members": {
+          "leg_ratio": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.standardfuture.futureleg.legratio",
+          "leg_symbol": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.standardfuture.futureleg.legsymbol"
+        }
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.standardfuture.futureleg.legratio": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.standardfuture.futureleg.legsymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture": {
+        "members": {
+          "realized_variance": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.realizedvariance",
+          "num_expected_prices": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.numexpectedprices",
+          "num_elapsed_returns": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.numelapsedreturns",
+          "previous_settlement": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.previoussettlement",
+          "discount_factor": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.discountfactor",
+          "initial_strike": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.initialstrike",
+          "previous_armvm": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.previousarmvm",
+          "fed_funds_rate": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.fedfundsrate",
+          "future_leg": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.futureleg"
+        }
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.realizedvariance": {
+        "scale": -8,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.numexpectedprices": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.numelapsedreturns": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.previoussettlement": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.discountfactor": {
+        "scale": -16,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.initialstrike": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.previousarmvm": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.fedfundsrate": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.futureleg": {
+        "members": {
+          "leg_ratio": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.futureleg.legratio",
+          "leg_symbol": "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.futureleg.legsymbol"
+        }
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.futureleg.legratio": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "packet.messages.message.payload.futuresinstrumentdefinitionmessage.futureblock.variancefuture.futureleg.legsymbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.pricelimitsmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.pricelimitsmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.pricelimitsmessage.symbol",
+          "upper_price_limit": "packet.messages.message.payload.pricelimitsmessage.upperpricelimit",
+          "lower_price_limit": "packet.messages.message.payload.pricelimitsmessage.lowerpricelimit"
+        }
+      },
+      "packet.messages.message.payload.pricelimitsmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.pricelimitsmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.pricelimitsmessage.upperpricelimit": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.pricelimitsmessage.lowerpricelimit": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.marketsnapshotshortmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.marketsnapshotshortmessage.symbol",
+          "unit_timestamp": "packet.messages.message.payload.marketsnapshotshortmessage.unittimestamp",
+          "bid_price_short": "packet.messages.message.payload.marketsnapshotshortmessage.bidpriceshort",
+          "bid_quantity_short": "packet.messages.message.payload.marketsnapshotshortmessage.bidquantityshort",
+          "ask_price_short": "packet.messages.message.payload.marketsnapshotshortmessage.askpriceshort",
+          "ask_quantity_short": "packet.messages.message.payload.marketsnapshotshortmessage.askquantityshort",
+          "last_trade_price_short": "packet.messages.message.payload.marketsnapshotshortmessage.lasttradepriceshort",
+          "last_trade_size_short": "packet.messages.message.payload.marketsnapshotshortmessage.lasttradesizeshort",
+          "last_trade_condition": "packet.messages.message.payload.marketsnapshotshortmessage.lasttradecondition",
+          "total_volume": "packet.messages.message.payload.marketsnapshotshortmessage.totalvolume",
+          "trading_status": "packet.messages.message.payload.marketsnapshotshortmessage.tradingstatus",
+          "reserved_3": "packet.messages.message.payload.marketsnapshotshortmessage.reserved3"
+        }
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.unittimestamp": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.bidpriceshort": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.bidquantityshort": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.askpriceshort": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.askquantityshort": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.lasttradepriceshort": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.lasttradesizeshort": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.lasttradecondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.totalvolume": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.tradingstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.marketsnapshotshortmessage.reserved3": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 3
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.marketsnapshotlongmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.marketsnapshotlongmessage.symbol",
+          "unit_timestamp": "packet.messages.message.payload.marketsnapshotlongmessage.unittimestamp",
+          "bid_price_long": "packet.messages.message.payload.marketsnapshotlongmessage.bidpricelong",
+          "bid_quantity_long": "packet.messages.message.payload.marketsnapshotlongmessage.bidquantitylong",
+          "ask_price_long": "packet.messages.message.payload.marketsnapshotlongmessage.askpricelong",
+          "ask_quantity_long": "packet.messages.message.payload.marketsnapshotlongmessage.askquantitylong",
+          "last_trade_price_long": "packet.messages.message.payload.marketsnapshotlongmessage.lasttradepricelong",
+          "last_trade_size_long": "packet.messages.message.payload.marketsnapshotlongmessage.lasttradesizelong",
+          "last_trade_condition": "packet.messages.message.payload.marketsnapshotlongmessage.lasttradecondition",
+          "total_volume": "packet.messages.message.payload.marketsnapshotlongmessage.totalvolume",
+          "trading_status": "packet.messages.message.payload.marketsnapshotlongmessage.tradingstatus",
+          "reserved_3": "packet.messages.message.payload.marketsnapshotlongmessage.reserved3"
+        }
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.unittimestamp": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.bidpricelong": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.bidquantitylong": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.askpricelong": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.askquantitylong": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.lasttradepricelong": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.lasttradesizelong": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.lasttradecondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.totalvolume": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.tradingstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.marketsnapshotlongmessage.reserved3": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 3
+      },
+      "packet.messages.message.payload.singlesideupdateshortmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.singlesideupdateshortmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.singlesideupdateshortmessage.symbol",
+          "side": "packet.messages.message.payload.singlesideupdateshortmessage.side",
+          "price_short": "packet.messages.message.payload.singlesideupdateshortmessage.priceshort",
+          "quantity_short": "packet.messages.message.payload.singlesideupdateshortmessage.quantityshort"
+        }
+      },
+      "packet.messages.message.payload.singlesideupdateshortmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.singlesideupdateshortmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.singlesideupdateshortmessage.side": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.singlesideupdateshortmessage.priceshort": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.singlesideupdateshortmessage.quantityshort": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.singlesideupdatelongmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.singlesideupdatelongmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.singlesideupdatelongmessage.symbol",
+          "side": "packet.messages.message.payload.singlesideupdatelongmessage.side",
+          "price_long": "packet.messages.message.payload.singlesideupdatelongmessage.pricelong",
+          "quantity_long": "packet.messages.message.payload.singlesideupdatelongmessage.quantitylong"
+        }
+      },
+      "packet.messages.message.payload.singlesideupdatelongmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.singlesideupdatelongmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.singlesideupdatelongmessage.side": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.singlesideupdatelongmessage.pricelong": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.singlesideupdatelongmessage.quantitylong": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.twosideupdateshortmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.twosideupdateshortmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.twosideupdateshortmessage.symbol",
+          "bid_price_short": "packet.messages.message.payload.twosideupdateshortmessage.bidpriceshort",
+          "bid_quantity_short": "packet.messages.message.payload.twosideupdateshortmessage.bidquantityshort",
+          "ask_price_short": "packet.messages.message.payload.twosideupdateshortmessage.askpriceshort",
+          "ask_quantity_short": "packet.messages.message.payload.twosideupdateshortmessage.askquantityshort"
+        }
+      },
+      "packet.messages.message.payload.twosideupdateshortmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.twosideupdateshortmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.twosideupdateshortmessage.bidpriceshort": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.twosideupdateshortmessage.bidquantityshort": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.twosideupdateshortmessage.askpriceshort": {
+        "scale": -2,
+        "read": "scaled",
+        "width": 2,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.twosideupdateshortmessage.askquantityshort": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.twosideupdatelongmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.twosideupdatelongmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.twosideupdatelongmessage.symbol",
+          "bid_price_long": "packet.messages.message.payload.twosideupdatelongmessage.bidpricelong",
+          "bid_quantity_long": "packet.messages.message.payload.twosideupdatelongmessage.bidquantitylong",
+          "ask_price_long": "packet.messages.message.payload.twosideupdatelongmessage.askpricelong",
+          "ask_quantity_long": "packet.messages.message.payload.twosideupdatelongmessage.askquantitylong"
+        }
+      },
+      "packet.messages.message.payload.twosideupdatelongmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.twosideupdatelongmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.twosideupdatelongmessage.bidpricelong": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.twosideupdatelongmessage.bidquantitylong": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.twosideupdatelongmessage.askpricelong": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.twosideupdatelongmessage.askquantitylong": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.toptrademessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.toptrademessage.timeoffset",
+          "symbol": "packet.messages.message.payload.toptrademessage.symbol",
+          "quantity_long": "packet.messages.message.payload.toptrademessage.quantitylong",
+          "price_long": "packet.messages.message.payload.toptrademessage.pricelong",
+          "execution_id": "packet.messages.message.payload.toptrademessage.executionid",
+          "total_volume": "packet.messages.message.payload.toptrademessage.totalvolume",
+          "trade_condition": "packet.messages.message.payload.toptrademessage.tradecondition"
+        }
+      },
+      "packet.messages.message.payload.toptrademessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.toptrademessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.toptrademessage.quantitylong": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.toptrademessage.pricelong": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.toptrademessage.executionid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.toptrademessage.totalvolume": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.toptrademessage.tradecondition": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.settlementmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.settlementmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.settlementmessage.symbol",
+          "trade_date": "packet.messages.message.payload.settlementmessage.tradedate",
+          "settlement_price": "packet.messages.message.payload.settlementmessage.settlementprice",
+          "issue": "packet.messages.message.payload.settlementmessage.issue"
+        }
+      },
+      "packet.messages.message.payload.settlementmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.settlementmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.settlementmessage.tradedate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.settlementmessage.settlementprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.settlementmessage.issue": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.endofdaysummarymessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.endofdaysummarymessage.timeoffset",
+          "symbol": "packet.messages.message.payload.endofdaysummarymessage.symbol",
+          "trade_date": "packet.messages.message.payload.endofdaysummarymessage.tradedate",
+          "open_interest": "packet.messages.message.payload.endofdaysummarymessage.openinterest",
+          "high_price": "packet.messages.message.payload.endofdaysummarymessage.highprice",
+          "low_price": "packet.messages.message.payload.endofdaysummarymessage.lowprice",
+          "open_price": "packet.messages.message.payload.endofdaysummarymessage.openprice",
+          "close_price": "packet.messages.message.payload.endofdaysummarymessage.closeprice",
+          "total_volume": "packet.messages.message.payload.endofdaysummarymessage.totalvolume"
+        }
+      },
+      "packet.messages.message.payload.endofdaysummarymessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.endofdaysummarymessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.endofdaysummarymessage.tradedate": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "packed"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.endofdaysummarymessage.openinterest": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.endofdaysummarymessage.highprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.endofdaysummarymessage.lowprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.endofdaysummarymessage.openprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.endofdaysummarymessage.closeprice": {
+        "scale": -4,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.messages.message.payload.endofdaysummarymessage.totalvolume": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "packet.messages.message.payload.tradingstatusmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.tradingstatusmessage.timeoffset",
+          "symbol": "packet.messages.message.payload.tradingstatusmessage.symbol",
+          "reserved_2": "packet.messages.message.payload.tradingstatusmessage.reserved2",
+          "trading_status": "packet.messages.message.payload.tradingstatusmessage.tradingstatus",
+          "reserved_3": "packet.messages.message.payload.tradingstatusmessage.reserved3"
+        }
+      },
+      "packet.messages.message.payload.tradingstatusmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.messages.message.payload.tradingstatusmessage.symbol": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 6
+      },
+      "packet.messages.message.payload.tradingstatusmessage.reserved2": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 2
+      },
+      "packet.messages.message.payload.tradingstatusmessage.tradingstatus": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "packet.messages.message.payload.tradingstatusmessage.reserved3": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 3
+      },
+      "packet.messages.message.payload.endofsessionmessage": {
+        "members": {
+          "time_offset": "packet.messages.message.payload.endofsessionmessage.timeoffset"
+        }
+      },
+      "packet.messages.message.payload.endofsessionmessage.timeoffset": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      }
+    }
+  }
+}

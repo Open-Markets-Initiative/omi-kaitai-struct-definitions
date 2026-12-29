@@ -1,0 +1,721 @@
+{
+  "blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3": {
+    "root": "packet",
+    "elements": {
+      "packet": {
+        "members": {
+          "common_header": "packet.commonheader",
+          "sequenced_messages": "packet.sequencedmessages"
+        }
+      },
+      "packet.commonheader": {
+        "members": {
+          "message_type": "packet.commonheader.messagetype",
+          "header_length": "packet.commonheader.headerlength",
+          "session_id": "packet.commonheader.sessionid",
+          "sequence_number": "packet.commonheader.sequencenumber"
+        }
+      },
+      "packet.commonheader.messagetype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.commonheader.headerlength": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.commonheader.sessionid": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.commonheader.sequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages": {
+        "arms": [
+          {
+            "address": "packet.sequencedmessages.sequencedmessage",
+            "type": "SequencedMessage"
+          }
+        ]
+      },
+      "packet.sequencedmessages.heartbeat": {
+        "members": {}
+      },
+      "packet.sequencedmessages.sessionshutdown": {
+        "members": {}
+      },
+      "packet.sequencedmessages.sequencedmessage": {
+        "members": {
+          "num_message": "packet.sequencedmessages.sequencedmessage.messagecount",
+          "message": "packet.sequencedmessages.sequencedmessage.message"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.messagecount": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message": {
+        "members": {
+          "message_length": "packet.sequencedmessages.sequencedmessage.message.messagelength",
+          "sbe_message": "packet.sequencedmessages.sequencedmessage.message.sbemessage"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.messagelength": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage": {
+        "members": {
+          "sbe_header": "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader",
+          "payload": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader": {
+        "members": {
+          "block_length": "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader.blocklength",
+          "template_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader.templateid",
+          "schema_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader.schemaid",
+          "version": "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader.version"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader.templateid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader.schemaid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.sbeheader.version": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload": {
+        "arms": [
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage",
+            "type": "InstrumentDirectoryMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.regshorestrictionmessage",
+            "type": "RegShoRestrictionMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage",
+            "type": "SecurityTradingStatusMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.tradingsessionstatusmessage",
+            "type": "TradingSessionStatusMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage",
+            "type": "OrderAddedMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderdeletedmessage",
+            "type": "OrderDeletedMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage",
+            "type": "OrderReducedMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage",
+            "type": "OrderExecutedMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage",
+            "type": "TradeMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage",
+            "type": "BrokenTradeMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage",
+            "type": "CorrectedTradeMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.clearbookmessage",
+            "type": "ClearBookMessage"
+          },
+          {
+            "address": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.snapshotcompletemessage",
+            "type": "SnapshotCompleteMessage"
+          }
+        ]
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.securityid",
+          "symbol": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.symbol",
+          "symbol_sfx": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.symbolsfx",
+          "round_lot": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.roundlot",
+          "reserved": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.reserved",
+          "is_test_symbol": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.istestsymbol",
+          "mpv": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.mpv"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.symbol": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.symbolsfx": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.roundlot": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.reserved": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.istestsymbol": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.instrumentdirectorymessage.mpv": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": false,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.regshorestrictionmessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.regshorestrictionmessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.regshorestrictionmessage.securityid",
+          "short_sale_restriction": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.regshorestrictionmessage.shortsalerestriction"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.regshorestrictionmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.regshorestrictionmessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.regshorestrictionmessage.shortsalerestriction": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage.securityid",
+          "security_trading_status": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage.securitytradingstatus",
+          "security_trading_status_reason": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage.securitytradingstatusreason"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage.securitytradingstatus": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.securitytradingstatusmessage.securitytradingstatusreason": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.tradingsessionstatusmessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.tradingsessionstatusmessage.timestamp",
+          "trading_session": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.tradingsessionstatusmessage.tradingsession"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.tradingsessionstatusmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.tradingsessionstatusmessage.tradingsession": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.securityid",
+          "order_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.orderid",
+          "side": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.side",
+          "quantity": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.quantity",
+          "price": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.price"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.side": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderaddedmessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": false,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderdeletedmessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderdeletedmessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderdeletedmessage.securityid",
+          "order_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderdeletedmessage.orderid"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderdeletedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderdeletedmessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderdeletedmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage.securityid",
+          "order_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage.orderid",
+          "quantity": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage.quantity"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderreducedmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.securityid",
+          "order_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.orderid",
+          "trade_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.tradeid",
+          "quantity": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.quantity",
+          "price": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.price"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.orderid": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.orderexecutedmessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": false,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.securityid",
+          "trade_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.tradeid",
+          "quantity": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.quantity",
+          "price": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.price"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.quantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.trademessage.price": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": false,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.securityid",
+          "trade_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.tradeid",
+          "original_quantity": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.originalquantity",
+          "original_price": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.originalprice"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.originalquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.brokentrademessage.originalprice": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": false,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.securityid",
+          "trade_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.tradeid",
+          "original_quantity": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.originalquantity",
+          "original_price": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.originalprice",
+          "corrected_quantity": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.correctedquantity",
+          "corrected_price": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.correctedprice"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.originalquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.originalprice": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": false,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.correctedquantity": {
+        "read": "integer",
+        "width": 4,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.correctedtrademessage.correctedprice": {
+        "scale": -6,
+        "read": "scaled",
+        "width": 8,
+        "little": false,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.clearbookmessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.clearbookmessage.timestamp",
+          "security_id": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.clearbookmessage.securityid"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.clearbookmessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.clearbookmessage.securityid": {
+        "read": "integer",
+        "width": 2,
+        "little": false,
+        "signed": false
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.snapshotcompletemessage": {
+        "members": {
+          "timestamp": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.snapshotcompletemessage.timestamp",
+          "as_of_sequence_number": "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.snapshotcompletemessage.asofsequencenumber"
+        }
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.snapshotcompletemessage.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "packet.sequencedmessages.sequencedmessage.message.sbemessage.payload.snapshotcompletemessage.asofsequencenumber": {
+        "read": "integer",
+        "width": 8,
+        "little": false,
+        "signed": false
+      }
+    }
+  }
+}

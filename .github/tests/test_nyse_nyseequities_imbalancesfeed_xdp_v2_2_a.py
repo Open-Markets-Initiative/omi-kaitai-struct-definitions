@@ -5,27 +5,23 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_nyseequities_imbalancesfeed_xdp_v2_2_a import NyseNyseequitiesImbalancesfeedXdpV22A
 
 
-class NyseNyseequitiesImbalancesfeedXdpV22ATests(unittest.TestCase):
+class NyseNyseequitiesImbalancesfeedXdpV22ATests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_nyseequities_imbalancesfeed_xdp_v2_2_a"
 
     def test_imbalancemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.2.a/ImbalanceMessage.pcap"):
-            parsed = NyseNyseequitiesImbalancesfeedXdpV22A.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesImbalancesfeedXdpV22A, "nyse_nyseequities_imbalancesfeed_xdp_v2_2_a", "omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.2.a/ImbalanceMessage.pcap", "imbalancemessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.2.a/SecurityStatusMessage.pcap"):
-            parsed = NyseNyseequitiesImbalancesfeedXdpV22A.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesImbalancesfeedXdpV22A, "nyse_nyseequities_imbalancesfeed_xdp_v2_2_a", "omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.2.a/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_symbolindexmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.2.a/SymbolIndexMappingMessage.pcap"):
-            parsed = NyseNyseequitiesImbalancesfeedXdpV22A.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseNyseequitiesImbalancesfeedXdpV22A, "nyse_nyseequities_imbalancesfeed_xdp_v2_2_a", "omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.2.a/SymbolIndexMappingMessage.pcap", "symbolindexmappingmessage.json")
 
 
 if __name__ == "__main__":

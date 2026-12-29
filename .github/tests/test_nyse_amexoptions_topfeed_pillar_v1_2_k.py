@@ -5,52 +5,38 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_amexoptions_topfeed_pillar_v1_2_k import NyseAmexoptionsTopfeedPillarV12K
 
 
-class NyseAmexoptionsTopfeedPillarV12KTests(unittest.TestCase):
+class NyseAmexoptionsTopfeedPillarV12KTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_amexoptions_topfeed_pillar_v1_2_k"
 
     def test_optionsquotemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/OptionsQuoteMessage.pcap"):
-            parsed = NyseAmexoptionsTopfeedPillarV12K.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexoptionsTopfeedPillarV12K, "nyse_amexoptions_topfeed_pillar_v1_2_k", "omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/OptionsQuoteMessage.pcap", "optionsquotemessage.json")
 
     def test_optionsstatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/OptionsStatusMessage.pcap"):
-            parsed = NyseAmexoptionsTopfeedPillarV12K.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexoptionsTopfeedPillarV12K, "nyse_amexoptions_topfeed_pillar_v1_2_k", "omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/OptionsStatusMessage.pcap", "optionsstatusmessage.json")
 
     def test_outrightseriesindexmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/OutrightSeriesIndexMappingMessage.pcap"):
-            parsed = NyseAmexoptionsTopfeedPillarV12K.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexoptionsTopfeedPillarV12K, "nyse_amexoptions_topfeed_pillar_v1_2_k", "omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/OutrightSeriesIndexMappingMessage.pcap", "outrightseriesindexmappingmessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SecurityStatusMessage.pcap"):
-            parsed = NyseAmexoptionsTopfeedPillarV12K.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexoptionsTopfeedPillarV12K, "nyse_amexoptions_topfeed_pillar_v1_2_k", "omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_sequencenumberresetmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SequenceNumberResetMessage.pcap"):
-            parsed = NyseAmexoptionsTopfeedPillarV12K.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexoptionsTopfeedPillarV12K, "nyse_amexoptions_topfeed_pillar_v1_2_k", "omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SequenceNumberResetMessage.pcap", "sequencenumberresetmessage.json")
 
     def test_sourcetimereferencemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SourceTimeReferenceMessage.pcap"):
-            parsed = NyseAmexoptionsTopfeedPillarV12K.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexoptionsTopfeedPillarV12K, "nyse_amexoptions_topfeed_pillar_v1_2_k", "omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SourceTimeReferenceMessage.pcap", "sourcetimereferencemessage.json")
 
     def test_symbolclearmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SymbolClearMessage.pcap"):
-            parsed = NyseAmexoptionsTopfeedPillarV12K.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexoptionsTopfeedPillarV12K, "nyse_amexoptions_topfeed_pillar_v1_2_k", "omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SymbolClearMessage.pcap", "symbolclearmessage.json")
 
     def test_symbolindexmappingmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SymbolIndexMappingMessage.pcap"):
-            parsed = NyseAmexoptionsTopfeedPillarV12K.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseAmexoptionsTopfeedPillarV12K, "nyse_amexoptions_topfeed_pillar_v1_2_k", "omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/SymbolIndexMappingMessage.pcap", "symbolindexmappingmessage.json")
 
 
 if __name__ == "__main__":

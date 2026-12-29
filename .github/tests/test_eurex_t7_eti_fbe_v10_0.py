@@ -5,19 +5,17 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from eurex_t7_eti_fbe_v10_0_server import EurexT7EtiFbeV100Server
 
 
-class EurexT7EtiFbeV100ServerTests(unittest.TestCase):
+class EurexT7EtiFbeV100ServerTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/eurex_t7_eti_fbe_v10_0"
 
     def test_orderexecresponse(self):
-        for payload in payloads.of("omi-data-packets/Eurex/T7.Eti.Fbe.v10.0/OrderExecResponse.pcap"):
-            if payloads.partial(payload, 0, 4, "little", 0):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = EurexT7EtiFbeV100Server.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(EurexT7EtiFbeV100Server, "eurex_t7_eti_fbe_v10_0_server", "omi-data-packets/Eurex/T7.Eti.Fbe.v10.0/OrderExecResponse.pcap", "orderexecresponse.json", (0, 4, "little", 0))
 
 
 if __name__ == "__main__":

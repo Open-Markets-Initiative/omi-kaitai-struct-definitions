@@ -5,96 +5,50 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from miax_pearlequities_expressorders_meo_v2_6 import MiaxPearlequitiesExpressordersMeoV26
 
 
-class MiaxPearlequitiesExpressordersMeoV26Tests(unittest.TestCase):
+class MiaxPearlequitiesExpressordersMeoV26Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/miax_pearlequities_expressorders_meo_v2_6"
 
     def test_cancelorderrequest(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/CancelOrderRequest.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/CancelOrderRequest.pcap", "cancelorderrequest.json", (0, 2, "little", 2))
 
     def test_cancelorderresponse(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/CancelOrderResponse.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/CancelOrderResponse.pcap", "cancelorderresponse.json", (0, 2, "little", 2))
 
     def test_cancelreducesizeordernotification(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/CancelReduceSizeOrderNotification.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/CancelReduceSizeOrderNotification.pcap", "cancelreducesizeordernotification.json", (0, 2, "little", 2))
 
     def test_clientheartbeat(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/ClientHeartbeat.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/ClientHeartbeat.pcap", "clientheartbeat.json", (0, 2, "little", 2))
 
     def test_loginrequest(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/LoginRequest.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/LoginRequest.pcap", "loginrequest.json", (0, 2, "little", 2))
 
     def test_loginresponse(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/LoginResponse.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/LoginResponse.pcap", "loginresponse.json", (0, 2, "little", 2))
 
     def test_newordernotification(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/NewOrderNotification.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/NewOrderNotification.pcap", "newordernotification.json", (0, 2, "little", 2))
 
     def test_neworderrequestmessage(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/NewOrderRequestMessage.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/NewOrderRequestMessage.pcap", "neworderrequestmessage.json", (0, 2, "little", 2))
 
     def test_orderpriceupdatenotification(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/OrderPriceUpdateNotification.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/OrderPriceUpdateNotification.pcap", "orderpriceupdatenotification.json", (0, 2, "little", 2))
 
     def test_serverheartbeat(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/ServerHeartbeat.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/ServerHeartbeat.pcap", "serverheartbeat.json", (0, 2, "little", 2))
 
     def test_symbolupdate(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/SymbolUpdate.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/SymbolUpdate.pcap", "symbolupdate.json", (0, 2, "little", 2))
 
     def test_systemstatenotification(self):
-        for payload in payloads.of("omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/SystemStateNotification.pcap"):
-            if payloads.partial(payload, 0, 2, "little", 2):
-                self.skipTest("capture ends mid message; tcp reassembly required")
-            parsed = MiaxPearlequitiesExpressordersMeoV26.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxPearlequitiesExpressordersMeoV26, "miax_pearlequities_expressorders_meo_v2_6", "omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6/SystemStateNotification.pcap", "systemstatenotification.json", (0, 2, "little", 2))
 
 
 if __name__ == "__main__":

@@ -5,32 +5,26 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from miax_onyxfutures_topofmarket_mach_v1_0_b import MiaxOnyxfuturesTopofmarketMachV10B
 
 
-class MiaxOnyxfuturesTopofmarketMachV10BTests(unittest.TestCase):
+class MiaxOnyxfuturesTopofmarketMachV10BTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/miax_onyxfutures_topofmarket_mach_v1_0_b"
 
     def test_bestbidandoffermessage(self):
-        for payload in payloads.of("omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b/BestBidAndOfferMessage.pcap"):
-            parsed = MiaxOnyxfuturesTopofmarketMachV10B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxOnyxfuturesTopofmarketMachV10B, "miax_onyxfutures_topofmarket_mach_v1_0_b", "omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b/BestBidAndOfferMessage.pcap", "bestbidandoffermessage.json")
 
     def test_heartbeat(self):
-        for payload in payloads.of("omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b/Heartbeat.pcap"):
-            parsed = MiaxOnyxfuturesTopofmarketMachV10B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxOnyxfuturesTopofmarketMachV10B, "miax_onyxfutures_topofmarket_mach_v1_0_b", "omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b/Heartbeat.pcap", "heartbeat.json")
 
     def test_instrumenttradingstatusnotificationmessage(self):
-        for payload in payloads.of("omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b/InstrumentTradingStatusNotificationMessage.pcap"):
-            parsed = MiaxOnyxfuturesTopofmarketMachV10B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxOnyxfuturesTopofmarketMachV10B, "miax_onyxfutures_topofmarket_mach_v1_0_b", "omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b/InstrumentTradingStatusNotificationMessage.pcap", "instrumenttradingstatusnotificationmessage.json")
 
     def test_systemstatemessage(self):
-        for payload in payloads.of("omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b/SystemStateMessage.pcap"):
-            parsed = MiaxOnyxfuturesTopofmarketMachV10B.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(MiaxOnyxfuturesTopofmarketMachV10B, "miax_onyxfutures_topofmarket_mach_v1_0_b", "omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b/SystemStateMessage.pcap", "systemstatemessage.json")
 
 
 if __name__ == "__main__":

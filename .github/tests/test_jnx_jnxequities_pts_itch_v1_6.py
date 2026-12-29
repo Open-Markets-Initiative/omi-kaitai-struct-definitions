@@ -5,37 +5,29 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from jnx_jnxequities_pts_itch_v1_6 import JnxJnxequitiesPtsItchV16
 
 
-class JnxJnxequitiesPtsItchV16Tests(unittest.TestCase):
+class JnxJnxequitiesPtsItchV16Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/jnx_jnxequities_pts_itch_v1_6"
 
     def test_orderdeletedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/OrderDeletedMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV16.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV16, "jnx_jnxequities_pts_itch_v1_6", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/OrderDeletedMessage.pcap", "orderdeletedmessage.json")
 
     def test_orderexecutedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/OrderExecutedMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV16.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV16, "jnx_jnxequities_pts_itch_v1_6", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/OrderExecutedMessage.pcap", "orderexecutedmessage.json")
 
     def test_orderreplacedmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/OrderReplacedMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV16.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV16, "jnx_jnxequities_pts_itch_v1_6", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/OrderReplacedMessage.pcap", "orderreplacedmessage.json")
 
     def test_secondsmessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/SecondsMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV16.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV16, "jnx_jnxequities_pts_itch_v1_6", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/SecondsMessage.pcap", "secondsmessage.json")
 
     def test_shortsellingpricerestrictionstatemessage(self):
-        for payload in payloads.of("omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/ShortSellingPriceRestrictionStateMessage.pcap"):
-            parsed = JnxJnxequitiesPtsItchV16.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(JnxJnxequitiesPtsItchV16, "jnx_jnxequities_pts_itch_v1_6", "omi-data-packets/Jnx/JnxEquities.Pts.Itch.v1.6/ShortSellingPriceRestrictionStateMessage.pcap", "shortsellingpricerestrictionstatemessage.json")
 
 
 if __name__ == "__main__":

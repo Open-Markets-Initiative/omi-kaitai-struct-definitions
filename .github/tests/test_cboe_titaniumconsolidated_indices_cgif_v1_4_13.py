@@ -5,37 +5,29 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from cboe_titaniumconsolidated_indices_cgif_v1_4_13 import CboeTitaniumconsolidatedIndicesCgifV1413
 
 
-class CboeTitaniumconsolidatedIndicesCgifV1413Tests(unittest.TestCase):
+class CboeTitaniumconsolidatedIndicesCgifV1413Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/cboe_titaniumconsolidated_indices_cgif_v1_4_13"
 
     def test_contributorvaluemessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/ContributorValueMessage.pcap"):
-            parsed = CboeTitaniumconsolidatedIndicesCgifV1413.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeTitaniumconsolidatedIndicesCgifV1413, "cboe_titaniumconsolidated_indices_cgif_v1_4_13", "omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/ContributorValueMessage.pcap", "contributorvaluemessage.json")
 
     def test_heartbeatmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/HeartbeatMessage.pcap"):
-            parsed = CboeTitaniumconsolidatedIndicesCgifV1413.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeTitaniumconsolidatedIndicesCgifV1413, "cboe_titaniumconsolidated_indices_cgif_v1_4_13", "omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/HeartbeatMessage.pcap", "heartbeatmessage.json")
 
     def test_indexdefinitionmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/IndexDefinitionMessage.pcap"):
-            parsed = CboeTitaniumconsolidatedIndicesCgifV1413.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeTitaniumconsolidatedIndicesCgifV1413, "cboe_titaniumconsolidated_indices_cgif_v1_4_13", "omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/IndexDefinitionMessage.pcap", "indexdefinitionmessage.json")
 
     def test_indexvaluemessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/IndexValueMessage.pcap"):
-            parsed = CboeTitaniumconsolidatedIndicesCgifV1413.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeTitaniumconsolidatedIndicesCgifV1413, "cboe_titaniumconsolidated_indices_cgif_v1_4_13", "omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/IndexValueMessage.pcap", "indexvaluemessage.json")
 
     def test_indexvaluewithstatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/IndexValueWithStatusMessage.pcap"):
-            parsed = CboeTitaniumconsolidatedIndicesCgifV1413.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(CboeTitaniumconsolidatedIndicesCgifV1413, "cboe_titaniumconsolidated_indices_cgif_v1_4_13", "omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13/IndexValueWithStatusMessage.pcap", "indexvaluewithstatusmessage.json")
 
 
 if __name__ == "__main__":

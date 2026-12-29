@@ -5,67 +5,47 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from nyse_arcaequities_integratedfeed_pillar_v2_5_g import NyseArcaequitiesIntegratedfeedPillarV25G
 
 
-class NyseArcaequitiesIntegratedfeedPillarV25GTests(unittest.TestCase):
+class NyseArcaequitiesIntegratedfeedPillarV25GTests(canonical.Tests):
+
+    VALUES = ".github/tests/values/nyse_arcaequities_integratedfeed_pillar_v2_5_g"
 
     def test_addordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/AddOrderMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/AddOrderMessage.pcap", "addordermessage.json")
 
     def test_crosstrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/CrossTradeMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/CrossTradeMessage.pcap", "crosstrademessage.json")
 
     def test_deleteordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/DeleteOrderMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/DeleteOrderMessage.pcap", "deleteordermessage.json")
 
     def test_imbalancemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/ImbalanceMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/ImbalanceMessage.pcap", "imbalancemessage.json")
 
     def test_modifyordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/ModifyOrderMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/ModifyOrderMessage.pcap", "modifyordermessage.json")
 
     def test_nondisplayedtrademessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/NonDisplayedTradeMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/NonDisplayedTradeMessage.pcap", "nondisplayedtrademessage.json")
 
     def test_orderexecutionmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/OrderExecutionMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/OrderExecutionMessage.pcap", "orderexecutionmessage.json")
 
     def test_replaceordermessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/ReplaceOrderMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/ReplaceOrderMessage.pcap", "replaceordermessage.json")
 
     def test_retailpriceimprovementmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/RetailPriceImprovementMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/RetailPriceImprovementMessage.pcap", "retailpriceimprovementmessage.json")
 
     def test_securitystatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/SecurityStatusMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/SecurityStatusMessage.pcap", "securitystatusmessage.json")
 
     def test_sourcetimereferencemessage(self):
-        for payload in payloads.of("omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/SourceTimeReferenceMessage.pcap"):
-            parsed = NyseArcaequitiesIntegratedfeedPillarV25G.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(NyseArcaequitiesIntegratedfeedPillarV25G, "nyse_arcaequities_integratedfeed_pillar_v2_5_g", "omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g/SourceTimeReferenceMessage.pcap", "sourcetimereferencemessage.json")
 
 
 if __name__ == "__main__":

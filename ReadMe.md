@@ -21,11 +21,13 @@ Updates are greatly appreciated; however, this entire repository is source gener
 
 | Protocol Count | Generated Lines |
 | --- | --- |
-| 2,320 | 4,625,656 |
+| 2,320 | 4,628,133 |
 
 ## Testing
 
 [![Build](https://github.com/Open-Markets-Initiative/omi-kaitai-struct-definitions/actions/workflows/build.yml/badge.svg)](https://github.com/Open-Markets-Initiative/omi-kaitai-struct-definitions/actions/workflows/build.yml)
+
+Every definition with a published capture is tested: each payload is parsed with the generated python parser, every value read is compared with the value the protocol's model reads from the same bytes, and every byte must be read. Expected values are generated beside the tests.
 
 Please report any parsing errors as an [issue](https://github.com/Open-Markets-Initiative/omi-kaitai-struct-definitions/issues "Omi Kaitai Struct Issues").  Include a small note on the protocol and version, and a minimal capture demonstrating the problem. Also consider including a link or pdf specification documenting the correct behavior.
 

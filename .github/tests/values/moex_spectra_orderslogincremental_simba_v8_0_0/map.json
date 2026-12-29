@@ -1,0 +1,747 @@
+{
+  "moex_spectra_orderslogincremental_simba_v8_0_0": {
+    "root": "udppacket",
+    "elements": {
+      "udppacket": {
+        "members": {
+          "market_data_packet_header": "udppacket.marketdatapacketheader",
+          "incremental_packet_header": "udppacket.incrementalpacketheader",
+          "message": "udppacket.message"
+        }
+      },
+      "udppacket.marketdatapacketheader": {
+        "members": {
+          "msg_seq_num": "udppacket.marketdatapacketheader.msgseqnum",
+          "msg_size": "udppacket.marketdatapacketheader.msgsize",
+          "msg_flags": "udppacket.marketdatapacketheader.msgflags",
+          "sending_time": "udppacket.marketdatapacketheader.sendingtime"
+        }
+      },
+      "udppacket.marketdatapacketheader.msgseqnum": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.marketdatapacketheader.msgsize": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.marketdatapacketheader.msgflags": {
+        "members": {
+          "last_fragment": "udppacket.marketdatapacketheader.msgflags.lastfragment",
+          "start_of_snapshot": "udppacket.marketdatapacketheader.msgflags.startofsnapshot",
+          "end_of_snapshot": "udppacket.marketdatapacketheader.msgflags.endofsnapshot",
+          "incremental_packet": "udppacket.marketdatapacketheader.msgflags.incrementalpacket",
+          "poss_dup_flag": "udppacket.marketdatapacketheader.msgflags.possdupflag",
+          "reserved_6_to_16": "udppacket.marketdatapacketheader.msgflags.reserved6to16"
+        }
+      },
+      "udppacket.marketdatapacketheader.msgflags.lastfragment": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.startofsnapshot": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.endofsnapshot": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.incrementalpacket": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.possdupflag": {
+        "read": "integer"
+      },
+      "udppacket.marketdatapacketheader.msgflags.reserved6to16": {
+        "read": "none"
+      },
+      "udppacket.marketdatapacketheader.sendingtime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "udppacket.incrementalpacketheader": {
+        "members": {
+          "transact_time": "udppacket.incrementalpacketheader.transacttime",
+          "exchange_trading_session_id_optional": "udppacket.incrementalpacketheader.exchangetradingsessionidoptional"
+        }
+      },
+      "udppacket.incrementalpacketheader.transacttime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "null": "0",
+        "path": [
+          "value",
+          "time"
+        ],
+        "nullable": true,
+        "resigned": true
+      },
+      "udppacket.incrementalpacketheader.exchangetradingsessionidoptional": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "null": "4294967295",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message": {
+        "members": {
+          "sbe_header": "udppacket.message.sbeheader",
+          "payload": "udppacket.message.payload"
+        }
+      },
+      "udppacket.message.sbeheader": {
+        "members": {
+          "block_length": "udppacket.message.sbeheader.blocklength",
+          "template_id": "udppacket.message.sbeheader.templateid",
+          "schema_id": "udppacket.message.sbeheader.schemaid",
+          "version": "udppacket.message.sbeheader.version"
+        }
+      },
+      "udppacket.message.sbeheader.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.sbeheader.templateid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.sbeheader.schemaid": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.sbeheader.version": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.payload": {
+        "arms": [
+          {
+            "address": "udppacket.message.payload.sequenceresetmessage",
+            "type": "SequenceResetMessage"
+          },
+          {
+            "address": "udppacket.message.payload.bestpricesmessage",
+            "type": "BestPricesMessage"
+          },
+          {
+            "address": "udppacket.message.payload.emptybookmessage",
+            "type": "EmptyBookMessage"
+          },
+          {
+            "address": "udppacket.message.payload.orderupdatemessage",
+            "type": "OrderUpdateMessage"
+          },
+          {
+            "address": "udppacket.message.payload.orderexecutionmessage",
+            "type": "OrderExecutionMessage"
+          }
+        ]
+      },
+      "udppacket.message.payload.heartbeatmessage": {
+        "members": {}
+      },
+      "udppacket.message.payload.sequenceresetmessage": {
+        "members": {
+          "new_seq_no": "udppacket.message.payload.sequenceresetmessage.newseqno"
+        }
+      },
+      "udppacket.message.payload.sequenceresetmessage.newseqno": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.payload.bestpricesmessage": {
+        "members": {
+          "best_prices_md_entries_groups": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups"
+        }
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups": {
+        "members": {
+          "group_size": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.groupsize",
+          "best_prices_md_entries_group": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup"
+        }
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.groupsize": {
+        "members": {
+          "block_length": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.groupsize.blocklength",
+          "num_in_group_uint_8": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.groupsize.numingroupuint8"
+        }
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.groupsize.blocklength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.groupsize.numingroupuint8": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup": {
+        "members": {
+          "mkt_bid_px": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.mktbidpx",
+          "mkt_offer_px": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.mktofferpx",
+          "mkt_bid_size": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.mktbidsize",
+          "mkt_offer_size": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.mktoffersize",
+          "security_id": "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.securityid"
+        }
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.mktbidpx": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.mktofferpx": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.mktbidsize": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.mktoffersize": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.bestpricesmessage.bestpricesmdentriesgroups.bestpricesmdentriesgroup.securityid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.emptybookmessage": {
+        "members": {
+          "last_msg_seq_num_processed_optional": "udppacket.message.payload.emptybookmessage.lastmsgseqnumprocessedoptional"
+        }
+      },
+      "udppacket.message.payload.emptybookmessage.lastmsgseqnumprocessedoptional": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false,
+        "null": "4294967295",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.orderupdatemessage": {
+        "members": {
+          "md_entry_id": "udppacket.message.payload.orderupdatemessage.mdentryid",
+          "md_entry_px": "udppacket.message.payload.orderupdatemessage.mdentrypx",
+          "md_entry_size": "udppacket.message.payload.orderupdatemessage.mdentrysize",
+          "md_flags": "udppacket.message.payload.orderupdatemessage.mdflags",
+          "md_flags_2": "udppacket.message.payload.orderupdatemessage.mdflags2",
+          "security_id": "udppacket.message.payload.orderupdatemessage.securityid",
+          "rpt_seq": "udppacket.message.payload.orderupdatemessage.rptseq",
+          "md_update_action": "udppacket.message.payload.orderupdatemessage.mdupdateaction",
+          "md_entry_type": "udppacket.message.payload.orderupdatemessage.mdentrytype"
+        }
+      },
+      "udppacket.message.payload.orderupdatemessage.mdentryid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.orderupdatemessage.mdentrypx": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "udppacket.message.payload.orderupdatemessage.mdentrysize": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags": {
+        "members": {
+          "day": "udppacket.message.payload.orderupdatemessage.mdflags.day",
+          "ioc": "udppacket.message.payload.orderupdatemessage.mdflags.ioc",
+          "non_quote": "udppacket.message.payload.orderupdatemessage.mdflags.nonquote",
+          "unused_bits_4_to_12": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits4to12",
+          "end_of_transaction": "udppacket.message.payload.orderupdatemessage.mdflags.endoftransaction",
+          "due_to_cross_cancel": "udppacket.message.payload.orderupdatemessage.mdflags.duetocrosscancel",
+          "second_leg": "udppacket.message.payload.orderupdatemessage.mdflags.secondleg",
+          "unused_bits_16_to_19": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits16to19",
+          "fok": "udppacket.message.payload.orderupdatemessage.mdflags.fok",
+          "replace": "udppacket.message.payload.orderupdatemessage.mdflags.replace",
+          "cancel": "udppacket.message.payload.orderupdatemessage.mdflags.cancel",
+          "mass_cancel": "udppacket.message.payload.orderupdatemessage.mdflags.masscancel",
+          "unused_bits_24_to_26": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits24to26",
+          "negotiated": "udppacket.message.payload.orderupdatemessage.mdflags.negotiated",
+          "multi_leg": "udppacket.message.payload.orderupdatemessage.mdflags.multileg",
+          "unused_bit_29": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbit29",
+          "cross_trade": "udppacket.message.payload.orderupdatemessage.mdflags.crosstrade",
+          "unused_bit_31": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbit31",
+          "negotiated_match_by_ref": "udppacket.message.payload.orderupdatemessage.mdflags.negotiatedmatchbyref",
+          "cod": "udppacket.message.payload.orderupdatemessage.mdflags.cod",
+          "unused_bits_34_to_41": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits34to41",
+          "active_side": "udppacket.message.payload.orderupdatemessage.mdflags.activeside",
+          "passive_side": "udppacket.message.payload.orderupdatemessage.mdflags.passiveside",
+          "unused_bits_44_to_45": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits44to45",
+          "synthetic": "udppacket.message.payload.orderupdatemessage.mdflags.synthetic",
+          "rfs": "udppacket.message.payload.orderupdatemessage.mdflags.rfs",
+          "unused_bits_48_to_57": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits48to57",
+          "synthetic_passive": "udppacket.message.payload.orderupdatemessage.mdflags.syntheticpassive",
+          "unused_bits_59_to_60": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits59to60",
+          "boc": "udppacket.message.payload.orderupdatemessage.mdflags.boc",
+          "unused_bit_62": "udppacket.message.payload.orderupdatemessage.mdflags.unusedbit62",
+          "during_discrete_auction": "udppacket.message.payload.orderupdatemessage.mdflags.duringdiscreteauction",
+          "reserved_64": "udppacket.message.payload.orderupdatemessage.mdflags.reserved64"
+        }
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.day": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.ioc": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.nonquote": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits4to12": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.endoftransaction": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.duetocrosscancel": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.secondleg": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits16to19": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.fok": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.replace": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.cancel": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.masscancel": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits24to26": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.negotiated": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.multileg": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbit29": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.crosstrade": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbit31": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.negotiatedmatchbyref": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.cod": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits34to41": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.activeside": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.passiveside": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits44to45": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.synthetic": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.rfs": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits48to57": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.syntheticpassive": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbits59to60": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.boc": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.unusedbit62": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.duringdiscreteauction": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags.reserved64": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags2": {
+        "members": {
+          "zero": "udppacket.message.payload.orderupdatemessage.mdflags2.zero",
+          "reserved_2_to_64": "udppacket.message.payload.orderupdatemessage.mdflags2.reserved2to64"
+        }
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags2.zero": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderupdatemessage.mdflags2.reserved2to64": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderupdatemessage.securityid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.orderupdatemessage.rptseq": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.payload.orderupdatemessage.mdupdateaction": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.orderupdatemessage.mdentrytype": {
+        "read": "text",
+        "encoding": "ASCII"
+      },
+      "udppacket.message.payload.orderexecutionmessage": {
+        "members": {
+          "md_entry_id": "udppacket.message.payload.orderexecutionmessage.mdentryid",
+          "md_entry_px_optional": "udppacket.message.payload.orderexecutionmessage.mdentrypxoptional",
+          "md_entry_size_optional": "udppacket.message.payload.orderexecutionmessage.mdentrysizeoptional",
+          "last_px": "udppacket.message.payload.orderexecutionmessage.lastpx",
+          "last_qty": "udppacket.message.payload.orderexecutionmessage.lastqty",
+          "trade_id": "udppacket.message.payload.orderexecutionmessage.tradeid",
+          "md_flags": "udppacket.message.payload.orderexecutionmessage.mdflags",
+          "md_flags_2": "udppacket.message.payload.orderexecutionmessage.mdflags2",
+          "security_id": "udppacket.message.payload.orderexecutionmessage.securityid",
+          "rpt_seq": "udppacket.message.payload.orderexecutionmessage.rptseq",
+          "md_update_action": "udppacket.message.payload.orderexecutionmessage.mdupdateaction",
+          "md_entry_type": "udppacket.message.payload.orderexecutionmessage.mdentrytype"
+        }
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdentryid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdentrypxoptional": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775807",
+        "path": [
+          "value",
+          "mantissa"
+        ],
+        "nullable": true,
+        "real": [
+          "value",
+          "real"
+        ]
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdentrysizeoptional": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "null": "9223372036854775808",
+        "path": [
+          "value"
+        ],
+        "nullable": true
+      },
+      "udppacket.message.payload.orderexecutionmessage.lastpx": {
+        "scale": -5,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "udppacket.message.payload.orderexecutionmessage.lastqty": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.orderexecutionmessage.tradeid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags": {
+        "members": {
+          "day": "udppacket.message.payload.orderexecutionmessage.mdflags.day",
+          "ioc": "udppacket.message.payload.orderexecutionmessage.mdflags.ioc",
+          "non_quote": "udppacket.message.payload.orderexecutionmessage.mdflags.nonquote",
+          "unused_bits_4_to_12": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits4to12",
+          "end_of_transaction": "udppacket.message.payload.orderexecutionmessage.mdflags.endoftransaction",
+          "due_to_cross_cancel": "udppacket.message.payload.orderexecutionmessage.mdflags.duetocrosscancel",
+          "second_leg": "udppacket.message.payload.orderexecutionmessage.mdflags.secondleg",
+          "unused_bits_16_to_19": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits16to19",
+          "fok": "udppacket.message.payload.orderexecutionmessage.mdflags.fok",
+          "replace": "udppacket.message.payload.orderexecutionmessage.mdflags.replace",
+          "cancel": "udppacket.message.payload.orderexecutionmessage.mdflags.cancel",
+          "mass_cancel": "udppacket.message.payload.orderexecutionmessage.mdflags.masscancel",
+          "unused_bits_24_to_26": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits24to26",
+          "negotiated": "udppacket.message.payload.orderexecutionmessage.mdflags.negotiated",
+          "multi_leg": "udppacket.message.payload.orderexecutionmessage.mdflags.multileg",
+          "unused_bit_29": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbit29",
+          "cross_trade": "udppacket.message.payload.orderexecutionmessage.mdflags.crosstrade",
+          "unused_bit_31": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbit31",
+          "negotiated_match_by_ref": "udppacket.message.payload.orderexecutionmessage.mdflags.negotiatedmatchbyref",
+          "cod": "udppacket.message.payload.orderexecutionmessage.mdflags.cod",
+          "unused_bits_34_to_41": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits34to41",
+          "active_side": "udppacket.message.payload.orderexecutionmessage.mdflags.activeside",
+          "passive_side": "udppacket.message.payload.orderexecutionmessage.mdflags.passiveside",
+          "unused_bits_44_to_45": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits44to45",
+          "synthetic": "udppacket.message.payload.orderexecutionmessage.mdflags.synthetic",
+          "rfs": "udppacket.message.payload.orderexecutionmessage.mdflags.rfs",
+          "unused_bits_48_to_57": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits48to57",
+          "synthetic_passive": "udppacket.message.payload.orderexecutionmessage.mdflags.syntheticpassive",
+          "unused_bits_59_to_60": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits59to60",
+          "boc": "udppacket.message.payload.orderexecutionmessage.mdflags.boc",
+          "unused_bit_62": "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbit62",
+          "during_discrete_auction": "udppacket.message.payload.orderexecutionmessage.mdflags.duringdiscreteauction",
+          "reserved_64": "udppacket.message.payload.orderexecutionmessage.mdflags.reserved64"
+        }
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.day": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.ioc": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.nonquote": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits4to12": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.endoftransaction": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.duetocrosscancel": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.secondleg": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits16to19": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.fok": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.replace": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.cancel": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.masscancel": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits24to26": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.negotiated": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.multileg": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbit29": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.crosstrade": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbit31": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.negotiatedmatchbyref": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.cod": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits34to41": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.activeside": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.passiveside": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits44to45": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.synthetic": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.rfs": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits48to57": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.syntheticpassive": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbits59to60": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.boc": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.unusedbit62": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.duringdiscreteauction": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags.reserved64": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags2": {
+        "members": {
+          "zero": "udppacket.message.payload.orderexecutionmessage.mdflags2.zero",
+          "reserved_2_to_64": "udppacket.message.payload.orderexecutionmessage.mdflags2.reserved2to64"
+        }
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags2.zero": {
+        "read": "integer"
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdflags2.reserved2to64": {
+        "read": "none"
+      },
+      "udppacket.message.payload.orderexecutionmessage.securityid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "udppacket.message.payload.orderexecutionmessage.rptseq": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdupdateaction": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "udppacket.message.payload.orderexecutionmessage.mdentrytype": {
+        "read": "text",
+        "encoding": "ASCII"
+      }
+    }
+  }
+}

@@ -5,37 +5,29 @@ import unittest
 
 sys.path.insert(0, "generated/python")
 
-import payloads
+import canonical
 
 from siac_cts_output_cta_v1_91 import SiacCtsOutputCtaV191
 
 
-class SiacCtsOutputCtaV191Tests(unittest.TestCase):
+class SiacCtsOutputCtaV191Tests(canonical.Tests):
+
+    VALUES = ".github/tests/values/siac_cts_output_cta_v1_91"
 
     def test_indexmessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v1.91/IndexMessage.pcap"):
-            parsed = SiacCtsOutputCtaV191.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV191, "siac_cts_output_cta_v1_91", "omi-data-packets/Siac/Cts.Output.Cta.v1.91/IndexMessage.pcap", "indexmessage.json")
 
     def test_lineintegritymessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v1.91/LineIntegrityMessage.pcap"):
-            parsed = SiacCtsOutputCtaV191.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV191, "siac_cts_output_cta_v1_91", "omi-data-packets/Siac/Cts.Output.Cta.v1.91/LineIntegrityMessage.pcap", "lineintegritymessage.json")
 
     def test_longtrademessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v1.91/LongTradeMessage.pcap"):
-            parsed = SiacCtsOutputCtaV191.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV191, "siac_cts_output_cta_v1_91", "omi-data-packets/Siac/Cts.Output.Cta.v1.91/LongTradeMessage.pcap", "longtrademessage.json")
 
     def test_shorttrademessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v1.91/ShortTradeMessage.pcap"):
-            parsed = SiacCtsOutputCtaV191.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV191, "siac_cts_output_cta_v1_91", "omi-data-packets/Siac/Cts.Output.Cta.v1.91/ShortTradeMessage.pcap", "shorttrademessage.json")
 
     def test_tradingstatusmessage(self):
-        for payload in payloads.of("omi-data-packets/Siac/Cts.Output.Cta.v1.91/TradingStatusMessage.pcap"):
-            parsed = SiacCtsOutputCtaV191.from_bytes(payload)
-            self.assertTrue(parsed._io.is_eof())
+        self.capture(SiacCtsOutputCtaV191, "siac_cts_output_cta_v1_91", "omi-data-packets/Siac/Cts.Output.Cta.v1.91/TradingStatusMessage.pcap", "tradingstatusmessage.json")
 
 
 if __name__ == "__main__":

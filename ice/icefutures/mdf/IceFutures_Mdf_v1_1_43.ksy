@@ -114,9 +114,6 @@ types:
             'message_type::option_open_interest_message': option_open_interest_message
             'message_type::option_settlement_price_message': option_settlement_price_message
             'message_type::old_style_options_trade_and_market_stats_message': old_style_options_trade_and_market_stats_message
-      - id: extra_data
-        size: 0
-        doc: 'Message bytes past the fields this version decodes'
   message_header:
     seq:
       - id: message_type
@@ -199,6 +196,9 @@ types:
       - id: previous_day_settlement_price
         type: s8
         doc: 'SettlePriceDenominator for the market should be applied to get the real previous day settlement price'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   trade_message:
     seq:
       - id: market_id
@@ -255,6 +255,9 @@ types:
       - id: request_trading_engine_received_timestamp
         type: nanosecond_timestamp
         doc: 'time the trading engine received the request that triggers this message. Nanoseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   trade_flags:
     meta:
       bit-endian: le
@@ -302,6 +305,9 @@ types:
         type: u1
         enum: is_system_priced_leg
         doc: 'Indicate if it is a system priced leg, ‘Y’ or ‘N’'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   investigated_trade_message:
     seq:
       - id: market_id
@@ -331,6 +337,9 @@ types:
         size: 3
         encoding: ASCII
         doc: 'Only for off market trade. The first character is ‘ ‘ when it is a regular trade. One or two null characters (‘\0’) will be appended to the end of this field when applicable'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   cancelled_trade_message:
     seq:
       - id: market_id
@@ -356,6 +365,9 @@ types:
         size: 3
         encoding: ASCII
         doc: 'Only for off market trade. The first character is ‘ ‘ when it is a regular trade. One or two null characters (‘\0’) will be appended to the end of this field when applicable'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   market_statistics_message:
     seq:
       - id: market_id
@@ -381,6 +393,9 @@ types:
       - id: message_date_time
         type: millisecond_timestamp
         doc: 'Date time the trade was investigated. Milliseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   market_state_change_message:
     seq:
       - id: market_id
@@ -392,6 +407,9 @@ types:
       - id: message_date_time
         type: millisecond_timestamp
         doc: 'Date time the trade was investigated. Milliseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   system_text_message:
     seq:
       - id: text_message
@@ -406,6 +424,9 @@ types:
         size: 800
         encoding: ASCII
         doc: 'Extra field for text message when TextMessage field is not big enough. This should be appended to TextMessage if it is not empty'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   open_interest_message:
     seq:
       - id: market_id
@@ -420,6 +441,9 @@ types:
       - id: open_interest_date
         type: iso_date
         doc: 'The date Open Interest is effective for'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   open_price_message:
     seq:
       - id: market_id
@@ -430,6 +454,9 @@ types:
       - id: message_date_time
         type: millisecond_timestamp
         doc: 'Date time the trade was investigated. Milliseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   close_price_message:
     seq:
       - id: market_id
@@ -440,6 +467,9 @@ types:
       - id: message_date_time
         type: millisecond_timestamp
         doc: 'Date time the trade was investigated. Milliseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   settlement_price_message:
     seq:
       - id: market_id
@@ -460,6 +490,9 @@ types:
       - id: settlement_price
         type: s8
         doc: 'SettlePriceDenominator for the market should be applied to get the real settlement price'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   index_prices_message:
     seq:
       - id: market_id
@@ -491,6 +524,9 @@ types:
         size: 1
         encoding: ASCII
         doc: 'This field should be applied to the Price field to get the number of decimals for the Marker/Index'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   end_of_day_market_summary_message:
     seq:
       - id: market_id
@@ -526,6 +562,9 @@ types:
       - id: settlement_price
         type: s8
         doc: 'SettlePriceDenominator for the market should be applied to get the real settlement price'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   market_event_message:
     seq:
       - id: market_id
@@ -537,6 +576,9 @@ types:
       - id: message_date_time
         type: millisecond_timestamp
         doc: 'Date time the trade was investigated. Milliseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   pre_open_price_indicator_message:
     seq:
       - id: market_id
@@ -555,6 +597,9 @@ types:
       - id: pre_open_volume
         type: s4
         doc: 'Indicative volume that would trade at the preOpenPrice'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   strip_info_message:
     seq:
       - id: old_strip_id
@@ -587,6 +632,9 @@ types:
       - id: strip_id
         type: s4
         doc: 'StripID'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   interval_price_limit_notification_message:
     seq:
       - id: market_id
@@ -611,6 +659,9 @@ types:
       - id: ipl_down
         type: s8
         doc: 'IPL lower bound. OrderPriceDenominator for the market should be applied to get the real price limit. >N/A when IPLHoldNotifyType = ‘E’'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   new_futures_strategy_definition_message:
     seq:
       - id: market_id
@@ -814,6 +865,9 @@ types:
       - id: num_of_cycles
         type: s4
         doc: 'Numeric Number of cycles for a contract'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   leg_definition:
     seq:
       - id: leg_body_length
@@ -1041,6 +1095,9 @@ types:
       - id: num_of_cycles
         type: s4
         doc: 'Numeric Number of cycles for a contract'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   special_field_message:
     seq:
       - id: num_special_field
@@ -1051,6 +1108,9 @@ types:
         repeat: expr
         repeat-expr: num_special_field
         doc: 'Special Field'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   special_field:
     seq:
       - id: special_field_id
@@ -1085,6 +1145,9 @@ types:
       - id: fragment_bytes
         size: len_fragment_bytes
         doc: 'The serialized bytes of the fragmented message'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   market_snapshot_order_message:
     seq:
       - id: market_id
@@ -1118,6 +1181,9 @@ types:
       - id: sequence_within_millis
         type: s4
         doc: 'Can be used in conjunction with TransactDateTime field for sequence of deals within same milliseconds time'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   add_or_modify_order_message:
     seq:
       - id: market_id
@@ -1160,6 +1226,9 @@ types:
       - id: request_trading_engine_received_timestamp
         type: nanosecond_timestamp
         doc: 'time the trading engine received the request that triggers this message. Nanoseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   delete_order_message:
     seq:
       - id: market_id
@@ -1176,6 +1245,9 @@ types:
       - id: request_trading_engine_received_timestamp
         type: nanosecond_timestamp
         doc: 'time the trading engine received the request that triggers this message. Nanoseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   message_bundle_marker:
     seq:
       - id: start_or_end
@@ -1189,6 +1261,9 @@ types:
         type: u1
         enum: is_transaction_end
         doc: 'This field will always be set to ‘ ‘ for Start of a message bundle'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   fixing_transition_message:
     seq:
       - id: market_id
@@ -1205,6 +1280,9 @@ types:
       - id: message_date_time
         type: millisecond_timestamp
         doc: 'Date time the trade was investigated. Milliseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   fixing_lockdown_message:
     seq:
       - id: market_id
@@ -1245,6 +1323,9 @@ types:
       - id: eur_price
         type: s8
         doc: 'Obsolete. The price will be published via the Fixing Indicative Price Message'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   fixing_indicative_price_message:
     seq:
       - id: market_id
@@ -1266,6 +1347,9 @@ types:
       - id: num_decimals_price_in_gram
         type: s1
         doc: 'Number of decimals to use for PriceInGram'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   market_snapshot_price_level_message:
     seq:
       - id: market_id
@@ -1291,6 +1375,9 @@ types:
       - id: implied_order_count
         type: s2
         doc: 'Number of implied orders at the price level'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   add_price_level_message:
     seq:
       - id: market_id
@@ -1319,6 +1406,9 @@ types:
       - id: timestamp
         type: nanosecond_timestamp
         doc: 'Timestamp of last update used to derive the price level message. Nanoseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   change_price_level_message:
     seq:
       - id: market_id
@@ -1347,6 +1437,9 @@ types:
       - id: timestamp
         type: nanosecond_timestamp
         doc: 'Timestamp of last update used to derive the price level message. Nanoseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   delete_price_level_message:
     seq:
       - id: market_id
@@ -1361,6 +1454,9 @@ types:
       - id: timestamp
         type: nanosecond_timestamp
         doc: 'Timestamp of last update used to derive the price level message. Nanoseconds since Unix epoch'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   new_options_strategy_definition_message:
     seq:
       - id: market_id
@@ -1490,6 +1586,9 @@ types:
       - id: num_of_cycles
         type: s4
         doc: 'Numeric Number of cycles for a contract'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   strategy_leg_definition:
     seq:
       - id: leg_body_length
@@ -1743,6 +1842,9 @@ types:
       - id: num_of_cycles
         type: s4
         doc: 'Numeric Number of cycles for a contract'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   rfq_message:
     seq:
       - id: market_id
@@ -1766,6 +1868,9 @@ types:
         type: u1
         enum: side
         doc: '1 = Bid, 2 = Offer'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   option_open_interest_message:
     seq:
       - id: market_id
@@ -1778,6 +1883,9 @@ types:
       - id: open_interest_date
         type: iso_date
         doc: 'The date Open Interest is effective for'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   option_settlement_price_message:
     seq:
       - id: market_id
@@ -1804,6 +1912,9 @@ types:
       - id: delta
         type: decimal_s8_2
         doc: 'Apply 2 as the denominator to get the real value. For example, delta of 3.00 will be sent as 300. Implied decimal with scale 1e-2'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   old_style_options_trade_and_market_stats_message:
     seq:
       - id: old_style_underlying_market_id
@@ -1855,6 +1966,9 @@ types:
       - id: old_style_vwap
         type: s8
         doc: 'NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1'
+      - id: extra_data
+        size-eos: true
+        doc: 'Message bytes past the fields this version decodes'
   alt_price_value:
     seq:
       - id: alt_price

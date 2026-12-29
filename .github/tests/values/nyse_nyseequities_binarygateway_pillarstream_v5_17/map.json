@@ -1,0 +1,1211 @@
+{
+  "nyse_nyseequities_binarygateway_pillarstream_v5_17_clientpillarmessage": {
+    "root": "clientpillarmessage",
+    "elements": {
+      "clientpillarmessage": {
+        "members": {
+          "client_message": "clientpillarmessage.clientmessage"
+        }
+      },
+      "clientpillarmessage.clientmessage": {
+        "arms": [
+          {
+            "address": "clientpillarmessage.clientmessage.loginmessage",
+            "type": "LoginMessage"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.heartbeat",
+            "type": "Heartbeat"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.open",
+            "type": "Open"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.close",
+            "type": "Close"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg",
+            "type": "ClientSeqMsg"
+          }
+        ]
+      },
+      "clientpillarmessage.clientmessage.loginmessage": {
+        "members": {
+          "msg_header": "clientpillarmessage.clientmessage.loginmessage.msgheader",
+          "username": "clientpillarmessage.clientmessage.loginmessage.username",
+          "password": "clientpillarmessage.clientmessage.loginmessage.password",
+          "mic": "clientpillarmessage.clientmessage.loginmessage.mic",
+          "version": "clientpillarmessage.clientmessage.loginmessage.version"
+        }
+      },
+      "clientpillarmessage.clientmessage.loginmessage.msgheader": {
+        "members": {
+          "msg_type": "clientpillarmessage.clientmessage.loginmessage.msgheader.msgtype",
+          "msg_length": "clientpillarmessage.clientmessage.loginmessage.msgheader.msglength"
+        }
+      },
+      "clientpillarmessage.clientmessage.loginmessage.msgheader.msgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.loginmessage.msgheader.msglength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.loginmessage.username": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 16
+      },
+      "clientpillarmessage.clientmessage.loginmessage.password": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.loginmessage.mic": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 4
+      },
+      "clientpillarmessage.clientmessage.loginmessage.version": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.heartbeat": {
+        "members": {
+          "msg_header": "clientpillarmessage.clientmessage.heartbeat.msgheader"
+        }
+      },
+      "clientpillarmessage.clientmessage.heartbeat.msgheader": {
+        "members": {
+          "msg_type": "clientpillarmessage.clientmessage.heartbeat.msgheader.msgtype",
+          "msg_length": "clientpillarmessage.clientmessage.heartbeat.msgheader.msglength"
+        }
+      },
+      "clientpillarmessage.clientmessage.heartbeat.msgheader.msgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.heartbeat.msgheader.msglength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.open": {
+        "members": {
+          "msg_header": "clientpillarmessage.clientmessage.open.msgheader",
+          "stream_id": "clientpillarmessage.clientmessage.open.streamid",
+          "start_seq": "clientpillarmessage.clientmessage.open.startseq",
+          "end_seq": "clientpillarmessage.clientmessage.open.endseq",
+          "access": "clientpillarmessage.clientmessage.open.access",
+          "mode": "clientpillarmessage.clientmessage.open.mode"
+        }
+      },
+      "clientpillarmessage.clientmessage.open.msgheader": {
+        "members": {
+          "msg_type": "clientpillarmessage.clientmessage.open.msgheader.msgtype",
+          "msg_length": "clientpillarmessage.clientmessage.open.msgheader.msglength"
+        }
+      },
+      "clientpillarmessage.clientmessage.open.msgheader.msgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.open.msgheader.msglength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.open.streamid": {
+        "members": {
+          "sess": "clientpillarmessage.clientmessage.open.streamid.sess",
+          "value_field": "clientpillarmessage.clientmessage.open.streamid.value"
+        }
+      },
+      "clientpillarmessage.clientmessage.open.streamid.sess": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.open.streamid.value": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.open.startseq": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.open.endseq": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.open.access": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.open.mode": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.close": {
+        "members": {
+          "msg_header": "clientpillarmessage.clientmessage.close.msgheader",
+          "stream_id": "clientpillarmessage.clientmessage.close.streamid"
+        }
+      },
+      "clientpillarmessage.clientmessage.close.msgheader": {
+        "members": {
+          "msg_type": "clientpillarmessage.clientmessage.close.msgheader.msgtype",
+          "msg_length": "clientpillarmessage.clientmessage.close.msgheader.msglength"
+        }
+      },
+      "clientpillarmessage.clientmessage.close.msgheader.msgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.close.msgheader.msglength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.close.streamid": {
+        "members": {
+          "sess": "clientpillarmessage.clientmessage.close.streamid.sess",
+          "value_field": "clientpillarmessage.clientmessage.close.streamid.value"
+        }
+      },
+      "clientpillarmessage.clientmessage.close.streamid.sess": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.close.streamid.value": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg": {
+        "members": {
+          "msg_header": "clientpillarmessage.clientmessage.clientseqmsg.msgheader",
+          "seq_msg_id": "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid",
+          "reserved_4": "clientpillarmessage.clientmessage.clientseqmsg.reserved4",
+          "timestamp": "clientpillarmessage.clientmessage.clientseqmsg.timestamp",
+          "seq_msg_header": "clientpillarmessage.clientmessage.clientseqmsg.seqmsgheader",
+          "client_sequenced_message": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.msgheader": {
+        "members": {
+          "msg_type": "clientpillarmessage.clientmessage.clientseqmsg.msgheader.msgtype",
+          "msg_length": "clientpillarmessage.clientmessage.clientseqmsg.msgheader.msglength"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.msgheader.msgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.msgheader.msglength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid": {
+        "members": {
+          "stream_id": "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid.streamid",
+          "seq": "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid.seq"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid.streamid": {
+        "members": {
+          "sess": "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid.streamid.sess",
+          "value_field": "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid.streamid.value"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid.streamid.sess": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid.streamid.value": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.seqmsgid.seq": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.reserved4": {
+        "read": "none"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.timestamp": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.seqmsgheader": {
+        "members": {
+          "seq_msg_type": "clientpillarmessage.clientmessage.clientseqmsg.seqmsgheader.seqmsgtype",
+          "seq_msg_length": "clientpillarmessage.clientmessage.clientseqmsg.seqmsgheader.seqmsglength"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.seqmsgheader.seqmsgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.seqmsgheader.seqmsglength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage": {
+        "arms": [
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage",
+            "type": "SessionConfigurationRequestMessage"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage",
+            "type": "NewOrderSingleAndCancelReplaceRequestMessage"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage",
+            "type": "OrderCancelRequestMessage"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage",
+            "type": "OrderModifyRequestMessage"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage",
+            "type": "BulkCancelRequestMessage"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.symbolsubscriptionrequestmessage",
+            "type": "SymbolSubscriptionRequestMessage"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage",
+            "type": "ManualActionResponseMessage"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage",
+            "type": "RiskLimitUpdateRequestMessage"
+          },
+          {
+            "address": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage",
+            "type": "RiskActionRequestMessage"
+          }
+        ]
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage": {
+        "members": {
+          "username": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.username",
+          "cancel_on_disconnect": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.cancelondisconnect",
+          "throttle_preference": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.throttlepreference",
+          "self_trade_prevention": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.selftradeprevention",
+          "order_priority_update_ack_subscription": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.orderpriorityupdateacksubscription",
+          "bold_designation": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.bolddesignation",
+          "reserved_49": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.reserved49"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.username": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 16
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.cancelondisconnect": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.throttlepreference": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.selftradeprevention": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.orderpriorityupdateacksubscription": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.bolddesignation": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sessionconfigurationrequestmessage.reserved49": {
+        "read": "none"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.sequencedfillermessage": {
+        "members": {}
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage": {
+        "members": {
+          "symbol_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.symbolid",
+          "mpid": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.mpid",
+          "mmid": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.mmid",
+          "mpsubid_1": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.mpsubid1",
+          "cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.clordid",
+          "orig_cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.origclordid",
+          "bitfield_order_instructions": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions",
+          "price": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.price",
+          "order_qty": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.orderqty",
+          "min_qty": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.minqty",
+          "user_data": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.userdata",
+          "optional_order_add_on": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon",
+          "optional_routing_strategy_add_on": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon",
+          "optional_settlement_type_add_on": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.mpid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.mmid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.mpsubid1": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.clordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.origclordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions": {
+        "members": {
+          "unused_12": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.unused12",
+          "sub_id_indicator": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.subidindicator",
+          "special_ord_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.specialordtype",
+          "locate_reqd_1": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.locatereqd1",
+          "retail_indicator": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.retailindicator",
+          "attributed_quote": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.attributedquote",
+          "order_capacity": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.ordercapacity",
+          "interest_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.interesttype",
+          "trading_session_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.tradingsessionid",
+          "time_in_force": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.timeinforce",
+          "proactive_if_locked": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.proactiveiflocked",
+          "self_trade_type_3": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.selftradetype3",
+          "cancel_instead_of_reprice": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.cancelinsteadofreprice",
+          "routing_inst": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.routinginst",
+          "extended_exec_inst": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.extendedexecinst",
+          "exec_inst": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.execinst",
+          "ord_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.ordtype",
+          "side_bits": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.sidebits"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.unused12": {
+        "read": "none"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.subidindicator": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.specialordtype": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.locatereqd1": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.retailindicator": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.attributedquote": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.ordercapacity": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.interesttype": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.tradingsessionid": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.timeinforce": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.proactiveiflocked": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.selftradetype3": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.cancelinsteadofreprice": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.routinginst": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.extendedexecinst": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.execinst": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.ordtype": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.bitfieldorderinstructions.sidebits": {
+        "read": "integer"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.price": {
+        "scale": -8,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.orderqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.minqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.userdata": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon": {
+        "members": {
+          "sub_msg_header": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.submsgheader",
+          "deliver_to_comp_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.delivertocompid",
+          "max_floor": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.maxfloor",
+          "locate_broker": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.locatebroker",
+          "reserved_8": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.reserved8",
+          "offset_price": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.offsetprice",
+          "effective_time": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.effectivetime"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.submsgheader": {
+        "members": {
+          "sub_msg_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.submsgheader.submsgtype",
+          "sub_msg_length": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.submsgheader.submsglength"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.submsgheader.submsgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.submsgheader.submsglength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.delivertocompid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.maxfloor": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.locatebroker": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.reserved8": {
+        "read": "none"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.offsetprice": {
+        "scale": -8,
+        "read": "scaled",
+        "width": 8,
+        "little": true,
+        "signed": true,
+        "path": [
+          "mantissa"
+        ],
+        "real": [
+          "real"
+        ]
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalorderaddon.effectivetime": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false,
+        "path": [
+          "time"
+        ],
+        "resigned": true
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon": {
+        "members": {
+          "sub_msg_header": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.submsgheader",
+          "routing_strategy": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.routingstrategy",
+          "reserved_27": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.reserved27"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.submsgheader": {
+        "members": {
+          "sub_msg_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.submsgheader.submsgtype",
+          "sub_msg_length": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.submsgheader.submsglength"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.submsgheader.submsgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.submsgheader.submsglength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.routingstrategy": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalroutingstrategyaddon.reserved27": {
+        "read": "none"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon": {
+        "members": {
+          "sub_msg_header": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon.submsgheader",
+          "settlement_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon.settlementtype"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon.submsgheader": {
+        "members": {
+          "sub_msg_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon.submsgheader.submsgtype",
+          "sub_msg_length": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon.submsgheader.submsglength"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon.submsgheader.submsgtype": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon.submsgheader.submsglength": {
+        "read": "integer",
+        "width": 2,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.newordersingleandcancelreplacerequestmessage.optionalsettlementtypeaddon.settlementtype": {
+        "read": "text",
+        "nullfirst": 0,
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage": {
+        "members": {
+          "symbol_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage.symbolid",
+          "mpid": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage.mpid",
+          "cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage.clordid",
+          "orig_cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage.origclordid"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage.mpid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage.clordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordercancelrequestmessage.origclordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage": {
+        "members": {
+          "symbol_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.symbolid",
+          "mpid": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.mpid",
+          "cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.clordid",
+          "orig_cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.origclordid",
+          "order_qty": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.orderqty",
+          "side": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.side",
+          "locate_reqd_u_81": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.locatereqdu81"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.mpid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.clordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.origclordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.orderqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.side": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.ordermodifyrequestmessage.locatereqdu81": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage": {
+        "members": {
+          "symbol_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.symbolid",
+          "mpid": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.mpid",
+          "mmid": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.mmid",
+          "cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.clordid",
+          "deliver_to_comp_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.delivertocompid",
+          "bulk_cancel_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.bulkcanceltype",
+          "side": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.side"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.mpid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.mmid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.clordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.delivertocompid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.bulkcanceltype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.bulkcancelrequestmessage.side": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.symbolsubscriptionrequestmessage": {
+        "members": {
+          "symbol_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.symbolsubscriptionrequestmessage.symbolid",
+          "username": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.symbolsubscriptionrequestmessage.username"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.symbolsubscriptionrequestmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.symbolsubscriptionrequestmessage.username": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 16
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.tgbeginmessage": {
+        "members": {}
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.tgendmessage": {
+        "members": {}
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage": {
+        "members": {
+          "symbol_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.symbolid",
+          "cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.clordid",
+          "manual_action_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid",
+          "sell_indicator": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.sellindicator",
+          "intraday_sell_short_qty": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.intradaysellshortqty",
+          "mpsubid_1": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.mpsubid1",
+          "locate_reqd_u_81": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.locatereqdu81",
+          "self_trade_type_bits": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.selftradetypebits",
+          "user_data": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.userdata",
+          "manual_response_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualresponsetype",
+          "dmm_reject_reason": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.dmmrejectreason"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.clordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid": {
+        "members": {
+          "stream_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid.streamid",
+          "seq": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid.seq"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid.streamid": {
+        "members": {
+          "sess": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid.streamid.sess",
+          "value_field": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid.streamid.value"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid.streamid.sess": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid.streamid.value": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualactionid.seq": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.sellindicator": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.intradaysellshortqty": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.mpsubid1": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.locatereqdu81": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.selftradetypebits": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.userdata": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.manualresponsetype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.manualactionresponsemessage.dmmrejectreason": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 20
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage": {
+        "members": {
+          "symbol_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.symbolid",
+          "mpid": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.mpid",
+          "market_maker_nul": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.marketmakernul",
+          "mpsubid_4": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.mpsubid4",
+          "reserved_4": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.reserved4",
+          "clearing_number": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.clearingnumber",
+          "cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.clordid",
+          "risk_user_crd": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskusercrd",
+          "risk_user_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskusertype",
+          "risk_control_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskcontroltype",
+          "risk_control_activation": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskcontrolactivation",
+          "usd_limit": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.usdlimit",
+          "time_limit": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.timelimit",
+          "percentage_limit": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.percentagelimit",
+          "count_limit": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.countlimit",
+          "breach_action_request": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.breachactionrequest",
+          "ioc_attribution": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.iocattribution",
+          "risk_range_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskrangeid",
+          "risk_minimum_value": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskminimumvalue",
+          "price_scale": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.pricescale",
+          "reserved_190": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.reserved190"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.mpid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.marketmakernul": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.mpsubid4": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.reserved4": {
+        "read": "none"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.clearingnumber": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.clordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskusercrd": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskusertype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskcontroltype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskcontrolactivation": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.usdlimit": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.timelimit": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.percentagelimit": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.countlimit": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": true
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.breachactionrequest": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.iocattribution": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskrangeid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.riskminimumvalue": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": true
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.pricescale": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.risklimitupdaterequestmessage.reserved190": {
+        "read": "none"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage": {
+        "members": {
+          "symbol_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.symbolid",
+          "mpid": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.mpid",
+          "market_maker_nul": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.marketmakernul",
+          "mpsubid_4": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.mpsubid4",
+          "reserved_4": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.reserved4",
+          "clearing_number": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.clearingnumber",
+          "cl_ord_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.clordid",
+          "risk_user_crd": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskusercrd",
+          "risk_user_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskusertype",
+          "risk_control_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskcontroltype",
+          "risk_action_type": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskactiontype",
+          "risk_range_id": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskrangeid",
+          "reserved_199": "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.reserved199"
+        }
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.symbolid": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.mpid": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.marketmakernul": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.mpsubid4": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.reserved4": {
+        "read": "none"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.clearingnumber": {
+        "read": "text",
+        "fill": "\u0000",
+        "justified": "Left",
+        "encoding": "ASCII"
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.clordid": {
+        "read": "integer",
+        "width": 8,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskusercrd": {
+        "read": "integer",
+        "width": 4,
+        "little": true,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskusertype": {
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
+        "encoding": "ASCII",
+        "trimmed": 1
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskcontroltype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskactiontype": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.riskrangeid": {
+        "read": "integer",
+        "width": 1,
+        "little": false,
+        "signed": false
+      },
+      "clientpillarmessage.clientmessage.clientseqmsg.clientsequencedmessage.riskactionrequestmessage.reserved199": {
+        "read": "none"
+      }
+    }
+  }
+}
