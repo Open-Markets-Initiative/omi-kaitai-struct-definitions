@@ -196,7 +196,10 @@ types:
         type: u4
         doc: 'Indicates the internal control number (cross id) associated with the given options trade transaction'
       - id: trade_condition
-        type: u1
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
         doc: 'The Trade Condition is the same as defined in the OPRA specification (OPRA terminology is either "Last Sale" or "Transaction"). Always refer to the www.opraplan.com website to ensure the possible Trade Conditions sent out by this feed, which are consistent with the Trade Conditions defined by OPRA'
       - id: price
         type: decimal_s4_4
