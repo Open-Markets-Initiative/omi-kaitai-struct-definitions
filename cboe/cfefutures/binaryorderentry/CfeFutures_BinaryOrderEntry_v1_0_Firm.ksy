@@ -402,10 +402,7 @@ types:
         type: str_16_nullable
         doc: 'Unique identifier for this Reset Risk request'
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
-        doc: 'Single Character Values (Values may be combined) S=Product-level risk/lockout reset (Futures only) F=Firm-level risk/lockout reset (Futures only) C=CustomGroupId lockout reset (Futures only) R=Product-level risk/lockout reset (Options only) I=Firm-level risk/lockout reset'
+        type: risk_reset
       - id: clearing_firm
         type: str_4_nullable
         doc: 'EFID that will clear the trade'
@@ -415,6 +412,14 @@ types:
       - id: custom_group_id
         type: u2
         doc: 'Used to group orders for use in mass cancels where multiple orders can be cancelled by specifying a list of CustomGroupIds'
+  risk_reset:
+    seq:
+      - id: lockout_reset
+        type: u1
+        enum: lockout_reset
+        repeat: expr
+        repeat-expr: 8
+        doc: 'One lockout to reset; codes may be combined, in any order'
   str_4_nullable:
     seq:
       - id: value
@@ -621,9 +626,6 @@ enums:
       id: 'cancel_both'
       doc: 'Cancel Both'
   unique_id_level:
-    0x4e:
-      id: 'none'
-      doc: 'Do not prevent match at any level'
     0x46:
       id: 'tph'
       doc: 'Tph'
@@ -731,6 +733,16 @@ enums:
     0x52:
       id: 'reduced_size'
       doc: 'Reduce outstanding size of quote by the OrderQty provided'
+  lockout_reset:
+    0x53:
+      id: 'product_level'
+      doc: 'Product-level risk/lockout reset'
+    0x46:
+      id: 'firm_level'
+      doc: 'Firm-level lockout reset'
+    0x43:
+      id: 'custom_group_id'
+      doc: 'CustomGroupId lockout reset'
   exchange_message_type:
     501:
       id: 'login_response_message'

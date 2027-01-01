@@ -31,7 +31,7 @@
 # ---------------------------------------------------------------------
 
 meta:
-  id: nasdaq_nsmequities_totalviewplus_itch_v1_0_udp
+  id: nasdaq_nsmequities_totalviewplus_itch_v1_0_server
   title: Nasdaq NsmEquities TotalViewPlus Itch v1.0
   license: MIT-0
   endian: be
@@ -40,77 +40,100 @@ doc: 'National Association of Securities Dealers Automated Quotations (Nasdaq) N
 doc-ref: http://www.nasdaqtrader.com/Trader.aspx?id=dpspecs
 
 seq:
-  - id: packet_header
-    type: packet_header_struct
-    doc: 'Itch Mold Udp 64 Packet Header'
-  - id: messages
-    repeat: expr
-    repeat-expr: packet_header.message_count
-    type:
-      switch-on: packet_header.message_count
-      cases:
-        _: message
+  - id: server_soup_bin_tcp_packet
+    type: server_soup_bin_tcp_packet_struct
+    repeat: eos
+    doc: 'Soup Bin Tcp Packet sent by the server'
 
 types:
-  packet_header_struct:
+  server_soup_bin_tcp_packet_struct:
     seq:
-      - id: session
+      - id: server_packet_header
+        type: server_packet_header
+        doc: 'Packet header of a packet sent by the server'
+      - id: server_payload
+        size: server_packet_header.packet_length + 2 - 3
+        type:
+          switch-on: server_packet_header.server_packet_type
+          cases:
+            'server_packet_type::debug_packet': debug_packet
+            'server_packet_type::login_accepted_packet': login_accepted_packet
+            'server_packet_type::login_rejected_packet': login_rejected_packet
+            'server_packet_type::sequenced_data_packet': sequenced_data_packet
+  server_packet_header:
+    seq:
+      - id: packet_length
+        type: u2
+        doc: 'Length of data message not including this field'
+      - id: server_packet_type
+        type: u1
+        enum: server_packet_type
+        doc: 'Code identifying this packet type sent by the server'
+  debug_packet:
+    seq:
+      - id: debug_text
+        type: str
+        size: _parent.server_packet_header.packet_length - 1
+        encoding: ASCII
+        doc: 'Free form human readable text'
+  login_accepted_packet:
+    seq:
+      - id: accepted_session
         type: str
         size: 10
         encoding: ASCII
-        doc: 'Identity of the multicast session'
-      - id: sequence_number
-        type: u8
-        doc: 'Sequence number of the first message to follow this header'
-      - id: message_count
-        type: u2
-        doc: 'Number of messages to follow this header'
-  message:
+        pad-right: 0x20
+        doc: 'The session ID of the session that is now logged into. Left padded with spaces'
+      - id: accepted_sequence_number
+        type: str
+        size: 20
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'The sequence number in ASCII of the next Sequenced Message to be sent. Left padded with spaces'
+  login_rejected_packet:
     seq:
-      - id: message_header
-        type: message_header
-        doc: 'Mold Udp 64 Message Header'
-      - id: payload
-        size: message_header.message_length - 2
-        type:
-          switch-on: message_header.message_type
-          cases:
-            'message_type::system_event_message': system_event_message
-            'message_type::stock_directory_message': stock_directory_message
-            'message_type::stock_trading_action_message': stock_trading_action_message
-            'message_type::reg_sho_short_sale_price_test_restricted_indicator_message': reg_sho_short_sale_price_test_restricted_indicator_message
-            'message_type::market_participant_position_message': market_participant_position_message
-            'message_type::mwcb_decline_level_message': mwcb_decline_level_message
-            'message_type::mwcb_status_level_message': mwcb_status_level_message
-            'message_type::ipo_quoting_period_update': ipo_quoting_period_update
-            'message_type::luld_auction_collar_message': luld_auction_collar_message
-            'message_type::operational_halt_message': operational_halt_message
-            'message_type::add_order_no_mpid_attribution_message': add_order_no_mpid_attribution_message
-            'message_type::add_order_with_mpid_attribution_message': add_order_with_mpid_attribution_message
-            'message_type::order_executed_message': order_executed_message
-            'message_type::order_executed_with_price_message': order_executed_with_price_message
-            'message_type::order_cancel_message': order_cancel_message
-            'message_type::order_delete_message': order_delete_message
-            'message_type::order_replace_message': order_replace_message
-            'message_type::non_cross_trade_message': non_cross_trade_message
-            'message_type::cross_trade_message': cross_trade_message
-            'message_type::broken_trade_message': broken_trade_message
-            'message_type::net_order_imbalance_indicator_message': net_order_imbalance_indicator_message
-            'message_type::retail_price_improvement_indicator_message': retail_price_improvement_indicator_message
-            'message_type::direct_listing_with_capital_raise_price_discovery_message': direct_listing_with_capital_raise_price_discovery_message
-  message_header:
+      - id: reject_reason_code
+        type: u1
+        enum: reject_reason_code
+        doc: 'Login Reject Codes'
+  sequenced_data_packet:
     seq:
-      - id: message_length
-        type: u2
-        doc: 'Length of data message not including this field'
       - id: market_session_indicator
         type: u1
         enum: market_session_indicator
         doc: 'Indicates the session/market the data originates from'
-      - id: message_type
+      - id: sequenced_message_type
         type: u1
-        enum: message_type
-        doc: 'Code identifying this message type'
+        enum: sequenced_message_type
+        doc: 'Value identifying sequenced message type'
+      - id: sequenced_message
+        size: _parent.server_packet_header.packet_length - 3
+        type:
+          switch-on: sequenced_message_type
+          cases:
+            'sequenced_message_type::system_event_message': system_event_message
+            'sequenced_message_type::stock_directory_message': stock_directory_message
+            'sequenced_message_type::stock_trading_action_message': stock_trading_action_message
+            'sequenced_message_type::reg_sho_short_sale_price_test_restricted_indicator_message': reg_sho_short_sale_price_test_restricted_indicator_message
+            'sequenced_message_type::market_participant_position_message': market_participant_position_message
+            'sequenced_message_type::mwcb_decline_level_message': mwcb_decline_level_message
+            'sequenced_message_type::mwcb_status_level_message': mwcb_status_level_message
+            'sequenced_message_type::ipo_quoting_period_update': ipo_quoting_period_update
+            'sequenced_message_type::luld_auction_collar_message': luld_auction_collar_message
+            'sequenced_message_type::operational_halt_message': operational_halt_message
+            'sequenced_message_type::add_order_no_mpid_attribution_message': add_order_no_mpid_attribution_message
+            'sequenced_message_type::add_order_with_mpid_attribution_message': add_order_with_mpid_attribution_message
+            'sequenced_message_type::order_executed_message': order_executed_message
+            'sequenced_message_type::order_executed_with_price_message': order_executed_with_price_message
+            'sequenced_message_type::order_cancel_message': order_cancel_message
+            'sequenced_message_type::order_delete_message': order_delete_message
+            'sequenced_message_type::order_replace_message': order_replace_message
+            'sequenced_message_type::non_cross_trade_message': non_cross_trade_message
+            'sequenced_message_type::cross_trade_message': cross_trade_message
+            'sequenced_message_type::broken_trade_message': broken_trade_message
+            'sequenced_message_type::net_order_imbalance_indicator_message': net_order_imbalance_indicator_message
+            'sequenced_message_type::retail_price_improvement_indicator_message': retail_price_improvement_indicator_message
+            'sequenced_message_type::direct_listing_with_capital_raise_price_discovery_message': direct_listing_with_capital_raise_price_discovery_message
   system_event_message:
     seq:
       - id: stock_locate
@@ -760,11 +783,11 @@ enums:
       doc: 'The Login Request Packet''s requested session was invalid or not available'
   market_session_indicator:
     1:
-      id: 'nasdaq_extended_session'
-      doc: 'Nasdaq Extended Session (9:00 PM to 4:00 AM ET)'
+      id: 'nasdaq_9pm_4am_et_session'
+      doc: 'Nasdaq 9PM - 4AM ET Session'
     2:
-      id: 'nasdaq_core_session'
-      doc: 'Nasdaq Core Session (4:00 AM to 8:00 PM ET)'
+      id: 'nasdaq_4am_8pm_et_session'
+      doc: 'Nasdaq 4AM - 8PM ET Session'
     3:
       id: 'nasdaq_texas'
       doc: 'Nasdaq Texas (7:00 AM to 7:00 PM ET)'
@@ -891,6 +914,9 @@ enums:
     0x56:
       id: 'investors_exchange'
       doc: 'Investors Exchange'
+    0x46:
+      id: 'texas_stock_exchange'
+      doc: 'Texas Stock Exchange'
     0x20:
       id: 'not_available'
       doc: 'Not Available'
@@ -1091,9 +1117,6 @@ enums:
     0x41:
       id: 'active'
       doc: 'Active'
-    0x45:
-      id: 'excused'
-      doc: 'Excused/Withdrawn'
     0x57:
       id: 'withdrawn'
       doc: 'Withdrawn'

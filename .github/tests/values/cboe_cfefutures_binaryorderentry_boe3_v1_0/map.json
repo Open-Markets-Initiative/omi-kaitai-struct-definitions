@@ -1046,11 +1046,17 @@
         "encoding": "ASCII"
       },
       "firmpacket.firmmessage.resetrisk.riskreset": {
+        "members": {
+          "lockout_reset": "firmpacket.firmmessage.resetrisk.riskreset.lockoutreset"
+        }
+      },
+      "firmpacket.firmmessage.resetrisk.riskreset.lockoutreset": {
         "read": "text",
         "fill": "\u0000",
         "justified": "Left",
         "nullfirst": 0,
-        "encoding": "ASCII"
+        "encoding": "ASCII",
+        "slots": true
       },
       "firmpacket.firmmessage.resetrisk.clearingfirm": {
         "read": "text",

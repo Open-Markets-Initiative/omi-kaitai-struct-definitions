@@ -157,11 +157,11 @@ enums:
       doc: 'The Login Request Packet''s requested session was invalid or not available'
   market_session_indicator:
     1:
-      id: 'nasdaq_extended_session'
-      doc: 'Nasdaq Extended Session (9:00 PM to 4:00 AM ET)'
+      id: 'nasdaq_9pm_4am_et_session'
+      doc: 'Nasdaq 9PM - 4AM ET Session'
     2:
-      id: 'nasdaq_core_session'
-      doc: 'Nasdaq Core Session (4:00 AM to 8:00 PM ET)'
+      id: 'nasdaq_4am_8pm_et_session'
+      doc: 'Nasdaq 4AM - 8PM ET Session'
     3:
       id: 'nasdaq_texas'
       doc: 'Nasdaq Texas (7:00 AM to 7:00 PM ET)'
@@ -288,6 +288,9 @@ enums:
     0x56:
       id: 'investors_exchange'
       doc: 'Investors Exchange'
+    0x46:
+      id: 'texas_stock_exchange'
+      doc: 'Texas Stock Exchange'
     0x20:
       id: 'not_available'
       doc: 'Not Available'
@@ -488,9 +491,6 @@ enums:
     0x41:
       id: 'active'
       doc: 'Active'
-    0x45:
-      id: 'excused'
-      doc: 'Excused/Withdrawn'
     0x57:
       id: 'withdrawn'
       doc: 'Withdrawn'

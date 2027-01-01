@@ -212,7 +212,7 @@ types:
         doc: 'ISIN Code'
       - id: calculation_time_short
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
@@ -260,7 +260,7 @@ types:
         doc: 'ISIN Code'
       - id: calculation_time_short
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
@@ -311,7 +311,7 @@ types:
         doc: 'Business Date'
       - id: calculation_time_short
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9

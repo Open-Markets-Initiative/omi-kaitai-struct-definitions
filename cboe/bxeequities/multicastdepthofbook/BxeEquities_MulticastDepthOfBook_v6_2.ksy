@@ -788,8 +788,8 @@ enums:
       id: 'the_trade_was_reported_to_bats_chi_x_europe_out_of_the_main_session'
       doc: 'The Trade Was Reported To Bats Chi X Europe Out Of The Main Session'
     0x2d:
-      id: 'otherwise_note_this_flag_is_not_defined_by_mmt'
-      doc: 'Otherwise Note This Flag Is Not Defined By Mmt'
+      id: 'otherwise'
+      doc: 'Otherwise'
   negotiated_trade:
     0x4e:
       id: 'negotiated_trade'
@@ -830,8 +830,8 @@ enums:
       doc: 'Not Specified'
   bats_transaction_sub_category:
     0x2d:
-      id: 'not_defined_note_this_flag_is_not_defined_by_mmt_and_is_reserved_for_future_use'
-      doc: 'Not Defined Note This Flag Is Not Defined By Mmt And Is Reserved For Future Use'
+      id: 'not_defined'
+      doc: 'Not Defined'
   status:
     0x54:
       id: 'trading'

@@ -91,7 +91,7 @@ types:
         doc: 'ISIN code for the index. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
@@ -139,7 +139,7 @@ types:
         doc: 'ISIN code for the index. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
@@ -190,7 +190,7 @@ types:
         doc: 'Business date for the index calculation in YYYYMMDD format'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9

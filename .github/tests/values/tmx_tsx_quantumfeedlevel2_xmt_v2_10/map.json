@@ -31,8 +31,7 @@
         "encoding": "ASCII"
       },
       "packet.frameheader.protocolversion": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.frameheader.messagelength": {

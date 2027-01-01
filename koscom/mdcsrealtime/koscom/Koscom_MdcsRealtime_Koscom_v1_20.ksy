@@ -728,12 +728,12 @@ types:
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
-        doc: 'During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ'
+        doc: 'Calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Current MKF Index value (9 ASCII digits with 2 implied decimal places). Implied decimal with scale 1e-2'
+        doc: 'Current MKF Index value (999999.99, the decimal point written)'
       - id: sign
         type: u1
         enum: sign
@@ -742,7 +742,7 @@ types:
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places). Implied decimal with scale 1e-2'
+        doc: 'Magnitude of the index change against the previous day (999999.99, the decimal point written)'
       - id: trading_volume_long
         type: str
         size: 12
@@ -773,12 +773,12 @@ types:
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
-        doc: 'During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ'
+        doc: 'Calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Current MKF Index value (9 ASCII digits with 2 implied decimal places). Implied decimal with scale 1e-2'
+        doc: 'Current MKF Index value (999999.99, the decimal point written)'
       - id: sign
         type: u1
         enum: sign
@@ -787,7 +787,7 @@ types:
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places). Implied decimal with scale 1e-2'
+        doc: 'Magnitude of the index change against the previous day (999999.99, the decimal point written)'
       - id: trading_volume_long
         type: str
         size: 12
@@ -818,12 +818,12 @@ types:
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
-        doc: 'During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ'
+        doc: 'Calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Current MKF Index value (9 ASCII digits with 2 implied decimal places). Implied decimal with scale 1e-2'
+        doc: 'Current MKF Index value (999999.99, the decimal point written)'
       - id: sign
         type: u1
         enum: sign
@@ -832,7 +832,7 @@ types:
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places). Implied decimal with scale 1e-2'
+        doc: 'Magnitude of the index change against the previous day (999999.99, the decimal point written)'
       - id: trading_volume_long
         type: str
         size: 12
@@ -863,12 +863,12 @@ types:
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
-        doc: 'During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ'
+        doc: 'Calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Current MKF Index value (9 ASCII digits with 2 implied decimal places). Implied decimal with scale 1e-2'
+        doc: 'Current MKF Index value (999999.99, the decimal point written)'
       - id: sign
         type: u1
         enum: sign
@@ -877,7 +877,7 @@ types:
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places). Implied decimal with scale 1e-2'
+        doc: 'Magnitude of the index change against the previous day (999999.99, the decimal point written)'
       - id: trading_volume_long
         type: str
         size: 12
@@ -1262,7 +1262,7 @@ types:
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
-        doc: 'During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ'
+        doc: 'Calculation time as HHMMSS, or a session code'
       - id: previous_nav
         type: str
         size: 9
@@ -1287,7 +1287,7 @@ types:
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
-        doc: 'During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ'
+        doc: 'Calculation time as HHMMSS, or a session code'
       - id: previous_nav
         type: str
         size: 9
@@ -1312,7 +1312,7 @@ types:
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
-        doc: 'During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ'
+        doc: 'Calculation time as HHMMSS, or a session code'
       - id: previous_nav
         type: str
         size: 9
@@ -1436,7 +1436,7 @@ types:
         type: str
         size: 18
         encoding: ASCII
-        doc: '※1cu unit share/number of contract/krw cash/usd cash/warehouse warrant unit is defined by the composion issue code(7th field) - stock→unit:share (if the first field is "-"(minus signal), it means shor'
+        doc: 'Value of the constituent in 1 CU, 99999999999999V9999, "-" as its first character when negative. Its unit follows the composition issue code: shares for a stock (negative for a short sale), KRW for KRW cash, swap and FX forward, contracts for futures, USD for USD cash, kg for warehouse warrants. Implied decimal with scale 1e-4'
       - id: composition_issue_market_type
         type: str
         size: 1
@@ -1450,7 +1450,7 @@ types:
         type: str
         size: 18
         encoding: ASCII
-        doc: 'in case of par value, composition issue code is bond, futures, swap,FX Forward cash amount set:in case cu unit set redemption, possible cash setting is displayed based o etf code, current stock index'
+        doc: 'Par value amount, cash amount or converted amount (KRW), as the composition issue code says; "-" as its first character for a futures bid position'
       - id: profit_distribution_basis_date
         type: yyyymmdd_ascii_date
         doc: 'only for bond etf. date when profit distribution occurs for the following etf. same value about the special date''s duplicate etf code default : space or "0", yyyymmdd'
@@ -1723,7 +1723,7 @@ types:
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: time
         type: hhmmss_ascii_time
-        doc: 'During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ'
+        doc: 'Calculation time as HHMMSS, or a session code'
       - id: theoretical_warrant_price
         type: str
         size: 10
@@ -1808,7 +1808,7 @@ types:
         doc: 'Standard Code(ISIN) ISIN ← ETN Symbol Code'
       - id: hours
         type: hhmmss_ascii_time
-        doc: 'HHMMSS:During Market hours JUNJJJ:Market Closure'
+        doc: 'Calculation time as HHMMSS, or a session code'
       - id: previous_days_iv
         type: str
         size: 9

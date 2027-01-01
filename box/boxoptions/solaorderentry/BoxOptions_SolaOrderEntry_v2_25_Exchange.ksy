@@ -296,7 +296,7 @@ types:
       - id: status
         type: u1
         enum: status
-        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill) The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill)'
       - id: verb_side
         type: u1
         enum: verb_side
@@ -351,7 +351,7 @@ types:
       - id: clearing_operation_mode
         type: u1
         enum: clearing_operation_mode
-        doc: 'Indicates the pre-posting action to be taken by the clearing system when a trade has occurred. When this field is filled, the field ''Clearing Destination'' must also be filled. Space: No clearing operation C: CMTA (Clearing Member Trading Agreement), firm will be defined in the Clearing Destination field G: Give-Up Firm will be defined in the Clearing Destination field I: Both CMTA and Give-Up firms will be defined in the Post Trading Instruction field The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'Indicates the pre-posting action to be taken by the clearing system when a trade has occurred. When this field is filled, the field ''Clearing Destination'' must also be filled. Space: No clearing operation C: CMTA (Clearing Member Trading Agreement), firm will be defined in the Clearing Destination field G: Give-Up Firm will be defined in the Clearing Destination field I: Both CMTA and Give-Up firms will be defined in the Post Trading Instruction field'
       - id: clearing_destination
         type: str_4_nullable
         doc: 'Identifies a firm referenced in the SOLA® database. Nullable, No Value = 0'
@@ -401,7 +401,7 @@ types:
       - id: status
         type: u1
         enum: status
-        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill) The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill)'
       - id: verb_side
         type: u1
         enum: verb_side
@@ -457,7 +457,7 @@ types:
       - id: status
         type: u1
         enum: status
-        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill) The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill)'
       - id: verb_side
         type: u1
         enum: verb_side
@@ -570,7 +570,7 @@ types:
       - id: status
         type: u1
         enum: status
-        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill) The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill)'
       - id: verb_side
         type: u1
         enum: verb_side
@@ -624,7 +624,7 @@ types:
       - id: status
         type: u1
         enum: status
-        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill) The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill)'
       - id: verb_side
         type: u1
         enum: verb_side
@@ -674,7 +674,7 @@ types:
       - id: status
         type: u1
         enum: status
-        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill) The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill)'
       - id: verb_side
         type: u1
         enum: verb_side
@@ -749,11 +749,11 @@ types:
       - id: trader_lock_out
         type: u1
         enum: trader_lock_out
-        doc: 'L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'L: Locked U: Unlocked'
       - id: risk_team_lock_out
         type: u1
         enum: risk_team_lock_out
-        doc: 'L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'L: Locked U: Unlocked'
   directed_order_cancellation_notice:
     seq:
       - id: group
@@ -1370,7 +1370,7 @@ types:
       - id: status
         type: u1
         enum: status
-        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill) The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide'
+        doc: 'Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a ''Directed/Routed Order'' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill)'
       - id: verb_side
         type: u1
         enum: verb_side
@@ -1554,74 +1554,77 @@ enums:
       id: 'close_all_legs_or_single_instrument'
       doc: 'Close All Legs Or Single Instrument'
     0x4f:
-      id: 'open_all_legs_or_single_instrument_for_complex_orders_must_be_used_it_indicates_that_the_open_close_positions_are_specified_in_the_post_trading_instruction_field_for_legacy_support_the_following_values_are_still_supported_for_complex_orders'
-      doc: 'Open All Legs Or Single Instrument For Complex Orders Must Be Used It Indicates That The Open Close Positions Are Specified In The Post Trading Instruction Field For Legacy Support The Following Values Are Still Supported For Complex Orders'
+      id: 'open_all_legs_or_single_instrument'
+      doc: 'Open All Legs Or Single Instrument'
+    0x20:
+      id: 'open_close_positions_are_specified_in_the_post_trading_instruction_field'
+      doc: 'Open Close Positions Are Specified In The Post Trading Instruction Field'
     0x31:
-      id: 'legs_1_st_leg_open_2_nd_leg_close'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Close'
+      id: 'first_leg_open_second_leg_close'
+      doc: '1 St Leg Open 2 Nd Leg Close'
     0x32:
-      id: 'legs_1_st_leg_close_2_nd_leg_open'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Open'
+      id: 'first_leg_close_second_leg_open'
+      doc: '1 St Leg Close 2 Nd Leg Open'
     0x33:
-      id: 'legs_1_st_leg_open_2_nd_leg_open_3_rd_leg_close'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close'
+      id: 'first_leg_open_second_leg_open_third_leg_close'
+      doc: '1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close'
     0x34:
-      id: 'legs_1_st_leg_open_2_nd_leg_close_3_rd_leg_open'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open'
+      id: 'first_leg_open_second_leg_close_third_leg_open'
+      doc: '1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open'
     0x35:
-      id: 'legs_1_st_leg_open_2_nd_leg_close_3_rd_leg_close'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close'
+      id: 'first_leg_open_second_leg_close_third_leg_close'
+      doc: '1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close'
     0x36:
-      id: 'legs_1_st_leg_close_2_nd_leg_open_3_rd_leg_open'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open'
+      id: 'first_leg_close_second_leg_open_third_leg_open'
+      doc: '1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open'
     0x37:
-      id: 'legs_1_st_leg_close_2_nd_leg_open_3_rd_leg_close'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close'
+      id: 'first_leg_close_second_leg_open_third_leg_close'
+      doc: '1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close'
     0x38:
-      id: 'legs_1_st_leg_close_2_nd_leg_close_3_rd_leg_open'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open'
+      id: 'first_leg_close_second_leg_close_third_leg_open'
+      doc: '1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open'
     0x41:
-      id: 'legs_1_st_leg_open_2_nd_leg_open_3_rd_leg_open_4_th_leg_close'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close'
+      id: 'first_leg_open_second_leg_open_third_leg_open_fourth_leg_close'
+      doc: '1 St Leg Open 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close'
     0x42:
-      id: 'legs_1_st_leg_open_2_nd_leg_open_3_rd_leg_close_4_th_leg_open'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open'
+      id: 'first_leg_open_second_leg_open_third_leg_close_fourth_leg_open'
+      doc: '1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open'
     0x44:
-      id: 'legs_1_st_leg_open_2_nd_leg_open_3_rd_leg_close_4_th_leg_close'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close'
+      id: 'first_leg_open_second_leg_open_third_leg_close_fourth_leg_close'
+      doc: '1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close'
     0x45:
-      id: 'legs_1_st_leg_open_2_nd_leg_close_3_rd_leg_open_4_th_leg_open'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open'
+      id: 'first_leg_open_second_leg_close_third_leg_open_fourth_leg_open'
+      doc: '1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open'
     0x46:
-      id: 'legs_1_st_leg_open_2_nd_leg_close_3_rd_leg_open_4_th_leg_close'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close'
+      id: 'first_leg_open_second_leg_close_third_leg_open_fourth_leg_close'
+      doc: '1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close'
     0x47:
-      id: 'legs_1_st_leg_open_2_nd_leg_close_3_rd_leg_close_4_th_leg_open'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open'
+      id: 'first_leg_open_second_leg_close_third_leg_close_fourth_leg_open'
+      doc: '1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open'
     0x48:
-      id: 'legs_1_st_leg_open_2_nd_leg_close_3_rd_leg_close_4_th_leg_close'
-      doc: 'Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Close'
+      id: 'first_leg_open_second_leg_close_third_leg_close_fourth_leg_close'
+      doc: '1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Close'
     0x49:
-      id: 'legs_1_st_leg_close_2_nd_leg_open_3_rd_leg_open_4_th_leg_open'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Open'
+      id: 'first_leg_close_second_leg_open_third_leg_open_fourth_leg_open'
+      doc: '1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Open'
     0x4a:
-      id: 'legs_1_st_leg_close_2_nd_leg_open_3_rd_leg_open_4_th_leg_close'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close'
+      id: 'first_leg_close_second_leg_open_third_leg_open_fourth_leg_close'
+      doc: '1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close'
     0x4b:
-      id: 'legs_1_st_leg_close_2_nd_leg_open_3_rd_leg_close_4_th_leg_open'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open'
+      id: 'first_leg_close_second_leg_open_third_leg_close_fourth_leg_open'
+      doc: '1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open'
     0x4c:
-      id: 'legs_1_st_leg_close_2_nd_leg_open_3_rd_leg_close_4_th_leg_close'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close'
+      id: 'first_leg_close_second_leg_open_third_leg_close_fourth_leg_close'
+      doc: '1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close'
     0x4d:
-      id: 'legs_1_st_leg_close_2_nd_leg_close_3_rd_leg_open_4_th_leg_open'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open'
+      id: 'first_leg_close_second_leg_close_third_leg_open_fourth_leg_open'
+      doc: '1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open'
     0x4e:
-      id: 'legs_1_st_leg_close_2_nd_leg_close_3_rd_leg_open_4_th_leg_close'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close'
+      id: 'first_leg_close_second_leg_close_third_leg_open_fourth_leg_close'
+      doc: '1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close'
     0x50:
-      id: 'legs_1_st_leg_close_2_nd_leg_close_3_rd_leg_close_4_th_leg_open'
-      doc: 'Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open'
+      id: 'first_leg_close_second_leg_close_third_leg_close_fourth_leg_open'
+      doc: '1 St Leg Close 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open'
   hedge_spec:
     0x48:
       id: 'hedger'
@@ -1640,8 +1643,8 @@ enums:
       id: 'give_up_firm_will_be_defined_in_the_clearing_destination_field'
       doc: 'Give Up Firm Will Be Defined In The Clearing Destination Field'
     0x49:
-      id: 'both_cmta_and_give_up_firms_will_be_defined_in_the_post_trading_instruction_field_the_guide_states_no_width_for_this_type_one_character_is_inferred_from_the_values_it_states_each_of_which_is_one_character_wide'
-      doc: 'Both Cmta And Give Up Firms Will Be Defined In The Post Trading Instruction Field The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide'
+      id: 'both_cmta_and_give_up_firms_will_be_defined_in_the_post_trading_instruction_field'
+      doc: 'Both Cmta And Give Up Firms Will Be Defined In The Post Trading Instruction Field'
   type_of_cancellation:
     0x41:
       id: 'all'
@@ -1695,8 +1698,8 @@ enums:
       id: 'indicates_that_the_auction_type_as_mip'
       doc: 'Indicates That The Auction Type As Mip'
     0x20:
-      id: 'none_the_above_value_indicates_that_the_init_o_is_willing_to_surrender_a_portion_of_the_total_number_of_contracts'
-      doc: 'None The Above Value Indicates That The Init O Is Willing To Surrender A Portion Of The Total Number Of Contracts'
+      id: 'none'
+      doc: 'None'
   price_type:
     0x4c:
       id: 'limit_price_set_in_message'
@@ -1726,6 +1729,16 @@ enums:
     0x57:
       id: 'valid_for_the_current_session_order_only'
       doc: 'Valid For The Current Session Order Only'
+  quantity_sign:
+    0x2b:
+      id: 'add_the_incoming_quantity_to_the_booked_quantity'
+      doc: 'Add The Incoming Quantity To The Booked Quantity'
+    0x2d:
+      id: 'subtract_the_incoming_quantity_from_the_booked_quantity'
+      doc: 'Subtract The Incoming Quantity From The Booked Quantity'
+    0x3d:
+      id: 'replace_the_booked_quantity_with_the_incoming_quantity'
+      doc: 'Replace The Booked Quantity With The Incoming Quantity'
   enabled_y_yes_n_no:
     0x59:
       id: 'yes_field'
@@ -1751,6 +1764,9 @@ enums:
       id: 'standard_protection'
       doc: 'Standard Protection'
   status:
+    0x20:
+      id: 'order_put_in_the_order_book_having_possibly_been_partially_executed'
+      doc: 'Order Put In The Order Book Having Possibly Been Partially Executed'
     0x41:
       id: 'order_cancelled_by_the_trader_or_at_the_end_of_the_exposition_phase'
       doc: 'Order Cancelled By The Trader Or At The End Of The Exposition Phase'
@@ -1797,22 +1813,22 @@ enums:
       id: 'cancel_pending'
       doc: 'Cancel Pending'
     0x58:
-      id: 'order_executed_in_full_or_partially_and_the_remaining_part_could_not_be_put_in_the_order_book_fill_kill_the_guide_states_no_width_for_this_type_one_character_is_inferred_from_the_values_it_states_each_of_which_is_one_character_wide'
-      doc: 'Order Executed In Full Or Partially And The Remaining Part Could Not Be Put In The Order Book Fill Kill The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide'
+      id: 'order_executed_in_full_or_partially_and_the_remaining_part_could_not_be_put_in_the_order_book_fill_kill'
+      doc: 'Order Executed In Full Or Partially And The Remaining Part Could Not Be Put In The Order Book Fill Kill'
   trader_lock_out:
     0x4c:
       id: 'locked'
       doc: 'Locked'
     0x55:
-      id: 'unlocked_the_guide_states_no_width_for_this_type_one_character_is_inferred_from_the_values_it_states_each_of_which_is_one_character_wide'
-      doc: 'Unlocked The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide'
+      id: 'unlocked'
+      doc: 'Unlocked'
   risk_team_lock_out:
     0x4c:
       id: 'locked'
       doc: 'Locked'
     0x55:
-      id: 'unlocked_the_guide_states_no_width_for_this_type_one_character_is_inferred_from_the_values_it_states_each_of_which_is_one_character_wide'
-      doc: 'Unlocked The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide'
+      id: 'unlocked'
+      doc: 'Unlocked'
   group_state:
     0x42:
       id: 'post_session'
@@ -1864,8 +1880,8 @@ enums:
       id: 'floor_trade'
       doc: 'Floor Trade'
     0x44:
-      id: 'customer_cross_order_or_qualified_contingent_cross_order_applies_to_solicitation_facilitation_and_floor_trade_only'
-      doc: 'Customer Cross Order Or Qualified Contingent Cross Order Applies To Solicitation Facilitation And Floor Trade Only'
+      id: 'customer_cross_order_or_qualified_contingent_cross_order'
+      doc: 'Customer Cross Order Or Qualified Contingent Cross Order'
     0x67:
       id: 'contingent_trade_trade_was_not_controlled_against_the_nbbo'
       doc: 'Contingent Trade Trade Was Not Controlled Against The Nbbo'

@@ -446,7 +446,7 @@ types:
       - id: cboe_trade_timing_indicator
         type: u1
         enum: cboe_trade_timing_indicator
-        doc: '‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility'
+        doc: '‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility'
       - id: extended_trade_flags
         type: extended_trade_flags
         doc: 'Extended Trade Flags'
@@ -550,7 +550,7 @@ types:
       - id: cboe_trade_timing_indicator
         type: u1
         enum: cboe_trade_timing_indicator
-        doc: '‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility'
+        doc: '‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility'
       - id: extended_trade_flags
         type: extended_trade_flags
         doc: 'Extended Trade Flags'
@@ -897,8 +897,8 @@ enums:
       id: 'the_trade_was_reported_to_cboe_late_and_out_of_the_main_session'
       doc: 'The Trade Was Reported To Cboe Late And Out Of The Main Session'
     0x2d:
-      id: 'otherwise_note_2and_3are_not_valid_values_on_the_trade_reporting_facility'
-      doc: 'Otherwise Note 2and 3are Not Valid Values On The Trade Reporting Facility'
+      id: 'otherwise'
+      doc: 'Otherwise'
   negotiated_trade:
     0x31:
       id: 'negotiated_trade_in_liquid_financial_instruments'

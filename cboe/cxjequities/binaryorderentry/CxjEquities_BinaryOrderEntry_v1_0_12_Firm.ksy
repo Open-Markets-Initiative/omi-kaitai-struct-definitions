@@ -209,8 +209,7 @@ types:
         type: str_4_nullable
         doc: 'The four-character identifier of the trading firm'
       - id: mass_cancel_inst
-        type: str_16_nullable
-        doc: 'At least one character must be provided (Firm Filter)'
+        type: mass_cancel_inst
       - id: mass_cancel_id
         type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
@@ -225,6 +224,19 @@ types:
         repeat: expr
         repeat-expr: num_risk_group_id
         doc: 'Used to group orders for use in order purges where multiple orders can be cancelled by specifying a list of RiskGroupIDs'
+  mass_cancel_inst:
+    seq:
+      - id: firm_filter
+        type: u1
+        enum: firm_filter
+        doc: '1st character: Firm Filter'
+      - id: acknowledgement_style
+        type: u1
+        enum: acknowledgement_style
+        doc: '2nd character: Acknowledgement Style'
+      - id: instruction_details
+        type: str_14_nullable
+        doc: 'Characters after the 2nd, not specified'
   str_4_nullable:
     seq:
       - id: value
@@ -281,10 +293,10 @@ types:
         value: time / 1000000000 % 60
       millisecond:
         value: time / 1000000 % 1000
-  str_16_nullable:
+  str_14_nullable:
     seq:
       - id: value
-        size: 16
+        size: 14
     instances:
       text:
         value: value.to_s("ASCII")
@@ -430,6 +442,23 @@ enums:
     0x4e:
       id: 'leave_original_order_alone'
       doc: 'Leave Original Order Alone'
+  firm_filter:
+    0x41:
+      id: 'no_filtering_by_firm'
+      doc: 'No filtering by firm is performed'
+    0x46:
+      id: 'specified_trading_firm'
+      doc: 'All orders that were sent under the firm specified in TradingFirm will be cancelled'
+  acknowledgement_style:
+    0x4d:
+      id: 'individual_execution_reports'
+      doc: 'Individual Execution Reports are sent for each cancelled order (default)'
+    0x53:
+      id: 'single_purge_acknowledgement'
+      doc: 'Single Purge Acknowledgement sent once all cancels have been processed'
+    0x42:
+      id: 'execution_reports_and_purge_acknowledgement'
+      doc: 'Both individual Execution Reports and single Purge Acknowledgement will be sent'
   exchange_message_type:
     501:
       id: 'login_response_message'

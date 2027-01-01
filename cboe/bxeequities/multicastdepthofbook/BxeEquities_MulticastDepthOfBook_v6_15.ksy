@@ -779,8 +779,8 @@ enums:
       id: 'the_trade_was_reported_to_bats_late_and_out_of_the_main_session'
       doc: 'The Trade Was Reported To Bats Late And Out Of The Main Session'
     0x2d:
-      id: 'otherwise_note_this_flag_is_not_defined_by_mmt'
-      doc: 'Otherwise Note This Flag Is Not Defined By Mmt'
+      id: 'otherwise'
+      doc: 'Otherwise'
   negotiated_trade:
     0x4e:
       id: 'negotiated_trade'

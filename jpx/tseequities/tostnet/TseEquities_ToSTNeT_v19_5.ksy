@@ -71,13 +71,12 @@ types:
       - id: exchange_code
         type: u1
         enum: exchange_code
-        doc: 'Exchange the information belongs to. This section is a space in Control Message'
+        doc: 'Exchange the information belongs to. This section is a space in Control Message. Nullable, Not Applicable ='
       - id: session_distinction
         type: str
         size: 2
         encoding: ASCII
-        pad-right: 0x20
-        doc: 'Indicates the session in which the new information is generated. Set in Issue Real-time Message (FLEX Standard, ToSTNeT) and Index Message; for Issue Basic Message, Statistics Message and Control Message, spaces is set'
+        doc: 'Indicates the session in which the new information is generated. Set in Issue Real-time Message (FLEX Standard, ToSTNeT) and Index Message; for Issue Basic Message, Statistics Message and Control Message, spaces is set. Nullable, Not Applicable ='
       - id: issue_classification
         type: issue_classification
         doc: 'Set in issue realtime message and issue basic message. In the case of Control, Index and Statistics Message, space is set'
@@ -87,7 +86,7 @@ types:
           cases:
             '"01"': stock_issue_code
             '"02"': cb_issue_code
-            '""': blank_issue_code_value
+            '" "': blank_issue_code_value
             _: other_issue_code_value
   message_serial_no:
     seq:
@@ -98,11 +97,8 @@ types:
         pad-right: 0x20
         doc: 'Multicast group number, set in the first to third byte of the Message Serial No'
       - id: sequence_number
-        type: str
-        size: 8
-        encoding: ASCII
-        pad-right: 0x20
-        doc: 'Numbered in sequence, beginning with 00000001. Space is set in the case of Backup Information, All-Day Information or Issue Basic Information, and the requested serial number which was used for the UDP message is set in Retransmission'
+        type: str_8_nullable
+        doc: 'Numbered in sequence, beginning with 00000001. Space is set in the case of Backup Information, All-Day Information or Issue Basic Information, and the requested serial number which was used for the UDP message is set in Retransmission. Nullable, Not Applicable ='
   message_type:
     seq:
       - id: message_type_large_classification
@@ -126,11 +122,10 @@ types:
         type: str
         size: 2
         encoding: ASCII
-        pad-right: 0x20
-        doc: 'Large Classification of the Issue Classification Code'
+        doc: 'Large Classification of the Issue Classification Code. Nullable, Not Applicable ='
       - id: issue_classification_medium_classification
         type: str_2_nullable
-        doc: 'Medium Classification of the Issue Classification Code. Its meaning depends on the Large Classification: under 01 Stock-Related, 11 Prime Market (Domestic Stock) through 23 TOKYO PRO Market (Foreign Stock); under 02 CB-Related, 11 CB / 13 SW / 14 Exchangeable Bond'
+        doc: 'Medium Classification of the Issue Classification Code. Under Large Classification 01 Stock-Related: 11 Prime Market (Domestic Stock), 12 Standard Market (Domestic Stock), 13 Prime Market (Foreign Stock), 14 Growth Market (Domestic Stock), 15 Domestic Beneficiary Certificate of Investment Trust, 16 Foreign Beneficiary Certificate of Investment Trust, 17 Preferred Share, 18 Growth Market (Foreign Stock), 19 Investment Certificate, 21 Standard Market (Foreign Stock), 22 TOKYO PRO Market (Domestic Stock), 23 TOKYO PRO Market (Foreign Stock), 99 Test Issue. Under Large Classification 02 CB-Related: 11 CB, 13 SW (It is not used for time being), 14 Exchangeable Bond. Nullable, Not Applicable ='
   stock_issue_code:
     seq:
       - id: stock_space
@@ -391,6 +386,15 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'Issue Code for an Issue Classification Large Classification that 5.3.3 (6) does not list'
+  str_8_nullable:
+    seq:
+      - id: value
+        size: 8
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: text == "        "
   str_2_nullable:
     seq:
       - id: value
@@ -399,7 +403,7 @@ types:
       text:
         value: value.to_s("ASCII")
       is_null:
-        value: value[0] == 32
+        value: text == "  "
   hhmm_ascii_time:
     seq:
       - id: text
@@ -452,9 +456,6 @@ enums:
     0x30:
       id: 'other'
       doc: 'Do not use for the time being'
-    0x20:
-      id: 'control_message'
-      doc: 'This section is a space in Control Message'
   cb_reserved_code:
     0x34: 'sw'
     0x38:

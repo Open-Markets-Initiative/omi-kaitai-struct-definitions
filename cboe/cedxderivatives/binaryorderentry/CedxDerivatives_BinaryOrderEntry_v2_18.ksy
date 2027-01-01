@@ -12537,7 +12537,7 @@ enums:
       doc: 'PNAL (Clients are pending allocation)'
   order_origination:
     0x35:
-      id: 'dea_indicates_dea_activity_as_deemed_by_mi_fid_ii'
+      id: 'dea'
       doc: '(DEA). Indicates DEA activity (as deemed by MiFID II) is involved in this order.'
     0x30:
       id: 'non_dea'
@@ -12564,7 +12564,7 @@ enums:
       doc: 'Sponsored Access via Exchange API or FIX, provided by Executing Broker (For complex)'
     0x48:
       id: 'premium_algorithmic_trading_provider_billed_by_executing_broker'
-      doc: 'Premium Algorithmic Trading Provider, billed by Execut- ing Broker (For complex)'
+      doc: 'Premium Algorithmic Trading Provider, billed by Executing Broker (For complex)'
     0x44:
       id: 'other_including_other_provided_screen'
       doc: 'Other, including other-provided screen (For complex)'
@@ -12774,10 +12774,10 @@ enums:
       doc: 'New Quote, but may remove liquidity'
     0x64:
       id: 'modified_but_may_remove_liquidity'
-      doc: 'Modified, but may remove liquidity Cancellation:'
+      doc: 'Modified, but may remove liquidity'
     0x55:
       id: 'user_cancelled'
-      doc: 'User cancelled (zero size/price requested) Rejection:'
+      doc: 'User cancelled (zero size/price requested)'
     0x61:
       id: 'admin'
       doc: 'Admin'
@@ -12785,7 +12785,7 @@ enums:
       id: 'rejected_cannot_post'
       doc: 'Rejected, cannot post'
     0x66:
-      id: 'risk_management_firm_or_custom_group_id'
+      id: 'risk_management_firm_or_custom_group_id_level'
       doc: 'Risk management firm or Custom Group ID level'
     0x53:
       id: 'rejected_symbol_not_found'

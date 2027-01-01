@@ -1367,10 +1367,39 @@ enums:
     0x50:
       id: 'preserve_gtc_and_gtd_orders'
       doc: 'Preserve Gtc And Gtd Orders'
+  security_type:
+    0x46:
+      id: 'futures_only'
+      doc: 'Cancel orders (Futures only)'
+    0x4f:
+      id: 'options_only'
+      doc: 'Cancel orders (Options only)'
+    0x41:
+      id: 'all_futures_and_options'
+      doc: 'Cancel All Futures and Options orders (default)'
   size_modifier:
     0x52:
       id: 'reduced_size'
       doc: 'Reduce outstanding size of quote by the OrderQty provided'
+  lockout_reset:
+    0x53:
+      id: 'product_level'
+      doc: 'Product-level risk/lockout reset (Futures only)'
+    0x46:
+      id: 'firm_level'
+      doc: 'Firm-level risk/lockout reset (Futures only)'
+    0x43:
+      id: 'custom_group_id'
+      doc: 'CustomGroupId lockout reset (Futures only)'
+    0x52:
+      id: 'product_level_options'
+      doc: 'Product-level risk/lockout reset (Options only)'
+    0x49:
+      id: 'firm_level_options'
+      doc: 'Firm-level risk/lockout reset (Options only)'
+    0x44:
+      id: 'custom_group_id_options'
+      doc: 'CustomGroupId lockout reset (Options only)'
   leg_side:
     0x31:
       id: 'buy'

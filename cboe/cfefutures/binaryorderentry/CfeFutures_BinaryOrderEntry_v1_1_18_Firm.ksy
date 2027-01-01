@@ -395,8 +395,12 @@ types:
         type: u1
         enum: gtc_order_filter
         doc: 'Gtc Order Filter'
+      - id: security_type
+        type: u1
+        enum: security_type
+        doc: '6th character: Security Type'
       - id: instruction_details
-        type: str_11_nullable
+        type: str_10_nullable
         doc: 'Gtc Order Filter'
   purge_orders:
     seq:
@@ -562,10 +566,7 @@ types:
         type: str_16_nullable
         doc: 'Unique identifier for this Reset Risk request'
       - id: risk_reset
-        type: str
-        size: 8
-        encoding: ASCII
-        doc: 'Single Character Values (Values may be combined) S=Product-level risk/lockout reset (Futures only) F=Firm-level risk/lockout reset (Futures only) C=CustomGroupId lockout reset (Futures only) R=Product-level risk/lockout reset (Options only) I=Firm-level risk/lockout reset'
+        type: risk_reset
       - id: clearing_firm
         type: str_4_nullable
         doc: 'EFID that will clear the trade'
@@ -575,6 +576,14 @@ types:
       - id: custom_group_id
         type: u2
         doc: 'Used to group orders for use in mass cancels where multiple orders can be cancelled by specifying a list of CustomGroupIds'
+  risk_reset:
+    seq:
+      - id: lockout_reset
+        type: u1
+        enum: lockout_reset
+        repeat: expr
+        repeat-expr: 8
+        doc: 'One lockout to reset; codes may be combined, in any order'
   new_complex_instrument_option:
     seq:
       - id: cl_ord_id
@@ -712,15 +721,6 @@ types:
     seq:
       - id: value
         size: 2
-    instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: value[0] == 0
-  str_11_nullable:
-    seq:
-      - id: value
-        size: 11
     instances:
       text:
         value: value.to_s("ASCII")
@@ -945,10 +945,39 @@ enums:
     0x50:
       id: 'preserve_gtc_and_gtd_orders'
       doc: 'Preserve Gtc And Gtd Orders'
+  security_type:
+    0x46:
+      id: 'futures_only'
+      doc: 'Cancel orders (Futures only)'
+    0x4f:
+      id: 'options_only'
+      doc: 'Cancel orders (Options only)'
+    0x41:
+      id: 'all_futures_and_options'
+      doc: 'Cancel All Futures and Options orders (default)'
   size_modifier:
     0x52:
       id: 'reduced_size'
       doc: 'Reduce outstanding size of quote by the OrderQty provided'
+  lockout_reset:
+    0x53:
+      id: 'product_level'
+      doc: 'Product-level risk/lockout reset (Futures only)'
+    0x46:
+      id: 'firm_level'
+      doc: 'Firm-level risk/lockout reset (Futures only)'
+    0x43:
+      id: 'custom_group_id'
+      doc: 'CustomGroupId lockout reset (Futures only)'
+    0x52:
+      id: 'product_level_options'
+      doc: 'Product-level risk/lockout reset (Options only)'
+    0x49:
+      id: 'firm_level_options'
+      doc: 'Firm-level risk/lockout reset (Options only)'
+    0x44:
+      id: 'custom_group_id_options'
+      doc: 'CustomGroupId lockout reset (Options only)'
   leg_side:
     0x31:
       id: 'buy'

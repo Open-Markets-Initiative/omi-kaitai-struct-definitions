@@ -37,7 +37,9 @@ meta:
   endian: le
 
 doc: 'New York Stock Exchange New York Stock Exchange Equities Integrated Feed Refresh Pillar v2.5.h'
-doc-ref: https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Integrated_Feed_Client_Specification.pdf
+doc-ref:
+  - https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Integrated_Feed_Client_Specification.pdf
+  - https://www.nyse.com/market-data/real-time
 
 seq:
   - id: packet_header

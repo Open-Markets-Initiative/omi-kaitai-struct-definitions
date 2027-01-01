@@ -4082,7 +4082,7 @@ enums:
       id: 'auto_match_at_mid_point'
       doc: 'Auto match at midpoint'
     14:
-      id: 'continous_auction'
+      id: 'continuous_auction'
       doc: 'Continous Aution'
   fill_liquidity_ind:
     1:

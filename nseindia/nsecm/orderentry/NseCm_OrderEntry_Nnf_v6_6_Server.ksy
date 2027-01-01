@@ -853,8 +853,8 @@ types:
         type: s2
         doc: 'This field contains the settlement type'
       - id: freeze_percent
-        type: s2
-        doc: 'This field contains the volume freeze percent w.r.t'
+        type: decimal_s2_4
+        doc: 'This field contains the volume freeze percent w.r.t. Implied decimal with scale 1e-4'
       - id: credit_rating
         type: str
         size: 19
@@ -1587,6 +1587,13 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 32
+  decimal_s2_4:
+    seq:
+      - id: mantissa
+        type: s2
+    instances:
+      real:
+        value: mantissa / 10000.0
   str_8_nullable:
     seq:
       - id: value

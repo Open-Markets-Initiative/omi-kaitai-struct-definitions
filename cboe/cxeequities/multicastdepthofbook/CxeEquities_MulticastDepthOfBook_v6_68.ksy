@@ -864,8 +864,8 @@ enums:
       id: 'request_for_quotes'
       doc: 'Request For Quotes'
     0x37:
-      id: 'any_other_including_hybrid'
-      doc: 'Any Other Including Hybrid'
+      id: 'any_other_including_hybrid_original_esma_definition'
+      doc: 'Any Other Including Hybrid Original Esma Definition'
     0x38:
       id: 'hybrid_system_revised_esma_definition'
       doc: 'Hybrid System Revised Esma Definition'
@@ -911,8 +911,8 @@ enums:
       doc: 'On Demand Auction'
   ex_cum_dividend:
     0x45:
-      id: 'ex_cum_special_dividend_if_optionally_set_by_reporting_party'
-      doc: 'Ex Cum Special Dividend If Optionally Set By Reporting Party'
+      id: 'special_dividend_if_optionally_set_by_reporting_party'
+      doc: 'Special Dividend If Optionally Set By Reporting Party'
     0x2d:
       id: 'not_specified'
       doc: 'Not Specified'
@@ -991,46 +991,46 @@ enums:
   negotiated_trade:
     0x31:
       id: 'negotiated_trade_in_liquid_financial_instruments'
-      doc: 'Negotiated Trade In Liquid Financial Instruments'
+      doc: 'Nliq Negotiated Trade In Liquid Financial Instruments'
     0x32:
       id: 'negotiated_trade_in_illiquid_financial_instruments'
-      doc: 'Negotiated Trade In Illiquid Financial Instruments'
+      doc: 'Oilq Negotiated Trade In Illiquid Financial Instruments'
     0x33:
       id: 'negotiated_trade_subject_to_conditions_other_than_the_current_market_price'
-      doc: 'Negotiated Trade Subject To Conditions Other Than The Current Market Price'
+      doc: 'Pric Negotiated Trade Subject To Conditions Other Than The Current Market Price'
     0x4e:
-      id: 'negotiated_trade_where_none_of_the_above_apply'
-      doc: 'Negotiated Trade Where None Of The Above Apply'
+      id: 'negotiated_privately_but_reported_under_the_rules_of_a_trading_venue'
+      doc: 'Nego For Euesma Rts 2 Transactions Which Are Negotiated Privately But Reported Under The Rules Of A Trading Venue'
     0x34:
       id: 'pre_trade_transparency_waiver_for_illiquid_instrument_on_an_si'
-      doc: 'Pre Trade Transparency Waiver For Illiquid Instrument On An Si'
+      doc: 'Ilqd Pre Trade Transparency Waiver For Illiquid Instrument On An Si'
     0x35:
       id: 'pre_trade_transparency_waiver_for_above_standard_market_size_on_an_si'
-      doc: 'Pre Trade Transparency Waiver For Above Standard Market Size On An Si'
+      doc: 'Size Pre Trade Transparency Waiver For Above Standard Market Size On An Si'
     0x36:
       id: 'pre_trade_transparency_waivers_for_illiquid_instrument_on_an_si_and_above_standard_market_size_on_an_si'
-      doc: 'Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si'
+      doc: 'Ilqd Pre Trade Transparency Waiver For Illiquid Instrument On An Si Size Pre Trade Transparency Waiver For Above Standard Market Size On An Si'
     0x2d:
-      id: 'not_specified'
-      doc: 'Not Specified'
+      id: 'not_a_negotiated_trade'
+      doc: 'Not A Negotiated Trade'
     0x37:
-      id: 'ntls_negotiated_trade_larger_than_lis_brought_onto_a_venue'
+      id: 'negotiated_trade_larger_than_lis_brought_onto_a_venue'
       doc: 'Ntls Negotiated Trade Larger Than Lis Brought Onto A Venue'
     0x38:
-      id: 'netw_negotiated_trade_with_pre_trade_transparency_waiver'
+      id: 'negotiated_trade_with_pre_trade_transparency_waiver'
       doc: 'Netw Negotiated Trade With Pre Trade Transparency Waiver'
     0x39:
-      id: 'nliq_negotiated_trade_in_liquid_finan_ntls_negotiated_trade_larger_than_lis_cial_instruments_brought_onto_a_venue'
-      doc: 'Nliq Negotiated Trade In Liquid Finan Ntls Negotiated Trade Larger Than Lis Cial Instruments Brought Onto A Venue'
+      id: 'negotiated_trade_in_liquid_financial_instruments_and_larger_than_lis'
+      doc: 'Nliq Negotiated Trade In Liquid Financial Instruments Ntls Negotiated Trade Larger Than Lis Brought Onto A Venue'
     0x61:
-      id: 'oilq_negotiated_trade_in_illiquid_finan_ntls_negotiated_trade_larger_than_lis_cial_instruments_brought_onto_a_venue'
-      doc: 'Oilq Negotiated Trade In Illiquid Finan Ntls Negotiated Trade Larger Than Lis Cial Instruments Brought Onto A Venue'
+      id: 'negotiated_trade_in_illiquid_financial_instruments_and_larger_than_lis'
+      doc: 'Oilq Negotiated Trade In Illiquid Financial Instruments Ntls Negotiated Trade Larger Than Lis Brought Onto A Venue'
     0x62:
-      id: 'pric_negotiated_trade_subject_to_con_ntls_negotiated_trade_larger_than_lis_ditions_other_than_the_current_market_brought_onto_a_venue_price'
-      doc: 'Pric Negotiated Trade Subject To Con Ntls Negotiated Trade Larger Than Lis Ditions Other Than The Current Market Brought Onto A Venue Price'
+      id: 'negotiated_trade_subject_to_conditions_other_than_the_current_market_price_and_larger_than_lis'
+      doc: 'Pric Negotiated Trade Subject To Conditions Other Than The Current Market Price Ntls Negotiated Trade Larger Than Lis Brought Onto A Venue'
     0x63:
-      id: 'netw_negotiated_trade_with_pre_ntls_negotiated_trade_larger_than_lis_trade_transparency_waiver_brought_onto_a_venue'
-      doc: 'Netw Negotiated Trade With Pre Ntls Negotiated Trade Larger Than Lis Trade Transparency Waiver Brought Onto A Venue'
+      id: 'negotiated_trade_with_pre_trade_transparency_waiver_and_larger_than_lis'
+      doc: 'Netw Negotiated Trade With Pre Trade Transparency Waiver Ntls Negotiated Trade Larger Than Lis Brought Onto A Venue'
   crossing_trade:
     0x58:
       id: 'crossing_trade'
@@ -1050,43 +1050,43 @@ enums:
       doc: 'Not Specified'
   benchmark_reference_price_indicator:
     0x42:
-      id: 'benchmark_trade_if_optionally_set_by_reporting_party'
-      doc: 'Benchmark Trade If Optionally Set By Reporting Party'
+      id: 'benchmark_trade'
+      doc: 'Benc'
     0x53:
       id: 'reference_price_trade'
-      doc: 'Reference Price Trade'
+      doc: 'Rfpt'
     0x2d:
       id: 'not_specified'
       doc: 'Not Specified'
     0x43:
-      id: 'cont'
+      id: 'contingent_trade'
       doc: 'Cont'
     0x4d:
-      id: 'benc_cont'
+      id: 'benchmark_and_contingent_trade'
       doc: 'Benc Cont'
     0x4e:
-      id: 'port_cont'
+      id: 'portfolio_and_contingent_trade'
       doc: 'Port Cont'
     0x4f:
-      id: 'benc_port_cont'
+      id: 'benchmark_portfolio_and_contingent_trade'
       doc: 'Benc Port Cont'
     0x50:
-      id: 'port'
+      id: 'portfolio_trade'
       doc: 'Port'
     0x59:
-      id: 'benc_port'
+      id: 'benchmark_and_portfolio_trade'
       doc: 'Benc Port'
     0x31:
-      id: 'clse'
+      id: 'market_closing_price_trade'
       doc: 'Clse'
     0x32:
-      id: 'clse_port'
+      id: 'market_closing_price_and_portfolio_trade'
       doc: 'Clse Port'
     0x33:
-      id: 'clse_cont'
+      id: 'market_closing_price_and_contingent_trade'
       doc: 'Clse Cont'
     0x34:
-      id: 'clse_port_cont'
+      id: 'market_closing_price_portfolio_and_contingent_trade'
       doc: 'Clse Port Cont'
   off_book_automated_indicator:
     0x51:
@@ -1104,15 +1104,15 @@ enums:
       doc: 'Standard Trade For The Specified Market Mechanism Or Trading Mode'
     0x54:
       id: 'non_price_forming_trade'
-      doc: 'Non Price Forming Trade'
+      doc: 'Npft Non Price Forming Trade Formerly Known As Technical Trade'
     0x4a:
       id: 'trade_not_contributing_to_price_discovery_process'
-      doc: 'Trade Not Contributing To Price Discovery Process'
+      doc: 'Tncp Trade Not Contributing To Price Discovery Process Formerly Technical Trade'
     0x4e:
       id: 'price_is_currently_not_available_but_pending'
-      doc: 'Price Is Currently Not Available But Pending'
+      doc: 'Pndg Price Is Currently Not Available But Pending'
     0x5a:
-      id: 'noap_price_is_not_applicable'
+      id: 'price_is_not_applicable'
       doc: 'Noap Price Is Not Applicable'
   publication_mode_deferral_reason:
     0x31:
@@ -1120,24 +1120,24 @@ enums:
       doc: 'Trade Report Reported Late Without Permitted Deferral'
     0x32:
       id: 'deferral_trade_for_large_in_scale'
-      doc: 'Deferral Trade For Large In Scale'
+      doc: 'Lrgs'
     0x33:
       id: 'deferral_trade_for_illiquid_instrument'
-      doc: 'Deferral Trade For Illiquid Instrument'
+      doc: 'Ilqd'
     0x34:
       id: 'deferral_trade_for_size_specific'
-      doc: 'Deferral Trade For Size Specific'
+      doc: 'Size'
     0x35:
       id: 'deferral_trade_for_illiquid_instrument_and_size_specific'
-      doc: 'Deferral Trade For Illiquid Instrument And Size Specific'
+      doc: 'Ilqd Size'
     0x36:
       id: 'deferral_trade_for_illiquid_instrument_and_large_in_scale'
-      doc: 'Deferral Trade For Illiquid Instrument And Large In Scale'
+      doc: 'Lrgs Ilqd'
     0x2d:
-      id: 'not_specified'
-      doc: 'Not Specified'
+      id: 'not_specified_immediate_publication'
+      doc: 'Not Specified Immediate Publication'
     0x47:
-      id: 'deff'
+      id: 'deferral_trade_for_etcs_and_etns'
       doc: 'Deff'
   deferral_or_enrichment_type:
     0x31:
@@ -1179,27 +1179,27 @@ enums:
   duplicative_indicator:
     0x31:
       id: 'duplicative_trade_report'
-      doc: 'Duplicative Trade Report'
+      doc: 'Dupl'
     0x2d:
       id: 'unique_trade_report'
       doc: 'Unique Trade Report'
     0x32:
-      id: 'igrp'
+      id: 'intragroup_trade'
       doc: 'Igrp'
     0x33:
-      id: 'dupl_igrp'
+      id: 'duplicative_trade_report_and_intragroup_trade'
       doc: 'Dupl Igrp'
     0x34:
-      id: 'xbdt'
+      id: 'cross_border_duplicative_trade_report'
       doc: 'Xbdt'
     0x35:
-      id: 'dupl_xbdt'
+      id: 'duplicative_and_cross_border_duplicative_trade_report'
       doc: 'Dupl Xbdt'
     0x36:
-      id: 'dupl_xbdt_igrp'
+      id: 'duplicative_and_cross_border_duplicative_trade_report_and_intragroup_trade'
       doc: 'Dupl Xbdt Igrp'
     0x37:
-      id: 'xbdt_igrp'
+      id: 'cross_border_duplicative_trade_report_and_intragroup_trade'
       doc: 'Xbdt Igrp'
   trading_status:
     0x54:

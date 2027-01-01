@@ -3604,7 +3604,7 @@ enums:
       doc: 'Continuous Trading'
     5:
       id: 'post_trading'
-      doc: 'Post Trading 10 = Out of Main Session Trading'
+      doc: 'Post Trading'
     10:
       id: 'out_of_main_session_trading'
       doc: 'Out of Main Session Trading'
@@ -3624,7 +3624,7 @@ enums:
       doc: 'Cum Dividend (deprecated)'
     2:
       id: 'ex_dividend'
-      doc: 'Ex Dividend (deprecated) 13 = Special Dividend (SDIV)'
+      doc: 'Ex Dividend (deprecated)'
     13:
       id: 'special_dividend'
       doc: 'Special Dividend (SDIV)'
@@ -3681,7 +3681,7 @@ enums:
       doc: 'Pre-Trade Transparency Waiver for Illiquid Instrument (for SI only) (ILQD)'
     0x35:
       id: 'pre_trade_transparency_waiver_for_above_standard_market_size'
-      doc: 'Pre-Trade Transparency Waiver for Above Standard Mar- ket Size (for SI only) (SIZE)'
+      doc: 'Pre-Trade Transparency Waiver for Above Standard Market Size (for SI only) (SIZE)'
     0x42:
       id: 'pre_trade_transparency_waiver_for_illiquid_instrument_and_for_above_standard_market_size'
       doc: 'Pre-Trade Transparency Waiver for Illiquid Instrument (for SI only) (ILQD) AND Pre-Trade Transparency Waiver for Above Standard Market Size (for SI only) (SIZE) Each Pre-Trade Transparency Waiver is represented by a dis- tinct value that can be requested individually. Waivers that can be applied together are represented by a value that indi- cates both waivers being set together. Based upon what is requested, the system calculates which of these are valid. The business confirmation contains the waiver(s) that have been appplied.'
@@ -3729,6 +3729,6 @@ enums:
       id: 'accepted_in_response_to_a_quote_message'
       doc: 'Accepted in response to a Quote message'
     0x31:
-      id: 'cancelled_in_response_to_a_quote_cancel'
+      id: 'cancelled_in_response_to_a_quote_cancel_message'
       doc: 'Cancelled in response to a QuoteCancel message'
 

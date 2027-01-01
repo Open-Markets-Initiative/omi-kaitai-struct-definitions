@@ -473,10 +473,10 @@ enums:
       doc: 'The Trade Now Message is used to request that an order remove against any available shares of locking contra-side orders. Usage of the Trade Now Message will not affect order priority on the book'
   event_code:
     0x53:
-      id: 'start_of_day_this_is_always_the_first_message_each_day'
+      id: 'start_of_day'
       doc: 'Start of Day — This is always the first message each day. It indicates that NASDAQ is open and ready to start accepting orders.'
     0x45:
-      id: 'end_of_day_this_indicates_that_nasdaq_is_now_closed_and_will_not_accept_any_new_orders_or_replaces_in_this_session'
+      id: 'end_of_day'
       doc: 'End of Day — This indicates that NASDAQ is now closed and will not accept any new orders or replaces in this session. There will be no further executions during this session; however, it is still possible to receive Broken Trade Messages and Canceled Order Messages'
   order_state:
     0x4c:

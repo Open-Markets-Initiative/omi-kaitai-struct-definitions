@@ -1045,9 +1045,6 @@ enums:
       id: 'cancel_both'
       doc: 'Cancel Both'
   unique_id_level:
-    0x4e:
-      id: 'none'
-      doc: 'Do not prevent match at any level'
     0x46:
       id: 'tph'
       doc: 'Tph'
@@ -1155,6 +1152,16 @@ enums:
     0x52:
       id: 'reduced_size'
       doc: 'Reduce outstanding size of quote by the OrderQty provided'
+  lockout_reset:
+    0x53:
+      id: 'product_level'
+      doc: 'Product-level risk/lockout reset'
+    0x46:
+      id: 'firm_level'
+      doc: 'Firm-level lockout reset'
+    0x43:
+      id: 'custom_group_id'
+      doc: 'CustomGroupId lockout reset'
   exchange_message_type:
     501:
       id: 'login_response_message'

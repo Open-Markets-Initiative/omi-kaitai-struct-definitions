@@ -28,8 +28,7 @@
         }
       },
       "packet.solaframe.messageheader.sequencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messageheader.messagetype": {
@@ -170,8 +169,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.endoftransmissionmessage.time": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -183,8 +181,7 @@
         }
       },
       "packet.solaframe.messagebody.circuitassurancemessage.time": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -196,8 +193,7 @@
         }
       },
       "packet.solaframe.messagebody.systemtimestampmessage.tradingenginetimestamp": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -250,8 +246,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optiontrademessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontrademessage.instrumentdescription.strikepricefractionindicator": {
@@ -259,13 +254,11 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontrademessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontrademessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontrademessage.volume": {
@@ -283,8 +276,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontrademessage.tradeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontrademessage.tradepricefractionindicator": {
@@ -296,8 +288,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontrademessage.netchange": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontrademessage.netchangefractionindicator": {
@@ -308,8 +299,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optiontrademessage.timestamp": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -382,8 +372,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumenttrademessage.tradeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumenttrademessage.tradepricefractionindicator": {
@@ -395,8 +384,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumenttrademessage.netchange": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumenttrademessage.netchangefractionindicator": {
@@ -407,8 +395,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.complexorderinstrumenttrademessage.timestamp": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -455,8 +442,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optionrequestforquotemessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionrequestforquotemessage.instrumentdescription.strikepricefractionindicator": {
@@ -464,13 +450,11 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionrequestforquotemessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionrequestforquotemessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionrequestforquotemessage.requestedsize": {
@@ -533,8 +517,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optionquotemessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionquotemessage.instrumentdescription.strikepricefractionindicator": {
@@ -542,18 +525,15 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionquotemessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionquotemessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionquotemessage.bidpricequotenumeric": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionquotemessage.bidpricefractionindicator": {
@@ -575,8 +555,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionquotemessage.askpricequotenumeric": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionquotemessage.askpricefractionindicator": {
@@ -665,8 +644,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderquotemessage.bidpricequotenumeric": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderquotemessage.bidpricefractionindicator": {
@@ -692,8 +670,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderquotemessage.askpricequotenumeric": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderquotemessage.askpricefractionindicator": {
@@ -770,8 +747,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.groupopeningtimemessage.scheduledtime": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -857,8 +833,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.instrumentdescription.strikepricefractionindicator": {
@@ -866,13 +841,11 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.instrumentstatusmarker": {
@@ -880,8 +853,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.numberoflevels": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.marketdepthlevel": {
@@ -902,8 +874,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.marketdepthlevel.bidpricequotenumeric": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.marketdepthlevel.bidpricefractionindicator": {
@@ -939,8 +910,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.marketdepthlevel.askpricequotenumeric": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionmarketdepthmessage.marketdepthlevel.askpricefractionindicator": {
@@ -1000,8 +970,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketdepthmessage.numberoflevels": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketdepthmessage.complexmarketdepthlevel": {
@@ -1028,8 +997,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketdepthmessage.complexmarketdepthlevel.bidpricequotenumeric": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketdepthmessage.complexmarketdepthlevel.bidpricefractionindicator": {
@@ -1069,8 +1037,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketdepthmessage.complexmarketdepthlevel.askpricequotenumeric": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketdepthmessage.complexmarketdepthlevel.askpricefractionindicator": {
@@ -1149,8 +1116,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optiontradecancellationmessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontradecancellationmessage.instrumentdescription.strikepricefractionindicator": {
@@ -1158,13 +1124,11 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontradecancellationmessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontradecancellationmessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontradecancellationmessage.volume": {
@@ -1182,8 +1146,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontradecancellationmessage.tradeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optiontradecancellationmessage.tradepricefractionindicator": {
@@ -1194,8 +1157,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optiontradecancellationmessage.timestamp": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -1265,8 +1227,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordertradecancellationmessage.tradeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordertradecancellationmessage.tradepricefractionindicator": {
@@ -1277,8 +1238,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.complexordertradecancellationmessage.timestamp": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -1340,8 +1300,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.instrumentdescription.strikepricefractionindicator": {
@@ -1349,13 +1308,11 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.strikepricecurrency": {
@@ -1363,18 +1320,15 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.maximumnumberofcontractsperorder": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.minimumnumberofcontractsperorder": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.maximumthresholdprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.maximumthresholdpricefractionindicator": {
@@ -1382,8 +1336,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.minimumthresholdprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.minimumthresholdpricefractionindicator": {
@@ -1391,8 +1344,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.tickincrement": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optioninstrumentkeysmessage.tickincrementfractionindicator": {
@@ -1491,8 +1443,7 @@
         "trimmed": 30
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.deliverymonth": {
@@ -1500,18 +1451,15 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.maxnumberofcontractsperorder": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.minnumberofcontractsperorder": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.maxthresholdpricesign": {
@@ -1519,8 +1467,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.maxthresholdprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.maxthresholdpricefractionindicator": {
@@ -1532,8 +1479,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.minthresholdprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.minthresholdpricefractionindicator": {
@@ -1541,8 +1487,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.tickincrement": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.tickincrementfractionindicator": {
@@ -1572,8 +1517,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.numberoflegs": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.instrumentleg": {
@@ -1588,8 +1532,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.instrumentleg.legratio": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinstrumentkeysmessage.instrumentleg.legsymbol": {
@@ -1622,8 +1565,7 @@
         "trimmed": 79
       },
       "packet.solaframe.messagebody.bulletinsmessage.continuemarker": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage": {
@@ -1686,8 +1628,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optionsummarymessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.instrumentdescription.strikepricefractionindicator": {
@@ -1695,18 +1636,15 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.bidprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.bidpricefractionindicator": {
@@ -1728,8 +1666,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.askprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.askpricefractionindicator": {
@@ -1751,8 +1688,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.lastprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.lastpricefractionindicator": {
@@ -1796,8 +1732,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.netchange": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.netchangefractionindicator": {
@@ -1805,8 +1740,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.openprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.openpricefractionindicator": {
@@ -1814,8 +1748,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.highprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.highpricefractionindicator": {
@@ -1823,8 +1756,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.lowprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.lowpricefractionindicator": {
@@ -1853,8 +1785,7 @@
         "trimmed": 10
       },
       "packet.solaframe.messagebody.optionsummarymessage.referenceprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionsummarymessage.referencepricefractionindicator": {
@@ -1907,8 +1838,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.bidprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.bidpricefractionindicator": {
@@ -1934,8 +1864,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.askprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.askpricefractionindicator": {
@@ -1961,8 +1890,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.lastprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.lastpricefractionindicator": {
@@ -1974,8 +1902,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.openprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.openpricefractionindicator": {
@@ -1987,8 +1914,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.highprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.highpricefractionindicator": {
@@ -2000,8 +1926,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.lowprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.lowpricefractionindicator": {
@@ -2013,8 +1938,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.netchange": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordersummarymessage.netchangefractionindicator": {
@@ -2063,8 +1987,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.endofsalesmessage.time": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -2117,8 +2040,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.instrumentdescription.strikepricefractionindicator": {
@@ -2126,23 +2048,19 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.improvementphasesequentialnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.initialorderprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.initialorderpricefractionindicator": {
@@ -2165,13 +2083,11 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.improvementprocessexpiryduration": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.minimumquantityforimprovementorder": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.optionimprovementprocessbeginningmessage.percentageassuredtoinitialorder": {
@@ -2214,8 +2130,7 @@
         "trimmed": 30
       },
       "packet.solaframe.messagebody.complexorderimprovementprocessbeginningmessagemessage.improvementphasesequentialnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderimprovementprocessbeginningmessagemessage.initialorderpricesign": {
@@ -2223,8 +2138,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderimprovementprocessbeginningmessagemessage.initialorderprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderimprovementprocessbeginningmessagemessage.initialorderpricefractionindicator": {
@@ -2247,13 +2161,11 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderimprovementprocessbeginningmessagemessage.improvementprocessexpiryduration": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderimprovementprocessbeginningmessagemessage.minimumquantityforimprovementorder": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderimprovementprocessbeginningmessagemessage.percentageassuredtoinitialorder": {
@@ -2313,8 +2225,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.instrumentdescription.strikepricefractionindicator": {
@@ -2322,13 +2233,11 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.orderside": {
@@ -2340,8 +2249,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.limitenteredforanorder": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.limitfractionindicator": {
@@ -2349,18 +2257,15 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.orderquantity": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.ordersequencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.improvementphasesequentialnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.typeofclearingaccount": {
@@ -2371,8 +2276,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.marketsheetinitialandimprovementordermessage.endoftheexposition": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -2434,8 +2338,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketsheetinitialandimprovementordermessage.limitenteredforanorder": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketsheetinitialandimprovementordermessage.limitfractionindicator": {
@@ -2443,18 +2346,15 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketsheetinitialandimprovementordermessage.orderquantity": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketsheetinitialandimprovementordermessage.ordersequencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketsheetinitialandimprovementordermessage.improvementphasesequentialnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexordermarketsheetinitialandimprovementordermessage.typeofclearingaccount": {
@@ -2465,8 +2365,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.complexordermarketsheetinitialandimprovementordermessage.endoftheexposition": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "path": [
           "text"
         ],
@@ -2525,8 +2424,7 @@
         "read": "none"
       },
       "packet.solaframe.messagebody.initialandimprovementordermessage.instrumentdescription.strikeprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.initialandimprovementordermessage.instrumentdescription.strikepricefractionindicator": {
@@ -2534,23 +2432,19 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.initialandimprovementordermessage.instrumentdescription.expiryyear": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.initialandimprovementordermessage.instrumentdescription.expiryday": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.initialandimprovementordermessage.deletiontype": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.initialandimprovementordermessage.ordersequencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.initialandimprovementordermessage.improvementorderside": {
@@ -2558,8 +2452,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.initialandimprovementordermessage.improvementphasesequentialnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.initialandimprovementordermessage.auctiontype": {
@@ -2589,13 +2482,11 @@
         "trimmed": 30
       },
       "packet.solaframe.messagebody.complexorderinitialandimprovementordermessage.deletiontype": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinitialandimprovementordermessage.ordersequencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinitialandimprovementordermessage.orderside": {
@@ -2603,8 +2494,7 @@
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinitialandimprovementordermessage.improvementphasesequentialnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.solaframe.messagebody.complexorderinitialandimprovementordermessage.auctiontype": {

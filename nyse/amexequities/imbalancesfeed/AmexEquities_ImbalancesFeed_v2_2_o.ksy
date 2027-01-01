@@ -37,7 +37,9 @@ meta:
   endian: le
 
 doc: 'New York Stock Exchange Nyse Amex Equities Imbalances Feed Pillar v2.2.o'
-doc-ref: https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Order_Imbalances_Client_Specification.pdf
+doc-ref:
+  - https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Order_Imbalances_Client_Specification.pdf
+  - https://www.nyse.com/market-data/real-time
 
 seq:
   - id: packet_header

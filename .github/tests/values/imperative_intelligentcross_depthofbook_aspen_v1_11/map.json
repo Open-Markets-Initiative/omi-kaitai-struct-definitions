@@ -17,8 +17,7 @@
         }
       },
       "packet.packetheader.marketdayidentifier": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
         "encoding": "ASCII"
       },
       "packet.packetheader.feedidentifier": {

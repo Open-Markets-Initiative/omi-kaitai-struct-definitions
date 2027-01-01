@@ -1215,8 +1215,7 @@ types:
         type: decimal_s8_4
         doc: 'Stop price. Implied decimal with scale 1e-4'
       - id: routing_inst
-        type: str_4_nullable
-        doc: 'Routing Instruction'
+        type: routing_inst
       - id: rout_strategy
         type: str_6_nullable
         doc: 'Routing Strategy'
@@ -1296,14 +1295,29 @@ types:
   prevent_match:
     seq:
       - id: mtp_modifier
-        type: str_1_nullable
+        type: u1
+        enum: mtp_modifier
         doc: 'Instrument type filter'
       - id: unique_id_level
-        type: str_1_nullable
+        type: u1
+        enum: unique_id_level
         doc: 'Gtc Order Filter'
       - id: trading_group_id
         type: str_1_nullable
         doc: 'Trading Group Id'
+  routing_inst:
+    seq:
+      - id: routing_type
+        type: u1
+        enum: routing_type
+        doc: '1st character'
+      - id: routing_modifier
+        type: u1
+        enum: routing_modifier
+        doc: '2nd character (C1, C2, and EDGX only for simple instruments)'
+      - id: routing_reserved
+        type: str_2_nullable
+        doc: '3rd and 4th characters, not specified'
   done_for_day_message:
     seq:
       - id: in_flight
@@ -1756,6 +1770,32 @@ enums:
     0x4c:
       id: 'non_trading_permit_holder_affiliate'
       doc: 'Non Trading Permit Holder Affiliate'
+  routing_type:
+    0x42:
+      id: 'book_only'
+      doc: 'Book Only (will remove from local book)'
+    0x50:
+      id: 'post_only'
+      doc: 'Post Only'
+    0x52:
+      id: 'routable'
+      doc: 'Routable'
+    0x53:
+      id: 'super_aggressive'
+      doc: 'Super Aggressive - Cross or Lock (order will be removed from the book and routed to any quote that is locking or crossing the order)'
+    0x58:
+      id: 'aggressive'
+      doc: 'Aggressive - Cross Only (order will be removed from the book and routed to any quote that is crossing the order)'
+    0x44:
+      id: 'complex_book_only'
+      doc: 'Complex Book Only, allowed to interact with other complex orders only'
+  routing_modifier:
+    0x4c:
+      id: 'do_not_expose_order'
+      doc: 'Do Not Expose order via Step-Up Mechanism (SUM), or via Complex Options Auction (COA) for complex instruments'
+    0x53:
+      id: 'expose_order'
+      doc: 'Expose order via Step Up Mechanism (SUM), or via Complex Options Auction (COA) for complex instruments'
   display_indicator:
     0x56:
       id: 'default_field'
@@ -1769,6 +1809,32 @@ enums:
     0x52:
       id: 'reject_the_order_if_it_cannot_be_booked_and_displayed_without_adjustment'
       doc: 'Reject The Order If It Cannot Be Booked And Displayed Without Adjustment'
+  mtp_modifier:
+    0x4e:
+      id: 'cancel_newest'
+      doc: 'Cancel Newest'
+    0x4f:
+      id: 'cancel_oldest'
+      doc: 'Cancel Oldest'
+    0x42:
+      id: 'cancel_both'
+      doc: 'Cancel Both'
+    0x53:
+      id: 'cancel_smallest'
+      doc: 'Cancel Smallest'
+    0x44:
+      id: 'decrement_larger_cancel_smaller'
+      doc: 'Decrement larger / Cancel Smaller'
+    0x64:
+      id: 'decrement_larger_cancel_smaller_leaves_qty_only'
+      doc: 'Same as D above, but only decrement LeavesQty. Do not restate OrderQty.'
+  unique_id_level:
+    0x46:
+      id: 'firm'
+      doc: 'Prevent Match at Firm (Member) Level'
+    0x4d:
+      id: 'efid'
+      doc: 'Prevent Match at EFID Level'
   put_or_call:
     0x30:
       id: 'put'
@@ -2092,6 +2158,53 @@ enums:
     0x41:
       id: 'fixed_underlying_ask_price_or_index_level'
       doc: 'Complex orders only'
+  clearing_firm_filter:
+    0x41:
+      id: 'no_filtering_by_clearing_firm'
+      doc: 'No filtering by clearing firm relationship is performed'
+    0x46:
+      id: 'specified_clearing_firm'
+      doc: 'All orders that were sent under the clearing relationship specified in ClearingFirm field'
+  acknowledgement_style:
+    0x4d:
+      id: 'order_cancelled_messages'
+      doc: 'Order Cancelled messages are sent for each cancelled order (default)'
+    0x53:
+      id: 'single_acknowledgement'
+      doc: 'A single Mass Cancel Acknowledgement or Purge Acknowledgement message is sent once all cancels have been processed'
+    0x42:
+      id: 'order_cancelled_and_acknowledgement'
+      doc: 'Both individual Order Cancelled and Mass Cancel Acknowledgement (or Purge Acknowledgement) messages will be sent'
+    0x41:
+      id: 'purge_acknowledgement_and_purge_notifications'
+      doc: 'A single Purge Acknowledgement message is sent to the purge port and one Purge Notification message for each matching unit with cancelled orders is sent to the order entry ports that originated those orders'
+    0x49:
+      id: 'purge_acknowledgement_per_matching_unit'
+      doc: 'A single Purge Acknowledgement message is sent for each matching unit impacted in a multi-unit cancel'
+  lockout_instruction:
+    0x4e:
+      id: 'no_lockout'
+      doc: 'No lockout (default)'
+    0x4c:
+      id: 'lockout'
+      doc: 'Lockout until a corresponding risk reset is received'
+  instrument_type_filter:
+    0x42:
+      id: 'single_leg_and_complex_orders'
+      doc: 'Cancel both single leg and complex orders (default)'
+    0x53:
+      id: 'single_leg_orders_only'
+      doc: 'Cancel single leg orders only'
+    0x43:
+      id: 'complex_orders_only'
+      doc: 'Cancel complex orders only'
+  gtc_order_filter:
+    0x43:
+      id: 'cancel_gtc_and_gtd_orders'
+      doc: 'Cancel GTC and GTD orders (default)'
+    0x50:
+      id: 'preserve_gtc_and_gtd_orders'
+      doc: 'Don''t cancel (preserve) GTC and GTD orders'
   cancel_orig_on_reject:
     0x4e:
       id: 'leave_original_order_alone'
@@ -2119,6 +2232,25 @@ enums:
     0x52:
       id: 'reduce_outstanding_size_of_quote_by_the_order_qty_provided'
       doc: 'Reduce Outstanding Size Of Quote By The Order Qty Provided'
+  lockout_reset:
+    0x53:
+      id: 'risk_root'
+      doc: 'Risk Root level risk/lockout reset, with counter reset'
+    0x46:
+      id: 'efid'
+      doc: 'EFID level risk/lockout reset, with counter reset'
+    0x43:
+      id: 'custom_group_id'
+      doc: 'CustomGroupID lockout reset, with counter reset'
+    0x47:
+      id: 'efid_group'
+      doc: 'EFID Group level risk/lockout reset, with counter reset'
+    0x54:
+      id: 'risk_root_self_imposed'
+      doc: 'Risk Root-level self-imposed lockout reset, without counter reset'
+    0x45:
+      id: 'efid_self_imposed'
+      doc: 'EFID self-imposed lockout reset, without counter reset'
   multileg_reporting_type:
     0x31:
       id: 'single_leg_instrument'

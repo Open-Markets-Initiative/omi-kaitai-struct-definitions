@@ -116,7 +116,7 @@ types:
         doc: 'ISIN Code'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
@@ -164,7 +164,7 @@ types:
         doc: 'ISIN Code'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
@@ -215,7 +215,7 @@ types:
         doc: 'Business Date'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
@@ -3441,6 +3441,12 @@ types:
         encoding: ASCII
         pad-right: 0x20
         doc: 'A Representative Issue to Calculate Base Price'
+      - id: allowance_offset_type_code
+        type: str
+        size: 1
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Allowance Offset Type Code'
       - id: an_issue_of_which_base_price_is_settled_with_a_todays_single_price
         type: str
         size: 1

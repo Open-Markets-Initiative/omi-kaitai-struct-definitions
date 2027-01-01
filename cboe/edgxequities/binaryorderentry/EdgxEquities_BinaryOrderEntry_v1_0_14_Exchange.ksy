@@ -760,6 +760,38 @@ enums:
     0x52:
       id: 'riskless_principal'
       doc: 'Riskless Principal'
+  routing_type:
+    0x42:
+      id: 'book_only'
+      doc: 'Book Only (not routable, will remove from local book)'
+    0x50:
+      id: 'post_only'
+      doc: 'Post Only (not routable)'
+    0x52:
+      id: 'routable'
+      doc: 'Routable'
+    0x53:
+      id: 'super_aggressive'
+      doc: 'Super Aggressive - Cross or Lock (order will be removed from the book and routed to any away quote that is locking or crossing the order). May remove liquidity after posting.'
+    0x58:
+      id: 'aggressive'
+      doc: 'Aggressive - Cross or Lock (order will be removed from the book and routed to any away quote that is locking or crossing the order)'
+    0x4b:
+      id: 'super_aggressive_when_odd_lot'
+      doc: 'Super Aggressive When Odd Lot (routable order will be automatically assigned Super Aggressive status when it becomes an odd lot)'
+    0x41:
+      id: 'post_to_away'
+      doc: 'Post to Away (a limit order that will post remainder to an away venue specified in ExDestination for applicable routing strategies)'
+    0x4e:
+      id: 'non_displayed_swap'
+      doc: 'Non-Displayed Swap - Book only, Hidden order that may remove liquidity after posting. Requires DisplayIndicator = I.'
+  routing_modifier:
+    0x44:
+      id: 'eligible_to_route_to_drt'
+      doc: 'Eligible to route to DRT'
+    0x4c:
+      id: 'route_to_displayed_markets_only'
+      doc: 'Route to displayed markets only'
   display_indicator:
     0x56:
       id: 'default_field'
@@ -797,6 +829,35 @@ enums:
     0x4e:
       id: 'no_rescrape_at_limit'
       doc: 'Applicable only to fully routable, IOC orders (RoutingInst = R and TimeInForce = 3). After walking the price to the limit, there will be no final scrape at Cboe and the cancel reason code will state X (Expired) rather than N (No Liquidity).'
+  mtp_modifier:
+    0x4e:
+      id: 'cancel_newest'
+      doc: 'Cancel Newest'
+    0x4f:
+      id: 'cancel_oldest'
+      doc: 'Cancel Oldest'
+    0x42:
+      id: 'cancel_both'
+      doc: 'Cancel Both'
+    0x53:
+      id: 'cancel_smallest'
+      doc: 'Cancel Smallest'
+    0x44:
+      id: 'decrement_larger_cancel_smaller'
+      doc: 'Decrement larger / Cancel Smaller'
+    0x64:
+      id: 'decrement_larger_cancel_smaller_leaves_qty_only'
+      doc: 'Same as D above, but only decrement LeavesQty. Do not restate OrderQty.'
+  unique_id_level:
+    0x46:
+      id: 'firm'
+      doc: 'Prevent Match at Firm (Member) Level'
+    0x4d:
+      id: 'mpid'
+      doc: 'Prevent Match at MPID Level'
+    0x58:
+      id: 'affiliate_or_sponsored_participant'
+      doc: 'Prevent Match at the Affiliate (Exchange Member) or Sponsored Participant Level'
   locate_reqd:
     0x4e:
       id: 'client_affirms_ability_to_borrow_default'
@@ -898,6 +959,31 @@ enums:
     0x32:
       id: 'periodic_auction_eligible'
       doc: 'Periodic Auction Eligible'
+  short_routing_inst:
+    0x42:
+      id: 'book_only'
+      doc: 'Book Only (not routable, will remove from local book)'
+    0x50:
+      id: 'post_only'
+      doc: 'Post Only (not routable)'
+    0x52:
+      id: 'routable'
+      doc: 'Routable'
+    0x53:
+      id: 'super_aggressive'
+      doc: 'Super Aggressive - Cross or Lock (order will be removed from the book and routed to any away quote that is locking or crossing the order). May remove liquidity after posting.'
+    0x58:
+      id: 'aggressive'
+      doc: 'Aggressive - Cross or Lock (order will be removed from the book and routed to any away quote that is locking or crossing the order)'
+    0x4b:
+      id: 'super_aggressive_when_odd_lot'
+      doc: 'Super Aggressive When Odd Lot (routable order will be automatically assigned Super Aggressive status when it becomes an odd lot)'
+    0x41:
+      id: 'post_to_away'
+      doc: 'Post to Away (a limit order that will post remainder to an away venue specified in ExDestination for applicable routing strategies)'
+    0x4e:
+      id: 'non_displayed_swap'
+      doc: 'Non-Displayed Swap - Book only, Hidden order that may remove liquidity after posting. Requires DisplayIndicator = I.'
   cancel_orig_on_reject:
     0x4e:
       id: 'leave_original_order_alone'
@@ -905,6 +991,40 @@ enums:
     0x59:
       id: 'cancel_original_order_if_modification_fails'
       doc: 'Cancel Original Order If Modification Fails'
+  mpid_filter:
+    0x41:
+      id: 'no_filtering_by_mpid'
+      doc: 'No filtering by MPID is performed'
+    0x46:
+      id: 'specified_clearing_firm'
+      doc: 'All orders that were sent under the clearing relationship specified in ClearingFirm field'
+  acknowledgement_style:
+    0x4d:
+      id: 'order_cancelled_messages'
+      doc: 'Order Cancelled messages are sent for each cancelled order (default)'
+    0x53:
+      id: 'single_purge_acknowledgment'
+      doc: 'A single Purge Acknowledgment message is sent once all cancels have been processed'
+    0x42:
+      id: 'order_cancelled_and_purge_acknowledgment'
+      doc: 'Both individual Order Cancelled and Purge Acknowledgment messages will be sent'
+  lockout_instruction:
+    0x4e:
+      id: 'no_lockout'
+      doc: 'No lockout (default)'
+    0x4c:
+      id: 'lockout'
+      doc: 'Lockout until corresponding RiskReset received'
+  lockout_reset:
+    0x53:
+      id: 'symbol'
+      doc: 'Symbol level lockout reset'
+    0x46:
+      id: 'mpid'
+      doc: 'MPID level lockout reset'
+    0x43:
+      id: 'risk_group_id'
+      doc: 'RiskGroupID lockout reset'
   exchange_message_type:
     501:
       id: 'login_response_message'

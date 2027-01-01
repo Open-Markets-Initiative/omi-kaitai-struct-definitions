@@ -315,8 +315,9 @@ types:
         enum: capacity
         if: number_of_new_order_v_2_bitfields >= 2 and new_order_v_2_bitfield_2.new_order_v_2_bitfield_2_capacity
       - id: routing_inst
-        type: str_4_nullable
+        type: routing_inst
         if: number_of_new_order_v_2_bitfields >= 2 and new_order_v_2_bitfield_2.new_order_v_2_bitfield_2_routing_inst
+        doc: 'Routing instruction, read by character position'
       - id: account
         type: str_16_nullable
         if: number_of_new_order_v_2_bitfields >= 3 and new_order_v_2_bitfield_3.new_order_v_2_bitfield_3_account
@@ -355,6 +356,7 @@ types:
         if: number_of_new_order_v_2_bitfields >= 5 and new_order_v_2_bitfield_5.new_order_v_2_bitfield_5_investor_id
       - id: executor_id
         type: u4
+        enum: executor_id
         if: number_of_new_order_v_2_bitfields >= 5 and new_order_v_2_bitfield_5.new_order_v_2_bitfield_5_executor_id
       - id: order_origination
         type: u1
@@ -369,12 +371,15 @@ types:
         if: number_of_new_order_v_2_bitfields >= 7 and new_order_v_2_bitfield_7.new_order_v_2_bitfield_7_custom_group_id
       - id: client_qualified_role
         type: u1
+        enum: client_qualified_role
         if: number_of_new_order_v_2_bitfields >= 7 and new_order_v_2_bitfield_7.new_order_v_2_bitfield_7_client_qualified_role
       - id: investor_qualified_role
         type: u1
+        enum: investor_qualified_role
         if: number_of_new_order_v_2_bitfields >= 7 and new_order_v_2_bitfield_7.new_order_v_2_bitfield_7_investor_qualified_role
       - id: executor_qualified_role
         type: u1
+        enum: executor_qualified_role
         if: number_of_new_order_v_2_bitfields >= 7 and new_order_v_2_bitfield_7.new_order_v_2_bitfield_7_executor_qualified_role
   new_order_v_2_bitfield_1:
     meta:
@@ -556,6 +561,24 @@ types:
         type: b1
       - id: new_order_v_2_bitfield_9_drill_thru_protection
         type: b1
+  routing_inst:
+    seq:
+      - id: routing_destination
+        type: u1
+        enum: routing_destination
+        doc: '1st character: the target destination'
+      - id: routing_modifier
+        type: u1
+        enum: routing_modifier
+        doc: '2nd character: the book or sweep'
+      - id: price_improvement
+        type: u1
+        enum: price_improvement
+        doc: '3rd character: price improvement for Cboe Periodic Auction Book (BP, BL and BM) limit orders only'
+      - id: dark_on_expiry
+        type: u1
+        enum: dark_on_expiry
+        doc: '4th character: dark-on-expiry for Periodic Auction Book and Dark Periodic Sweep orders'
   cancel_order_v_2_message:
     seq:
       - id: orig_cl_ord_id
@@ -864,7 +887,8 @@ types:
         type: u8
         if: number_of_trade_capture_report_v_2_bitfields >= 2 and trade_capture_report_v_2_bitfield_2.trade_capture_report_v_2_bitfield_2_trade_id
       - id: venue_type
-        type: str_1_nullable
+        type: u1
+        enum: venue_type
         if: number_of_trade_capture_report_v_2_bitfields >= 2 and trade_capture_report_v_2_bitfield_2.trade_capture_report_v_2_bitfield_2_venue_type
       - id: trading_session_sub_id
         type: u1
@@ -872,15 +896,19 @@ types:
         if: number_of_trade_capture_report_v_2_bitfields >= 3 and trade_capture_report_v_2_bitfield_3.trade_capture_report_v_2_bitfield_3_trading_session_sub_id
       - id: match_type
         type: u1
+        enum: match_type
         if: number_of_trade_capture_report_v_2_bitfields >= 3 and trade_capture_report_v_2_bitfield_3.trade_capture_report_v_2_bitfield_3_match_type
       - id: trd_sub_type
         type: u1
+        enum: trd_sub_type
         if: number_of_trade_capture_report_v_2_bitfields >= 3 and trade_capture_report_v_2_bitfield_3.trade_capture_report_v_2_bitfield_3_trd_sub_type
       - id: secondary_trd_type
         type: u1
+        enum: secondary_trd_type
         if: number_of_trade_capture_report_v_2_bitfields >= 3 and trade_capture_report_v_2_bitfield_3.trade_capture_report_v_2_bitfield_3_secondary_trd_type
       - id: trade_price_condition
         type: u1
+        enum: trade_price_condition
         if: number_of_trade_capture_report_v_2_bitfields >= 3 and trade_capture_report_v_2_bitfield_3.trade_capture_report_v_2_bitfield_3_trade_price_condition
       - id: trade_publish_indicator
         type: u1
@@ -945,6 +973,7 @@ types:
         if: number_of_trade_capture_report_v_2_bitfields >= 6 and trade_capture_report_v_2_bitfield_6.trade_capture_report_v_2_bitfield_6_intra_firm_trade_ind
       - id: tertiary_trd_type
         type: u1
+        enum: tertiary_trd_type
         if: number_of_trade_capture_report_v_2_bitfields >= 6 and trade_capture_report_v_2_bitfield_6.trade_capture_report_v_2_bitfield_6_tertiary_trd_type
   trade_capture_report_v_2_bitfield_1:
     meta:
@@ -1303,6 +1332,7 @@ types:
         if: number_of_return_bitfields >= 10 and order_acknowledgment_v_2_return_bitfield_10.order_acknowledgment_v_2_return_bitfield_10_waiver_type
       - id: client_qualified_role
         type: u1
+        enum: client_qualified_role
         if: number_of_return_bitfields >= 10 and order_acknowledgment_v_2_return_bitfield_10.order_acknowledgment_v_2_return_bitfield_10_client_qualified_role
       - id: client_id
         type: u4
@@ -1313,6 +1343,7 @@ types:
         if: number_of_return_bitfields >= 11 and order_acknowledgment_v_2_return_bitfield_11.order_acknowledgment_v_2_return_bitfield_11_investor_id
       - id: executor_id
         type: u4
+        enum: executor_id
         if: number_of_return_bitfields >= 11 and order_acknowledgment_v_2_return_bitfield_11.order_acknowledgment_v_2_return_bitfield_11_executor_id
       - id: order_origination
         type: u1
@@ -1324,9 +1355,11 @@ types:
         if: number_of_return_bitfields >= 11 and order_acknowledgment_v_2_return_bitfield_11.order_acknowledgment_v_2_return_bitfield_11_algorithmic_indicator
       - id: investor_qualified_role
         type: u1
+        enum: investor_qualified_role
         if: number_of_return_bitfields >= 11 and order_acknowledgment_v_2_return_bitfield_11.order_acknowledgment_v_2_return_bitfield_11_investor_qualified_role
       - id: executor_qualified_role
         type: u1
+        enum: executor_qualified_role
         if: number_of_return_bitfields >= 11 and order_acknowledgment_v_2_return_bitfield_11.order_acknowledgment_v_2_return_bitfield_11_executor_qualified_role
   order_acknowledgment_v_2_return_bitfield_1:
     meta:
@@ -1889,6 +1922,7 @@ types:
         if: number_of_return_bitfields >= 9 and order_rejected_v_2_return_bitfield_9.order_rejected_v_2_return_bitfield_9_liquidity_provision
       - id: client_qualified_role
         type: u1
+        enum: client_qualified_role
         if: number_of_return_bitfields >= 10 and order_rejected_v_2_return_bitfield_10.order_rejected_v_2_return_bitfield_10_client_qualified_role
       - id: client_id
         type: u4
@@ -1899,6 +1933,7 @@ types:
         if: number_of_return_bitfields >= 11 and order_rejected_v_2_return_bitfield_11.order_rejected_v_2_return_bitfield_11_investor_id
       - id: executor_id
         type: u4
+        enum: executor_id
         if: number_of_return_bitfields >= 11 and order_rejected_v_2_return_bitfield_11.order_rejected_v_2_return_bitfield_11_executor_id
       - id: order_origination
         type: u1
@@ -1910,9 +1945,11 @@ types:
         if: number_of_return_bitfields >= 11 and order_rejected_v_2_return_bitfield_11.order_rejected_v_2_return_bitfield_11_algorithmic_indicator
       - id: investor_qualified_role
         type: u1
+        enum: investor_qualified_role
         if: number_of_return_bitfields >= 11 and order_rejected_v_2_return_bitfield_11.order_rejected_v_2_return_bitfield_11_investor_qualified_role
       - id: executor_qualified_role
         type: u1
+        enum: executor_qualified_role
         if: number_of_return_bitfields >= 11 and order_rejected_v_2_return_bitfield_11.order_rejected_v_2_return_bitfield_11_executor_qualified_role
   order_rejected_v_2_return_bitfield_1:
     meta:
@@ -2486,6 +2523,7 @@ types:
         if: number_of_return_bitfields >= 10 and order_modified_v_2_return_bitfield_10.order_modified_v_2_return_bitfield_10_waiver_type
       - id: client_qualified_role
         type: u1
+        enum: client_qualified_role
         if: number_of_return_bitfields >= 10 and order_modified_v_2_return_bitfield_10.order_modified_v_2_return_bitfield_10_client_qualified_role
       - id: client_id
         type: u4
@@ -2496,6 +2534,7 @@ types:
         if: number_of_return_bitfields >= 11 and order_modified_v_2_return_bitfield_11.order_modified_v_2_return_bitfield_11_investor_id
       - id: executor_id
         type: u4
+        enum: executor_id
         if: number_of_return_bitfields >= 11 and order_modified_v_2_return_bitfield_11.order_modified_v_2_return_bitfield_11_executor_id
       - id: order_origination
         type: u1
@@ -2507,9 +2546,11 @@ types:
         if: number_of_return_bitfields >= 11 and order_modified_v_2_return_bitfield_11.order_modified_v_2_return_bitfield_11_algorithmic_indicator
       - id: investor_qualified_role
         type: u1
+        enum: investor_qualified_role
         if: number_of_return_bitfields >= 11 and order_modified_v_2_return_bitfield_11.order_modified_v_2_return_bitfield_11_investor_qualified_role
       - id: executor_qualified_role
         type: u1
+        enum: executor_qualified_role
         if: number_of_return_bitfields >= 11 and order_modified_v_2_return_bitfield_11.order_modified_v_2_return_bitfield_11_executor_qualified_role
   order_modified_v_2_return_bitfield_1:
     meta:
@@ -3107,6 +3148,7 @@ types:
         if: number_of_return_bitfields >= 10 and order_restated_v_2_return_bitfield_10.order_restated_v_2_return_bitfield_10_waiver_type
       - id: client_qualified_role
         type: u1
+        enum: client_qualified_role
         if: number_of_return_bitfields >= 10 and order_restated_v_2_return_bitfield_10.order_restated_v_2_return_bitfield_10_client_qualified_role
       - id: client_id
         type: u4
@@ -3117,6 +3159,7 @@ types:
         if: number_of_return_bitfields >= 11 and order_restated_v_2_return_bitfield_11.order_restated_v_2_return_bitfield_11_investor_id
       - id: executor_id
         type: u4
+        enum: executor_id
         if: number_of_return_bitfields >= 11 and order_restated_v_2_return_bitfield_11.order_restated_v_2_return_bitfield_11_executor_id
       - id: order_origination
         type: u1
@@ -3128,9 +3171,11 @@ types:
         if: number_of_return_bitfields >= 11 and order_restated_v_2_return_bitfield_11.order_restated_v_2_return_bitfield_11_algorithmic_indicator
       - id: investor_qualified_role
         type: u1
+        enum: investor_qualified_role
         if: number_of_return_bitfields >= 11 and order_restated_v_2_return_bitfield_11.order_restated_v_2_return_bitfield_11_investor_qualified_role
       - id: executor_qualified_role
         type: u1
+        enum: executor_qualified_role
         if: number_of_return_bitfields >= 11 and order_restated_v_2_return_bitfield_11.order_restated_v_2_return_bitfield_11_executor_qualified_role
   order_restated_v_2_return_bitfield_1:
     meta:
@@ -4202,6 +4247,7 @@ types:
         if: number_of_return_bitfields >= 10 and order_cancelled_v_2_return_bitfield_10.order_cancelled_v_2_return_bitfield_10_waiver_type
       - id: client_qualified_role
         type: u1
+        enum: client_qualified_role
         if: number_of_return_bitfields >= 10 and order_cancelled_v_2_return_bitfield_10.order_cancelled_v_2_return_bitfield_10_client_qualified_role
       - id: client_id
         type: u4
@@ -4212,6 +4258,7 @@ types:
         if: number_of_return_bitfields >= 11 and order_cancelled_v_2_return_bitfield_11.order_cancelled_v_2_return_bitfield_11_investor_id
       - id: executor_id
         type: u4
+        enum: executor_id
         if: number_of_return_bitfields >= 11 and order_cancelled_v_2_return_bitfield_11.order_cancelled_v_2_return_bitfield_11_executor_id
       - id: order_origination
         type: u1
@@ -4223,9 +4270,11 @@ types:
         if: number_of_return_bitfields >= 11 and order_cancelled_v_2_return_bitfield_11.order_cancelled_v_2_return_bitfield_11_algorithmic_indicator
       - id: investor_qualified_role
         type: u1
+        enum: investor_qualified_role
         if: number_of_return_bitfields >= 11 and order_cancelled_v_2_return_bitfield_11.order_cancelled_v_2_return_bitfield_11_investor_qualified_role
       - id: executor_qualified_role
         type: u1
+        enum: executor_qualified_role
         if: number_of_return_bitfields >= 11 and order_cancelled_v_2_return_bitfield_11.order_cancelled_v_2_return_bitfield_11_executor_qualified_role
   order_cancelled_v_2_return_bitfield_1:
     meta:
@@ -4766,6 +4815,7 @@ types:
         if: number_of_return_bitfields >= 10 and cancel_rejected_v_2_return_bitfield_10.cancel_rejected_v_2_return_bitfield_10_waiver_type
       - id: client_qualified_role
         type: u1
+        enum: client_qualified_role
         if: number_of_return_bitfields >= 10 and cancel_rejected_v_2_return_bitfield_10.cancel_rejected_v_2_return_bitfield_10_client_qualified_role
       - id: client_id
         type: u4
@@ -4776,6 +4826,7 @@ types:
         if: number_of_return_bitfields >= 11 and cancel_rejected_v_2_return_bitfield_11.cancel_rejected_v_2_return_bitfield_11_investor_id
       - id: executor_id
         type: u4
+        enum: executor_id
         if: number_of_return_bitfields >= 11 and cancel_rejected_v_2_return_bitfield_11.cancel_rejected_v_2_return_bitfield_11_executor_id
       - id: order_origination
         type: u1
@@ -4787,9 +4838,11 @@ types:
         if: number_of_return_bitfields >= 11 and cancel_rejected_v_2_return_bitfield_11.cancel_rejected_v_2_return_bitfield_11_algorithmic_indicator
       - id: investor_qualified_role
         type: u1
+        enum: investor_qualified_role
         if: number_of_return_bitfields >= 11 and cancel_rejected_v_2_return_bitfield_11.cancel_rejected_v_2_return_bitfield_11_investor_qualified_role
       - id: executor_qualified_role
         type: u1
+        enum: executor_qualified_role
         if: number_of_return_bitfields >= 11 and cancel_rejected_v_2_return_bitfield_11.cancel_rejected_v_2_return_bitfield_11_executor_qualified_role
   cancel_rejected_v_2_return_bitfield_1:
     meta:
@@ -5370,8 +5423,9 @@ types:
         type: str_2_nullable
         if: number_of_return_bitfields >= 8 and order_execution_v_2_return_bitfield_8.order_execution_v_2_return_bitfield_8_fee_code
       - id: routing_inst
-        type: str_4_nullable
+        type: routing_inst
         if: number_of_return_bitfields >= 8 and order_execution_v_2_return_bitfield_8.order_execution_v_2_return_bitfield_8_routing_inst
+        doc: 'Routing instruction, read by character position'
       - id: liquidity_provision
         type: u1
         enum: liquidity_provision
@@ -5382,6 +5436,7 @@ types:
         if: number_of_return_bitfields >= 10 and order_execution_v_2_return_bitfield_10.order_execution_v_2_return_bitfield_10_waiver_type
       - id: client_qualified_role
         type: u1
+        enum: client_qualified_role
         if: number_of_return_bitfields >= 10 and order_execution_v_2_return_bitfield_10.order_execution_v_2_return_bitfield_10_client_qualified_role
       - id: client_id
         type: u4
@@ -5392,6 +5447,7 @@ types:
         if: number_of_return_bitfields >= 11 and order_execution_v_2_return_bitfield_11.order_execution_v_2_return_bitfield_11_investor_id
       - id: executor_id
         type: u4
+        enum: executor_id
         if: number_of_return_bitfields >= 11 and order_execution_v_2_return_bitfield_11.order_execution_v_2_return_bitfield_11_executor_id
       - id: order_origination
         type: u1
@@ -5403,9 +5459,11 @@ types:
         if: number_of_return_bitfields >= 11 and order_execution_v_2_return_bitfield_11.order_execution_v_2_return_bitfield_11_algorithmic_indicator
       - id: investor_qualified_role
         type: u1
+        enum: investor_qualified_role
         if: number_of_return_bitfields >= 11 and order_execution_v_2_return_bitfield_11.order_execution_v_2_return_bitfield_11_investor_qualified_role
       - id: executor_qualified_role
         type: u1
+        enum: executor_qualified_role
         if: number_of_return_bitfields >= 11 and order_execution_v_2_return_bitfield_11.order_execution_v_2_return_bitfield_11_executor_qualified_role
   order_execution_v_2_return_bitfield_1:
     meta:
@@ -8916,6 +8974,67 @@ enums:
     0x52:
       id: 'riskless_principal'
       doc: 'Riskless Principal (maps to ’MTCH’)'
+  routing_destination:
+    0x42:
+      id: 'cboe_only'
+      doc: 'Cboe Only (default)'
+    0x50:
+      id: 'cboe_only_post_only'
+      doc: 'Cboe Only - Post Only (will reject rather than remove visible liquidity)'
+    0x55:
+      id: 'dark_sweep'
+      doc: 'Dark Sweep (interbook)'
+    0x75:
+      id: 'dark_lit'
+      doc: 'Dark Lit (best price)'
+    0x57:
+      id: 'lit_sweep_best_price'
+      doc: 'Lit Sweep (interbook, best price)'
+    0x58:
+      id: 'lit_sweep_sequential'
+      doc: 'Lit Sweep (interbook, sequential)'
+  routing_modifier:
+    0x44:
+      id: 'cboe_dark_book_only'
+      doc: 'BD = Cboe Dark Book Only (hidden midpoint peg orders only)'
+    0x41:
+      id: 'cboe_automatic_dark_routed'
+      doc: 'BA = Cboe Automatic Dark Routed (routes to Cboe Integrated Book if order is Large In Scale (LIS) or is not a midpoint order, otherwise routes midpoint non-LIS orders to Cboe Dark Book)'
+    0x50:
+      id: 'cboe_periodic_auction_book'
+      doc: 'BP = Cboe Periodic Auction book'
+    0x48:
+      id: 'dark_periodic_sweep'
+      doc: 'BH = Dark Periodic Sweep (midpoint peg orders)'
+    0x55:
+      id: 'cboe_closing_cross'
+      doc: 'BU = Cboe Closing Cross'
+    0x4c:
+      id: 'periodic_lit_sweep'
+      doc: 'BL = Periodic Lit Sweep'
+    0x4d:
+      id: 'dark_periodic_lit_sweep'
+      doc: 'BM = Dark Periodic Lit Sweep'
+  price_improvement:
+    0x4e:
+      id: 'none'
+      doc: 'None (implied if 3rd char is not specified)'
+    0x4c:
+      id: 'limit'
+      doc: 'Limit (1-tick inside the limit price)'
+    0x54:
+      id: 'far_touch'
+      doc: 'Far-touch (least aggressive of 1-tick inside the EBBO far-touch or limit price)'
+    0x42:
+      id: 'both'
+      doc: 'Both (least aggressive of 1-tick inside far-touch or 1-tick inside limit)'
+  dark_on_expiry:
+    0x4e:
+      id: 'none'
+      doc: 'None (implied if 4th char is not specified)'
+    0x44:
+      id: 'dark_on_expiry'
+      doc: 'Dark-on-Expiry'
   display_indicator:
     0x58:
       id: 'displayed_order'
@@ -8956,9 +9075,13 @@ enums:
     2:
       id: 'pnal'
       doc: 'PNAL (Clients are pending allocation)'
+  executor_id:
+    3:
+      id: 'nore'
+      doc: 'NORE (Timing and location of the execution determined by the client of the Participant)'
   order_origination:
     0x35:
-      id: 'dea_indicates_dea_activity_as_deemed_by_mi_fid_ii'
+      id: 'dea'
       doc: '(DEA). Indicates DEA activity (as deemed by MiFID II) is involved in this order.'
     0x30:
       id: 'non_dea'
@@ -8970,6 +9093,33 @@ enums:
     0x59:
       id: 'algorithm_was_involved'
       doc: 'Algorithm was involved (ALGO).'
+  client_qualified_role:
+    0:
+      id: 'none'
+      doc: 'None - Only applicable if using a reserved value for ClientID'
+    23:
+      id: 'firm_or_legal_entity'
+      doc: 'Firm or legal entity (LEI)'
+    24:
+      id: 'natural_person'
+      doc: 'Natural person'
+  investor_qualified_role:
+    22:
+      id: 'algorithm'
+      doc: 'Algorithm'
+    24:
+      id: 'natural_person'
+      doc: 'Natural person'
+  executor_qualified_role:
+    0:
+      id: 'none'
+      doc: 'None - Only applicable if using a reserved value for ExecutorID'
+    22:
+      id: 'algorithm'
+      doc: 'Algorithm'
+    24:
+      id: 'natural_person'
+      doc: 'Natural person'
   cancel_orig_on_reject:
     0x4e:
       id: 'leave_original_order_alone'
@@ -9013,6 +9163,10 @@ enums:
     3:
       id: 'release'
       doc: 'Release'
+  venue_type:
+    0x4f:
+      id: 'off_book'
+      doc: 'OffBook'
   trading_session_sub_id:
     2:
       id: 'scheduled_opening_auction'
@@ -9034,7 +9188,38 @@ enums:
       doc: 'Continuous Trading'
     5:
       id: 'post_trading'
-      doc: 'Post Trading 10 = Out of Main Session Trading'
+      doc: 'Post Trading'
+    10:
+      id: 'out_of_main_session_trading'
+      doc: 'Out of Main Session Trading'
+  match_type:
+    3:
+      id: 'trade_reporting_on_exchange'
+      doc: 'Trade Reporting (On-Exchange)'
+  trd_sub_type:
+    37:
+      id: 'agency_cross_trade'
+      doc: 'Agency Cross trade (deprecated for BXE, CXE, and UK APA)'
+  secondary_trd_type:
+    64:
+      id: 'benchmark_trade'
+      doc: 'Benchmark Trade (BENC)'
+    50:
+      id: 'portfolio_trade'
+      doc: 'Portfolio Trade (PORT) - Effective 1 December 2025, on BXE and CXE, if this is set for a RTS 2 non-equity Package Trade (Transaction Category = Z), the PORT value will be ignored, as TPAC and PORT are mutually exclusive.'
+    61:
+      id: 'rfmd_give_up_trade'
+      doc: 'RFMD Give-up Trade (GIVE)'
+    65:
+      id: 'contingent_transaction'
+      doc: 'Contingent Transaction (CONT)'
+    67:
+      id: 'benchmark_transactions_executed_at_the_market_close_price'
+      doc: 'Benchmark Transactions Executed At the Market Close Price (CLSE) (Only supported on BXE and CXE)'
+  trade_price_condition:
+    13:
+      id: 'special_dividend'
+      doc: 'Special Dividend (SDIV)'
   trade_publish_indicator:
     0:
       id: 'do_not_publish'
@@ -9060,8 +9245,8 @@ enums:
       id: 'submit_for_all_new_trade_reports'
       doc: '(Submit) for all new trade reports'
     6:
-      id: 'trade_report_cancel_to_cancel_any_acknowledged_but'
-      doc: '(Trade Report Cancel) to cancel any acknowledged, but not confirmed trade reports entered where TradeHan- dlingInstruction = 2'
+      id: 'trade_report_cancel'
+      doc: '(Trade Report Cancel) to cancel any acknowledged, but not confirmed trade reports entered where TradeHandlingInstruction = 2'
   order_category:
     0:
       id: 'not_a_negotiated_trade'
@@ -9071,8 +9256,11 @@ enums:
       doc: 'Privately Negotiated Trade On return fields, this field indicates whether Cboe deems the trade as utilising the Negotiated Transaction waiver under Mi- FID.'
   price_formation:
     0x33:
-      id: 'negotiated_trade_subject_to_conditions_other_than_the'
-      doc: 'Negotiated Trade Subject to Conditions Other Than The Current Market Price (PRIC) Please note that this is not needed or supported on BXE or CXE. For MMT Level 3.8 ’Contribution to Price Formation or the Price Discovery Process’, supported values are: Not specified or P = Plain-Vanilla Trade'
+      id: 'negotiated_trade_subject_to_conditions_other_than_the_current_market_price'
+      doc: 'Negotiated Trade Subject to Conditions Other Than The Current Market Price (PRIC) Please note that this is not needed or supported on BXE or CXE.'
+    0x50:
+      id: 'plain_vanilla_trade'
+      doc: 'Plain-Vanilla Trade'
     0x54:
       id: 'non_price_forming_trade'
       doc: 'Non-Price Forming Trade (NPFT) Effective 1 December 2025, on BXE and CXE, this value will be ignored if used on a RTS2 instrument.'
@@ -9083,6 +9271,22 @@ enums:
     0x59:
       id: 'is_an_intragroup_transaction'
       doc: 'Is an intra-group transaction'
+  tertiary_trd_type:
+    64:
+      id: 'benchmark_trade'
+      doc: 'Benchmark Trade (BENC)'
+    50:
+      id: 'portfolio_trade'
+      doc: 'Portfolio Trade (PORT) - Effective 1 December 2025, on BXE and CXE, if this is set for a RTS 2 non-equity Package Trade (Transaction Category = Z), the PORT value will be ignored, as TPAC and PORT are mutually exclusive.'
+    61:
+      id: 'rfmd_give_up_trade'
+      doc: 'RFMD Give-up Trade (GIVE)'
+    65:
+      id: 'contingent_transaction'
+      doc: 'Contingent Transaction (CONT)'
+    67:
+      id: 'benchmark_transactions_executed_at_the_market_close_price'
+      doc: 'Benchmark Transactions Executed At the Market Close Price (CLSE) (Only supported on BXE and CXE)'
   base_liquidity_indicator:
     0x41:
       id: 'added_liquidity'
@@ -9153,7 +9357,7 @@ enums:
       id: 'negotiated_trade_in_illiquid_instrument'
       doc: 'Negotiated Trade in Illiquid Instrument (OILQ)'
     0x32:
-      id: 'negotiated_trade_subject_to_conditions_other_than_the'
+      id: 'negotiated_trade_subject_to_conditions_other_than_the_current_market_price'
       doc: 'Negotiated Trade Subject to Conditions Other Than the Current Market Price (PRIC)'
     0x33:
       id: 'reference_price'
@@ -9162,11 +9366,11 @@ enums:
       id: 'order_management_facility'
       doc: 'Order Management Facility (Iceberg) (Pre-Trade Trans- parency Waiver)'
     0x38:
-      id: 'negotiated_trade_subject_to_a_pre_trade_transparency'
+      id: 'negotiated_trade_subject_to_a_pre_trade_transparency_waiver'
       doc: 'Negotiated Trade Subject to a Pre-Trade Transparency Waiver (NETW) (replaces NLIQ, OLIQ, and PRIC for BXE and CXE only)'
     0x63:
-      id: 'negotiated_trade_that_is_large_in_scale_subject_to_a_pre'
-      doc: 'Negotiated Trade that is Large In Scale Subject to a Pre- Trade Transparency Waiver (NTLS) (Implies NETW)'
+      id: 'negotiated_trade_that_is_large_in_scale_subject_to_a_pre_trade_transparency_waiver'
+      doc: 'Negotiated Trade that is Large In Scale Subject to a Pre-Trade Transparency Waiver (NTLS) (Implies NETW)'
     0x39:
       id: 'large_in_scale'
       doc: 'Large In Scale (Pre-Trade Transparency Waiver) On BXE and CXE, NETW (8) replaces NLIQ, OILQ, PRIC. If the negotiated trade is large in scale, then NTLS (c) applies too.'

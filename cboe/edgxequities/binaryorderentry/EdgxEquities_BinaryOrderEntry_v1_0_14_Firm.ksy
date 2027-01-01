@@ -155,8 +155,7 @@ types:
         enum: capacity
         doc: 'Order capacity'
       - id: routing_inst
-        type: str_4_nullable
-        doc: 'Routing instruction'
+        type: routing_inst
       - id: account
         type: str_16_nullable
         doc: 'Reflected back on execution reports associated with this order'
@@ -171,8 +170,7 @@ types:
         type: decimal_s8_6
         doc: 'Optional signed value added to the result of peg calculation. Implied decimal with scale 1e-6'
       - id: prevent_match
-        type: str_3_nullable
-        doc: 'Three characters: MTP Modifier, Unique ID Level and Trading Group ID'
+        type: prevent_match
       - id: locate_reqd
         type: u1
         enum: locate_reqd
@@ -222,6 +220,32 @@ types:
       - id: cmc_sessions
         type: str_2_nullable
         doc: 'Specifies the range of CMC sessions the order is eligible to participate in'
+  routing_inst:
+    seq:
+      - id: routing_type
+        type: u1
+        enum: routing_type
+        doc: '1st character'
+      - id: routing_modifier
+        type: u1
+        enum: routing_modifier
+        doc: '2nd character, for use with RoutStrategy = DIRC, TRIM, SLIM, SLIM+ only'
+      - id: routing_reserved
+        type: str_2_nullable
+        doc: '3rd and 4th characters, not specified'
+  prevent_match:
+    seq:
+      - id: mtp_modifier
+        type: u1
+        enum: mtp_modifier
+        doc: '1st character: MTP Modifier'
+      - id: unique_id_level
+        type: u1
+        enum: unique_id_level
+        doc: '2nd character: Unique ID Level'
+      - id: trading_group_id
+        type: str_1_nullable
+        doc: '3rd character: Trading Group ID (optional), Member specified alphanumeric value'
   new_order_short_us_equities_v_1:
     seq:
       - id: cl_ord_id
@@ -263,7 +287,8 @@ types:
         enum: capacity
         doc: 'Order capacity'
       - id: short_routing_inst
-        type: str_1_nullable
+        type: u1
+        enum: short_routing_inst
         doc: 'See RoutingInst, first character only'
       - id: short_account
         type: str_10_nullable
@@ -336,8 +361,7 @@ types:
         type: str_4_nullable
         doc: 'MPID that will clear the trade'
       - id: mass_cancel_inst
-        type: str_8_nullable
-        doc: 'Used for specification of Purge Orders message functionality'
+        type: mass_cancel_inst
       - id: symbol
         type: str_8_nullable
         doc: 'Entire Cboe format'
@@ -352,14 +376,30 @@ types:
         repeat: expr
         repeat-expr: num_risk_group_id
         doc: 'Used to group orders for use in Purge Orders messages where multiple orders can be cancelled by specifying a list of RiskGroupIDs'
+  mass_cancel_inst:
+    seq:
+      - id: mpid_filter
+        type: u1
+        enum: mpid_filter
+        doc: '1st character: MPID Filter'
+      - id: acknowledgement_style
+        type: u1
+        enum: acknowledgement_style
+        doc: '2nd character: Acknowledgment Style'
+      - id: lockout_instruction
+        type: u1
+        enum: lockout_instruction
+        doc: '3rd character: Lockout Instruction'
+      - id: instruction_details
+        type: str_5_nullable
+        doc: 'Characters after the 3rd, not specified'
   reset_risk_us_equities_v_1:
     seq:
       - id: risk_status_id
         type: str_16_nullable
         doc: 'User defined identifier of a Reset Risk message'
       - id: risk_reset
-        type: str_8_nullable
-        doc: 'For use by customers to release MPID, symbol or RiskGroupID level lockout conditions resulting from self-imposed lockouts issued via Purge Orders messages'
+        type: risk_reset
       - id: clearing_firm
         type: str_4_nullable
         doc: 'MPID that will clear the trade'
@@ -372,6 +412,14 @@ types:
       - id: risk_group_id
         type: u2
         doc: 'Used to group orders for use in Purge Orders messages where multiple orders can be cancelled by specifying a list of RiskGroupIDs'
+  risk_reset:
+    seq:
+      - id: lockout_reset
+        type: u1
+        enum: lockout_reset
+        repeat: expr
+        repeat-expr: 8
+        doc: 'One lockout to reset; codes may be combined, in any order'
   str_4_nullable:
     seq:
       - id: value
@@ -415,6 +463,15 @@ types:
         value: value.to_s("ASCII")
       is_null:
         value: value[0] == 0
+  str_2_nullable:
+    seq:
+      - id: value
+        size: 2
+    instances:
+      text:
+        value: value.to_s("ASCII")
+      is_null:
+        value: value[0] == 0
   str_16_nullable:
     seq:
       - id: value
@@ -431,10 +488,10 @@ types:
     instances:
       real:
         value: mantissa / 100.0
-  str_3_nullable:
+  str_1_nullable:
     seq:
       - id: value
-        size: 3
+        size: 1
     instances:
       text:
         value: value.to_s("ASCII")
@@ -469,19 +526,10 @@ types:
     instances:
       real:
         value: mantissa / 1000000.0
-  str_2_nullable:
+  str_5_nullable:
     seq:
       - id: value
-        size: 2
-    instances:
-      text:
-        value: value.to_s("ASCII")
-      is_null:
-        value: value[0] == 0
-  str_1_nullable:
-    seq:
-      - id: value
-        size: 1
+        size: 5
     instances:
       text:
         value: value.to_s("ASCII")
@@ -649,6 +697,38 @@ enums:
     0x52:
       id: 'riskless_principal'
       doc: 'Riskless Principal'
+  routing_type:
+    0x42:
+      id: 'book_only'
+      doc: 'Book Only (not routable, will remove from local book)'
+    0x50:
+      id: 'post_only'
+      doc: 'Post Only (not routable)'
+    0x52:
+      id: 'routable'
+      doc: 'Routable'
+    0x53:
+      id: 'super_aggressive'
+      doc: 'Super Aggressive - Cross or Lock (order will be removed from the book and routed to any away quote that is locking or crossing the order). May remove liquidity after posting.'
+    0x58:
+      id: 'aggressive'
+      doc: 'Aggressive - Cross or Lock (order will be removed from the book and routed to any away quote that is locking or crossing the order)'
+    0x4b:
+      id: 'super_aggressive_when_odd_lot'
+      doc: 'Super Aggressive When Odd Lot (routable order will be automatically assigned Super Aggressive status when it becomes an odd lot)'
+    0x41:
+      id: 'post_to_away'
+      doc: 'Post to Away (a limit order that will post remainder to an away venue specified in ExDestination for applicable routing strategies)'
+    0x4e:
+      id: 'non_displayed_swap'
+      doc: 'Non-Displayed Swap - Book only, Hidden order that may remove liquidity after posting. Requires DisplayIndicator = I.'
+  routing_modifier:
+    0x44:
+      id: 'eligible_to_route_to_drt'
+      doc: 'Eligible to route to DRT'
+    0x4c:
+      id: 'route_to_displayed_markets_only'
+      doc: 'Route to displayed markets only'
   display_indicator:
     0x56:
       id: 'default_field'
@@ -686,6 +766,35 @@ enums:
     0x4e:
       id: 'no_rescrape_at_limit'
       doc: 'Applicable only to fully routable, IOC orders (RoutingInst = R and TimeInForce = 3). After walking the price to the limit, there will be no final scrape at Cboe and the cancel reason code will state X (Expired) rather than N (No Liquidity).'
+  mtp_modifier:
+    0x4e:
+      id: 'cancel_newest'
+      doc: 'Cancel Newest'
+    0x4f:
+      id: 'cancel_oldest'
+      doc: 'Cancel Oldest'
+    0x42:
+      id: 'cancel_both'
+      doc: 'Cancel Both'
+    0x53:
+      id: 'cancel_smallest'
+      doc: 'Cancel Smallest'
+    0x44:
+      id: 'decrement_larger_cancel_smaller'
+      doc: 'Decrement larger / Cancel Smaller'
+    0x64:
+      id: 'decrement_larger_cancel_smaller_leaves_qty_only'
+      doc: 'Same as D above, but only decrement LeavesQty. Do not restate OrderQty.'
+  unique_id_level:
+    0x46:
+      id: 'firm'
+      doc: 'Prevent Match at Firm (Member) Level'
+    0x4d:
+      id: 'mpid'
+      doc: 'Prevent Match at MPID Level'
+    0x58:
+      id: 'affiliate_or_sponsored_participant'
+      doc: 'Prevent Match at the Affiliate (Exchange Member) or Sponsored Participant Level'
   locate_reqd:
     0x4e:
       id: 'client_affirms_ability_to_borrow_default'
@@ -787,6 +896,31 @@ enums:
     0x32:
       id: 'periodic_auction_eligible'
       doc: 'Periodic Auction Eligible'
+  short_routing_inst:
+    0x42:
+      id: 'book_only'
+      doc: 'Book Only (not routable, will remove from local book)'
+    0x50:
+      id: 'post_only'
+      doc: 'Post Only (not routable)'
+    0x52:
+      id: 'routable'
+      doc: 'Routable'
+    0x53:
+      id: 'super_aggressive'
+      doc: 'Super Aggressive - Cross or Lock (order will be removed from the book and routed to any away quote that is locking or crossing the order). May remove liquidity after posting.'
+    0x58:
+      id: 'aggressive'
+      doc: 'Aggressive - Cross or Lock (order will be removed from the book and routed to any away quote that is locking or crossing the order)'
+    0x4b:
+      id: 'super_aggressive_when_odd_lot'
+      doc: 'Super Aggressive When Odd Lot (routable order will be automatically assigned Super Aggressive status when it becomes an odd lot)'
+    0x41:
+      id: 'post_to_away'
+      doc: 'Post to Away (a limit order that will post remainder to an away venue specified in ExDestination for applicable routing strategies)'
+    0x4e:
+      id: 'non_displayed_swap'
+      doc: 'Non-Displayed Swap - Book only, Hidden order that may remove liquidity after posting. Requires DisplayIndicator = I.'
   cancel_orig_on_reject:
     0x4e:
       id: 'leave_original_order_alone'
@@ -794,6 +928,40 @@ enums:
     0x59:
       id: 'cancel_original_order_if_modification_fails'
       doc: 'Cancel Original Order If Modification Fails'
+  mpid_filter:
+    0x41:
+      id: 'no_filtering_by_mpid'
+      doc: 'No filtering by MPID is performed'
+    0x46:
+      id: 'specified_clearing_firm'
+      doc: 'All orders that were sent under the clearing relationship specified in ClearingFirm field'
+  acknowledgement_style:
+    0x4d:
+      id: 'order_cancelled_messages'
+      doc: 'Order Cancelled messages are sent for each cancelled order (default)'
+    0x53:
+      id: 'single_purge_acknowledgment'
+      doc: 'A single Purge Acknowledgment message is sent once all cancels have been processed'
+    0x42:
+      id: 'order_cancelled_and_purge_acknowledgment'
+      doc: 'Both individual Order Cancelled and Purge Acknowledgment messages will be sent'
+  lockout_instruction:
+    0x4e:
+      id: 'no_lockout'
+      doc: 'No lockout (default)'
+    0x4c:
+      id: 'lockout'
+      doc: 'Lockout until corresponding RiskReset received'
+  lockout_reset:
+    0x53:
+      id: 'symbol'
+      doc: 'Symbol level lockout reset'
+    0x46:
+      id: 'mpid'
+      doc: 'MPID level lockout reset'
+    0x43:
+      id: 'risk_group_id'
+      doc: 'RiskGroupID lockout reset'
   exchange_message_type:
     501:
       id: 'login_response_message'

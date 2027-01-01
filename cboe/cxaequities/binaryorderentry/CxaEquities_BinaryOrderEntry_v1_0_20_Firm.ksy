@@ -422,8 +422,7 @@ types:
         type: u2
         doc: 'The (4 digit) trading participant identifier'
       - id: mass_cancel_inst
-        type: str_16_nullable
-        doc: 'At least one character must be provided (PID Filter)'
+        type: mass_cancel_inst
       - id: mass_cancel_id
         type: str_20_nullable
         doc: 'User-defined identifier of the mass cancel or purge request'
@@ -441,6 +440,23 @@ types:
         repeat: expr
         repeat-expr: num_risk_group_id
         doc: 'Used to group orders for use in order purges where multiple orders can be cancelled by specifying a list of RiskGroupIDs'
+  mass_cancel_inst:
+    seq:
+      - id: pid_filter
+        type: u1
+        enum: pid_filter
+        doc: '1st character: PID Filter'
+      - id: acknowledgement_style
+        type: u1
+        enum: acknowledgement_style
+        doc: '2nd character: Acknowledgement Style'
+      - id: order_scope
+        type: u1
+        enum: order_scope
+        doc: '3rd character: Order Scope'
+      - id: instruction_details
+        type: str_13_nullable
+        doc: 'Characters after the 3rd, not specified'
   str_4_nullable:
     seq:
       - id: value
@@ -517,10 +533,10 @@ types:
         value: packed / 100 % 100
       day:
         value: packed % 100
-  str_16_nullable:
+  str_13_nullable:
     seq:
       - id: value
-        size: 16
+        size: 13
     instances:
       text:
         value: value.to_s("ASCII")
@@ -709,6 +725,30 @@ enums:
     0x4e:
       id: 'leave_original_order_alone'
       doc: 'Leave Original Order Alone'
+  pid_filter:
+    0x41:
+      id: 'no_filtering_by_pid'
+      doc: 'No filtering by PID is performed'
+    0x46:
+      id: 'specified_trading_participant_id'
+      doc: 'All orders that were sent under the PID specified in TradingParticipantID will be cancelled'
+  acknowledgement_style:
+    0x4d:
+      id: 'individual_execution_reports'
+      doc: 'Individual Execution Reports are sent for each cancelled order (default)'
+    0x53:
+      id: 'single_purge_acknowledgement'
+      doc: 'Single Purge Acknowledgement sent once all cancels have been processed'
+    0x42:
+      id: 'execution_reports_and_purge_acknowledgement'
+      doc: 'Both individual Execution Reports and single Purge Acknowledgement will be sent'
+  order_scope:
+    0x44:
+      id: 'day_orders'
+      doc: 'Purge Day orders (default)'
+    0x4d:
+      id: 'gtc_and_gtd_orders'
+      doc: 'Purge GTC and GTD orders'
   exchange_message_type:
     501:
       id: 'login_response_message'

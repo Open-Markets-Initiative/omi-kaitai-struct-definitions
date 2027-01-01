@@ -3262,7 +3262,7 @@ enums:
       id: 'stopwith_protection'
       doc: 'Stop with Protection'
     0x34:
-      id: 'stop_limitt'
+      id: 'stop_limit'
       doc: 'Stop Limit'
     0x4b:
       id: 'market_with_leftover_as_limit'

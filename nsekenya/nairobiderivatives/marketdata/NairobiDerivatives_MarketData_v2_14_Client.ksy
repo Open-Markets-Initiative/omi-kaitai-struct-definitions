@@ -53,9 +53,10 @@ types:
         doc: 'Table 1: Transport Header'
       - id: client_message_header
         type: client_message_header
+        size: 29
         doc: 'Table 2: Message Header'
       - id: client_message_payload
-        size: transport_header.message_length + 4 - 33
+        size: transport_header.message_length + 4 - 18
         type:
           switch-on: client_message_header.client_message_type
           cases:
@@ -87,6 +88,7 @@ types:
         doc: 'Sequence number'
       - id: user_name
         type: user_name
+        size: 16
         doc: 'User name as assigned by the exchange'
       - id: user_number
         type: s4
@@ -105,9 +107,12 @@ types:
         doc: 'Count of characters in User Name'
       - id: user_name_characters
         type: str
-        size: 15
+        size: user_name_length_byte
         encoding: ASCII
         doc: 'User name as assigned by the exchange'
+      - id: user_name_padding
+        size: 15 - user_name_length_byte
+        doc: 'Unused bytes after the characters in User Name'
   time:
     seq:
       - id: hours

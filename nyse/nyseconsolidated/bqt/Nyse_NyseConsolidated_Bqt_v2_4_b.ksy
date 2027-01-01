@@ -39,7 +39,7 @@ meta:
 doc: 'New York Stock Exchange NYSE Consolidated Xdp v2.4.b'
 doc-ref:
   - https://www.nyse.com/publicdocs/nyse/data/NYSE_BQT_Client_Specification.pdf
-  - https://www.nyse.com/market-data/technical-documents
+  - https://www.nyse.com/market-data/real-time
 
 seq:
   - id: packet_header
@@ -168,6 +168,7 @@ types:
         doc: 'For listed equity markets, the market where this symbol is listed'
       - id: price_scale_code
         type: u1
+        enum: price_scale_code
         doc: 'Specifies placement of the decimal point in price fields for this security'
       - id: security_type
         type: u1
@@ -1027,6 +1028,9 @@ enums:
     0x41:
       id: 'nyse_american'
       doc: 'Nyse American'
+    0x46:
+      id: 'txse'
+      doc: 'Txse'
     0x4c:
       id: 'ltse'
       doc: 'Ltse'
@@ -1048,10 +1052,20 @@ enums:
     0x5a:
       id: 'cboe'
       doc: 'Cboe'
+  price_scale_code:
+    6:
+      id: 'low_priced_securities'
+      doc: 'Low Priced Securities'
+    4:
+      id: 'medium_priced_securities'
+      doc: 'Medium Priced Securities'
+    3:
+      id: 'high_priced_securities'
+      doc: 'High Priced Securities'
   security_type:
     0x41:
-      id: 'adr'
-      doc: 'Adr'
+      id: 'american_depositary_receipts'
+      doc: 'American Depositary Receipts'
     0x43:
       id: 'common_stock'
       doc: 'Common Stock'
@@ -1059,14 +1073,14 @@ enums:
       id: 'debentures'
       doc: 'Debentures'
     0x45:
-      id: 'etf'
-      doc: 'Etf'
+      id: 'exchange_traded_funds'
+      doc: 'Exchange Traded Funds'
     0x46:
       id: 'foreign'
       doc: 'Foreign'
     0x48:
-      id: 'us_depositary_shares'
-      doc: 'Us Depositary Shares'
+      id: 'american_depositary_shares'
+      doc: 'American Depositary Shares'
     0x49:
       id: 'units'
       doc: 'Units'
@@ -1074,8 +1088,8 @@ enums:
       id: 'index_linked_notes'
       doc: 'Index Linked Notes'
     0x4d:
-      id: 'miscliquid_trust'
-      doc: 'Miscliquid Trust'
+      id: 'other_blank'
+      doc: 'Other Blank'
     0x4f:
       id: 'ordinary_shares'
       doc: 'Ordinary Shares'
@@ -1086,8 +1100,8 @@ enums:
       id: 'rights'
       doc: 'Rights'
     0x53:
-      id: 'shares_of_beneficiary_interest'
-      doc: 'Shares Of Beneficiary Interest'
+      id: 'shares_of_beneficial_interest'
+      doc: 'Shares Of Beneficial Interest'
     0x54:
       id: 'test'
       doc: 'Test'
@@ -1095,8 +1109,8 @@ enums:
       id: 'closed_end_fund'
       doc: 'Closed End Fund'
     0x57:
-      id: 'warrant'
-      doc: 'Warrant'
+      id: 'warrants'
+      doc: 'Warrants'
   price_resolution:
     0:
       id: 'all_penny'
@@ -1122,8 +1136,8 @@ enums:
       id: 'resume'
       doc: 'Resume'
     0x36:
-      id: 'suspend'
-      doc: 'Suspend'
+      id: 'suspend_operational_halt'
+      doc: 'Suspend Operational Halt'
     0x41:
       id: 'short_sale_restriction_activated_day_1'
       doc: 'Short Sale Restriction Activated Day 1'
@@ -1139,6 +1153,9 @@ enums:
     0x42:
       id: 'begin_accepting_orders'
       doc: 'Begin Accepting Orders'
+    0x4e:
+      id: 'overnight_session'
+      doc: 'Overnight Session'
     0x45:
       id: 'early_session'
       doc: 'Early Session'
@@ -1177,8 +1194,8 @@ enums:
       id: 'equipment_changeover'
       doc: 'Equipment Changeover'
     0x41:
-      id: 'additional_information_requested'
-      doc: 'Additional Information Requested'
+      id: 'sip_outage_material_sip_latency_or_extraordinary_market_activity'
+      doc: 'Sip Outage Material Sip Latency Or Extraordinary Market Activity'
     0x43:
       id: 'regulatory_concern'
       doc: 'Regulatory Concern'
@@ -1186,8 +1203,8 @@ enums:
       id: 'merger_effective'
       doc: 'Merger Effective'
     0x46:
-      id: 'etf_component_prices_not_available'
-      doc: 'Etf Component Prices Not Available'
+      id: 'etf_iiv_etf_component_prices_not_available'
+      doc: 'Etf Iiv Etf Component Prices Not Available'
     0x4e:
       id: 'corporate_action'
       doc: 'Corporate Action'
@@ -1195,11 +1212,11 @@ enums:
       id: 'new_security_offering'
       doc: 'New Security Offering'
     0x56:
-      id: 'intraday_indicative_value_not_available'
-      doc: 'Intraday Indicative Value Not Available'
+      id: 'primary_listing_exchange_discretionary_halt'
+      doc: 'Primary Listing Exchange Discretionary Halt'
     0x36:
-      id: 'suspend'
-      doc: 'Suspend'
+      id: 'suspend_operational_halt'
+      doc: 'Suspend Operational Halt'
     0x31:
       id: 'market_wide_circuit_breaker_halt_level_1'
       doc: 'Market Wide Circuit Breaker Halt Level 1'
@@ -1214,20 +1231,23 @@ enums:
       id: 'nyse_american'
       doc: 'Nyse American'
     0x42:
-      id: 'nasdaq_omx_bx'
-      doc: 'Nasdaq Omx Bx'
+      id: 'nasdaq_omx_tx'
+      doc: 'Nasdaq Omx Tx'
     0x43:
       id: 'nyse_national'
       doc: 'Nyse National'
     0x44:
       id: 'finra'
       doc: 'Finra'
+    0x46:
+      id: 'txse'
+      doc: 'Txse'
     0x47:
       id: 'n24x'
       doc: '24 X'
     0x48:
-      id: 'miami_pearl'
-      doc: 'Miami Pearl'
+      id: 'miax_pearl'
+      doc: 'Miax Pearl'
     0x49:
       id: 'nasdaq_ise'
       doc: 'Nasdaq Ise'
@@ -1287,6 +1307,9 @@ enums:
     0x50:
       id: 'pre_opening'
       doc: 'Pre Opening'
+    0x4e:
+      id: 'overnight_session'
+      doc: 'Overnight Session'
     0x45:
       id: 'early_session'
       doc: 'Early Session'

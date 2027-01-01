@@ -84,8 +84,9 @@
         "trimmed": 10
       },
       "clientpacket.clientsoupbintcppacket.clientpayload.loginrequestpacket.requestedsequencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 20
       },
@@ -391,8 +392,9 @@
         "trimmed": 10
       },
       "serverpacket.serversoupbintcppacket.serverpayload.loginacceptedpacket.acceptedsequencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 20
       },

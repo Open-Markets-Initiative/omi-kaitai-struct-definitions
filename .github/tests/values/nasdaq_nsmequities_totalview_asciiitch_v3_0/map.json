@@ -157,8 +157,9 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.secondsmessage.second": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "path": [
           "text"
         ],
@@ -170,8 +171,9 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.millisecondsmessage.millisecond": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "path": [
           "text"
         ],
@@ -220,8 +222,9 @@
         "trimmed": 1
       },
       "packet.messages.message.messagebody.messagedata.payload.stockdirectorymessage.roundlotsize": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 6
       },
@@ -322,8 +325,9 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.addordermessage.orderreferencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -335,8 +339,9 @@
         "trimmed": 1
       },
       "packet.messages.message.messagebody.messagedata.payload.addordermessage.shares": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 6
       },
@@ -348,8 +353,9 @@
         "trimmed": 6
       },
       "packet.messages.message.messagebody.messagedata.payload.addordermessage.price": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 10
       },
@@ -364,8 +370,9 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.orderreferencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -377,8 +384,9 @@
         "trimmed": 1
       },
       "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.shares": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 6
       },
@@ -390,8 +398,9 @@
         "trimmed": 6
       },
       "packet.messages.message.messagebody.messagedata.payload.addorderwithmpidmessage.price": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 10
       },
@@ -410,20 +419,23 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.orderreferencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
       "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.executedshares": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 6
       },
       "packet.messages.message.messagebody.messagedata.payload.orderexecutedmessage.matchnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -437,20 +449,23 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.orderreferencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
       "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.executedshares": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 6
       },
       "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.matchnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -462,8 +477,9 @@
         "trimmed": 1
       },
       "packet.messages.message.messagebody.messagedata.payload.orderexecutedwithpricemessage.executionprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 10
       },
@@ -474,14 +490,16 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.orderreferencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
       "packet.messages.message.messagebody.messagedata.payload.ordercancelmessage.canceledshares": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 6
       },
@@ -491,8 +509,9 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.orderdeletemessage.orderreferencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -507,8 +526,9 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.trademessage.orderreferencenumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -520,8 +540,9 @@
         "trimmed": 1
       },
       "packet.messages.message.messagebody.messagedata.payload.trademessage.shares": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 6
       },
@@ -533,14 +554,16 @@
         "trimmed": 6
       },
       "packet.messages.message.messagebody.messagedata.payload.trademessage.price": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 10
       },
       "packet.messages.message.messagebody.messagedata.payload.trademessage.matchnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -554,8 +577,9 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.crossshares": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -567,14 +591,16 @@
         "trimmed": 6
       },
       "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.crossprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 10
       },
       "packet.messages.message.messagebody.messagedata.payload.crosstrademessage.matchnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -591,8 +617,9 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.brokentrademessage.matchnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -610,14 +637,16 @@
         }
       },
       "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.pairedshares": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
       "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.imbalanceshares": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 9
       },
@@ -636,20 +665,23 @@
         "trimmed": 6
       },
       "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.farprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 10
       },
       "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.nearprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 10
       },
       "packet.messages.message.messagebody.messagedata.payload.netorderimbalanceindicatormessage.currentreferenceprice": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 10
       },

@@ -53,9 +53,10 @@ types:
         doc: 'Table 1: Transport Header'
       - id: server_message_header
         type: server_message_header
+        size: 29
         doc: 'Table 2: Message Header'
       - id: server_message_payload
-        size: transport_header.message_length + 4 - 33
+        size: transport_header.message_length + 4 - 18
         type:
           switch-on: server_message_header.server_message_type
           cases:
@@ -90,6 +91,7 @@ types:
         doc: 'Sequence number'
       - id: user_name
         type: user_name
+        size: 16
         doc: 'User name as assigned by the exchange'
       - id: user_number
         type: s4
@@ -108,9 +110,12 @@ types:
         doc: 'Count of characters in User Name'
       - id: user_name_characters
         type: str
-        size: 15
+        size: user_name_length_byte
         encoding: ASCII
         doc: 'User name as assigned by the exchange'
+      - id: user_name_padding
+        size: 15 - user_name_length_byte
+        doc: 'Unused bytes after the characters in User Name'
   time:
     seq:
       - id: hours
@@ -1899,9 +1904,9 @@ types:
         doc: 'Member bidding'
   buy_who_unique_member:
     seq:
-      - id: buy_who_length_byte
+      - id: anonymous_member_length_byte
         type: u1
-        doc: 'Count of characters in Buy Who'
+        doc: 'Length byte for an anonymous contract'
       - id: unique_member_number
         type: s4
         doc: 'Unique member number of affiliated member'
@@ -1918,9 +1923,9 @@ types:
         doc: 'Member asking'
   sell_who_unique_member:
     seq:
-      - id: sell_who_length_byte
+      - id: anonymous_member_length_byte
         type: u1
-        doc: 'Count of characters in Sell Who'
+        doc: 'Length byte for an anonymous contract'
       - id: unique_member_number
         type: s4
         doc: 'Unique member number of affiliated member'

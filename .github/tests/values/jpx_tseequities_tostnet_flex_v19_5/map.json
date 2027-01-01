@@ -28,8 +28,9 @@
         }
       },
       "udppacket.serviceheader.messagelength": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 6
       },
@@ -40,16 +41,20 @@
         }
       },
       "udppacket.serviceheader.messageserialno.multicastgroupnumber": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Left",
         "encoding": "ASCII",
         "trimmed": 3
       },
       "udppacket.serviceheader.messageserialno.sequencenumber": {
-        "read": "numeric",
-        "radix": "10",
-        "encoding": "ASCII",
-        "trimmed": 8
+        "read": "text",
+        "nullfirst": 32,
+        "path": [
+          "value"
+        ],
+        "nullable": true,
+        "encoding": "ASCII"
       },
       "udppacket.serviceheader.messagetype": {
         "members": {
@@ -142,17 +147,13 @@
       },
       "udppacket.serviceheader.exchangecode": {
         "read": "text",
-        "fill": " ",
-        "justified": "Left",
-        "encoding": "ASCII",
-        "trimmed": 1
+        "nulltext": " ",
+        "encoding": "ASCII"
       },
       "udppacket.serviceheader.sessiondistinction": {
         "read": "text",
-        "fill": " ",
-        "justified": "Left",
-        "encoding": "ASCII",
-        "trimmed": 2
+        "nulltext": "  ",
+        "encoding": "ASCII"
       },
       "udppacket.serviceheader.issueclassification": {
         "members": {
@@ -162,17 +163,12 @@
       },
       "udppacket.serviceheader.issueclassification.issueclassificationlargeclassification": {
         "read": "text",
-        "fill": " ",
-        "justified": "Left",
-        "nullfirst": 32,
-        "encoding": "ASCII",
-        "trimmed": 2
+        "nulltext": "  ",
+        "encoding": "ASCII"
       },
       "udppacket.serviceheader.issueclassification.issueclassificationmediumclassification": {
         "read": "text",
-        "fill": " ",
-        "justified": "Left",
-        "nullfirst": 32,
+        "nulltext": "  ",
         "path": [
           "value"
         ],
@@ -394,8 +390,9 @@
         "trimmed": 1
       },
       "udppacket.taginformation.payload.tostnetbyissueinformationmessage.price.pricevalue": {
-        "read": "numeric",
-        "radix": "10",
+        "read": "text",
+        "fill": " ",
+        "justified": "Right",
         "encoding": "ASCII",
         "trimmed": 14
       },

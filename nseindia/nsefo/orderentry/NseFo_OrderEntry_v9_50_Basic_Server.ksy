@@ -2368,17 +2368,17 @@ types:
         type: s2
         doc: 'Corporate action level of the second leg'
       - id: openpd
-        type: s4
-        doc: 'Opening price difference'
+        type: decimal_s4_2
+        doc: 'Opening price difference. Implied decimal with scale 1e-2'
       - id: hipd
-        type: s4
-        doc: 'Highest price difference'
+        type: decimal_s4_2
+        doc: 'Highest price difference. Implied decimal with scale 1e-2'
       - id: lowpd
-        type: s4
-        doc: 'Lowest price difference'
+        type: decimal_s4_2
+        doc: 'Lowest price difference. Implied decimal with scale 1e-2'
       - id: lasttradedpd
-        type: s4
-        doc: 'Last traded price difference'
+        type: decimal_s4_2
+        doc: 'Last traded price difference. Implied decimal with scale 1e-2'
       - id: noofcontractstraded
         type: s4
         doc: 'Number of contracts traded'
@@ -2502,11 +2502,11 @@ types:
         type: s4
         doc: 'Previous closing value'
       - id: limit_high
-        type: s4
-        doc: 'Upper price limit'
+        type: decimal_s4_2
+        doc: 'Upper price limit. Implied decimal with scale 1e-2'
       - id: limit_low
-        type: s4
-        doc: 'Lower price limit'
+        type: decimal_s4_2
+        doc: 'Lower price limit. Implied decimal with scale 1e-2'
       - id: total_trades
         type: floating_point_integer
         doc: 'Total number of trades'

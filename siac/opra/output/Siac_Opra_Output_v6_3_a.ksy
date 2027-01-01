@@ -1584,7 +1584,7 @@ enums:
       id: 'bid_side_of_quote_not_firm_offer_side_firm'
       doc: 'Bid Side of Quote Not Firm; Offer Side Firm'
   series_mapping_message_type:
-    0x20:
+    0x41:
       id: 'series_mapping'
       doc: 'Series Mapping Message'
   index_value_denominator_code:

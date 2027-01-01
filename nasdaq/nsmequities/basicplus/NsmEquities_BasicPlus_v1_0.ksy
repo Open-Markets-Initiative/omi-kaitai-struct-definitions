@@ -547,6 +547,9 @@ enums:
     0x20:
       id: 'not_available'
       doc: 'Not Available'
+    0x46:
+      id: 'texas_stock_exchange'
+      doc: 'Texas Stock Exchange'
   financial_status_indicator:
     0x44:
       id: 'deficient'

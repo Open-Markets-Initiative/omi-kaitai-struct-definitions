@@ -611,6 +611,23 @@ enums:
     0x4e:
       id: 'leave_original_order_alone'
       doc: 'Leave Original Order Alone'
+  firm_filter:
+    0x41:
+      id: 'no_filtering_by_firm'
+      doc: 'No filtering by firm is performed'
+    0x46:
+      id: 'specified_trading_firm'
+      doc: 'All orders that were sent under the firm specified in TradingFirm will be cancelled'
+  acknowledgement_style:
+    0x4d:
+      id: 'individual_execution_reports'
+      doc: 'Individual Execution Reports are sent for each cancelled order (default)'
+    0x53:
+      id: 'single_purge_acknowledgement'
+      doc: 'Single Purge Acknowledgement sent once all cancels have been processed'
+    0x42:
+      id: 'execution_reports_and_purge_acknowledgement'
+      doc: 'Both individual Execution Reports and single Purge Acknowledgement will be sent'
   exchange_message_type:
     501:
       id: 'login_response_message'

@@ -39,7 +39,7 @@ meta:
 doc: 'New York Stock Exchange Nyse Texas Equities Depth Feed Request Pillar v1.7'
 doc-ref:
   - https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Depth_Client_Specification.pdf
-  - https://www.nyse.com/market-data/technical-documents
+  - https://www.nyse.com/market-data/real-time
 
 seq:
   - id: packet_header

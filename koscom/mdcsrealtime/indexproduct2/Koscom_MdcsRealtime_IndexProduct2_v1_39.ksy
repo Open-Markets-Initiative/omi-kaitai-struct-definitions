@@ -66,6 +66,11 @@ types:
             '"K1000"': bond_ktb_index_message
             '"K8000"': bond_ktb_index_term_structure_message
             '"IG000"': bond_index_krx_message
+            '"Z5000"': foreign_partnership_index_1_message
+            '"Z6000"': foreign_partnership_index_2_message
+            '"Z4000"': foreign_partnership_index_1_holiday_message
+            '"IH000"': krx_us_treasury_bond_10_y_index_message
+            '"II000"': krx_us_treasury_bond_10_y_index_constituent_message
   polling_data_message:
     seq:
       - id: current_time
@@ -91,12 +96,12 @@ types:
         doc: 'ISIN code for the index. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Current index value (9 ASCII digits with 2 implied decimal places)'
+        doc: 'Current index value'
       - id: index_change_sign_against_the_previous_day
         type: u1
         enum: index_change_sign_against_the_previous_day
@@ -105,17 +110,17 @@ types:
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places)'
+        doc: 'Magnitude of the index change against the previous day'
       - id: accumulated_trading_volume
         type: str
         size: 12
         encoding: ASCII
-        doc: 'Accumulated trading volume of the index constituents (12 ASCII digits). Unit: 1,000 shares'
+        doc: 'Accumulated trading volume. Always 000000000000'
       - id: accumulated_trading_value
         type: str
         size: 12
         encoding: ASCII
-        doc: 'Accumulated trading value of the index constituents (12 ASCII digits). Unit: Million KRW'
+        doc: 'Accumulated trading value. Always 000000000000'
       - id: filler_4
         size: 4
         doc: 'Reserved filler. Always 4 ASCII space characters'
@@ -139,12 +144,12 @@ types:
         doc: 'ISIN code for the index. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Current index value (9 ASCII digits with 2 implied decimal places)'
+        doc: 'Current index value'
       - id: index_change_sign_against_the_previous_day
         type: u1
         enum: index_change_sign_against_the_previous_day
@@ -153,17 +158,17 @@ types:
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places)'
+        doc: 'Magnitude of the index change against the previous day'
       - id: accumulated_trading_volume
         type: str
         size: 12
         encoding: ASCII
-        doc: 'Accumulated trading volume of the index constituents (12 ASCII digits). Unit: 1,000 shares'
+        doc: 'Accumulated trading volume. Always 000000000000'
       - id: accumulated_trading_value
         type: str
         size: 12
         encoding: ASCII
-        doc: 'Accumulated trading value of the index constituents (12 ASCII digits). Unit: Million KRW'
+        doc: 'Accumulated trading value. Always 000000000000'
       - id: filler_4
         size: 4
         doc: 'Reserved filler. Always 4 ASCII space characters'
@@ -187,15 +192,15 @@ types:
         doc: 'ISIN code for the index. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
       - id: business_date
         type: yyyymmdd_ascii_date
-        doc: 'Business date for the index calculation in YYYYMMDD format'
+        doc: 'Business Date. YYYYMMDD'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Current index value (9 ASCII digits with 2 implied decimal places)'
+        doc: 'Current index value'
       - id: index_change_sign_against_the_previous_day
         type: u1
         enum: index_change_sign_against_the_previous_day
@@ -204,13 +209,13 @@ types:
         type: str
         size: 9
         encoding: ASCII
-        doc: 'Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places)'
+        doc: 'Magnitude of the index change against the previous day'
       - id: currency_code
         type: str
         size: 3
         encoding: ASCII
         pad-right: 0x20
-        doc: 'ISO 4217 currency code of the index value'
+        doc: 'Currency Code'
       - id: filler_4
         size: 4
         doc: 'Reserved filler. Always 4 ASCII space characters'
@@ -222,7 +227,7 @@ types:
     seq:
       - id: calculating_date
         type: yyyymmdd_ascii_date
-        doc: 'Calculation date in YYYYMMDD format'
+        doc: 'Calculating Date. YYYYMMDD'
       - id: calculating_time
         type: hhmmss_ascii_time_8
         doc: 'Calculation time in HHMMSS plus two trailing spaces'
@@ -247,7 +252,7 @@ types:
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Total earnings index value (16 ASCII digits with 6 implied decimal places)'
+        doc: 'Total Earnings Index'
       - id: clean_price_index_weight
         type: str
         size: 16
@@ -272,17 +277,17 @@ types:
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Average duration across the index constituents (16 ASCII digits with 6 implied decimal places)'
+        doc: 'Average Duration'
       - id: average_convexity
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Average convexity across the index constituents (16 ASCII digits with 6 implied decimal places)'
+        doc: 'Average Convexity'
       - id: average_yld
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent'
+        doc: 'Average YLD. Unit: percent'
       - id: transmission_time
         type: hhmmsscc_ascii_time
         doc: 'Transmission time in HHMMSSMM format (8 ASCII digits)'
@@ -408,7 +413,7 @@ types:
         doc: 'Message sequence number assigned by the Market Engine. Nullable, No Value ='
       - id: calculating_date
         type: yyyymmdd_ascii_date
-        doc: 'Calculation date in YYYYMMDD format'
+        doc: 'Calculating Date. YYYYMMDD'
       - id: index_id
         type: str
         size: 6
@@ -424,7 +429,7 @@ types:
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Total earnings index value (16 ASCII digits with 6 implied decimal places)'
+        doc: 'Total Earnings Index'
       - id: market_price_index_krx
         type: str
         size: 16
@@ -489,27 +494,27 @@ types:
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Average duration across the index constituents (16 ASCII digits with 6 implied decimal places)'
+        doc: 'Average Duration'
       - id: average_convexity
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Average convexity across the index constituents (16 ASCII digits with 6 implied decimal places)'
+        doc: 'Average Convexity'
       - id: average_yld
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent'
+        doc: 'Average YLD. Unit: percent'
       - id: average_coupon_price
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Average coupon price (16 ASCII digits with 6 implied decimal places)'
+        doc: 'Average Coupon Price. Unit: percent'
       - id: average_remaining_maturity_price
         type: str
         size: 16
         encoding: ASCII
-        doc: 'Average remaining maturity (16 ASCII digits with 6 implied decimal places). Unit: year'
+        doc: 'Average Remaining Maturity Price. Unit: year'
       - id: average_current_yield
         type: str
         size: 16
@@ -564,6 +569,369 @@ types:
         size: 26
         encoding: ASCII
         doc: 'Reinvested call cash during the calculation period (26 ASCII digits with 6 implied decimal places)'
+      - id: end_keyword
+        type: u1
+        enum: end_keyword
+        doc: 'End of text sentinel (0xFF) marking the end of the message'
+  foreign_partnership_index_1_message:
+    seq:
+      - id: index_id
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Index identifier. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
+      - id: isin_code
+        type: str
+        size: 12
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'ISIN code for the index. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
+      - id: calculation_time
+        type: hhmmss_ascii_time_6
+        doc: 'Index calculation time as HHMMSS, or a session code'
+      - id: index
+        type: str
+        size: 9
+        encoding: ASCII
+        doc: 'Current index value'
+      - id: closing_price_type_code
+        type: u1
+        enum: closing_price_type_code
+        doc: 'Space during the regular session, 0 the day''s closing price, 1 the previous day''s closing price, 2 no calculation during the regular session'
+      - id: filler_4
+        size: 4
+        doc: 'Reserved filler. Always 4 ASCII space characters'
+      - id: end_keyword
+        type: u1
+        enum: end_keyword
+        doc: 'End of text sentinel (0xFF) marking the end of the message'
+  foreign_partnership_index_2_message:
+    seq:
+      - id: index_id
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Index identifier. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
+      - id: isin_code
+        type: str
+        size: 12
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'ISIN code for the index. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
+      - id: calculation_time
+        type: hhmmss_ascii_time_6
+        doc: 'Index calculation time as HHMMSS, or a session code'
+      - id: index
+        type: str
+        size: 9
+        encoding: ASCII
+        doc: 'Current index value'
+      - id: index_change_sign_against_the_previous_day
+        type: u1
+        enum: index_change_sign_against_the_previous_day
+        doc: 'Sign of the index change against the previous day. ''+'' ascended, '' '' unchanged, ''-'' declined'
+      - id: index_change_against_the_previous_day
+        type: str
+        size: 9
+        encoding: ASCII
+        doc: 'Magnitude of the index change against the previous day'
+      - id: accumulated_trading_volume
+        type: str
+        size: 12
+        encoding: ASCII
+        doc: 'Accumulated trading volume. Always 000000000000'
+      - id: accumulated_trading_value
+        type: str
+        size: 12
+        encoding: ASCII
+        doc: 'Accumulated trading value. Always 000000000000'
+      - id: closing_price_type_code
+        type: u1
+        enum: closing_price_type_code
+        doc: 'Space during the regular session, 0 the day''s closing price, 1 the previous day''s closing price, 2 no calculation during the regular session'
+      - id: filler_4
+        size: 4
+        doc: 'Reserved filler. Always 4 ASCII space characters'
+      - id: end_keyword
+        type: u1
+        enum: end_keyword
+        doc: 'End of text sentinel (0xFF) marking the end of the message'
+  foreign_partnership_index_1_holiday_message:
+    seq:
+      - id: batch_date
+        type: yyyymmdd_ascii_date
+        doc: 'Batch Date. YYYYMMDD'
+      - id: business_date
+        type: yyyymmdd_ascii_date
+        doc: 'Business Date. YYYYMMDD'
+      - id: index_id
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Index identifier. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
+      - id: isin_code
+        type: str
+        size: 12
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'ISIN code for the index. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
+      - id: index
+        type: str
+        size: 9
+        encoding: ASCII
+        doc: 'Current index value'
+      - id: closing_price_type_code
+        type: u1
+        enum: closing_price_type_code
+        doc: 'Space during the regular session, 0 the day''s closing price, 1 the previous day''s closing price, 2 no calculation during the regular session'
+      - id: filler_4
+        size: 4
+        doc: 'Reserved filler. Always 4 ASCII space characters'
+      - id: end_keyword
+        type: u1
+        enum: end_keyword
+        doc: 'End of text sentinel (0xFF) marking the end of the message'
+  krx_us_treasury_bond_10_y_index_message:
+    seq:
+      - id: message_sequence_number_treasury
+        type: str
+        size: 8
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Message Sequence Number'
+      - id: calculating_date
+        type: yyyymmdd_ascii_date
+        doc: 'Calculating Date. YYYYMMDD'
+      - id: index_id
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Index identifier. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
+      - id: total_earnings_index
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Total Earnings Index'
+      - id: clean_price_index
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Clean Price Index'
+      - id: market_price_index
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Market Price Index'
+      - id: average_duration
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Average Duration'
+      - id: average_convexity
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Average Convexity'
+      - id: average_yld
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Average YLD. Unit: percent'
+      - id: average_coupon_price
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Average Coupon Price. Unit: percent'
+      - id: average_remaining_maturity_price
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Average Remaining Maturity Price. Unit: year'
+      - id: end_keyword
+        type: u1
+        enum: end_keyword
+        doc: 'End of text sentinel (0xFF) marking the end of the message'
+  krx_us_treasury_bond_10_y_index_constituent_message:
+    seq:
+      - id: sequence_number
+        type: str
+        size: 11
+        encoding: ASCII
+        doc: 'Sequence Number'
+      - id: date
+        type: yyyymmdd_ascii_date
+        doc: 'Date. YYYYMMDD'
+      - id: index_code
+        type: str
+        size: 12
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'ISIN code of the index: KRD020020JY7'
+      - id: index_id
+        type: str
+        size: 6
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Index identifier. Refer to Code Table sheet "Index List by Contracts (Real-Time)"'
+      - id: index_name
+        type: str
+        size: 80
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Index Name: KRX U.S. Treasury Bond 10Y Index'
+      - id: index_name_in_en
+        type: str
+        size: 80
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Index Name in EN: KRX U.S. Treasury Bond 10Y Index'
+      - id: issue_isin
+        type: str
+        size: 12
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Issue ISIN'
+      - id: issue_name
+        type: str
+        size: 40
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Issue Name'
+      - id: issuer_name
+        type: str
+        size: 80
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Issuer Name'
+      - id: issue_date
+        type: yyyymmdd_ascii_date
+        doc: 'Issue Date. YYYYMMDD'
+      - id: maturity_date
+        type: yyyymmdd_ascii_date
+        doc: 'Maturity Date. YYYYMMDD'
+      - id: remaining_expiration
+        type: str
+        size: 22
+        encoding: ASCII
+        doc: 'Remaining Expiration. Unit: year'
+      - id: face_yield
+        type: str
+        size: 14
+        encoding: ASCII
+        doc: 'Face Yield. Unit: percent'
+      - id: interest_calculation_cycle
+        type: str
+        size: 4
+        encoding: ASCII
+        doc: 'Interest Calculation Cycle'
+      - id: currency_code
+        type: str
+        size: 3
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Currency Code'
+      - id: credit_grade
+        type: str
+        size: 4
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Credit Grade'
+      - id: sector_class
+        type: str
+        size: 8
+        encoding: ASCII
+        pad-right: 0x20
+        doc: 'Sector Class'
+      - id: valuation_base_date
+        type: yyyymmdd_ascii_date
+        doc: 'Valuation Base Date. YYYYMMDD'
+      - id: today_clean_price
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Today Clean Price'
+      - id: today_price
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Today Price'
+      - id: today_weight
+        type: str
+        size: 13
+        encoding: ASCII
+        doc: 'Today Weight'
+      - id: today_ytm_market_value
+        type: str
+        size: 13
+        encoding: ASCII
+        doc: 'Today YTM Market Value. Unit: percent'
+      - id: today_bond_accrued_interest
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Today Bond Accrued Interest'
+      - id: today_occurrence_cash
+        type: str
+        size: 26
+        encoding: ASCII
+        doc: 'Today Occurrence Cash'
+      - id: today_duration
+        type: str
+        size: 17
+        encoding: ASCII
+        doc: 'Today Duration'
+      - id: today_convexity
+        type: str
+        size: 17
+        encoding: ASCII
+        doc: 'Today Convexity'
+      - id: last_valuation_base_date
+        type: yyyymmdd_ascii_date
+        doc: 'Last Valuation Base Date. YYYYMMDD'
+      - id: previous_day_clean_price
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Previous Day Clean Price'
+      - id: previous_day_price
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Previous Day Price'
+      - id: previous_day_weight
+        type: str
+        size: 13
+        encoding: ASCII
+        doc: 'Previous Day Weight'
+      - id: previous_day_ytm_market_value
+        type: str
+        size: 13
+        encoding: ASCII
+        doc: 'Previous Day YTM Market Value. Unit: percent'
+      - id: previous_day_bond_accrued_interest
+        type: str
+        size: 16
+        encoding: ASCII
+        doc: 'Previous Day Bond Accrued Interest'
+      - id: previous_day_occurrence_cash
+        type: str
+        size: 26
+        encoding: ASCII
+        doc: 'Previous Day Occurrence Cash'
+      - id: previous_day_duration
+        type: str
+        size: 17
+        encoding: ASCII
+        doc: 'Previous Day Duration'
+      - id: previous_day_convexity
+        type: str
+        size: 17
+        encoding: ASCII
+        doc: 'Previous Day Convexity'
       - id: end_keyword
         type: u1
         enum: end_keyword
@@ -675,4 +1043,17 @@ enums:
     0x2d:
       id: 'declined'
       doc: 'Declined'
+  closing_price_type_code:
+    0x20:
+      id: 'regular_session'
+      doc: 'Regular Session'
+    0x30:
+      id: 'closing_price'
+      doc: 'Closing Price'
+    0x31:
+      id: 'previous_days_closing_price'
+      doc: 'Previous Days Closing Price'
+    0x32:
+      id: 'no_calculation_during_regular_session'
+      doc: 'No Calculation During Regular Session'
 

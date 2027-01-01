@@ -68,10 +68,7 @@ types:
             '"IG000"': bond_index_krx_message
             '"B201S"': equity_derivatives_underlying_snapshot_kospi_message
             '"B201Q"': equity_derivatives_underlying_snapshot_kosdaq_message
-            '"B202S"': equity_derivatives_underlying_snapshot_kospi_mm_lp_included_message
             '"B203S"': equity_derivatives_underlying_snapshot_kospi_mm_lp_included_message
-            '"B204S"': equity_derivatives_underlying_snapshot_kospi_mm_lp_included_message
-            '"B205S"': equity_derivatives_underlying_snapshot_kospi_mm_lp_included_message
             '"A001S"': securities_equities_batch_data_message
             '"A002S"': securities_equities_batch_data_message
             '"A003S"': securities_equities_batch_data_message
@@ -146,7 +143,7 @@ types:
         doc: 'ISIN Code'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
@@ -194,7 +191,7 @@ types:
         doc: 'ISIN Code'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9
@@ -245,7 +242,7 @@ types:
         doc: 'Business Date'
       - id: calculation_time
         type: hhmmss_ascii_time_6
-        doc: 'Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp'
+        doc: 'Index calculation time as HHMMSS, or a session code'
       - id: index
         type: str
         size: 9

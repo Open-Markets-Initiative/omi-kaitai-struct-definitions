@@ -39,7 +39,7 @@ meta:
 doc: 'New York Stock Exchange Nyse Amex Equities Depth Feed Pillar v1.7'
 doc-ref:
   - https://www.nyse.com/publicdocs/nyse/data/NYSE_Pillar_Depth_Client_Specification.pdf
-  - https://www.nyse.com/market-data/technical-documents
+  - https://www.nyse.com/market-data/real-time
 
 seq:
   - id: packet_header
@@ -644,6 +644,9 @@ enums:
     0x42:
       id: 'begin_accepting_orders'
       doc: 'Begin Accepting Orders'
+    0x4e:
+      id: 'overnight_session'
+      doc: 'Overnight Session'
     0x45:
       id: 'early_session'
       doc: 'Early Session'
@@ -795,6 +798,9 @@ enums:
     0x50:
       id: 'pre_opening'
       doc: 'Pre Opening'
+    0x4e:
+      id: 'overnight_session'
+      doc: 'Overnight Session'
     0x45:
       id: 'early_session'
       doc: 'Early Session'

@@ -1067,6 +1067,30 @@ enums:
     0x4e:
       id: 'leave_original_order_alone'
       doc: 'Leave Original Order Alone'
+  pid_filter:
+    0x41:
+      id: 'no_filtering_by_pid'
+      doc: 'No filtering by PID is performed'
+    0x46:
+      id: 'specified_trading_participant_id'
+      doc: 'All orders that were sent under the PID specified in TradingParticipantID will be cancelled'
+  acknowledgement_style:
+    0x4d:
+      id: 'individual_execution_reports'
+      doc: 'Individual Execution Reports are sent for each cancelled order (default)'
+    0x53:
+      id: 'single_purge_acknowledgement'
+      doc: 'Single Purge Acknowledgement sent once all cancels have been processed'
+    0x42:
+      id: 'execution_reports_and_purge_acknowledgement'
+      doc: 'Both individual Execution Reports and single Purge Acknowledgement will be sent'
+  order_scope:
+    0x44:
+      id: 'day_orders'
+      doc: 'Purge Day orders (default)'
+    0x4d:
+      id: 'gtc_and_gtd_orders'
+      doc: 'Purge GTC and GTD orders'
   exchange_message_type:
     501:
       id: 'login_response_message'

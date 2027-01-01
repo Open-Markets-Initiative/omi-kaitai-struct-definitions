@@ -444,7 +444,7 @@ types:
       - id: bats_trade_timing_indicator
         type: u1
         enum: bats_trade_timing_indicator
-        doc: '‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility'
+        doc: '‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility'
       - id: extended_trade_flags
         type: extended_trade_flags
         doc: 'Extended Trade Flags'
@@ -548,7 +548,7 @@ types:
       - id: bats_trade_timing_indicator
         type: u1
         enum: bats_trade_timing_indicator
-        doc: '‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility'
+        doc: '‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility'
       - id: extended_trade_flags
         type: extended_trade_flags
         doc: 'Extended Trade Flags'
@@ -789,8 +789,11 @@ enums:
       id: 'periodic_auction'
       doc: 'Periodic Auction'
     0x36:
-      id: 'request_for_quotes_7_any_other_including_hybrid'
-      doc: 'Request For Quotes 7 Any Other Including Hybrid'
+      id: 'request_for_quotes'
+      doc: 'Request For Quotes'
+    0x37:
+      id: 'any_other_including_hybrid'
+      doc: 'Any Other Including Hybrid'
   trading_mode:
     0x31:
       id: 'undefined_auction'
@@ -876,8 +879,8 @@ enums:
       id: 'the_trade_was_reported_to_bats_late_and_out_of_the_main_session'
       doc: 'The Trade Was Reported To Bats Late And Out Of The Main Session'
     0x2d:
-      id: 'otherwise_note_2and_3are_not_valid_values_on_the_trade_reporting_facility'
-      doc: 'Otherwise Note 2and 3are Not Valid Values On The Trade Reporting Facility'
+      id: 'otherwise'
+      doc: 'Otherwise'
   negotiated_trade:
     0x31:
       id: 'negotiated_trade_in_liquid_financial_instruments'
@@ -895,8 +898,11 @@ enums:
       id: 'pre_trade_transparency_waiver_for_illiquid_instrument_on_an_si'
       doc: 'Pre Trade Transparency Waiver For Illiquid Instrument On An Si'
     0x35:
-      id: 'pre_trade_transparency_waiver_for_above_standard_market_size_on_an_si_6_pre_trade_transparency_waivers_for_illiquid_instrument_on_an_si_and_above_standard_market_size_on_an_si'
-      doc: 'Pre Trade Transparency Waiver For Above Standard Market Size On An Si 6 Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si'
+      id: 'pre_trade_transparency_waiver_for_above_standard_market_size_on_an_si'
+      doc: 'Pre Trade Transparency Waiver For Above Standard Market Size On An Si'
+    0x36:
+      id: 'pre_trade_transparency_waivers_for_illiquid_instrument_on_an_si_and_above_standard_market_size_on_an_si'
+      doc: 'Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si'
     0x2d:
       id: 'not_specified'
       doc: 'Not Specified'
@@ -935,8 +941,11 @@ enums:
       id: 'non_price_forming_trade_formerly_known_as_technical_trade'
       doc: 'Non Price Forming Trade Formerly Known As Technical Trade'
     0x4a:
-      id: 'trade_not_contributing_to_price_discovery_process_formerly_technical_trade_n_price_is_currently_not_available_but_pending'
-      doc: 'Trade Not Contributing To Price Discovery Process Formerly Technical Trade N Price Is Currently Not Available But Pending'
+      id: 'trade_not_contributing_to_price_discovery_process_formerly_technical_trade'
+      doc: 'Trade Not Contributing To Price Discovery Process Formerly Technical Trade'
+    0x4e:
+      id: 'price_is_currently_not_available_but_pending'
+      doc: 'Price Is Currently Not Available But Pending'
   publication_mode_deferral_reason:
     0x31:
       id: 'trade_report_reported_late_without_permitted_deferral'
@@ -948,8 +957,14 @@ enums:
       id: 'deferral_trade_for_illiquid_instrument'
       doc: 'Deferral Trade For Illiquid Instrument'
     0x34:
-      id: 'deferral_trade_for_size_specific_5_deferral_trade_for_illiquid_instrument_and_size_specific_6_deferral_trade_for_illiquid_instrument_and_large_in_scale'
-      doc: 'Deferral Trade For Size Specific 5 Deferral Trade For Illiquid Instrument And Size Specific 6 Deferral Trade For Illiquid Instrument And Large In Scale'
+      id: 'deferral_trade_for_size_specific'
+      doc: 'Deferral Trade For Size Specific'
+    0x35:
+      id: 'deferral_trade_for_illiquid_instrument_and_size_specific'
+      doc: 'Deferral Trade For Illiquid Instrument And Size Specific'
+    0x36:
+      id: 'deferral_trade_for_illiquid_instrument_and_large_in_scale'
+      doc: 'Deferral Trade For Illiquid Instrument And Large In Scale'
     0x2d:
       id: 'not_specified_immediate_publication'
       doc: 'Not Specified Immediate Publication'

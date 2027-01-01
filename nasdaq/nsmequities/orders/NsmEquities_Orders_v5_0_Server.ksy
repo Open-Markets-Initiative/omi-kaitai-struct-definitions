@@ -1328,6 +1328,9 @@ enums:
       id: 'aiq_group_id'
       doc: 'Enter Order Optional AIQ Group ID Enum'
   customer_type:
+    0x20:
+      id: 'use_port_default'
+      doc: 'use port default'
     0x52:
       id: 'retail_designated_order'
       doc: 'Retail Designated Order'
@@ -1374,6 +1377,9 @@ enums:
       id: 'no_field'
       doc: 'No (default)'
   trade_now:
+    0x20:
+      id: 'use_port_default'
+      doc: 'use port default'
     0x59:
       id: 'yes_field'
       doc: 'yes'
@@ -1381,6 +1387,9 @@ enums:
       id: 'no_field'
       doc: 'no (default)'
   handle_inst:
+    0x20:
+      id: 'no_handling_instructions'
+      doc: 'no handling instructions'
     0x49:
       id: 'imbalance_only'
       doc: 'imbalance only (CrossType O and C)'
